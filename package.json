@@ -1,0 +1,26 @@
+{
+  "name": "hayalindeki-universite-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json && node scripts/bundle-replay.mjs && vite build && node scripts/migrate.mjs",
+    "start": "tsx server/index.ts",
+    "preview": "tsx server/index.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1",
+    "three": "^0.172.0",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/three": "^0.172.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

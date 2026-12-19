@@ -1,0 +1,2796 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "tr-TR",
+  "kpiKeys": {
+    "MS": "Bütçe",
+    "AI": "Akademik İtibar",
+    "AC": "Araştırma",
+    "OM": "Öğrenci Memnuniyeti",
+    "PM": "Personel Memnuniyeti",
+    "AK": "Akreditasyon"
+  },
+  "seasons": [
+    "guz",
+    "bahar",
+    "yaz"
+  ],
+  "roles": [
+    "rektor",
+    "dekan",
+    "bolum",
+    "profesor",
+    "genelsekreter",
+    "oidb",
+    "sks",
+    "yapi"
+  ],
+  "pacing": {
+    "decisionCardsPerTerm": {
+      "min": 2,
+      "max": 3
+    },
+    "senateAgendasPerTerm": {
+      "min": 1,
+      "max": 1,
+      "summerMax": 1
+    },
+    "roleEventsPerTerm": {
+      "max": 1,
+      "note": "Yalnızca aktif rol için"
+    },
+    "bigEventsPerTerm": {
+      "max": 2
+    },
+    "rules": [
+      "Aynı kart cooldownTerms dolmadan yeniden gelmez.",
+      "Kriz kartları tetik koşulu sağlandığında öncelik kazanır.",
+      "Zincir: karar kartı chainTo ile büyük olayı tetikleyebilir; delayed etkiler afterTerms dönem sonra uygulanır.",
+      "Yaz döneminde ders yoktur; bütçe, kadro ve bakım kartları ağırlık kazanır."
+    ]
+  },
+  "events": [
+    {
+      "id": "kk01",
+      "type": "karar_karti",
+      "title": "YÖKAK Kurumsal Akreditasyon Denetimi",
+      "board": "senato",
+      "category": "akreditasyon",
+      "seasons": [
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "genelsekreter"
+      ],
+      "trigger": {
+        "minLevel": 2,
+        "kpiMax": {
+          "AK": 70
+        }
+      },
+      "cooldownTerms": 4,
+      "weight": 8,
+      "situation": "Kurumsal Dış Değerlendirme takımı gelecek ay kampüste. KİDR dosyasında öğrenci geri bildirimlerinin 'iyileştirmeye yansıtıldığına' dair kanıt zayıf; kalite komisyonu koridorda dosya taşıyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Kanıt ve iyileştirme seferberliği",
+          "description": "Tüm birimler iki hafta içinde PUKÖ döngüsü kanıtlarını tamamlar; ders programları aksar.",
+          "effects": {
+            "AK": 6,
+            "PM": -3,
+            "OM": -1
+          },
+          "outcome": "Denetim ekibi 'sürekli iyileştirme kültürü'nü olumlu buldu; iki gelişmeye açık yön yazıldı.",
+          "cashDelta": -4
+        },
+        {
+          "id": "b",
+          "label": "Güçlü yönlere odaklan, zayıf alanı ertele",
+          "description": "Sunum araştırma ve topluma katkı üzerine kurulur; geri bildirim eksiği 'planlandı' diye geçer.",
+          "effects": {
+            "AK": 2,
+            "AI": 1
+          },
+          "outcome": "Rapor nazik ama net: geri bildirim eksikliği koşullu izleme maddesi oldu.",
+          "cashDelta": -1,
+          "delayed": [
+            {
+              "afterTerms": 2,
+              "effects": {
+                "AK": -4
+              },
+              "note": "İzleme ziyaretinde aynı eksik yeniden soruldu; akreditasyon puanı geriledi."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Öğrencileri sürece kat",
+          "description": "Öğrenci temsilcileri odak gruplarda konuşur; hazırlık uzar ama gerçek veri çıkar.",
+          "effects": {
+            "AK": 4,
+            "OM": 3,
+            "PM": -1
+          },
+          "outcome": "Değerlendiriciler öğrencilerle yapılan görüşmeyi raporun en güçlü bölümü olarak yazdı.",
+          "cashDelta": -3
+        }
+      ],
+      "tone": "denetim",
+      "chainTo": "buyuk_yokak_denetimi",
+      "visualTriggerId": "buyuk_yokak_denetimi"
+    },
+    {
+      "id": "kk02",
+      "type": "karar_karti",
+      "title": "Bütçe Kesintisi ve Ödenek Krizi",
+      "board": "yonetim_kurulu",
+      "category": "butce",
+      "seasons": [
+        "guz",
+        "yaz"
+      ],
+      "roles": [
+        "rektor",
+        "genelsekreter"
+      ],
+      "trigger": {
+        "cashBelow": 15
+      },
+      "cooldownTerms": 3,
+      "weight": 9,
+      "situation": "Yılın ikinci yarısında serbest bırakılan ödenek beklenenin altında geldi. Strateji Geliştirme'nin tablosunda kırmızı hücreler çoğalıyor; laboratuvar sarfı ve kısmi zamanlı öğrenci ödemeleri sırada.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Yatırımları dondur, hizmeti koru",
+          "description": "Yeni bina ihaleleri ertelenir; yemekhane ve kütüphane saatleri aynı kalır.",
+          "effects": {
+            "MS": 4,
+            "OM": 1,
+            "AI": -1
+          },
+          "outcome": "Öğrenciler kesintiyi pek hissetmedi; inşaat sahasındaki vinç bir dönem daha bekledi.",
+          "cashDelta": 6
+        },
+        {
+          "id": "b",
+          "label": "Her kalemden eşit kesinti",
+          "description": "Adil görünür ama araştırma ve öğrenci hizmetleri de payını alır.",
+          "effects": {
+            "MS": 3,
+            "AC": -3,
+            "OM": -3,
+            "PM": -2
+          },
+          "outcome": "Kimse ayrıcalıklı hissetmedi; laboratuvar siparişleri ve topluluk bütçeleri aynı anda inceldi.",
+          "cashDelta": 8
+        },
+        {
+          "id": "c",
+          "label": "Proje ve döner sermaye gelirini artır",
+          "description": "Öğretim üyelerinden danışmanlık ve proje geliri beklenir; iş yükü artar.",
+          "effects": {
+            "MS": 2,
+            "AC": 3,
+            "PM": -4
+          },
+          "outcome": "Döner sermaye girişi arttı; bazı hocalar 'biz akademisyen miyiz, pazarlamacı mı' diye sordu.",
+          "cashDelta": 5,
+          "delayed": [
+            {
+              "afterTerms": 2,
+              "effects": {
+                "AC": 2,
+                "PM": -2
+              },
+              "note": "Proje temposu sürdü; yorgunluk da."
+            }
+          ]
+        }
+      ],
+      "tone": "kriz",
+      "chainTo": "buyuk_butce_kesintisi",
+      "visualTriggerId": "buyuk_butce_kesintisi"
+    },
+    {
+      "id": "kk03",
+      "type": "karar_karti",
+      "title": "TÜBİTAK 1001 / Ufuk Avrupa Çağrısı",
+      "board": "yonetim_kurulu",
+      "category": "arastirma",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "profesor"
+      ],
+      "trigger": {
+        "buildings": {
+          "laboratuvar": 1
+        }
+      },
+      "cooldownTerms": 3,
+      "weight": 7,
+      "situation": "Çağrı takvimi açıldı; son başvuruya altı hafta var. Üç araştırma grubu aynı laboratuvarı ve aynı iki doktora öğrencisini istiyor; Teknoloji Transfer Ofisi 'ortak başvuru yapın' diyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Ortak konsorsiyum başvurusu",
+          "description": "Gruplar tek büyük projede birleşir; koordinasyon yükü BAP birimine düşer.",
+          "effects": {
+            "AC": 5,
+            "PM": 1,
+            "AI": 2
+          },
+          "outcome": "Başvuru güçlü bir konsorsiyumla gitti; sonuç bir sonraki dönemde açıklanacak.",
+          "cashDelta": -3,
+          "delayed": [
+            {
+              "afterTerms": 1,
+              "effects": {
+                "AC": 3,
+                "MS": 2
+              },
+              "cashDelta": 4,
+              "note": "Konsorsiyum desteklendi; proje ofisi kampüste yeni bir oda istedi."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Ayrı ayrı başvursunlar",
+          "description": "Her grup kendi projesini yazar; rekabet artar, kabul şansı dağılır.",
+          "effects": {
+            "AC": 3,
+            "PM": -1
+          },
+          "outcome": "Üç başvuru gitti; biri desteklendi, ikisi 'bütçe yetersiz' gerekçesiyle döndü.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Bu çağrıyı pas geç, altyapıya yatır",
+          "description": "Ekip yorgun; önce cihaz altyapısı tamamlanır.",
+          "effects": {
+            "MS": 2,
+            "AC": -2,
+            "PM": 2
+          },
+          "outcome": "Hocalar dinlendi ama bir sonraki çağrıda rakip üniversiteler öne geçti.",
+          "cashDelta": -2
+        }
+      ],
+      "tone": "firsat",
+      "chainTo": "buyuk_proje_kazanimi",
+      "visualTriggerId": "buyuk_proje_kazanimi"
+    },
+    {
+      "id": "kk04",
+      "type": "karar_karti",
+      "title": "Bahar Şenliği Konser Tartışması",
+      "board": "yonetim_kurulu",
+      "category": "kampus_yasami",
+      "seasons": [
+        "bahar"
+      ],
+      "roles": [
+        "sks",
+        "rektor"
+      ],
+      "trigger": {},
+      "cooldownTerms": 2,
+      "weight": 8,
+      "situation": "Öğrenci konseyi şenlik için ünlü bir sanatçı istiyor; maliyeci 'bu bütçeyle ancak yerel grup' diyor. Sosyal medyada #Şenlikİstiyoruz etiketi kampüs hesabını geçti.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Büyük konser, büyük bütçe",
+          "description": "Sahne, güvenlik ve sanatçı ücreti karşılanır; topluluk bütçeleri kısılır.",
+          "effects": {
+            "OM": 6,
+            "AI": 2,
+            "MS": -3
+          },
+          "outcome": "Meydan doldu, konser videoları milyonlarca izlendi; topluluklar bütçe kesintisine içerledi.",
+          "cashDelta": -8
+        },
+        {
+          "id": "b",
+          "label": "Öğrenci grupları ve yerel sanatçılar",
+          "description": "Sahne öğrenci topluluklarına ve şehirdeki genç müzisyenlere açılır.",
+          "effects": {
+            "OM": 3,
+            "PM": 1,
+            "AC": 0
+          },
+          "outcome": "Samimi bir şenlik oldu; 'bizim şenliğimiz' havası sosyal medyada tuttu.",
+          "cashDelta": -3
+        },
+        {
+          "id": "c",
+          "label": "Şenliği küçült, akademik takvime saygı",
+          "description": "Final haftasına yakın olduğu için şenlik iki güne iner.",
+          "effects": {
+            "OM": -4,
+            "PM": 2,
+            "MS": 2
+          },
+          "outcome": "Finaller sakindi ama öğrenci konseyi kararı 'şenliksiz bahar' diye duyurdu.",
+          "cashDelta": 2,
+          "delayed": [
+            {
+              "afterTerms": 1,
+              "effects": {
+                "OM": -2
+              },
+              "note": "Bir sonraki dönem topluluk katılımı düştü."
+            }
+          ]
+        }
+      ],
+      "tone": "kutlama",
+      "chainTo": "buyuk_bahar_senligi",
+      "visualTriggerId": "buyuk_bahar_senligi"
+    },
+    {
+      "id": "kk05",
+      "type": "karar_karti",
+      "title": "Öğrenci Topluluğu Etkinlik İzni",
+      "board": "yonetim_kurulu",
+      "category": "kampus_yasami",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "sks"
+      ],
+      "trigger": {},
+      "cooldownTerms": 2,
+      "weight": 5,
+      "situation": "Yapay Zekâ ve Oyun Geliştirme Topluluğu, meydanda 48 saatlik 'hackathon' yapmak istiyor. Güvenlik gece kampüste kalma iznine, SKS ise elektrik ve internet yüküne itiraz ediyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "İzin ver, altyapıyı destekle",
+          "description": "Gece açık laboratuvar, jeneratör ve mentör desteği sağlanır.",
+          "effects": {
+            "OM": 4,
+            "AC": 2,
+            "MS": -1
+          },
+          "outcome": "Hackathon kampüsün en çok konuşulan etkinliği oldu; iki proje Teknokent'e taşındı.",
+          "cashDelta": -3
+        },
+        {
+          "id": "b",
+          "label": "Gündüz saatleriyle sınırla",
+          "description": "Etkinlik yapılır ama gece kampüs kapanır.",
+          "effects": {
+            "OM": 1,
+            "PM": 1
+          },
+          "outcome": "Etkinlik yapıldı; öğrenciler '48 saat dedik, 16 saat oldu' diye takıldı.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Reddet",
+          "description": "Güvenlik gerekçesiyle izin verilmez.",
+          "effects": {
+            "OM": -4,
+            "AI": -1
+          },
+          "outcome": "Topluluk etkinliği şehirdeki bir kafeye taşıdı; fotoğraflarda üniversitenin logosu yoktu."
+        }
+      ],
+      "tone": "etkinlik",
+      "chainTo": "buyuk_topluluk_festivali",
+      "visualTriggerId": "buyuk_topluluk_festivali"
+    },
+    {
+      "id": "kk06",
+      "type": "karar_karti",
+      "title": "Yemekhane ve Yurt Memnuniyet Krizi",
+      "board": "yonetim_kurulu",
+      "category": "ogrenci_hizmetleri",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "sks",
+        "genelsekreter"
+      ],
+      "trigger": {
+        "kpiMax": {
+          "OM": 50
+        }
+      },
+      "cooldownTerms": 3,
+      "weight": 8,
+      "situation": "Yemekhane sırasında çekilen tepsi fotoğrafı viral oldu. Yurtta sıcak su saatleri de şikâyet listesinde; öğrenci konseyi rektörlüğe dilekçe verdi.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Yemek ihalesini yenile, porsiyonu artır",
+          "description": "Yeni menü ve denetim; maliyet yükselir.",
+          "effects": {
+            "OM": 6,
+            "MS": -3
+          },
+          "outcome": "Tepsiler doldu, fotoğraflar bu kez olumlu yönde yayıldı.",
+          "cashDelta": -6
+        },
+        {
+          "id": "b",
+          "label": "Öğrenci denetim komisyonu kur",
+          "description": "Öğrenciler mutfağı ve yurdu düzenli denetler; iyileşme yavaş ama kalıcı.",
+          "effects": {
+            "OM": 3,
+            "AK": 2,
+            "PM": -1
+          },
+          "outcome": "Komisyon ilk raporunu yayınladı; küçük sorunlar hızla çözüldü.",
+          "cashDelta": -2
+        },
+        {
+          "id": "c",
+          "label": "Şikâyetleri zamana bırak",
+          "description": "Gündem değişir beklentisiyle beklenir.",
+          "effects": {
+            "OM": -5,
+            "AI": -2
+          },
+          "outcome": "Şikâyetler dinmedi; yerel basın 'yurt krizi' haberi yaptı.",
+          "delayed": [
+            {
+              "afterTerms": 1,
+              "effects": {
+                "OM": -3
+              },
+              "note": "Yurt kayıt döneminde doluluk düştü."
+            }
+          ]
+        }
+      ],
+      "tone": "kriz"
+    },
+    {
+      "id": "kk07",
+      "type": "karar_karti",
+      "title": "Mezuniyet ve Kariyer Fuarı",
+      "board": "yonetim_kurulu",
+      "category": "ogrenci_hizmetleri",
+      "seasons": [
+        "bahar"
+      ],
+      "roles": [
+        "oidb",
+        "sks"
+      ],
+      "trigger": {},
+      "cooldownTerms": 2,
+      "weight": 6,
+      "situation": "Mezuniyet haftası yaklaşıyor. Kariyer Merkezi 40 firma çağırdı ama firmalar 'stajyer havuzu ne kadar güçlü?' diye soruyor; mezunlar derneği kendi standını istiyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Büyük fuar ve mezun buluşması",
+          "description": "Firma stantları, mezun panelleri ve tören aynı haftada.",
+          "effects": {
+            "OM": 4,
+            "AI": 3,
+            "MS": -1
+          },
+          "outcome": "Firmalar staj anlaşmaları imzaladı; mezunlar kampüse geri döndü.",
+          "cashDelta": -4
+        },
+        {
+          "id": "b",
+          "label": "Çevrim içi kariyer platformu",
+          "description": "Düşük maliyetli dijital fuar; yüz yüze etkileşim az.",
+          "effects": {
+            "OM": 1,
+            "MS": 1,
+            "AK": 1
+          },
+          "outcome": "Katılım yüksek oldu ama 'yüz yüze olsa daha iyiydi' yorumları geldi.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Sadece tören",
+          "description": "Kaynaklar mezuniyet törenine ayrılır.",
+          "effects": {
+            "OM": -1,
+            "MS": 2
+          },
+          "outcome": "Tören güzeldi; kariyer fuarını bekleyen son sınıflar hayal kırıklığına uğradı.",
+          "cashDelta": 1
+        }
+      ],
+      "tone": "kutlama",
+      "chainTo": "buyuk_mezuniyet",
+      "visualTriggerId": "buyuk_mezuniyet"
+    },
+    {
+      "id": "kk08",
+      "type": "karar_karti",
+      "title": "Akademik Teşvik ve Q1 Yayın Yarışı",
+      "board": "senato",
+      "category": "personel",
+      "seasons": [
+        "guz"
+      ],
+      "roles": [
+        "rektor",
+        "profesor",
+        "dekan"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 6,
+      "situation": "Akademik teşvik başvuruları başladı. Bazı bölümler 'Q1 dışında yayın sayılmasın' derken genç araştırmacılar 'ilk yayınımız nerede yayımlanacak?' diye soruyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Q1 yayınlara ek BAP desteği",
+          "description": "Yüksek etkili yayınlara açık erişim ve dil düzenleme desteği verilir.",
+          "effects": {
+            "AC": 5,
+            "AI": 3,
+            "PM": -2
+          },
+          "outcome": "Q1 yayın sayısı arttı; genç araştırmacılar destek dışında kaldıklarını hissetti.",
+          "cashDelta": -4
+        },
+        {
+          "id": "b",
+          "label": "Kademeli teşvik: her nitelikli yayın",
+          "description": "Ulusal ve uluslararası nitelikli yayınlar kademeli desteklenir.",
+          "effects": {
+            "AC": 3,
+            "PM": 3
+          },
+          "outcome": "Teşvik adil bulundu; yayın sayısı istikrarlı arttı.",
+          "cashDelta": -3
+        },
+        {
+          "id": "c",
+          "label": "Teşviki dondur, kaynağı laboratuvara aktar",
+          "description": "Teşvik ödemesi yerine ortak cihaz alımı yapılır.",
+          "effects": {
+            "AC": 1,
+            "MS": 2,
+            "PM": -4
+          },
+          "outcome": "Cihaz geldi ama teşvik listesini bekleyen hocalar kırıldı.",
+          "cashDelta": 2
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk09",
+      "type": "karar_karti",
+      "title": "Dekanlık Görevlendirmesi",
+      "board": "yonetim_kurulu",
+      "category": "yonetim",
+      "seasons": [
+        "guz",
+        "bahar",
+        "yaz"
+      ],
+      "roles": [
+        "rektor",
+        "dekan"
+      ],
+      "trigger": {
+        "termMin": 2
+      },
+      "cooldownTerms": 4,
+      "weight": 5,
+      "situation": "Mühendislik Fakültesi dekanının görev süresi doldu. Üç aday var: kıdemli bir profesör, genç ve proje odaklı bir doçent, bir de dışarıdan tanınmış bir isim.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Kıdemli profesör",
+          "description": "Deneyim ve denge; değişim yavaş olur.",
+          "effects": {
+            "PM": 2,
+            "AI": 1,
+            "AC": -1
+          },
+          "outcome": "Fakülte sakin bir geçiş yaşadı; yenilik bekleyenler sabırsız."
+        },
+        {
+          "id": "b",
+          "label": "Genç ve proje odaklı doçent",
+          "description": "Enerji ve dış fon; kıdemliler temkinli.",
+          "effects": {
+            "AC": 3,
+            "PM": -1,
+            "AI": 1
+          },
+          "outcome": "Yeni dekan ilk ayında iki proje başvurusu başlattı."
+        },
+        {
+          "id": "c",
+          "label": "Dışarıdan isim",
+          "description": "Taze bakış ve itibar; kurum kültürü uyumu riski.",
+          "effects": {
+            "AI": 3,
+            "PM": -3
+          },
+          "outcome": "Atama basında yer buldu; fakülte kurulunda ilk toplantı gergin geçti.",
+          "cashDelta": -1,
+          "delayed": [
+            {
+              "afterTerms": 2,
+              "effects": {
+                "PM": 2
+              },
+              "note": "Yeni dekan ekiple uyum sağladı."
+            }
+          ]
+        }
+      ],
+      "tone": "yonetim"
+    },
+    {
+      "id": "kk10",
+      "type": "karar_karti",
+      "title": "Erasmus+ İkili Anlaşma Teklifi",
+      "board": "yonetim_kurulu",
+      "category": "uluslararasi",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "oidb",
+        "rektor"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 6,
+      "situation": "Avrupa'dan üç üniversite ikili anlaşma önerdi. Dış İlişkiler Ofisi kontenjan ve dil yeterliği konusunda hazır; ama giden öğrenci hibeleri için eş finansman gerekiyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Üç anlaşmayı da imzala",
+          "description": "Geniş hareketlilik; eş finansman yükü artar.",
+          "effects": {
+            "AI": 4,
+            "OM": 3,
+            "MS": -2
+          },
+          "outcome": "Giden öğrenci sayısı iki katına çıktı; gelen öğrenciler kampüse renk kattı.",
+          "cashDelta": -4
+        },
+        {
+          "id": "b",
+          "label": "En güçlü ortakla başla",
+          "description": "Tek anlaşma, kontrollü büyüme.",
+          "effects": {
+            "AI": 2,
+            "OM": 1
+          },
+          "outcome": "İlk değişim dönemi sorunsuz geçti; yeni ortaklıklar için referans oldu.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Şimdilik bekle",
+          "description": "Bütçe toparlanana kadar anlaşmalar bekletilir.",
+          "effects": {
+            "MS": 1,
+            "AI": -2
+          },
+          "outcome": "Ortak üniversiteler başka kurumlarla anlaştı."
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk11",
+      "type": "karar_karti",
+      "title": "Kampüs Elektrik ve İnternet Kesintisi",
+      "board": "yonetim_kurulu",
+      "category": "altyapi",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "yapi"
+      ],
+      "trigger": {},
+      "cooldownTerms": 2,
+      "weight": 7,
+      "situation": "Sağanak sonrası ana trafo arızalandı; öğrenci bilgi sistemi ve uzaktan eğitim platformu üç saattir kapalı. Sınav haftası olması işleri zorlaştırıyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Acil jeneratör ve yedek hat yatırımı",
+          "description": "Kalıcı çözüm; maliyeti yüksek.",
+          "effects": {
+            "OM": 3,
+            "PM": 3,
+            "AK": 1,
+            "MS": -3
+          },
+          "outcome": "Bir sonraki kesinti fark edilmeden atlatıldı.",
+          "cashDelta": -7
+        },
+        {
+          "id": "b",
+          "label": "Geçici onarım ve sınavları ertele",
+          "description": "Hızlı ve ucuz; sınav takvimi kayar.",
+          "effects": {
+            "OM": -2,
+            "PM": -1,
+            "MS": 1
+          },
+          "outcome": "Sınavlar iki gün ertelendi; öğrenciler takvim karmaşasından yakındı.",
+          "cashDelta": -2
+        },
+        {
+          "id": "c",
+          "label": "Bulut yedekleme ve mobil erişim planı",
+          "description": "Sistemler yedek sunucuya taşınır; geçiş birkaç hafta sürer.",
+          "effects": {
+            "AK": 2,
+            "OM": 1,
+            "PM": 1
+          },
+          "outcome": "Bir sonraki kesintide sistemler ayakta kaldı.",
+          "cashDelta": -4
+        }
+      ],
+      "tone": "kriz"
+    },
+    {
+      "id": "kk12",
+      "type": "karar_karti",
+      "title": "Teknokent ve Sektör İş Birliği",
+      "board": "yonetim_kurulu",
+      "category": "arastirma",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "profesor"
+      ],
+      "trigger": {
+        "minLevel": 2
+      },
+      "cooldownTerms": 3,
+      "weight": 6,
+      "situation": "Şehirdeki bir yazılım firması Teknokent'te ortak Ar-Ge laboratuvarı kurmayı öneriyor. Karşılığında staj kontenjanı ve fikri mülkiyet paylaşımı istiyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Ortak laboratuvarı kur",
+          "description": "Firma cihaz sağlar, üniversite araştırmacı; fikri mülkiyet ortak.",
+          "effects": {
+            "AC": 5,
+            "AI": 3,
+            "MS": 2
+          },
+          "outcome": "Laboratuvar açıldı; öğrenciler gerçek projelerde çalışmaya başladı.",
+          "cashDelta": 3
+        },
+        {
+          "id": "b",
+          "label": "Sadece staj protokolü",
+          "description": "Düşük bağlılık, düşük risk.",
+          "effects": {
+            "OM": 3,
+            "AC": 1
+          },
+          "outcome": "Staj kontenjanı arttı; araştırma tarafı sınırlı kaldı."
+        },
+        {
+          "id": "c",
+          "label": "Fikri mülkiyet şartları nedeniyle reddet",
+          "description": "Üniversitenin hakları korunur; fırsat kaçar.",
+          "effects": {
+            "PM": 1,
+            "AC": -2,
+            "AI": -1
+          },
+          "outcome": "Firma başka bir üniversiteyle anlaştı."
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk13",
+      "type": "karar_karti",
+      "title": "Kontenjan Artışı Talebi",
+      "board": "senato",
+      "category": "egitim",
+      "seasons": [
+        "yaz",
+        "guz"
+      ],
+      "roles": [
+        "rektor",
+        "oidb",
+        "bolum"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 6,
+      "situation": "Tercih dönemi öncesi bazı programların kontenjanının artırılması gündemde. Bölüm başkanları 'derslik ve hoca yetmez' diyor; mali işler 'öğrenci başına gelir' diye bakıyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Kontenjanı artır",
+          "description": "Daha çok öğrenci; sınıf mevcutları büyür.",
+          "effects": {
+            "MS": 4,
+            "OM": -3,
+            "AK": -3
+          },
+          "outcome": "Kayıtlar doldu; amfiler ayakta öğrenci aldı.",
+          "cashDelta": 5
+        },
+        {
+          "id": "b",
+          "label": "Kontenjanı koru, niteliğe odaklan",
+          "description": "Mevcut kapasite korunur.",
+          "effects": {
+            "AK": 2,
+            "OM": 1,
+            "MS": -1
+          },
+          "outcome": "Sınıflar dengeli kaldı; kalite göstergeleri iyileşti.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Kontenjanı azalt, bursla nitelikli öğrenci çek",
+          "description": "Az ama motive öğrenci; gelir düşer.",
+          "effects": {
+            "AI": 3,
+            "AK": 2,
+            "MS": -3
+          },
+          "outcome": "Yerleşen öğrencilerin başarı sıralaması yükseldi.",
+          "cashDelta": -4
+        }
+      ],
+      "tone": "yonetim"
+    },
+    {
+      "id": "kk14",
+      "type": "karar_karti",
+      "title": "Yeni Araştırma Görevlisi Kadroları",
+      "board": "yonetim_kurulu",
+      "category": "personel",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "bolum",
+        "genelsekreter"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 5,
+      "situation": "Bölümler toplam 18 araştırma görevlisi kadrosu istiyor. Kadro izni sınırlı; bazı bölümlerde ders yükü öğretim üyesi başına 20 saati aşmış durumda.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Öncelikli bölümlere kadro aç",
+          "description": "Yükü en ağır bölümlere kadro verilir.",
+          "effects": {
+            "PM": 3,
+            "AK": 2,
+            "MS": -2
+          },
+          "outcome": "Ders yükü dengelendi; kadro alamayan bölümler itiraz etti.",
+          "cashDelta": -4
+        },
+        {
+          "id": "b",
+          "label": "Ders yükünü yeniden dağıt",
+          "description": "Kadro yerine mevcut kadro arasında dengeleme.",
+          "effects": {
+            "PM": -3,
+            "MS": 1
+          },
+          "outcome": "Bazı hocalar yeni dersler üstlendi; memnuniyet düştü."
+        },
+        {
+          "id": "c",
+          "label": "Doktora öğrencilerine ders asistanlığı",
+          "description": "Geçici çözüm; araştırma süreleri uzayabilir.",
+          "effects": {
+            "PM": 1,
+            "AC": -1,
+            "OM": -1
+          },
+          "outcome": "Asistanlar ders yükünü hafifletti; tez süreçleri yavaşladı.",
+          "cashDelta": -1
+        }
+      ],
+      "tone": "yonetim"
+    },
+    {
+      "id": "kk15",
+      "type": "karar_karti",
+      "title": "Kütüphane Veri Tabanı Abonelikleri",
+      "board": "yonetim_kurulu",
+      "category": "arastirma",
+      "seasons": [
+        "guz"
+      ],
+      "roles": [
+        "profesor",
+        "genelsekreter"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 5,
+      "situation": "Uluslararası veri tabanı aboneliklerinin yenileme fiyatı arttı. Kütüphane 'paket daralırsa yayın performansı düşer' uyarısı yapıyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Tüm abonelikleri yenile",
+          "description": "Erişim korunur; maliyet yüksek.",
+          "effects": {
+            "AC": 3,
+            "PM": 2,
+            "MS": -2
+          },
+          "outcome": "Araştırmacılar kesintisiz erişime devam etti.",
+          "cashDelta": -5
+        },
+        {
+          "id": "b",
+          "label": "Konsorsiyum anlaşmasına geç",
+          "description": "Diğer üniversitelerle ortak alım; kapsam biraz daralır.",
+          "effects": {
+            "AC": 1,
+            "MS": 1,
+            "AI": 1
+          },
+          "outcome": "Maliyet düştü; birkaç dergiye erişim kapandı.",
+          "cashDelta": -2
+        },
+        {
+          "id": "c",
+          "label": "Açık erişim kaynaklarına yönel",
+          "description": "Abonelik iptal edilir; araştırmacılar alternatif arar.",
+          "effects": {
+            "MS": 2,
+            "AC": -3,
+            "PM": -2
+          },
+          "outcome": "Araştırmacılar veri bulmakta zorlandı.",
+          "cashDelta": 3
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk16",
+      "type": "karar_karti",
+      "title": "Zorunlu Staj Yerleri Krizi",
+      "board": "senato",
+      "category": "egitim",
+      "seasons": [
+        "bahar",
+        "yaz"
+      ],
+      "roles": [
+        "bolum",
+        "oidb"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 5,
+      "situation": "Yaz stajı için öğrencilerin üçte biri hâlâ yer bulamadı. Kariyer Merkezi firmalarla görüşüyor; bazı bölümler stajı proje dersiyle değiştirmeyi öneriyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Firma protokollerini genişlet",
+          "description": "Yeni sektör anlaşmaları yapılır.",
+          "effects": {
+            "OM": 4,
+            "AI": 2,
+            "MS": -1
+          },
+          "outcome": "Staj yeri açığı kapandı.",
+          "cashDelta": -2
+        },
+        {
+          "id": "b",
+          "label": "Kampüs içi proje stajı",
+          "description": "Uygulamalı projeler staj yerine sayılır.",
+          "effects": {
+            "OM": 1,
+            "AC": 2,
+            "AK": -1
+          },
+          "outcome": "Projeler başarılıydı ama sektör deneyimi eksik kaldı.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Öğrenciler kendi yerini bulsun",
+          "description": "Mevcut uygulama sürer.",
+          "effects": {
+            "OM": -4
+          },
+          "outcome": "Staj bulamayan öğrenciler mezuniyetlerini ertelemek zorunda kaldı."
+        }
+      ],
+      "tone": "kriz"
+    },
+    {
+      "id": "kk17",
+      "type": "karar_karti",
+      "title": "Mezun Bağış Kampanyası",
+      "board": "yonetim_kurulu",
+      "category": "butce",
+      "seasons": [
+        "bahar",
+        "yaz"
+      ],
+      "roles": [
+        "rektor",
+        "genelsekreter"
+      ],
+      "trigger": {
+        "kpiMin": {
+          "AI": 40
+        }
+      },
+      "cooldownTerms": 4,
+      "weight": 5,
+      "situation": "Mezunlar derneği, kütüphaneye çalışma alanı ve burs fonu için bağış kampanyası öneriyor; karşılığında kütüphaneye bir mezunun adının verilmesini istiyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Kampanyayı başlat, isim hakkını ver",
+          "description": "Bağış gelir; isim tartışması çıkabilir.",
+          "effects": {
+            "MS": 4,
+            "AI": 2,
+            "PM": -1
+          },
+          "outcome": "Kampanya hedefini aştı; yeni çalışma salonu açıldı.",
+          "cashDelta": 8
+        },
+        {
+          "id": "b",
+          "label": "Bağışı kabul et, isim yerine teşekkür plaketi",
+          "description": "Daha mütevazı bağış, tartışma yok.",
+          "effects": {
+            "MS": 2,
+            "PM": 1
+          },
+          "outcome": "Mezunlar kampanyaya destek verdi.",
+          "cashDelta": 4
+        },
+        {
+          "id": "c",
+          "label": "Kampanyayı ertele",
+          "description": "Hazırlık için zaman kazanılır.",
+          "effects": {
+            "MS": -1
+          },
+          "outcome": "Mezunlar derneği başka projelere yöneldi."
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk18",
+      "type": "karar_karti",
+      "title": "Laboratuvar Güvenliği Denetimi",
+      "board": "yonetim_kurulu",
+      "category": "altyapi",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "yapi",
+        "dekan"
+      ],
+      "trigger": {
+        "buildings": {
+          "laboratuvar": 1
+        }
+      },
+      "cooldownTerms": 3,
+      "weight": 6,
+      "situation": "Kimya laboratuvarında küçük bir çeker ocak arızası yaşandı; kimse yaralanmadı ama iş sağlığı ve güvenliği denetimi eksikleri listeledi.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Tüm laboratuvarları yenile ve eğitim ver",
+          "description": "Kapsamlı güvenlik yatırımı.",
+          "effects": {
+            "AK": 3,
+            "PM": 3,
+            "OM": 1,
+            "MS": -3
+          },
+          "outcome": "Denetim 'örnek uygulama' notu verdi.",
+          "cashDelta": -6
+        },
+        {
+          "id": "b",
+          "label": "Sadece arızalı laboratuvarı onar",
+          "description": "Hızlı ve ucuz.",
+          "effects": {
+            "PM": 1,
+            "MS": -1
+          },
+          "outcome": "Arıza giderildi; diğer laboratuvarlar sırasını bekliyor.",
+          "cashDelta": -2,
+          "delayed": [
+            {
+              "afterTerms": 2,
+              "effects": {
+                "PM": -2
+              },
+              "note": "Başka bir laboratuvarda benzer arıza çıktı."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Laboratuvar kullanımını kısıtla",
+          "description": "Risk azalır; uygulama dersleri aksar.",
+          "effects": {
+            "OM": -2,
+            "AC": -2,
+            "PM": 1
+          },
+          "outcome": "Uygulama dersleri seyreldi."
+        }
+      ],
+      "tone": "kriz"
+    },
+    {
+      "id": "kk19",
+      "type": "karar_karti",
+      "title": "Uluslararası Öğrenci Başvuru Dalgası",
+      "board": "yonetim_kurulu",
+      "category": "uluslararasi",
+      "seasons": [
+        "yaz"
+      ],
+      "roles": [
+        "oidb",
+        "rektor"
+      ],
+      "trigger": {},
+      "cooldownTerms": 3,
+      "weight": 5,
+      "situation": "Uluslararası öğrenci başvuruları geçen yıla göre yüzde 40 arttı. Yurt kapasitesi ve Türkçe hazırlık sınıfları sınırlı.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Kontenjanı artır, hazırlık sınıfı aç",
+          "description": "Yeni hazırlık şubesi ve yurt düzenlemesi.",
+          "effects": {
+            "AI": 4,
+            "MS": 3,
+            "OM": -2
+          },
+          "outcome": "Uluslararası öğrenci oranı yükseldi; hazırlık sınıfları doldu.",
+          "cashDelta": 2
+        },
+        {
+          "id": "b",
+          "label": "Kontenjanı sabit tut",
+          "description": "Mevcut kapasite korunur.",
+          "effects": {
+            "OM": 1,
+            "AI": -1
+          },
+          "outcome": "Başvuranların bir kısmı başka üniversitelere yöneldi."
+        },
+        {
+          "id": "c",
+          "label": "Çevrim içi Türkçe hazırlık programı",
+          "description": "Esnek ve düşük maliyetli; uyum süreci zorlaşabilir.",
+          "effects": {
+            "AI": 2,
+            "MS": 1,
+            "AK": -1
+          },
+          "outcome": "Program ilgi gördü; yüz yüze uyum etkinlikleri azaldı.",
+          "cashDelta": -1
+        }
+      ],
+      "tone": "firsat"
+    },
+    {
+      "id": "kk20",
+      "type": "karar_karti",
+      "title": "Güz Açılış Töreni ve Oryantasyon",
+      "board": "senato",
+      "category": "kampus_yasami",
+      "seasons": [
+        "guz"
+      ],
+      "roles": [
+        "rektor",
+        "sks",
+        "oidb"
+      ],
+      "trigger": {},
+      "cooldownTerms": 2,
+      "weight": 5,
+      "situation": "Yeni akademik yıl başlıyor. Açılış töreni için konuşmacı, oryantasyon programı ve kampüs karşılama stantları planlanıyor.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Büyük açılış ve üç günlük oryantasyon",
+          "description": "Tanınmış mezun konuşmacı, kampüs turları ve topluluk tanıtımları.",
+          "effects": {
+            "OM": 4,
+            "AI": 2,
+            "MS": -1
+          },
+          "outcome": "Yeni öğrenciler kampüse hızlı uyum sağladı.",
+          "cashDelta": -3
+        },
+        {
+          "id": "b",
+          "label": "Bölüm bazlı sade oryantasyon",
+          "description": "Her bölüm kendi tanıtımını yapar.",
+          "effects": {
+            "OM": 2,
+            "PM": -1
+          },
+          "outcome": "Samimi ama dağınık bir başlangıç oldu.",
+          "cashDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Töreni çevrim içi yap",
+          "description": "Maliyet düşer; heyecan azalır.",
+          "effects": {
+            "MS": 1,
+            "OM": -2
+          },
+          "outcome": "Katılım düşük kaldı.",
+          "cashDelta": 1
+        }
+      ],
+      "tone": "kutlama",
+      "chainTo": "buyuk_guz_acilisi",
+      "visualTriggerId": "buyuk_guz_acilisi"
+    },
+    {
+      "id": "sg01",
+      "type": "senato_gundemi",
+      "title": "Yapay Zekâ ve Akademik Dürüstlük Yönergesi",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Üretken yapay zekâ araçlarıyla yazılmış ödevler artınca bir yönerge taslağı senatoya geldi: kaynak göstererek kullanım serbest, sınavlarda yasak, ihlalde disiplin süreci.",
+      "threshold": "basit_cogunluk",
+      "thresholdRule": "Ağırlıklı desteğin yarısından fazlası",
+      "stakeholders": {
+        "yonetim": 1,
+        "fenMuh": 1,
+        "sosyal": -1,
+        "ogrenci": -1,
+        "idari": 0
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Yönerge yürürlüğe girdi; ders izlencelerine yapay zekâ kullanım beyanı eklendi.",
+        "ret": "Taslak reddedildi; bölümler kendi kurallarını uygulamaya devam etti, öğrenciler tutarsızlıktan yakındı.",
+        "erteleme": "Konu komisyona havale edildi; bir sonraki senatoda yeniden görüşülecek."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "AK": 4,
+          "AI": 2,
+          "PM": 1
+        },
+        "ret": {
+          "AK": -2,
+          "OM": 1
+        },
+        "erteleme": {
+          "PM": -1
+        }
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "sg02",
+      "type": "senato_gundemi",
+      "title": "Yeni Fakülte Açılışı: Sağlık Bilimleri Fakültesi",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Sağlık bilimleri alanında yeni bir fakülte kurulması öneriliyor. Kadro, bina ve uygulama hastanesi iş birliği gerekiyor.",
+      "threshold": "ucte_iki",
+      "thresholdRule": "Ağırlıklı desteğin üçte ikisi",
+      "stakeholders": {
+        "yonetim": 2,
+        "fenMuh": 0,
+        "sosyal": -1,
+        "ogrenci": 1,
+        "idari": -1
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Fakülte kuruluş dosyası YÖK'e gönderilmek üzere kabul edildi.",
+        "ret": "Öneri reddedildi; mevcut yüksekokul yapısıyla devam kararı alındı.",
+        "erteleme": "Fizibilite raporu istenerek karar ertelendi."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "AI": 4,
+          "OM": 2,
+          "MS": -4,
+          "PM": -1
+        },
+        "ret": {
+          "MS": 1,
+          "AI": -1
+        },
+        "erteleme": {
+          "PM": 1
+        }
+      },
+      "cost": {
+        "cash": -10
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "sg03",
+      "type": "senato_gundemi",
+      "title": "Zorunlu Yabancı Dil Hazırlık ve Müfredat Reformu",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Bazı programlarda zorunlu hazırlık sınıfı kaldırılıp mesleki dil derslerinin müfredata yayılması öneriliyor.",
+      "threshold": "basit_cogunluk",
+      "thresholdRule": "Ağırlıklı desteğin yarısından fazlası",
+      "stakeholders": {
+        "yonetim": 0,
+        "fenMuh": 1,
+        "sosyal": -2,
+        "ogrenci": 1,
+        "idari": 0
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Reform kabul edildi; yeni müfredat gelecek güz uygulanacak.",
+        "ret": "Zorunlu hazırlık korundu.",
+        "erteleme": "Pilot uygulama için bir yıl beklenecek."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "OM": 3,
+          "AK": 1,
+          "PM": -2
+        },
+        "ret": {
+          "PM": 1,
+          "OM": -1
+        },
+        "erteleme": {
+          "AK": 1
+        }
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "sg04",
+      "type": "senato_gundemi",
+      "title": "Hibrit Ders Politikası",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "guz"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Teorik derslerin yüzde 30'una kadarının çevrim içi yapılabilmesi öneriliyor. Derslik sıkışıklığı azalacak ama devam ve etkileşim tartışılıyor.",
+      "threshold": "basit_cogunluk",
+      "thresholdRule": "Ağırlıklı desteğin yarısından fazlası",
+      "stakeholders": {
+        "yonetim": 1,
+        "fenMuh": 1,
+        "sosyal": 0,
+        "ogrenci": 2,
+        "idari": 1
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Hibrit ders politikası kabul edildi; çevrim içi ders kayıt altyapısı güçlendirildi.",
+        "ret": "Tüm dersler yüz yüze kalmaya devam etti.",
+        "erteleme": "Bir dönemlik pilot için karar sonraya bırakıldı."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "OM": 3,
+          "MS": 1,
+          "AK": -1
+        },
+        "ret": {
+          "AK": 1,
+          "OM": -2
+        },
+        "erteleme": {
+          "OM": 1
+        }
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "sg05",
+      "type": "senato_gundemi",
+      "title": "Yeşil ve Yaya Kampüs Dönüşümü",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "bahar",
+        "yaz"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Kampüs merkezindeki otoparkların taşınarak yaya yolları, bisiklet şeritleri ve güneş panelleri kurulması öneriliyor.",
+      "threshold": "basit_cogunluk",
+      "thresholdRule": "Ağırlıklı desteğin yarısından fazlası",
+      "stakeholders": {
+        "yonetim": 1,
+        "fenMuh": 1,
+        "sosyal": 1,
+        "ogrenci": 2,
+        "idari": -2
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Dönüşüm planı kabul edildi; ilk etap yaz döneminde başlayacak.",
+        "ret": "Plan reddedildi; otopark düzeni korundu.",
+        "erteleme": "Ulaşım anketi yapılmasına karar verildi."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "OM": 3,
+          "AI": 3,
+          "PM": -2,
+          "MS": -2
+        },
+        "ret": {
+          "PM": 1,
+          "OM": -1
+        },
+        "erteleme": {
+          "OM": 0
+        }
+      },
+      "cost": {
+        "cash": -6
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "sg06",
+      "type": "senato_gundemi",
+      "title": "Ölçme-Değerlendirme ve Bütünleme Hakkı",
+      "board": "senato",
+      "category": "senato",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "roles": [
+        "rektor",
+        "dekan",
+        "genelsekreter"
+      ],
+      "situation": "Bağıl değerlendirme sınırları ve bütünleme sınavı hakkı yeniden düzenlenmek isteniyor.",
+      "threshold": "basit_cogunluk",
+      "thresholdRule": "Ağırlıklı desteğin yarısından fazlası",
+      "stakeholders": {
+        "yonetim": 0,
+        "fenMuh": -1,
+        "sosyal": 1,
+        "ogrenci": 2,
+        "idari": 0
+      },
+      "lobbyOptions": [
+        {
+          "id": "ikna",
+          "label": "Kulis yap ve ikna et",
+          "description": "Kararsız bloklarla görüşülür; bir sonraki oylamada destek artar.",
+          "cost": {
+            "cash": -2
+          },
+          "supportShift": 1
+        },
+        {
+          "id": "taviz",
+          "label": "Taviz vererek uzlaş",
+          "description": "Metin yumuşatılır; karşı bloklar yumuşar, etkinin bir kısmı azalır.",
+          "cost": {},
+          "supportShift": 1,
+          "effectScale": 0.7
+        },
+        {
+          "id": "oldugu_gibi",
+          "label": "Metni olduğu gibi oyla",
+          "description": "Ek destek aranmaz.",
+          "cost": {},
+          "supportShift": 0
+        }
+      ],
+      "outcomes": {
+        "kabul": "Bütünleme hakkı genişletildi; değerlendirme ilkeleri standartlaştı.",
+        "ret": "Mevcut sistem korundu.",
+        "erteleme": "Öğrenci görüşleri toplanarak yeniden gündeme alınacak."
+      },
+      "outcomeEffects": {
+        "kabul": {
+          "OM": 4,
+          "PM": -2,
+          "AK": -1
+        },
+        "ret": {
+          "PM": 1,
+          "OM": -2
+        },
+        "erteleme": {
+          "OM": -1
+        }
+      },
+      "cooldownTerms": 4
+    },
+    {
+      "id": "ro_rektor",
+      "type": "rol_olayi",
+      "role": "rektor",
+      "title": "Bakanlıktan Sürpriz Ziyaret",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "rektor",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Rektör Özel Kalemi",
+          "text": "Hocam, yarın öğleden sonra üst düzey bir heyet kampüsü ziyaret edecek. Program henüz belli değil; heyete neyi göstermek istersiniz?",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Araştırma laboratuvarlarını göster",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Öğrenci meydanı ve toplulukları göster",
+              "next": "n2b"
+            },
+            {
+              "id": "n1_s3",
+              "label": "Stratejik plan sunumu yap",
+              "next": "n2c"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Profesör (Laboratuvar Sorumlusu)",
+          "text": "Hocam, laboratuvar hazır ama cihazın biri bakımda. Yine de gururla gösterebiliriz; öğrenciler posterlerini hazırladı.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Poster sunumunu öne çıkar",
+              "next": null,
+              "effects": {
+                "AC": 3,
+                "AI": 3
+              },
+              "outcome": "Heyet öğrenci posterlerinden etkilendi; araştırma iş birliği daveti geldi."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Bakımdaki cihaz için ek bütçe talep et",
+              "next": null,
+              "effects": {
+                "MS": 2,
+                "AI": 1
+              },
+              "cashDelta": 6,
+              "outcome": "Bakım ödeneği hızlandırıldı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "SKS Daire Başkanı",
+          "text": "Meydan hazır hocam, topluluklar stant açmak için can atıyor. Yalnız ses sistemi biraz eski.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Topluluklara sahne ver",
+              "next": null,
+              "effects": {
+                "OM": 4,
+                "AI": 2
+              },
+              "cashDelta": -2,
+              "outcome": "Heyet kampüs yaşamını canlı buldu."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Kısa bir karşılama ile yetin",
+              "next": null,
+              "effects": {
+                "OM": 1
+              },
+              "outcome": "Ziyaret sorunsuz ama sıradan geçti."
+            }
+          ]
+        },
+        "n2c": {
+          "id": "n2c",
+          "speaker": "Genel Sekreter",
+          "text": "Sunum hazır hocam, ama son iki dönemin göstergelerinde öğrenci memnuniyeti düşüşte. Grafiği olduğu gibi mi bırakalım?",
+          "choices": [
+            {
+              "id": "n2c_s1",
+              "label": "Verileri şeffaf sun, iyileştirme planını anlat",
+              "next": null,
+              "effects": {
+                "AK": 3,
+                "AI": 2
+              },
+              "outcome": "Şeffaflık takdir edildi; iyileştirme planı destek gördü."
+            },
+            {
+              "id": "n2c_s2",
+              "label": "Grafiği sunumdan çıkar",
+              "next": null,
+              "effects": {
+                "AI": -2,
+                "AK": -2
+              },
+              "outcome": "Heyet eksik veriyi fark etti; sorular sertleşti."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_dekan",
+      "type": "rol_olayi",
+      "role": "dekan",
+      "title": "Fakülte Kurulunda Ders Programı Krizi",
+      "seasons": [
+        "guz"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "dekan",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Fakülte Sekreteri",
+          "text": "Sayın Dekanım, üç bölüm aynı amfiyi salı sabahı için istemiş. Bölüm başkanları kapıda bekliyor.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Bölüm başkanlarını birlikte dinle",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Programı derslik kapasitesine göre kendin yap",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Bölüm Başkanı",
+          "text": "Hocam, bizim üçüncü sınıflar laboratuvardan çıkıp hemen bu derse giriyor; saat değişirse zincir bozulur.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Ortak bir uzlaşma öner",
+              "next": null,
+              "effects": {
+                "PM": 3,
+                "OM": 1
+              },
+              "outcome": "Bölümler uzlaştı; biri dersi öğleden sonraya aldı."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Kıdemli bölüme öncelik ver",
+              "next": null,
+              "effects": {
+                "PM": -2,
+                "OM": -1
+              },
+              "outcome": "Karar hızlı çıktı ama diğer bölüm kırıldı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Öğrenci Temsilcisi",
+          "text": "Hocam, yeni programda iki dersimiz üst üste çakışıyor, haberimiz olmadan değişmiş.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Programı öğrencilerle gözden geçir",
+              "next": null,
+              "effects": {
+                "OM": 3,
+                "PM": 1
+              },
+              "outcome": "Çakışmalar giderildi."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Program kesinleşti de",
+              "next": null,
+              "effects": {
+                "OM": -3
+              },
+              "outcome": "Çakışma dönem boyunca sürdü."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_bolum",
+      "type": "rol_olayi",
+      "role": "bolum",
+      "title": "Ders Değerlendirme Anketi Sonuçları",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "bolum",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Bölüm Sekreteri",
+          "text": "Hocam, dönem sonu ders değerlendirme anketleri geldi. Bir dersin puanı çok düşük; hocası da sonuçları görmek istiyor.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Hocayla baş başa konuş",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Sonuçları bölüm kurulunda paylaş",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Öğretim Üyesi",
+          "text": "Öğrenciler dersi zor bulmuş. Ben standardı düşürmem ama belki anlatım yöntemini değiştirebilirim.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Mentörlük ve ders tasarım desteği öner",
+              "next": null,
+              "effects": {
+                "AK": 3,
+                "PM": 2
+              },
+              "cashDelta": -1,
+              "outcome": "Hoca yeni yöntemler denedi; sonraki dönem puanlar yükseldi."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Dersi başka hocaya ver",
+              "next": null,
+              "effects": {
+                "PM": -3,
+                "AK": 1
+              },
+              "outcome": "Ders değişti ama hoca motivasyonunu kaybetti."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Öğretim Üyesi",
+          "text": "Sonuçları herkesin önünde konuşmak doğru mu? Bu bir yargılama gibi olur.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Sonuçları anonim özet olarak sun",
+              "next": null,
+              "effects": {
+                "AK": 2,
+                "PM": 1
+              },
+              "outcome": "Bölüm genel iyileştirme kararları aldı."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "İsimleri açıkça paylaş",
+              "next": null,
+              "effects": {
+                "PM": -4,
+                "AK": 1
+              },
+              "outcome": "Toplantı gergin bitti."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_profesor",
+      "type": "rol_olayi",
+      "role": "profesor",
+      "title": "Doktora Öğrencisinin Makale İkilemi",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "profesor",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Doktora Öğrencisi",
+          "text": "Hocam, makalemiz ikinci kez 'minör revizyon' aldı. Ama bir dergi bize hızlı yayın için ücretli seçenek önerdi; biraz şüpheli görünüyor.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Revizyonu birlikte yapıp aynı dergiye dön",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Hızlı yayın seçeneğini araştır",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Doktora Öğrencisi",
+          "text": "Hakemlerin istediği ek analiz iki hafta sürer hocam, ama yapılabilir.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Ek analizi birlikte planla",
+              "next": null,
+              "effects": {
+                "AC": 4,
+                "PM": 1
+              },
+              "outcome": "Makale kabul edildi; öğrenci ilk yayınının sevincini yaşadı."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Revizyonu öğrenciye bırak",
+              "next": null,
+              "effects": {
+                "AC": 1,
+                "PM": -1
+              },
+              "outcome": "Revizyon gecikti; süreç uzadı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Doktora Öğrencisi",
+          "text": "Derginin editör kurulunu bulamadım hocam, ama kabul sözü veriyorlar.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Şüpheli dergilerden uzak dur, başka nitelikli dergi dene",
+              "next": null,
+              "effects": {
+                "AC": 2,
+                "AI": 2,
+                "AK": 1
+              },
+              "outcome": "Makale nitelikli başka bir dergiye gönderildi."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Hızlı yayını kabul et",
+              "next": null,
+              "effects": {
+                "AC": 1,
+                "AI": -3,
+                "AK": -2
+              },
+              "cashDelta": -2,
+              "outcome": "Yayın çıktı ama bölümde 'bu dergi güvenilir mi' tartışması başladı."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_genelsekreter",
+      "type": "rol_olayi",
+      "role": "genelsekreter",
+      "title": "EBYS'de Kaybolan Evrak",
+      "seasons": [
+        "guz",
+        "bahar",
+        "yaz"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "genelsekreter",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Yazı İşleri Şefi",
+          "text": "Genel Sekreterim, senatoya gidecek üç dosya elektronik belge sisteminde 'beklemede' görünüyor, ama kimse kimde olduğunu bilmiyor. Toplantı yarın.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Dosyaların izini sür",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Birimleri telefonla tek tek ara",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Bilgi İşlem Uzmanı",
+          "text": "Efendim, dosyalar bir paraf adımında takılmış; paraf yetkisi izinde olan bir personelde.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Vekâlet tanımlayıp süreci aç",
+              "next": null,
+              "effects": {
+                "PM": 2,
+                "AK": 1
+              },
+              "outcome": "Dosyalar zamanında senatoya ulaştı."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "İzin dönüşünü bekle",
+              "next": null,
+              "effects": {
+                "PM": -1,
+                "AK": -2
+              },
+              "outcome": "Gündem bir sonraki toplantıya kaldı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Dekan Sekreteri",
+          "text": "Biz dosyayı geçen hafta gönderdik efendim, çıktısı da bizde var.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Çıktı üzerinden süreci ilerlet",
+              "next": null,
+              "effects": {
+                "PM": 1
+              },
+              "outcome": "Toplantı planlandığı gibi yapıldı."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Süreci yeniden başlat",
+              "next": null,
+              "effects": {
+                "PM": -2
+              },
+              "outcome": "Herkes aynı evrakı ikinci kez hazırladı."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_oidb",
+      "type": "rol_olayi",
+      "role": "oidb",
+      "title": "Ders Kayıt Haftasında Sistem Yoğunluğu",
+      "seasons": [
+        "guz",
+        "bahar"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "oidb",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Öğrenci İşleri Memuru",
+          "text": "Başkanım, ders kayıt sistemi ilk saatte yoğunluktan yavaşladı; kapıda 40 öğrenci sıra bekliyor, bazıları 'dersler doluyor' diye endişeli.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Kayıtları sınıf düzeyine göre saatlere böl",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Ek kontenjan açıp sistemi rahatlat",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Öğrenci",
+          "text": "Başkanım, benim saatim akşam; ama o saate kadar istediğim seçmeli dolar mı?",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Popüler seçmelilere yedek kontenjan ayır",
+              "next": null,
+              "effects": {
+                "OM": 3,
+                "AK": 1
+              },
+              "outcome": "Kayıtlar düzenli tamamlandı."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Saat planını değiştirme",
+              "next": null,
+              "effects": {
+                "OM": -1
+              },
+              "outcome": "Akşam kayıt olanlar bazı seçmelileri kaçırdı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Bölüm Başkanı",
+          "text": "Ek kontenjan açarsanız sınıf mevcudu 80'i geçer, uygulama imkânsız olur.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "İkinci şube aç",
+              "next": null,
+              "effects": {
+                "OM": 2,
+                "PM": -2,
+                "MS": -1
+              },
+              "cashDelta": -2,
+              "outcome": "Yeni şube açıldı; ders yükü biraz arttı."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Kontenjanı koru",
+              "next": null,
+              "effects": {
+                "OM": -2,
+                "AK": 1
+              },
+              "outcome": "Bazı öğrenciler seçmeli dersini değiştirdi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_sks",
+      "type": "rol_olayi",
+      "role": "sks",
+      "title": "Topluluklar Arası Stand Kavgası",
+      "seasons": [
+        "bahar"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "sks",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Topluluk Danışmanı",
+          "text": "Başkanım, iki topluluk şenlik alanında aynı köşe standı için anlaşamıyor; biri 'biz geçen yıl da buradaydık' diyor.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Topluluk başkanlarını bir araya getir",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Kura çek",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Öğrenci Topluluğu Başkanı",
+          "text": "Biz geçen yıl çok emek verdik, yerimizi kaybetmek istemiyoruz.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Ortak etkinlik alanı öner",
+              "next": null,
+              "effects": {
+                "OM": 3,
+                "PM": 1
+              },
+              "cashDelta": -1,
+              "outcome": "İki topluluk ortak bir atölye düzenledi."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Geçen yılkine öncelik ver",
+              "next": null,
+              "effects": {
+                "OM": -1
+              },
+              "outcome": "Diğer topluluk kararı adil bulmadı."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Öğrenci Topluluğu Başkanı",
+          "text": "Kura mı? Peki, ama kazanan köşe değilse sahneye yakın başka yer isteriz.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Kurayı kabul ettir, sahne programında dengele",
+              "next": null,
+              "effects": {
+                "OM": 2
+              },
+              "outcome": "Kura çekildi; sahne sırası ile denge sağlandı."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Tartışmayı ertele",
+              "next": null,
+              "effects": {
+                "OM": -2
+              },
+              "outcome": "Şenlik günü stand tartışması yeniden alevlendi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ro_yapi",
+      "type": "rol_olayi",
+      "role": "yapi",
+      "title": "Kütüphane Çatısında Su Sızıntısı",
+      "seasons": [
+        "guz"
+      ],
+      "category": "rol",
+      "startNode": "n1",
+      "trigger": {
+        "roleActive": "yapi",
+        "chance": 0.35
+      },
+      "cooldownTerms": 2,
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "speaker": "Bakım Onarım Teknisyeni",
+          "text": "Müdürüm, kütüphane çatısından su sızıyor; süreli yayınlar bölümüne damlıyor. Sınav dönemi yaklaşıyor.",
+          "choices": [
+            {
+              "id": "n1_s1",
+              "label": "Bölümü hemen kapatıp onar",
+              "next": "n2a"
+            },
+            {
+              "id": "n1_s2",
+              "label": "Geçici branda ile idare et",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2a": {
+          "id": "n2a",
+          "speaker": "Kütüphane Daire Başkanı",
+          "text": "Bölüm kapanırsa öğrenciler nereye çalışacak? Sınav haftası kütüphane dolup taşıyor.",
+          "choices": [
+            {
+              "id": "n2a_s1",
+              "label": "Geçici çalışma alanı olarak amfiyi aç",
+              "next": null,
+              "effects": {
+                "OM": 1,
+                "MS": -2,
+                "AK": 1
+              },
+              "cashDelta": -4,
+              "outcome": "Onarım tamamlandı; öğrenciler amfide çalıştı."
+            },
+            {
+              "id": "n2a_s2",
+              "label": "Sadece bölümü kapat",
+              "next": null,
+              "effects": {
+                "OM": -2,
+                "MS": -1
+              },
+              "cashDelta": -3,
+              "outcome": "Onarım bitti ama sınav haftasında yer sıkıntısı oldu."
+            }
+          ]
+        },
+        "n2b": {
+          "id": "n2b",
+          "speaker": "Bakım Onarım Teknisyeni",
+          "text": "Branda bir süre tutar ama ilk büyük yağmurda yine akar.",
+          "choices": [
+            {
+              "id": "n2b_s1",
+              "label": "Yaz tatilinde kalıcı onarım planla",
+              "next": null,
+              "effects": {
+                "MS": 1,
+                "OM": -1
+              },
+              "cashDelta": -1,
+              "outcome": "Sızıntı geçici olarak durdu."
+            },
+            {
+              "id": "n2b_s2",
+              "label": "Brandayla bırak",
+              "next": null,
+              "effects": {
+                "OM": -3,
+                "AK": -1
+              },
+              "outcome": "Yağmurda sızıntı geri döndü; kitaplar zarar gördü."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "buyuk_guz_acilisi",
+      "type": "buyuk_olay",
+      "title": "Güz Açılışı",
+      "season": "guz",
+      "kind": "kutlama",
+      "category": "kutlama",
+      "trigger": {
+        "season": "guz",
+        "phase": "donem_basi"
+      },
+      "description": "Yeni akademik yıl açılış töreni: rektörlük önünde bayraklar, meydanda yeni öğrenciler ve topluluk tanıtım stantları.",
+      "effects": {
+        "OM": 3,
+        "AI": 1
+      },
+      "cashDelta": -2,
+      "visualTrigger": {
+        "location": "rektorluk_meydani",
+        "camera": "meydan_genis",
+        "particles": [
+          "konfeti",
+          "balon"
+        ],
+        "npcDensity": "yuksek",
+        "npcMood": "heyecanli",
+        "lighting": "sabah_gunesli",
+        "weather": "acik",
+        "props": [
+          "acilis_sahnesi",
+          "topluluk_stantlari",
+          "bayraklar"
+        ],
+        "soundCue": "acilis_fanfar_ve_kalabalik_ugultusu",
+        "durationSec": 20
+      },
+      "relatedCards": [
+        "kk20"
+      ]
+    },
+    {
+      "id": "buyuk_bahar_senligi",
+      "type": "buyuk_olay",
+      "title": "Bahar Şenliği",
+      "season": "bahar",
+      "kind": "kutlama",
+      "category": "kutlama",
+      "trigger": {
+        "season": "bahar",
+        "phase": "donem_sonu_oncesi",
+        "requiresSynergy": "senlikAmfisi"
+      },
+      "description": "Amfi ve meydanda sahne kurulur, topluluk gösterileri ve akşam konseri kampüsü doldurur.",
+      "effects": {
+        "OM": 5,
+        "AI": 2
+      },
+      "cashDelta": -4,
+      "visualTrigger": {
+        "location": "senlik_amfisi_meydan",
+        "camera": "sahne_ustu",
+        "particles": [
+          "konfeti",
+          "sahne_isiklari",
+          "lazer"
+        ],
+        "npcDensity": "cok_yuksek",
+        "npcMood": "coskulu",
+        "lighting": "aksam_renkli_sahne",
+        "weather": "acik_ilkbahar",
+        "props": [
+          "konser_sahnesi",
+          "yemek_stantlari",
+          "isik_zincirleri"
+        ],
+        "soundCue": "konser_muzigi_ve_alkis",
+        "durationSec": 30
+      },
+      "relatedCards": [
+        "kk04",
+        "kk05"
+      ]
+    },
+    {
+      "id": "buyuk_mezuniyet",
+      "type": "buyuk_olay",
+      "title": "Mezuniyet Töreni",
+      "season": "bahar",
+      "kind": "kutlama",
+      "category": "kutlama",
+      "trigger": {
+        "season": "bahar",
+        "phase": "donem_sonu"
+      },
+      "description": "Meydanda mezuniyet töreni: cübbeler, aileler ve finalde hep birlikte havaya atılan kepler.",
+      "effects": {
+        "OM": 4,
+        "AI": 3
+      },
+      "cashDelta": -2,
+      "visualTrigger": {
+        "location": "senlik_amfisi_meydan",
+        "camera": "meydan_alcak_aci",
+        "particles": [
+          "havaya_atilan_kepler",
+          "konfeti",
+          "kurdele"
+        ],
+        "npcDensity": "cok_yuksek",
+        "npcMood": "gururlu",
+        "lighting": "ogle_gunesli",
+        "weather": "acik",
+        "props": [
+          "mezuniyet_sahnesi",
+          "cubbe_kep_kalabaligi",
+          "fotograf_panosu"
+        ],
+        "soundCue": "mezuniyet_marsi_ve_kep_atma_tezahurati",
+        "durationSec": 25
+      },
+      "relatedCards": [
+        "kk07"
+      ]
+    },
+    {
+      "id": "buyuk_yokak_denetimi",
+      "type": "buyuk_olay",
+      "title": "YÖKAK Akreditasyon Denetimi",
+      "season": "bahar",
+      "kind": "denetim",
+      "category": "denetim",
+      "trigger": {
+        "kpiMax": {
+          "AK": 70
+        },
+        "minLevel": 2
+      },
+      "description": "Değerlendirme takımı kampüse gelir; toplantı salonları, derslik ziyaretleri ve panolarda kalite afişleri.",
+      "effects": {
+        "AK": 2
+      },
+      "cashDelta": -2,
+      "visualTrigger": {
+        "location": "senato_salonu",
+        "camera": "ic_mekan_toplanti",
+        "particles": [
+          "belge_yiginlari"
+        ],
+        "npcDensity": "orta",
+        "npcMood": "tedirgin_duzenli",
+        "lighting": "notr_ic_mekan",
+        "weather": "degismez",
+        "props": [
+          "toplanti_masasi",
+          "kalite_afisleri",
+          "sunum_ekrani"
+        ],
+        "soundCue": "sessiz_koridor_ve_klavye_sesleri",
+        "durationSec": 15
+      },
+      "relatedCards": [
+        "kk01"
+      ]
+    },
+    {
+      "id": "buyuk_proje_kazanimi",
+      "type": "buyuk_olay",
+      "title": "Büyük TÜBİTAK / AB Projesi Kazanımı",
+      "season": "her_donem",
+      "kind": "firsat",
+      "category": "firsat",
+      "trigger": {
+        "afterEvent": "kk03",
+        "chance": 0.6
+      },
+      "description": "Büyük bir proje desteği açıklandı; araştırma enstitüsünde kutlama, laboratuvarlara yeni cihazlar gelir.",
+      "effects": {
+        "AC": 6,
+        "AI": 4,
+        "MS": 3
+      },
+      "cashDelta": 6,
+      "visualTrigger": {
+        "location": "arastirma_enstitusu",
+        "camera": "enstitu_avlu",
+        "particles": [
+          "isilti",
+          "konfeti_mavi"
+        ],
+        "npcDensity": "orta",
+        "npcMood": "gururlu",
+        "lighting": "aksam_sicak",
+        "weather": "acik",
+        "props": [
+          "proje_pankarti",
+          "yeni_cihaz_kasalari"
+        ],
+        "soundCue": "alkis_ve_basari_jingle",
+        "durationSec": 15
+      },
+      "relatedCards": []
+    },
+    {
+      "id": "buyuk_butce_kesintisi",
+      "type": "buyuk_olay",
+      "title": "Bütçe Kesintisi",
+      "season": "guz",
+      "kind": "kriz",
+      "category": "kriz",
+      "trigger": {
+        "cashBelow": 15,
+        "chance": 0.5
+      },
+      "description": "Ödenek kısıntısı kampüse yansır: bazı binaların ışıkları erken söner, inşaat sahaları bekler.",
+      "effects": {
+        "MS": -4,
+        "PM": -2,
+        "OM": -1
+      },
+      "cashDelta": -5,
+      "visualTrigger": {
+        "location": "kampus_geneli",
+        "camera": "genel_bakis",
+        "particles": [
+          "sonuk_isiklar"
+        ],
+        "npcDensity": "dusuk",
+        "npcMood": "kaygili",
+        "lighting": "aksam_loş",
+        "weather": "kapali",
+        "props": [
+          "duran_vinc",
+          "kapali_isiklar"
+        ],
+        "soundCue": "ruzgar_ve_sessiz_kampus",
+        "durationSec": 15
+      },
+      "relatedCards": [
+        "kk02"
+      ]
+    },
+    {
+      "id": "buyuk_kar_tatili",
+      "type": "buyuk_olay",
+      "title": "Kar Tatili / Hava Olayı",
+      "season": "guz",
+      "kind": "hava",
+      "category": "hava",
+      "trigger": {
+        "season": "guz",
+        "chance": 0.25
+      },
+      "description": "Gece yağan kar kampüsü beyaza boyar; dersler çevrim içine alınır, öğrenciler meydanda kardan adam yapar.",
+      "effects": {
+        "OM": 2,
+        "PM": -1
+      },
+      "cashDelta": -1,
+      "visualTrigger": {
+        "location": "kampus_geneli",
+        "camera": "genel_bakis",
+        "particles": [
+          "kar_taneleri"
+        ],
+        "npcDensity": "dusuk",
+        "npcMood": "neseli",
+        "lighting": "kis_sabahi_beyaz",
+        "weather": "kar",
+        "props": [
+          "kardan_adam",
+          "karla_kapli_catilar",
+          "kar_kureyen_gorevli"
+        ],
+        "soundCue": "boguk_kis_sessizligi_ve_kar_citirtisi",
+        "durationSec": 20
+      },
+      "relatedCards": []
+    },
+    {
+      "id": "buyuk_topluluk_festivali",
+      "type": "buyuk_olay",
+      "title": "Öğrenci Topluluğu Festivali",
+      "season": "bahar",
+      "kind": "etkinlik",
+      "category": "etkinlik",
+      "trigger": {
+        "season": "bahar",
+        "kpiMin": {
+          "OM": 45
+        }
+      },
+      "description": "Topluluklar meydanda festival düzenler: müzik, dans gösterileri, oyun turnuvası ve el yapımı stantlar.",
+      "effects": {
+        "OM": 4,
+        "PM": 1
+      },
+      "cashDelta": -2,
+      "visualTrigger": {
+        "location": "ogrenci_yasam_merkezi_meydan",
+        "camera": "meydan_sokak_seviyesi",
+        "particles": [
+          "renkli_bayraklar",
+          "balon"
+        ],
+        "npcDensity": "yuksek",
+        "npcMood": "eglenceli",
+        "lighting": "ikindi_sicak",
+        "weather": "acik",
+        "props": [
+          "topluluk_stantlari",
+          "kucuk_sahne",
+          "oyun_turnuvasi_masalari"
+        ],
+        "soundCue": "festival_muzigi_ve_tezahurat",
+        "durationSec": 20
+      },
+      "relatedCards": [
+        "kk05"
+      ]
+    }
+  ]
+}
