@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/siralama-kadir-84a9f2c1", "destination": "/siralama-kadir-84a9f2c1/index.html" },
+    { "source": "/siralama-kadir-84a9f2c1/", "destination": "/siralama-kadir-84a9f2c1/index.html" }
+  ]
+}

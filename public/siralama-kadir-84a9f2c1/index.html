@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hayalindeki Üniversite — Canlı Sıralama Paneli</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --ink: #16324f;
+        --muted: #5d738a;
+        --line: #d7e2ee;
+        --accent: #0f6e8c;
+        --accent-soft: #e5f4f8;
+        --gold: #9a6b12;
+        --shadow: 0 10px 30px rgba(22, 50, 79, 0.08);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main {
+        width: min(1120px, calc(100% - 24px));
+        margin: 0 auto;
+        padding: 20px 0 40px;
+      }
+      header h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.25rem, 3vw, 1.8rem);
+        line-height: 1.25;
+      }
+      .stamp, .status, .empty {
+        color: var(--muted);
+        margin: 0;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .card, .toolbar, .table-wrap, .player-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .card { padding: 14px 16px; }
+      .card span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .card strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 1.25rem;
+      }
+      .toolbar {
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .pills, .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button, input {
+        font: inherit;
+      }
+      button {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button.active, button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      input[type="search"] {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .table-wrap { margin-top: 14px; overflow: hidden; }
+      table { width: 100%; border-collapse: collapse; display: none; }
+      th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+      th { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+      .cards-list { display: grid; gap: 10px; padding: 10px; }
+      .player-card { padding: 12px; box-shadow: none; }
+      .player-card header {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-weight: 700;
+      }
+      .meta { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+      .status, .empty { padding: 16px; }
+      @media (min-width: 800px) {
+        .cards { grid-template-columns: repeat(3, 1fr); }
+        table { display: table; }
+        .cards-list { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Hayalindeki Üniversite — Canlı Sıralama Paneli</h1>
+        <p class="stamp" id="updated">Son güncelleme: —</p>
+      </header>
+
+      <section class="cards" aria-label="Özet">
+        <article class="card"><span>Toplam Kayıt</span><strong id="stat-total">—</strong></article>
+        <article class="card"><span>En Yüksek Skor (TP)</span><strong id="stat-top">—</strong></article>
+        <article class="card"><span>Kart / Tam Yönetim dağılımı</span><strong id="stat-modes">—</strong></article>
+      </section>
+
+      <section class="toolbar">
+        <div class="pills" id="mode-pills" role="tablist" aria-label="Mod filtresi"></div>
+        <input id="search" type="search" placeholder="Oyuncu veya üniversite ara" autocomplete="off" />
+        <div class="actions">
+          <button type="button" id="btn-refresh" class="primary">🔄 Yenile</button>
+          <button type="button" id="btn-auto" class="active" aria-pressed="true">⏱️ 30 sn Otomatik Yenile</button>
+          <button type="button" id="btn-csv">⬇️ CSV İndir</button>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <p class="status" id="status">Sıralama yükleniyor…</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Oyuncu</th>
+              <th>Üniversite</th>
+              <th>Puan (TP)</th>
+              <th>Mod</th>
+              <th>Dönem</th>
+              <th>Bina</th>
+              <th>Tarih/Saat</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="cards-list" id="cards"></div>
+      </section>
+    </main>
+    <script>
+      const MODES = [
+        ["all", "Tümü"],
+        ["cards", "Kart"],
+        ["classic", "Klasik"],
+        ["sprint", "Sprint"],
+      ];
+      const MODE_LABEL = { cards: "Kart", classic: "Tam Yönetim", sprint: "Sprint" };
+      const state = {
+        mode: "all",
+        query: "",
+        boards: { all: [], cards: [], classic: [], sprint: [] },
+        totals: { all: 0, cards: 0, classic: 0, sprint: 0 },
+        auto: true,
+        timer: 0,
+      };
+
+      const updatedEl = document.getElementById("updated");
+      const statusEl = document.getElementById("status");
+      const rowsEl = document.getElementById("rows");
+      const cardsEl = document.getElementById("cards");
+      const pillsEl = document.getElementById("mode-pills");
+      const searchEl = document.getElementById("search");
+      const autoBtn = document.getElementById("btn-auto");
+
+      function istanbulStamp(date) {
+        return new Intl.DateTimeFormat("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          dateStyle: "short",
+          timeStyle: "medium",
+        }).format(date) + " TSİ";
+      }
+
+      function modeLabel(mode) {
+        return MODE_LABEL[mode] || mode;
+      }
+
+      function visibleEntries() {
+        const q = state.query.trim().toLocaleLowerCase("tr-TR");
+        return state.boards[state.mode].filter((entry) => {
+          if (!q) return true;
+          const player = String(entry.player_name || "").toLocaleLowerCase("tr-TR");
+          const uni = String(entry.university_name || "").toLocaleLowerCase("tr-TR");
+          return player.includes(q) || uni.includes(q);
+        });
+      }
+
+      function setText(id, value) {
+        document.getElementById(id).textContent = value;
+      }
+
+      function renderPills() {
+        pillsEl.replaceChildren();
+        for (const [id, label] of MODES) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.className = state.mode === id ? "active" : "";
+          button.setAttribute("aria-pressed", state.mode === id ? "true" : "false");
+          button.addEventListener("click", () => {
+            state.mode = id;
+            renderPills();
+            renderTable();
+          });
+          pillsEl.appendChild(button);
+        }
+      }
+
+      function renderSummary(allEntries) {
+        setText("stat-total", String(state.totals.all));
+        const top = allEntries[0];
+        setText("stat-top", top ? String(top.score) : "0");
+        setText(
+          "stat-modes",
+          "Kart " + state.totals.cards + " · Tam Yönetim " + state.totals.classic + " · Sprint " + state.totals.sprint,
+        );
+      }
+
+      function cell(text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        return td;
+      }
+
+      function renderTable() {
+        const entries = visibleEntries();
+        rowsEl.replaceChildren();
+        cardsEl.replaceChildren();
+        if (entries.length === 0) {
+          statusEl.hidden = false;
+          statusEl.textContent = state.boards[state.mode].length === 0 ? "Henüz kayıtlı skor yok." : "Aramayla eşleşen kayıt yok.";
+          return;
+        }
+        statusEl.hidden = true;
+        entries.forEach((entry, index) => {
+          const rank = "#" + (Number(entry.rank) || index + 1);
+          const when = istanbulStamp(new Date(entry.created_at));
+          const tr = document.createElement("tr");
+          tr.append(
+            cell(rank),
+            cell(entry.player_name),
+            cell(entry.university_name),
+            cell(String(entry.score)),
+            cell(modeLabel(entry.mode)),
+            cell(String(entry.term)),
+            cell(String(entry.building_count)),
+            cell(when),
+          );
+          rowsEl.appendChild(tr);
+
+          const card = document.createElement("article");
+          card.className = "player-card";
+          const head = document.createElement("header");
+          const title = document.createElement("span");
+          title.textContent = rank + " " + entry.university_name;
+          const score = document.createElement("span");
+          score.textContent = entry.score + " TP";
+          head.append(title, score);
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = entry.player_name + " · " + modeLabel(entry.mode) + " · Dönem " + entry.term + " · " + entry.building_count + " bina";
+          const time = document.createElement("div");
+          time.className = "meta";
+          time.textContent = when;
+          card.append(head, meta, time);
+          cardsEl.appendChild(card);
+        });
+      }
+
+      async function fetchBoard(mode) {
+        const res = await fetch("/api/leaderboard?mode=" + encodeURIComponent(mode) + "&limit=200", {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Sıralama yüklenemedi.");
+        return {
+          total: Number(data.total) || 0,
+          entries: Array.isArray(data.entries) ? data.entries : [],
+        };
+      }
+
+      async function refresh() {
+        statusEl.hidden = false;
+        statusEl.textContent = "Sıralama yükleniyor…";
+        try {
+          const [all, cards, classic, sprint] = await Promise.all([
+            fetchBoard("all"),
+            fetchBoard("cards"),
+            fetchBoard("classic"),
+            fetchBoard("sprint"),
+          ]);
+          state.boards = { all: all.entries, cards: cards.entries, classic: classic.entries, sprint: sprint.entries };
+          state.totals = { all: all.total, cards: cards.total, classic: classic.total, sprint: sprint.total };
+          renderSummary(all.entries);
+          renderTable();
+          updatedEl.textContent = "Son güncelleme: " + istanbulStamp(new Date());
+        } catch (err) {
+          statusEl.hidden = false;
+          statusEl.textContent = err instanceof Error ? err.message : "Sıralama yüklenemedi.";
+        }
+      }
+
+      function csvEscape(value) {
+        const text = String(value ?? "");
+        if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+        return text;
+      }
+
+      function downloadCsv() {
+        const entries = visibleEntries();
+        const lines = [["Sıra", "Oyuncu", "Üniversite", "Puan (TP)", "Mod", "Dönem", "Bina", "Tarih/Saat"].join(",")];
+        entries.forEach((entry, index) => {
+          lines.push([
+            Number(entry.rank) || index + 1,
+            csvEscape(entry.player_name),
+            csvEscape(entry.university_name),
+            entry.score,
+            csvEscape(modeLabel(entry.mode)),
+            entry.term,
+            entry.building_count,
+            csvEscape(istanbulStamp(new Date(entry.created_at))),
+          ].join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "siralama-kadir.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function scheduleAuto() {
+        window.clearInterval(state.timer);
+        if (!state.auto) return;
+        state.timer = window.setInterval(() => { void refresh(); }, 30000);
+      }
+
+      document.getElementById("btn-refresh").addEventListener("click", () => { void refresh(); });
+      document.getElementById("btn-csv").addEventListener("click", downloadCsv);
+      autoBtn.addEventListener("click", () => {
+        state.auto = !state.auto;
+        autoBtn.classList.toggle("active", state.auto);
+        autoBtn.setAttribute("aria-pressed", state.auto ? "true" : "false");
+        scheduleAuto();
+      });
+      searchEl.addEventListener("input", () => {
+        state.query = searchEl.value;
+        renderTable();
+      });
+
+      renderPills();
+      scheduleAuto();
+      void refresh();
+    </script>
+  </body>
+</html>
