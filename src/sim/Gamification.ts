@@ -16,8 +16,8 @@ export interface ScenarioDef {
 export const SCENARIO_DEFS: Record<ScenarioId, ScenarioDef> = {
   yeniKurulan: {
     id: "yeniKurulan",
-    name: "Yeni Kurulan Kampüs",
-    tagline: "Kompakt başlangıç, +25 MB ekstra kasa ve hızlı büyüme esnekliği.",
+    name: "Newly Founded Campus",
+    tagline: "Compact start, +25 extra cash, and room to grow quickly.",
     emoji: "🌱",
     cashBonus: 25,
     kpiBonus: { MS: 4 },
@@ -25,8 +25,8 @@ export const SCENARIO_DEFS: Record<ScenarioId, ScenarioDef> = {
   },
   tarihi: {
     id: "tarihi",
-    name: "Tarihî Kampüs",
-    tagline: "Cam Saat Kulesi, Kütüphane ve Avlu hazır; yüksek İtibar (+12) & Akreditasyon (+10).",
+    name: "Historic Campus",
+    tagline: "Glass clock tower, library, and courtyard ready; high Reputation (+12) and Accreditation (+10).",
     emoji: "🏛️",
     cashBonus: 0,
     kpiBonus: { AI: 12, AK: 10 },
@@ -34,8 +34,8 @@ export const SCENARIO_DEFS: Record<ScenarioId, ScenarioDef> = {
   },
   denizKenari: {
     id: "denizKenari",
-    name: "Deniz Kenarı Kampüs",
-    tagline: "Turkuaz sahil şeridi ve yüksek Öğrenci Memnuniyeti (+12) & İtibar (+6); kıyı sırası doğal alan.",
+    name: "Seaside Campus",
+    tagline: "Turquoise shoreline and high Student Satisfaction (+12) and Reputation (+6); the coastal row stays natural land.",
     emoji: "🌊",
     cashBonus: 5,
     kpiBonus: { OM: 12, AI: 6 },
@@ -58,35 +58,35 @@ export interface ComboDef {
 export const COMBO_DEFS: ComboDef[] = [
   {
     id: "projeHatti",
-    name: "Proje Hattı",
+    name: "Project Line",
     emoji: "🔬",
     roles: ["profesor", "strateji"],
     minRoles: 2,
-    bonusText: "Araştırma ×1,25 · +15 KP",
+    bonusText: "Research ×1.25 · +15 KP",
   },
   {
     id: "akreditasyonHatti",
-    name: "Akreditasyon Hattı",
+    name: "Accreditation Line",
     emoji: "🏅",
     roles: ["dekan", "bolum", "oidb"],
     minRoles: 2,
-    bonusText: "Akreditasyon ×1,30 (3 rolde tam) · +15 KP",
+    bonusText: "Accreditation ×1.30 (full with 3 roles) · +15 KP",
   },
   {
     id: "kampusYasamiHatti",
-    name: "Kampüs Yaşamı Hattı",
+    name: "Campus Life Line",
     emoji: "🎉",
     roles: ["sks", "ogrenci", "yapi"],
     minRoles: 2,
-    bonusText: "Memnuniyet & İtibar ×1,25 · +15 KP",
+    bonusText: "Satisfaction & Reputation ×1.25 · +15 KP",
   },
   {
     id: "hizliYatirimHatti",
-    name: "Hızlı Yatırım Hattı",
+    name: "Fast Investment Line",
     emoji: "⚡",
     roles: ["rektor", "genelsekreter", "yapi"],
     minRoles: 2,
-    bonusText: "Sonraki inşaat -%8 · PM +2 · +15 KP",
+    bonusText: "Next construction −8% · PM +2 · +15 KP",
   },
 ];
 
@@ -105,37 +105,37 @@ export interface ActionPreview {
 
 export const ROLE_ACTION_PREVIEWS: Record<string, ActionPreview> = {
   "rektor:butce": { summary: "MS +4 · PM +1", successPct: 95 },
-  "rektor:kadro": { summary: "+6 Akad. · AK +3 · -4 MB", successPct: 92 },
-  "rektor:oncelik": { summary: "AI +4 · AC +2 · -2 MB", successPct: 90 },
-  "rektor:kriz": { summary: "+12 MB · PM -2 · OM -1", successPct: 98 },
-  "dekan:pay": { summary: "PM +4 · AK +2 · -3 MB", successPct: 93 },
-  "dekan:akred": { summary: "AK +5 · AI +2 · -2.5 MB", successPct: 88 },
-  "dekan:kadroTalep": { summary: "+3 Akad. · AK +2 · -2 MB", successPct: 90 },
-  "dekan:sektor": { summary: "AI +3 · AC +2 · +1.5 MB", successPct: 86 },
+  "rektor:kadro": { summary: "+6 Faculty · AK +3 · -4", successPct: 92 },
+  "rektor:oncelik": { summary: "AI +4 · AC +2 · -2", successPct: 90 },
+  "rektor:kriz": { summary: "+12 · PM -2 · OM -1", successPct: 98 },
+  "dekan:pay": { summary: "PM +4 · AK +2 · -3", successPct: 93 },
+  "dekan:akred": { summary: "AK +5 · AI +2 · -2.5", successPct: 88 },
+  "dekan:kadroTalep": { summary: "+3 Faculty · AK +2 · -2", successPct: 90 },
+  "dekan:sektor": { summary: "AI +3 · AC +2 · +1.5", successPct: 86 },
   "bolum:yuk": { summary: "PM +4 · AK +1", successPct: 94 },
-  "bolum:kont": { summary: "+120 Kont. · MS +2 · OM -1", successPct: 90 },
-  "bolum:mufredat": { summary: "AK +3 · AC +2 · -1 MB", successPct: 92 },
-  "profesor:bap": { summary: "+3.0 MB · AC +3", successPct: 88 },
-  "profesor:tubitak": { summary: "+5.5 MB · AC +5 · AI +2", successPct: 78 },
+  "bolum:kont": { summary: "+120 Quota · MS +2 · OM -1", successPct: 90 },
+  "bolum:mufredat": { summary: "AK +3 · AC +2 · -1", successPct: 92 },
+  "profesor:bap": { summary: "+3.0 · AC +3", successPct: 88 },
+  "profesor:tubitak": { summary: "+5.5 · AC +5 · AI +2", successPct: 78 },
   "profesor:yayin": { summary: "AI +4 · AK +2", successPct: 86 },
   "ogrenci:talep": { summary: "OM +4 · PM -1", successPct: 92 },
-  "ogrenci:kulup": { summary: "OM +5 · AI +1 · -1.5 MB", successPct: 94 },
+  "ogrenci:kulup": { summary: "OM +5 · AI +1 · -1.5", successPct: 94 },
   "ogrenci:anket": { summary: "AK +3 · OM +2", successPct: 95 },
-  "genelsekreter:idari": { summary: "PM +4 · -1 MB", successPct: 94 },
+  "genelsekreter:idari": { summary: "PM +4 · -1", successPct: 94 },
   "genelsekreter:gundem": { summary: "AK +2 · AI +2", successPct: 96 },
-  "genelsekreter:satin": { summary: "+3.5 MB · MS +3", successPct: 91 },
-  "oidb:doluluk": { summary: "+110 Öğr. · MS +2", successPct: 90 },
+  "genelsekreter:satin": { summary: "+3.5 · MS +3", successPct: 91 },
+  "oidb:doluluk": { summary: "+110 Students · MS +2", successPct: 90 },
   "oidb:takvim": { summary: "OM +3 · PM +2", successPct: 96 },
-  "oidb:yos": { summary: "+60 Öğr. · AI +3 · +2 MB", successPct: 84 },
-  "sks:yemek": { summary: "OM +5 · -2 MB", successPct: 95 },
-  "sks:burs": { summary: "OM +4 · AI +2 · -3 MB", successPct: 94 },
-  "sks:senlik": { summary: "OM +5 · PM +2 · -2.5 MB", successPct: 93 },
+  "oidb:yos": { summary: "+60 Students · AI +3 · +2", successPct: 84 },
+  "sks:yemek": { summary: "OM +5 · -2", successPct: 95 },
+  "sks:burs": { summary: "OM +4 · AI +2 · -3", successPct: 94 },
+  "sks:senlik": { summary: "OM +5 · PM +2 · -2.5", successPct: 93 },
   "strateji:rapor": { summary: "MS +4 · AK +1", successPct: 96 },
-  "strateji:aktarim": { summary: "+6.0 MB · MS +3 · PM -1", successPct: 90 },
-  "strateji:uygunluk": { summary: "+2.5 MB · MS +3", successPct: 93 },
-  "yapi:insaat": { summary: "OM +3 · -1.5 MB", successPct: 92 },
-  "yapi:bakim": { summary: "OM +3 · PM +3 · -2 MB", successPct: 94 },
-  "yapi:enerji": { summary: "+4.0 MB · MS +4 · AI +1", successPct: 89 },
+  "strateji:aktarim": { summary: "+6.0 · MS +3 · PM -1", successPct: 90 },
+  "strateji:uygunluk": { summary: "+2.5 · MS +3", successPct: 93 },
+  "yapi:insaat": { summary: "OM +3 · -1.5", successPct: 92 },
+  "yapi:bakim": { summary: "OM +3 · PM +3 · -2", successPct: 94 },
+  "yapi:enerji": { summary: "+4.0 · MS +4 · AI +1", successPct: 89 },
 };
 
 export function requiredKpForLevel(level: number): number {
@@ -160,34 +160,34 @@ export function getRoleTitle(roleId: RoleId, level: number): string {
   const cfg = ROLE_CONFIGS.find((r) => r.id === roleId);
   const group = cfg?.group ?? "akademik";
   if (group === "ogrenci") {
-    if (level >= 10) return "Kampüs Lideri";
-    if (level >= 7) return "Konsey Başkanı";
-    if (level >= 4) return "Konsey Üyesi";
-    return "Temsilci";
+    if (level >= 10) return "Campus Leader";
+    if (level >= 7) return "Council Chair";
+    if (level >= 4) return "Council Member";
+    return "Representative";
   }
   if (group === "idari") {
-    if (level >= 10) return "Kurumsal Mimar";
-    if (level >= 7) return "Daire Başkanı";
-    if (level >= 4) return "Müdür";
-    return "Uzman";
+    if (level >= 10) return "Institutional Architect";
+    if (level >= 7) return "Office Director";
+    if (level >= 4) return "Manager";
+    return "Specialist";
   }
-  if (level >= 10) return "Kürsü Efsanesi";
-  if (level >= 7) return "Profesör";
-  if (level >= 4) return "Doçent";
-  return "Dr. Öğr. Üyesi";
+  if (level >= 10) return "Campus Scholar";
+  if (level >= 7) return "Senior Faculty";
+  if (level >= 4) return "Faculty Lead";
+  return "Faculty Member";
 }
 
 const ROLE_BADGE_POOL: Record<RoleId, [string, string, string]> = {
-  rektor: ["Vizyoner Lider", "Kriz Yönetmeni", "Küresel Rektör"],
-  dekan: ["Fakülte Mimarı", "YÖKAK Mimarı", "Akademik Çınar"],
-  bolum: ["Dengeli Programcı", "Bölüm Lideri", "Müfredat Ustası"],
-  profesor: ["BAP Öncüsü", "TÜBİTAK Mıknatısı", "Bilim Ödüllü"],
-  ogrenci: ["Öğrenci Sesi", "Kampüs Dostu", "Gençlik Önderi"],
-  genelsekreter: ["Süreç Ustası", "Kurul Koordinatörü", "Kurumsal Hafıza"],
-  oidb: ["Doluluk Stratejisti", "Uluslararası Elçi", "Kayıt Mimarı"],
-  sks: ["Kampüs Dostu", "Şenlik Ruhu", "Yaşam Mimarı"],
-  strateji: ["Bütçe Bekçisi", "Kriz Yönetmeni", "Mali Stratejist"],
-  yapi: ["Yeşil Kampüs", "Sinerji Planlayıcı", "Kampüs Mimarı"],
+  rektor: ["Campus Steward", "Crisis Manager", "Global Rector"],
+  dekan: ["Faculty Architect", "Quality Architect", "Academic Grove"],
+  bolum: ["Balanced Planner", "Department Lead", "Curriculum Craft"],
+  profesor: ["Research Pioneer", "Grant Magnet", "Science Laureate"],
+  ogrenci: ["Student Voice", "Campus Friend", "Youth Lead"],
+  genelsekreter: ["Process Craft", "Board Coordinator", "Institutional Memory"],
+  oidb: ["Occupancy Strategist", "International Envoy", "Records Architect"],
+  sks: ["Campus Friend", "Festival Spirit", "Life Architect"],
+  strateji: ["Budget Guardian", "Crisis Manager", "Fiscal Strategist"],
+  yapi: ["Green Campus", "Synergy Planner", "Campus Architect"],
 };
 
 export function getUnlockedBadges(roleId: RoleId, level: number): string[] {

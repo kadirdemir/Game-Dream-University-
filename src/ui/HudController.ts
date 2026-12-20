@@ -10,8 +10,10 @@ import type { BigCampusEvent, DecisionCard, RoleEvent, SenateAgenda } from "../d
 import { GRID_MAX, GRID_MIN, GRID_SIZE, ROLE_META, SYNERGY_LORE, type SimulationEngine } from "../sim/SimulationEngine";
 import { isMobileHudViewport } from "./mobileViewport";
 import { AGES, AGE_REQUIREMENTS as AGE_REQUIREMENTS_UI, LOT_SHORT_TR, TYPE_TR, ageName, unlockAgeOfType, type AgeAdvanceInfo } from "../sim/CampusGrowth";
-import { SWIPE_CATEGORY_LABEL, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
-import { SPRINT_MAX_TERMS, SPRINT_PRESETS, computeSprintMedal, type GameMode } from "../sim/Competition";
+import { SWIPE_CATEGORY_LABEL, SWIPE_ROLE_LABEL, swipeCardRole, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
+import { SPRINT_MAX_TERMS, YEARS4_MAX_TERMS, computeModeMedal, computeSprintMedal, maxTermsForMode, type GameMode } from "../sim/Competition";
+import { GOLD_COIN_HTML } from "./goldCoin";
+import { pickForeignUniversityName, shortUniversityName } from "../sim/UniversityCatalog";
 import { getDailySprintSeed, hashStringToSeed } from "../sim/prng";
 import {
   COMBO_DEFS,
@@ -40,27 +42,27 @@ import type { SoundEngine } from "../audio/SoundEngine";
 import { AIDA_LOTS, LOT_SHORT } from "../scene/AidaCampus";
 
 const BUILD_ICONS: Record<BuildingId, { icon: string; short: string }> = {
-  derslik: { icon: "🏫", short: "Derslik" },
-  kule: { icon: "🗼", short: "Kule" },
-  laboratuvar: { icon: "🧪", short: "Laboratuvar" },
-  kutuphane: { icon: "📚", short: "Kütüphane" },
-  yurt: { icon: "🛏️", short: "Yurt" },
-  kafe: { icon: "☕", short: "Kafe" },
-  avlu: { icon: "⛲", short: "Avlu" },
-  amfi: { icon: "🎭", short: "Amfi" },
-  spor: { icon: "⚽", short: "Spor" },
+  derslik: { icon: "🏫", short: "Lecture" },
+  kule: { icon: "🗼", short: "Hall" },
+  laboratuvar: { icon: "🧪", short: "Lab" },
+  kutuphane: { icon: "📚", short: "Library" },
+  yurt: { icon: "🛏️", short: "Dorm" },
+  kafe: { icon: "☕", short: "Cafe" },
+  avlu: { icon: "⛲", short: "Court" },
+  amfi: { icon: "🎭", short: "Hall" },
+  spor: { icon: "⚽", short: "Sports" },
 };
 
 const QUICK_ROLES: RoleId[] = ["rektor", "dekan", "profesor", "genelsekreter", "sks"];
 const EXTRA_ROLES: RoleId[] = ["bolum", "oidb", "strateji", "yapi", "ogrenci"];
 
 const KPI_LABELS: Record<KpiKey, string> = {
-  MS: "Mali Sürdürülebilirlik",
-  AI: "Akademik İtibar",
-  AK: "Akreditasyon & Eğitim",
-  AC: "Araştırma Çıktısı",
-  OM: "Öğrenci Memnuniyeti",
-  PM: "Personel Memnuniyeti",
+  MS: "Financial Sustainability",
+  AI: "Academic Reputation",
+  AK: "Accreditation & Education",
+  AC: "Research Output",
+  OM: "Student Satisfaction",
+  PM: "Staff Satisfaction",
 };
 
 export class HudController {
@@ -112,6 +114,10 @@ export class HudController {
   private playStyle: "cards" | "classic" = "cards";
   private draftPlayStyle: "cards" | "classic" = "cards";
   private swipeCard: SwipeCard | null = null;
+  private lastSwipePlateRole: RoleId | null = null;
+  private lastSwipePlateCardId: string | null = null;
+  private swipePlateSwapFrom: RoleId | null = null;
+  private assignedUniName = pickForeignUniversityName();
   private swipeImpact: string | null = null;
   private swipeImpactTimer = 0;
   private swipeBusy = false;
@@ -119,7 +125,7 @@ export class HudController {
   private static readonly TOAST_MS = 3400;
   private hoverEl!: HTMLElement;
   private clockSpan: HTMLElement | null = null;
-  // Kademe 3 UI state
+  // Age 3 UI state
   private encycSubTab: "sinerji" | "quiz" | "bahce" = "sinerji";
   private selectedSim: SimInspectPayload | null = null;
   private selectedLot: AidaLotInfo | null = null;
@@ -130,7 +136,7 @@ export class HudController {
   private speechLayerEl: HTMLElement | null = null;
   private lastSpeechUpdate = 0;
   private candidatePickerOpen = false;
-  // Kademe 5: Global Leaderboard & Replay Verifier state
+  // Age 5: Global Leaderboard & Replay Verifier state
   private lbTab: "ai" | "global" = "ai";
   private globalEntries: GlobalChampionEntry[] = [];
   private globalSource: "cloud" | "local" = "local";
@@ -150,7 +156,7 @@ export class HudController {
     this.draftProfile = sim.state.profile;
     this.draftScenario = sim.scenario;
     this.draftPlayerName = "";
-    this.draftUniName = "";
+    this.draftUniName = this.assignedUniName;
 
     this.bindSceneCallbacks();
     this.bindKeyboard();
@@ -164,8 +170,8 @@ export class HudController {
         this.sound.playPlace(this.placeCombo++);
         this.scene.syncBuildings();
         if (this.sim.canUndoLastBuild()) {
-          const nm = res.building ? BUILDING_DEFS[res.building.type].name : "Bina";
-          this.showToast("🏗️ " + nm + " yerleştirildi", "success", true);
+          const nm = res.building ? BUILDING_DEFS[res.building.type].name : "Building";
+          this.showToast("🏗️ " + nm + " placed", "success", true);
         }
       } else if (res.reason) {
         this.showToast(res.reason, "warn");
@@ -263,7 +269,7 @@ export class HudController {
 
     this.sim.onRankUp = (newRank) => {
       this.sound.playRankUp();
-      this.showToast("📈 Sıralamada yükseldin! Yeni sıra: #" + newRank + "/6", "success");
+      this.showToast("📈 You moved up the ranking. New rank: #" + newRank + "/6", "success");
     };
 
     this.sim.onComboAudio = (step) => {
@@ -283,8 +289,8 @@ export class HudController {
       this.scene.triggerCelebration("synergy");
       this.showToast(
         isFirstEver
-          ? `✨ Yeni Özel Yapı Keşfedildi: ${rule.name}! (Ansiklopediye eklendi)`
-          : `✨ Yeni ${rule.name} kuruldu!`,
+          ? `✨ New special building discovered: ${rule.name}! (added to the encyclopedia)`
+          : `✨ New ${rule.name} completed!`,
         "success",
       );
     };
@@ -316,6 +322,8 @@ export class HudController {
       } else if (e.key === "Escape") {
         this.scoreModalOpen = false;
         this.selectTool(null);
+      } else if ((e.key === "m" || e.key === "M") && !this.startModalOpen && this.sim.mode !== "sprint" && this.sim.sessionOrigin !== "champion") {
+        this.setPlayStyle(this.playStyle === "cards" ? "classic" : "cards");
       } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         if (e.shiftKey) {
@@ -465,7 +473,7 @@ export class HudController {
     const remaining = this.activeToastUntil - Date.now();
     if (remaining > 0 && this.activeToastText) {
       if (this.activeToastUndo) {
-        this.toastEl.innerHTML = "<span>" + this.escapeHtml(this.activeToastText) + "</span><button type=\"button\" class=\"toast-undo\" aria-label=\"Son yerleştirmeyi geri al\">↶ Geri Al</button>";
+        this.toastEl.innerHTML = "<span>" + this.escapeHtml(this.activeToastText) + "</span><button type=\"button\" class=\"toast-undo\" aria-label=\"Undo last placement\">↶ Undo</button>";
         this.bindToastUndo();
       } else {
         this.toastEl.textContent = this.activeToastText;
@@ -500,7 +508,7 @@ export class HudController {
     if (!res.ok) return;
     this.sound.playUndo();
     this.scene.syncBuildings();
-    this.showToast("↶ Geri alındı: " + (res.buildingName ?? "Bina") + " (+" + (res.refunded ?? 0).toFixed(1) + " MB iade)", "info");
+    this.showToast("↶ Undone: " + (res.buildingName ?? "Building") + " (+" + (res.refunded ?? 0).toFixed(1) + " refunded)", "info");
   }
 
   private bindToastUndo(): void {
@@ -518,7 +526,7 @@ export class HudController {
     this.activeToastUndo = withUndo;
     this.activeToastUntil = Date.now() + HudController.TOAST_MS;
     if (withUndo) {
-      this.toastEl.innerHTML = "<span>" + this.escapeHtml(msg) + "</span><button type=\"button\" class=\"toast-undo\" aria-label=\"Son yerleştirmeyi geri al\">↶ Geri Al</button>";
+      this.toastEl.innerHTML = "<span>" + this.escapeHtml(msg) + "</span><button type=\"button\" class=\"toast-undo\" aria-label=\"Undo last placement\">↶ Undo</button>";
       this.bindToastUndo();
     } else {
       this.toastEl.textContent = msg;
@@ -536,7 +544,7 @@ export class HudController {
   private formatEffects(effects?: Partial<Record<KpiKey, number>>, cashDelta?: number): string {
     const tags: string[] = [];
     if (typeof cashDelta === "number" && cashDelta !== 0) {
-      tags.push(`<span class="eff-tag ${cashDelta > 0 ? "pos" : "neg"}">${cashDelta > 0 ? "+" : ""}${cashDelta} MB</span>`);
+      tags.push(`<span class="eff-tag ${cashDelta > 0 ? "pos" : "neg"}">${cashDelta > 0 ? "+" : ""}${cashDelta}</span>`);
     }
     if (effects) {
       for (const [k, v] of Object.entries(effects)) {
@@ -547,13 +555,23 @@ export class HudController {
     return tags.length > 0 ? `<div class="effects-line">${tags.join("")}</div>` : "";
   }
 
-  /** Sprint term label that never shows confusing "Dönem 12/10" once the sprint is over. */
+  /** Term label for limited runs (legacy Sprint links and the 4-year mode). */
   private sprintTermLabel(): string {
     const t = this.sim.state.tick;
-    if (this.sim.sprintFinished || t > SPRINT_MAX_TERMS) {
-      return t > SPRINT_MAX_TERMS ? `Sprint Bitti · Dönem ${t} (Sprint Sonrası)` : `Dönem ${SPRINT_MAX_TERMS}/${SPRINT_MAX_TERMS} (Bitti)`;
+    const cap = maxTermsForMode(this.sim.mode) ?? SPRINT_MAX_TERMS;
+    const noun = this.sim.mode === "years4" ? "4 years" : "Sprint";
+    if (this.sim.sprintFinished || t > cap) {
+      return t > cap ? `${noun} finished · Term ${t}` : `Term ${cap}/${cap} (done)`;
     }
-    return `D.${t}/${SPRINT_MAX_TERMS}`;
+    return `Term ${t}/${cap}`;
+  }
+
+  private playStyleToggleHtml(): string {
+    const cardsOn = this.playStyle === "cards";
+    return `<div class="mode-toggle hud-interactive" role="radiogroup" aria-label="Play style">
+      <button type="button" role="radio" aria-checked="${cardsOn ? "true" : "false"}" class="mode-toggle-btn ${cardsOn ? "active" : ""}" data-playstyle="cards">🃏 <span class="mt-full">Card Mode</span><span class="mt-short">Cards</span></button>
+      <button type="button" role="radio" aria-checked="${cardsOn ? "false" : "true"}" class="mode-toggle-btn ${cardsOn ? "" : "active"}" data-playstyle="classic">🏛️ <span class="mt-full">Full Management</span><span class="mt-short">Full</span></button>
+    </div>`;
   }
 
   public render(): void {
@@ -574,67 +592,67 @@ export class HudController {
         <div class="top-pills-left">
           <!-- Pill 1: Identity + Season/Time + Speed + Mute -->
           <div class="hud-pill hud-pill-identity hud-interactive">
-            <input id="uni-name-input" class="uni-name-input" value="${this.escapeHtml(this.sim.universityName)}" title="${this.escapeHtml(this.sim.universityName)}" ${this.sim.sessionOrigin === "champion" ? "readonly" : ""} aria-label="Üniversite Adı" />
-            <button id="btn-profile-toggle" class="profile-badge" title="Devlet / Vakıf profilini değiştir">${s.profile === "devlet" ? "Devlet" : "Vakıf"}</button>
-            <span class="season-tag">Yıl ${s.year} • ${this.sim.getSeasonLabel()} • <span id="hud-clock">${this.scene.getClockText()}</span></span>
+            <input id="uni-name-input" class="uni-name-input" value="${this.escapeHtml(this.sim.universityName)}" title="${this.escapeHtml(this.sim.universityName)}" readonly aria-label="University name" />
+            <span id="btn-profile-toggle" class="profile-badge" title="University type">${s.profile === "devlet" ? "Public" : "Private"}</span>
+            <span class="season-tag">Year ${s.year} • ${this.sim.getSeasonLabel()} • <span id="hud-clock">${this.scene.getClockText()}</span></span>
             <div class="hud-controls-cluster">
             <div class="speed-group">
               <button class="icon-btn ${this.simSpeed === 0 ? "active" : ""}" data-speed="0" title="Duraklat">⏸</button>
-              <button class="icon-btn ${this.simSpeed === 1 ? "active" : ""}" data-speed="1" title="Normal Hız">1x</button>
-              <button class="icon-btn ${this.simSpeed === 2 ? "active" : ""}" data-speed="2" title="Hızlı">2x</button>
-              <button class="icon-btn" id="btn-next-term" title="Sonraki Döneme Geç" ${this.sim.sessionOrigin === "champion" ? "disabled" : ""}>⏭</button>
+              <button class="icon-btn ${this.simSpeed === 1 ? "active" : ""}" data-speed="1" title="Normal speed">1x</button>
+              <button class="icon-btn ${this.simSpeed === 2 ? "active" : ""}" data-speed="2" title="Fast">2x</button>
+              <button class="icon-btn" id="btn-next-term" title="Advance to the next term" ${this.sim.sessionOrigin === "champion" ? "disabled" : ""}>⏭</button>
             </div>
-            <button class="icon-btn" id="btn-weather-toggle" ${this.sim.sessionOrigin === "champion" ? "disabled" : ""} title="Hava Durumunu Değiştir (Açık / Bulutlu / Yağmurlu)">${this.sim.weather === "yagmurlu" ? "🌧️" : this.sim.weather === "bulutlu" ? "⛅" : "☀️"}</button>
-            <button class="icon-btn" id="btn-mute" title="Sesi Aç / Kapat">${this.sound.isMuted() ? "🔇" : "🔊"}</button>
-            <button class="icon-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-music" aria-pressed="${this.sound.isLeitmotifEnabled()}" title="Kampüs Melodisi (aç/kapat)">🎵</button>
-            <button class="icon-btn playstyle-switch" id="btn-playstyle-cards" title="Kart Moduna Geç (Sağa/Sola Kaydır)">🃏</button>
-            <button class="icon-btn finish-run-btn" id="btn-finish-run" title="Puanı sıralamaya kaydet" aria-label="Puanı sıralamaya kaydet">🏁</button>
+            <button class="icon-btn" id="btn-weather-toggle" ${this.sim.sessionOrigin === "champion" ? "disabled" : ""} title="Change weather (clear / cloudy / rainy)">${this.sim.weather === "yagmurlu" ? "🌧️" : this.sim.weather === "bulutlu" ? "⛅" : "☀️"}</button>
+            <button class="icon-btn" id="btn-mute" title="Mute or unmute">${this.sound.isMuted() ? "🔇" : "🔊"}</button>
+            <button class="icon-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-music" aria-pressed="${this.sound.isLeitmotifEnabled()}" title="Campus melody (on/off)">🎵</button>
+            <button class="icon-btn finish-run-btn" id="btn-finish-run" title="Save score to leaderboard" aria-label="Save score to leaderboard">🏁</button>
             </div>
           </div>
 
           <!-- Pill 2: Budget -->
-          <button class="hud-pill clickable" data-kpi-pill="cash" data-kpi-val="${s.cash.toFixed(1)}" data-toggle-kpi="1" title="7 KPI Detayını Aç">
-            💰 ${s.cash.toFixed(1)} MB <span class="${net >= 0 ? "delta-pos" : "delta-neg"}">(${net >= 0 ? "+" : ""}${net.toFixed(1)})</span>
+          <button class="hud-pill clickable" data-kpi-pill="cash" data-kpi-val="${s.cash.toFixed(1)}" data-toggle-kpi="1" title="Open the 7 KPI details">
+            ${GOLD_COIN_HTML} ${s.cash.toFixed(1)} <span class="${net >= 0 ? "delta-pos" : "delta-neg"}">(${net >= 0 ? "+" : ""}${net.toFixed(1)})</span>
           </button>
 
           <!-- Pill 3: Academic Rep & Accreditation -->
-          <button class="hud-pill clickable ${this.kpiAlertClass(Math.min(s.kpis.AI, s.kpis.AK))}" data-kpi-pill="AI" data-kpi-val="${s.kpis.AI}" data-toggle-kpi="1" title="Akademik İtibar & Akreditasyon">
-            🏅 İtibar ${s.kpis.AI} • Akr. ${s.kpis.AK}
+          <button class="hud-pill clickable ${this.kpiAlertClass(Math.min(s.kpis.AI, s.kpis.AK))}" data-kpi-pill="AI" data-kpi-val="${s.kpis.AI}" data-toggle-kpi="1" title="Academic reputation and accreditation">
+            🏅 Reputation ${s.kpis.AI} • Accred. ${s.kpis.AK}
           </button>
 
           <!-- Pill 4: Student Satisfaction -->
-          <button class="hud-pill clickable ${this.kpiAlertClass(s.kpis.OM)}" data-kpi-pill="OM" data-kpi-val="${s.kpis.OM}" data-toggle-kpi="1" title="Öğrenci Memnuniyeti">
-            😊 Öğrenci ${s.kpis.OM}
+          <button class="hud-pill clickable ${this.kpiAlertClass(s.kpis.OM)}" data-kpi-pill="OM" data-kpi-val="${s.kpis.OM}" data-toggle-kpi="1" title="Student satisfaction">
+            😊 Students ${s.kpis.OM}
           </button>
 
           <!-- Pill 5: Capacity + >35 Overcrowding Lock Warning -->
-          <button class="hud-pill clickable ${crowdLocked ? "crowd-lock-pill" : ""}" data-toggle-kpi="1" title="${crowdLocked ? "Aşırı kalabalık kilidi (>35:1): kontenjan artıran aksiyonlar kilitli!" : "Kapasite & Öğrenci/Akademisyen Oranı"}">
-            ${crowdLocked ? "🔒" : "👥"} Kapasite ${this.safePct(s.capacityScore)} (${ratio}:1)${crowdLocked ? " · Kilit" : ""}
+          <button class="hud-pill clickable ${crowdLocked ? "crowd-lock-pill" : ""}" data-toggle-kpi="1" title="${crowdLocked ? "Overcrowding lock (>35:1): actions that raise enrollment are locked." : "Capacity and student/faculty ratio"}">
+            ${crowdLocked ? "🔒" : "👥"} Capacity ${this.safePct(s.capacityScore)} (${ratio}:1)${crowdLocked ? " · Locked" : ""}
           </button>
         </div>
 
         <div class="top-pills-right">
-          ${this.sim.mode === "sprint" ? `<button class="hud-pill clickable sprint-pill" id="btn-sprint-status" title="10 Dönemlik Sabit Seed Sprint">🏁 ${this.sprintTermLabel()}</button>` : ""}
-          <button class="hud-pill clickable rank-pill" id="btn-leaderboard" title="Canlı Liderlik Tablosu & Yapay Rakipler">
-            📊 #${playerRankEntry.rank}/${board.length} · ${this.sim.scoreBreakdown.totalScore.toLocaleString("tr-TR")} TP
+          ${this.playStyleToggleHtml()}
+          ${this.sim.mode === "sprint" || this.sim.mode === "years4" ? `<button class="hud-pill clickable sprint-pill" id="btn-sprint-status" title="${this.sim.mode === "years4" ? "4 years (8 terms)" : "Legacy 10-term Sprint"}">🏁 ${this.sprintTermLabel()}</button>` : ""}
+          <button class="hud-pill clickable rank-pill" id="btn-leaderboard" title="Live leaderboard and rival universities">
+            📊 #${playerRankEntry.rank}/${board.length} · ${this.sim.scoreBreakdown.totalScore.toLocaleString("en-US")} TP
           </button>
-          <button class="hud-pill clickable tp-pill" id="btn-score-modal" title="Toplam Rekabet Puanı ve Kadro Dökümü">
-            🏆 Döküm
+          <button class="hud-pill clickable tp-pill" id="btn-score-modal" title="Score breakdown">
+            🏆 Breakdown
           </button>
           <button class="hud-pill clickable" id="btn-tab-senato">
-            ⚖️ Senato
+            ⚖️ Senate
           </button>
           <button class="hud-pill clickable" id="btn-tab-ansiklopedi">
-            📖 Ansiklopedi (${synFound}/5)
+            📖 Encyclopedia (${synFound}/5)
           </button>
-          <button class="hud-pill clickable" id="btn-open-garden" title="Başarı Bahçesi (${this.sim.unlockedGardenIds.size}/12)">
+          <button class="hud-pill clickable" id="btn-open-garden" title="Achievement garden (${this.sim.unlockedGardenIds.size}/12)">
             🌳 ${this.sim.unlockedGardenIds.size}/12
           </button>
-          <button class="hud-pill clickable" id="btn-toggle-minimap" title="Kampüs Mini-Haritasını Aç/Kapat">
+          <button class="hud-pill clickable" id="btn-toggle-minimap" title="Toggle campus mini-map">
             🗺️
           </button>
-          <button class="hud-pill clickable" id="btn-new-campus" title="Yeni Kampüs, Sprint & Senaryo Seç">
-            ✨ Yeni
+          <button class="hud-pill clickable" id="btn-new-campus" title="Start a new game">
+            ✨ New
           </button>
         </div>
       </div>
@@ -653,12 +671,12 @@ export class HudController {
       ${this.selectedLot && !this.startModalOpen ? this.renderLotCard(this.selectedLot) : ""}
 
       ${this.sim.bankrupt ? `<div class="crisis-banner hud-interactive" role="alert">
-        <div>⚠️ <strong>Mali Kayyum / İflas</strong> — kasa ${s.cash.toFixed(1)} MB. Yeni bina inşası kısıtlı. Toparlanmak için <strong>🛟 Acil Ödenek</strong> alın${this.sim.isRoleInSquad("rektor") ? " veya Rektör <strong>Kriz paketi (+12 MB)</strong> kullanın" : ""}, ardından dönemi ilerletin (Space).</div>
+        <div>⚠️ <strong>Receivership / bankruptcy</strong> — cash ${s.cash.toFixed(1)}. New construction is restricted. To recover, request <strong>🛟 emergency funding</strong>${this.sim.isRoleInSquad("rektor") ? " or use the Rector <strong>crisis package (+12)</strong>" : ""}, then advance the term (Space).</div>
         <div class="crisis-actions">
-          <button class="crisis-btn rescue" id="btn-emergency-rescue" ${this.sim.getEmergencyRescueCooldown() > 0 ? "disabled" : ""}>🛟 Acil Ödenek Al (+50 MB)${this.sim.getEmergencyRescueCooldown() > 0 ? ` · ${this.sim.getEmergencyRescueCooldown()} dönem sonra` : ""}</button>
-          <button class="crisis-btn" id="btn-crisis-new-campus">✨ Yeni Kampüs</button>
+          <button class="crisis-btn rescue" id="btn-emergency-rescue" ${this.sim.getEmergencyRescueCooldown() > 0 ? "disabled" : ""}>🛟 Request emergency funding (+50)${this.sim.getEmergencyRescueCooldown() > 0 ? ` · ${this.sim.getEmergencyRescueCooldown()} terms later` : ""}</button>
+          <button class="crisis-btn" id="btn-crisis-new-campus">✨ New campus</button>
         </div>
-      </div>` : this.sim.state.supervision ? `<div class="crisis-banner supervision" role="status">🧾 <strong>Mali Denetim</strong> — kasa ${this.sim.state.negativeCashTerms} dönemdir negatif.</div>` : ""}
+      </div>` : this.sim.state.supervision ? `<div class="crisis-banner supervision" role="status">🧾 <strong>Financial supervision</strong> — kasa ${this.sim.state.negativeCashTerms} terms in deficit.</div>` : ""}
       <div id="hud-hover" class="hover-chip"></div>
 
       <!-- Bottom-Left Role Stat Card + Action Previews + Role Switcher -->
@@ -675,10 +693,10 @@ export class HudController {
               const crowdActionLocked = this.sim.isActionLockedByOvercrowding(roleCfg.id, act.id);
               const disabled = !inSquad || apLeft <= 0 || s.tick < readyAt || crowdActionLocked;
               const prev = ROLE_ACTION_PREVIEWS[key];
-              const lockTip = crowdActionLocked ? "🔒 Aşırı kalabalık (>35:1): kontenjan artırılamaz" : prev ? prev.summary + " · Başarı %" + prev.successPct : act.label;
+              const lockTip = crowdActionLocked ? "🔒 Overcrowding (>35:1): enrollment cannot be raised" : prev ? prev.summary + " · Success " + prev.successPct + "%" : act.label;
               return `<button class="role-action-chip ${crowdActionLocked ? "locked-crowd" : ""}" data-role-action="${act.id}" ${disabled ? "disabled" : ""} title="${this.escapeHtml(lockTip)}">
                 <span class="act-title">${crowdActionLocked ? "🔒" : roleMeta.emoji} ${act.label}${s.tick < readyAt ? ` (${readyAt - s.tick}d)` : ""}</span>
-                ${crowdActionLocked ? `<span class="act-preview">🔒 >35:1 Kilitli</span>` : prev ? `<span class="act-preview">${prev.summary} · %${prev.successPct}</span>` : ""}
+                ${crowdActionLocked ? `<span class="act-preview">🔒 >35:1 Locked</span>` : prev ? `<span class="act-preview">${prev.summary} · ${prev.successPct}%</span>` : ""}
               </button>`;
             })
             .join("")}
@@ -690,7 +708,7 @@ export class HudController {
             return `<button class="role-btn ${s.activeRole === rid ? "active" : ""}" data-role="${rid}">${inSq ? '<span class="squad-dot">●</span>' : ""}${m.emoji} ${m.shortLabel}</button>`;
           }).join("")}
           <button class="role-btn ${EXTRA_ROLES.includes(s.activeRole) ? "active" : ""}" id="btn-more-roles">
-            ${EXTRA_ROLES.includes(s.activeRole) ? ROLE_META[s.activeRole].emoji + " " + ROLE_META[s.activeRole].shortLabel : "Diğer"} ▾
+            ${EXTRA_ROLES.includes(s.activeRole) ? ROLE_META[s.activeRole].emoji + " " + ROLE_META[s.activeRole].shortLabel : "More"} ▾
           </button>
           <div class="more-roles-menu ${this.moreRolesOpen ? "open" : ""}">
             ${EXTRA_ROLES.map((rid) => {
@@ -719,37 +737,37 @@ export class HudController {
             const def = BUILDING_DEFS[bid];
             const meta = BUILD_ICONS[bid];
             const lockedAge = this.sim.isBuildingTypeUnlocked(bid) ? 0 : unlockAgeOfType(bid);
-            return `<button class="build-btn ${this.selectedTool === bid ? "active" : ""}${lockedAge ? " growth-locked" : ""}" data-build="${bid}" ${lockedAge ? `data-locked-age="${lockedAge}"` : ""} title="${lockedAge ? `🔒 ${def.name}: Kademe ${lockedAge} (${ageName(lockedAge)}) ile açılır` : `${def.name} (${def.cost} MB)`}">
+            return `<button class="build-btn ${this.selectedTool === bid ? "active" : ""}${lockedAge ? " growth-locked" : ""}" data-build="${bid}" ${lockedAge ? `data-locked-age="${lockedAge}"` : ""} title="${lockedAge ? `🔒 ${def.name}: Age ${lockedAge} (${ageName(lockedAge)}) unlocks it` : `${def.name} (${def.cost})`}">
               ${lockedAge ? `<span class="growth-lock-badge">🔒 K${lockedAge}</span>` : ""}
               <span class="b-ico">${meta.icon}</span>
               <span class="b-lbl">${meta.short}</span>
-              <span class="b-cost">${def.cost} MB</span>
+              <span class="b-cost">${GOLD_COIN_HTML} ${def.cost}</span>
             </button>`;
           })
           .join("")}
         <div class="bar-divider"></div>
-        <button class="build-btn ${this.selectedTool === "erase" ? "active" : ""}" id="btn-erase" title="Silgi (Sağ Tık / Alt)">
-          <span class="b-ico">🧹</span><span class="b-lbl">Silgi</span><span class="b-cost">%40</span>
+        <button class="build-btn ${this.selectedTool === "erase" ? "active" : ""}" id="btn-erase" title="Eraser (right click / Alt)">
+          <span class="b-ico">🧹</span><span class="b-lbl">Eraser</span><span class="b-cost">40%</span>
         </button>
-        <button class="build-btn" id="btn-rotate" title="Döndür (R)">
-          <span class="b-ico">🔄</span><span class="b-lbl">Döndür</span><span class="b-cost">R</span>
+        <button class="build-btn" id="btn-rotate" title="Rotate (R)">
+          <span class="b-ico">🔄</span><span class="b-lbl">Rotate</span><span class="b-cost">R</span>
         </button>
-        <button class="build-btn" id="btn-undo" ${this.sim.mode !== "sprint" && (this.sim.canUndoLastBuild() || this.sim.canUndo()) ? "" : "disabled"} title="Geri Al (Ctrl/Cmd+Z)">
-          <span class="b-ico">↶</span><span class="b-lbl">Geri</span><span class="b-cost">&nbsp;</span>
+        <button class="build-btn" id="btn-undo" ${this.sim.mode !== "sprint" && (this.sim.canUndoLastBuild() || this.sim.canUndo()) ? "" : "disabled"} title="Undo (Ctrl/Cmd+Z)">
+          <span class="b-ico">↶</span><span class="b-lbl">Undo</span><span class="b-cost">&nbsp;</span>
         </button>
-        <button class="build-btn" id="btn-redo" ${this.sim.canRedo() ? "" : "disabled"} title="İleri Al">
-          <span class="b-ico">↷</span><span class="b-lbl">İleri</span><span class="b-cost">&nbsp;</span>
+        <button class="build-btn" id="btn-redo" ${this.sim.canRedo() ? "" : "disabled"} title="Redo">
+          <span class="b-ico">↷</span><span class="b-lbl">Redo</span><span class="b-cost">&nbsp;</span>
         </button>
         <div class="bar-divider"></div>
-        <button class="build-btn" id="btn-share" title="Tek Linkle Paylaş (#s=)">
-          <span class="b-ico">🔗</span><span class="b-lbl">Paylaş</span><span class="b-cost">Link</span>
+        <button class="build-btn" id="btn-share" title="Share with one link (#s=)">
+          <span class="b-ico">🔗</span><span class="b-lbl">Share</span><span class="b-cost">Link</span>
         </button>
-        <button class="build-btn" id="btn-postcard" title="Diorama Paylaşım Kartpostalı (1200×630 PNG)">
-          <span class="b-ico">🖼️</span><span class="b-lbl">Kartpostal</span><span class="b-cost">1200×630</span>
+        <button class="build-btn" id="btn-postcard" title="Diorama postcard (1200×630 PNG)">
+          <span class="b-ico">🖼️</span><span class="b-lbl">Postcard</span><span class="b-cost">1200×630</span>
         </button>
       </div>
 
-      <div class="control-hints">Sol Tık: Yerleştir · Sağ Sürükle: Döndür · Scroll: Yakınlaş · Z: Geri Al · Space: Dönem</div>
+      <div class="control-hints">Left click: place · Right drag: rotate · Scroll: zoom · Z: undo · Space: next term</div>
 
       <!-- Right Single Collapsible Drawer -->
       <aside class="right-drawer hud-interactive ${this.drawerTab ? "open" : ""}">
@@ -776,6 +794,7 @@ export class HudController {
     }
     this.bindCardMode();
     this.bindLiveRunUi();
+    if (this.cardsActive()) this.playTitlePlateSwap();
     if (this.startModalOpen && this.startInvalid) {
       const field = this.root.querySelector<HTMLInputElement>(this.startInvalid === "player" ? "#start-player-name" : "#start-uni-name");
       field?.focus();
@@ -814,19 +833,19 @@ export class HudController {
     const sim = this.sim;
     const lots = sim.getUnlockedLots().size;
     if (sim.growthLegacy) {
-      el.innerHTML = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Kayıtlı kampüs">🏛️ Kademe ' + sim.state.level + ' · ' + lots + '/12 parsel</button>' +
-        (this.growthDetailsOpen ? '<div class="growth-details"><div class="growth-sub">Kayıtlı kampüs: tüm ada açık, binaların korunur.</div>' + this.growthAgeList() + '</div>' : '');
+      el.innerHTML = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Saved campus">🏛️ Age ' + sim.state.level + ' · ' + lots + '/12 plots</button>' +
+        (this.growthDetailsOpen ? '<div class="growth-details"><div class="growth-sub">Saved campus: the whole island stays open and buildings are kept.</div>' + this.growthAgeList() + '</div>' : '');
       return;
     }
     const prog = sim.getAgeProgress();
-    let html = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Çağ ve gelişim koşulları">🏛️ Kademe ' + sim.age + ' · ' + this.escapeHtml(ageName(sim.age)) + ' · 🗺️ ' + lots + '/12</button>';
+    let html = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Age and growth conditions">🏛️ Age ' + sim.age + ' · ' + this.escapeHtml(ageName(sim.age)) + ' · 🗺️ ' + lots + '/12</button>';
     if (prog) {
       const done = prog.items.filter((i) => i.ok).length;
-      html += '<div class="growth-next' + (prog.ready ? " ready" : "") + '"><span class="growth-next-title">Kademe ' + prog.next + ' için ' + done + '/' + prog.items.length + ' koşul tamam</span>' +
+      html += '<div class="growth-next' + (prog.ready ? " ready" : "") + '"><span class="growth-next-title">Age ' + prog.next + ' needs ' + done + '/' + prog.items.length + ' conditions met</span>' +
         prog.items.map((i) => '<span class="' + (i.ok ? "ok" : "todo") + '">' + (i.ok ? "✓ " : "○ ") + this.escapeHtml(i.label) + ' ' +
-          (i.ok ? i.have.toLocaleString("tr-TR") + ' (en az ' + i.need.toLocaleString("tr-TR") + ')' : i.have.toLocaleString("tr-TR") + ' / ' + i.need.toLocaleString("tr-TR")) + '</span>').join("") + '</div>';
+          (i.ok ? i.have.toLocaleString("en-US") + ' (at least ' + i.need.toLocaleString("en-US") + ')' : i.have.toLocaleString("en-US") + ' / ' + i.need.toLocaleString("en-US")) + '</span>').join("") + '</div>';
     } else {
-      html += '<div class="growth-next ready">Son çağ: tüm ada açık</div>';
+      html += '<div class="growth-next ready">Final age: the whole island is open</div>';
     }
     if (this.growthDetailsOpen) html += '<div class="growth-details">' + this.growthAgeList() + '</div>';
     el.innerHTML = html;
@@ -837,11 +856,11 @@ export class HudController {
     return AGES.map((a) => {
       const reached = sim.growthLegacy || a.level <= sim.age;
       const req = AGE_REQUIREMENTS_UI.find((r) => r.to === a.level);
-      const cond = req ? 'Geçiş: ' + req.students.toLocaleString("tr-TR") + ' öğrenci · Prestij ' + req.prestige + ' · ' + req.buildings + ' bina · Gösterge ort. ' + req.avgKpi : 'Başlangıç çağı';
-      return '<div class="growth-age' + (reached ? " reached" : "") + '"><strong>' + (reached ? "✅" : "🔒") + ' Kademe ' + a.level + ' · ' + this.escapeHtml(a.name) + '</strong>' +
+      const cond = req ? 'Advance: ' + req.students.toLocaleString("en-US") + ' students · Prestige ' + req.prestige + ' · ' + req.buildings + ' buildings · Indicator avg. ' + req.avgKpi : 'Starting age';
+      return '<div class="growth-age' + (reached ? " reached" : "") + '"><strong>' + (reached ? "✅" : "🔒") + ' Age ' + a.level + ' · ' + this.escapeHtml(a.name) + '</strong>' +
         '<small>' + this.escapeHtml(cond) + '</small>' +
-        '<small>Arazi: +' + a.newLots.length + ' parsel (' + a.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + ')</small>' +
-        '<small>Binalar: ' + a.newTypes.map((t) => TYPE_TR[t]).join(", ") + ' · ' + a.upgrades.join(", ") + '</small></div>';
+        '<small>Land: +' + a.newLots.length + ' plots (' + a.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + ')</small>' +
+        '<small>Buildings: ' + a.newTypes.map((t) => TYPE_TR[t]).join(", ") + ' · ' + a.upgrades.join(", ") + '</small></div>';
     }).join("");
   }
 
@@ -856,9 +875,9 @@ export class HudController {
       el.addEventListener("click", () => { el.classList.remove("show"); });
     }
     const el = this.ageBanner;
-    el.innerHTML = '<div class="age-banner-kicker">ÇAĞ ATLANDI</div><div class="age-banner-title">🏛️ Kademe ' + info.to + ' · ' + this.escapeHtml(info.name) + '</div>' +
-      '<div class="age-banner-line">🗺️ Yeni arazi: ' + info.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + '</div>' +
-      '<div class="age-banner-line">🏗️ Yeni binalar: ' + info.newTypes.map((t) => TYPE_TR[t]).join(", ") + '</div>' +
+    el.innerHTML = '<div class="age-banner-kicker">AGE ADVANCED</div><div class="age-banner-title">🏛️ Age ' + info.to + ' · ' + this.escapeHtml(info.name) + '</div>' +
+      '<div class="age-banner-line">🗺️ New land: ' + info.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + '</div>' +
+      '<div class="age-banner-line">🏗️ New buildings: ' + info.newTypes.map((t) => TYPE_TR[t]).join(", ") + '</div>' +
       '<div class="age-banner-line">⬆️ ' + info.upgrades.map((u) => this.escapeHtml(u)).join(" · ") + '</div>';
     el.classList.remove("show");
     void el.offsetWidth;
@@ -911,32 +930,32 @@ export class HudController {
       <header class="m-top-bar hud-interactive" role="banner">
         <button class="m-top-uni" id="btn-m-uni" title="${this.escapeHtml(this.sim.universityName)}">
           <span class="m-top-uni-ico">🏛️</span>
-          <span class="m-top-uni-txt">${this.escapeHtml(this.sim.universityName)}</span>
+          <span class="m-top-uni-txt">${this.escapeHtml(shortUniversityName(this.sim.universityName))}</span>
         </button>
-        <button class="m-top-pill" id="btn-m-budget" title="Bütçe & Durum">💰 ${s.cash.toFixed(0)} MB</button>
-        <button class="m-top-pill m-top-term" id="btn-m-next-term" ${isChamp ? "disabled" : ""} title="Sonraki Dönem">D${s.tick} ⏭</button>
-        <button class="m-top-pill m-top-cards" id="btn-m-playstyle-cards" title="Kart Moduna Geç">🃏 Kart</button>
-        <button class="m-top-pill finish-run-btn" id="btn-finish-run" title="Puanı sıralamaya kaydet" aria-label="Puanı sıralamaya kaydet">🏁</button>
-        <button class="m-top-more" id="btn-m-menu" aria-label="Menü" title="Menü">⋯</button>
+        <button class="m-top-pill" id="btn-m-budget" title="Budget and status">${GOLD_COIN_HTML} ${s.cash.toFixed(0)}</button>
+        <button class="m-top-pill m-top-term" id="btn-m-next-term" ${isChamp ? "disabled" : ""} title="Next term">T${s.tick} ⏭</button>
+        ${this.playStyleToggleHtml()}
+        <button class="m-top-pill finish-run-btn" id="btn-finish-run" title="Save score to leaderboard" aria-label="Save score to leaderboard">🏁</button>
+        <button class="m-top-more" id="btn-m-menu" aria-label="Menu" title="Menu">⋯</button>
       </header>
 
       ${
         this.cameraMode !== "orbit"
           ? `<div class="m-cam-exit hud-interactive">
-              <button class="m-cam-exit-btn" id="btn-m-cam-exit">✕ Orbit Moduna Dön</button>
+              <button class="m-cam-exit-btn" id="btn-m-cam-exit">✕ Back to orbit</button>
             </div>`
           : ""
       }
 
       ${
         showContext
-          ? `<div class="m-context hud-interactive" role="region" aria-label="Yerleştirme şeridi">
-              <span class="m-context-lbl">${selDef && selMeta ? `${selMeta.icon} ${selMeta.short} · ${selCost} MB` : "🧹 Silgi"}</span>
+          ? `<div class="m-context hud-interactive" role="region" aria-label="Placement bar">
+              <span class="m-context-lbl">${selDef && selMeta ? `${selMeta.icon} ${selMeta.short} · ${selCost}` : "🧹 Eraser"}</span>
               <div class="m-context-btns">
-                ${selDef ? `<button class="m-ctx-btn primary" id="btn-m-confirm">✅ Yerleştir</button>` : ""}
-                ${selDef ? `<button class="m-ctx-btn" id="btn-m-rotate" aria-label="Döndür" title="Döndür">⟳</button>` : ""}
-                <button class="m-ctx-btn" id="btn-m-undo" ${this.sim.canUndo() ? "" : "disabled"} aria-label="Geri Al" title="Geri Al">↶</button>
-                <button class="m-ctx-btn danger" id="btn-m-cancel" aria-label="İptal" title="İptal">✕</button>
+                ${selDef ? `<button class="m-ctx-btn primary" id="btn-m-confirm">✅ Place</button>` : ""}
+                ${selDef ? `<button class="m-ctx-btn" id="btn-m-rotate" aria-label="Rotate" title="Rotate">⟳</button>` : ""}
+                <button class="m-ctx-btn" id="btn-m-undo" ${this.sim.canUndo() ? "" : "disabled"} aria-label="Undo" title="Undo">↶</button>
+                <button class="m-ctx-btn danger" id="btn-m-cancel" aria-label="Cancel" title="Cancel">✕</button>
               </div>
             </div>`
           : ""
@@ -944,10 +963,10 @@ export class HudController {
 
       ${
         showDock
-          ? `<nav class="m-dock hud-interactive ${isChamp ? "champion-readonly" : ""}" aria-label="Mobil ana araçlar">
+          ? `<nav class="m-dock hud-interactive ${isChamp ? "champion-readonly" : ""}" aria-label="Mobile main tools">
               <button class="m-dock-btn ${this.mobileSheet === "build" ? "active" : ""}" data-m-sheet="build" ${isChamp ? "disabled" : ""}>
                 <span class="m-dock-ico">🏗️</span>
-                <span class="m-dock-lbl">İnşa</span>
+                <span class="m-dock-lbl">Build</span>
               </button>
               <button class="m-dock-btn m-dock-role ${this.mobileSheet === "role" ? "active" : ""}" data-m-sheet="role" ${isChamp ? "disabled" : ""} style="--dock-accent:${roleMeta.accent}">
                 <span class="m-dock-ico">${roleMeta.emoji}</span>
@@ -955,13 +974,13 @@ export class HudController {
               </button>
               <button class="m-dock-btn ${this.mobileSheet === "senato" ? "active" : ""}" data-m-sheet="senato">
                 <span class="m-dock-ico">⚖️</span>
-                <span class="m-dock-lbl">Senato</span>
+                <span class="m-dock-lbl">Senate</span>
                 ${pendingSenate ? `<i class="m-dock-badge">1</i>` : ""}
               </button>
               <button class="m-dock-btn ${this.mobileSheet === "status" ? "active" : ""}" data-m-sheet="status">
                 <span class="m-dock-ico">📊</span>
-                <span class="m-dock-lbl">Durum</span>
-                ${hasCriticalKpi ? `<i class="m-dock-dot" aria-label="Kritik uyarı"></i>` : ""}
+                <span class="m-dock-lbl">Status</span>
+                ${hasCriticalKpi ? `<i class="m-dock-dot" aria-label="Critical warning"></i>` : ""}
               </button>
             </nav>`
           : ""
@@ -969,7 +988,7 @@ export class HudController {
 
       ${
         this.mobileSheet && this.mobileSheetSnap === "full"
-          ? `<div class="m-sheet-scrim hud-interactive" id="btn-m-sheet-scrim" aria-label="Paneli indir"></div>`
+          ? `<div class="m-sheet-scrim hud-interactive" id="btn-m-sheet-scrim" aria-label="Close panel"></div>`
           : ""
       }
 
@@ -979,12 +998,12 @@ export class HudController {
 
   private renderMobileSheet(board: ReturnType<SimulationEngine["getLeaderboardEntries"]>, isChamp: boolean): string {
     const titles: Record<NonNullable<typeof this.mobileSheet>, string> = {
-      build: "🏗️ Kampüs İnşa",
-      role: "👥 Aktif Rol & Kadro",
-      senato: "⚖️ Senato & Gündem",
-      status: "📊 Kampüs Durumu",
-      menu: "⋯ Menü & Araçlar",
-      encyc: "📖 Ansiklopedi & Bahçe",
+      build: "🏗️ Campus build",
+      role: "👥 Active role and staff",
+      senato: "⚖️ Senate and agenda",
+      status: "📊 Campus status",
+      menu: "⋯ Menu and tools",
+      encyc: "📖 Encyclopedia and garden",
     };
     const title = this.mobileSheet ? titles[this.mobileSheet] : "";
     let body = "";
@@ -1003,15 +1022,15 @@ export class HudController {
                 ${lockedAge ? `<span class="growth-lock-badge">🔒 K${lockedAge}</span>` : ""}
                 <span class="m-bt-ico">${meta.icon}</span>
                 <span class="m-bt-lbl">${meta.short}</span>
-                <span class="m-bt-cost">${effCost} MB</span>
+                <span class="m-bt-cost">${GOLD_COIN_HTML} ${effCost}</span>
               </button>`;
             })
             .join("")}
         </div>
         <div class="m-build-tools-row">
-          <button class="m-tool-btn ${this.selectedTool === "erase" ? "active" : ""}" id="btn-m-erase">🧹 Silgi (%40)</button>
-          <button class="m-tool-btn" id="btn-m-sheet-undo" ${this.sim.canUndo() ? "" : "disabled"}>↶ Geri Al</button>
-          <button class="m-tool-btn" id="btn-m-sheet-redo" ${this.sim.canRedo() ? "" : "disabled"}>↷ İleri Al</button>
+          <button class="m-tool-btn ${this.selectedTool === "erase" ? "active" : ""}" id="btn-m-erase">🧹 Eraser (40%)</button>
+          <button class="m-tool-btn" id="btn-m-sheet-undo" ${this.sim.canUndo() ? "" : "disabled"}>↶ Undo</button>
+          <button class="m-tool-btn" id="btn-m-sheet-redo" ${this.sim.canRedo() ? "" : "disabled"}>↷ Redo</button>
         </div>
       `;
     } else if (this.mobileSheet === "role") {
@@ -1046,7 +1065,7 @@ export class HudController {
               const prev = ROLE_ACTION_PREVIEWS[key];
               return `<button class="m-action-btn" data-role-action="${act.id}" ${disabled ? "disabled" : ""}>
                 <span>${crowdLockedAct ? "🔒" : activeRoleMeta.emoji} ${this.escapeHtml(act.label)}${s.tick < readyAt ? ` (${readyAt - s.tick}d)` : ""}</span>
-                <span class="m-act-meta">${crowdLockedAct ? ">35:1 Kilitli" : prev ? `%${prev.successPct}` : act.period}</span>
+                <span class="m-act-meta">${crowdLockedAct ? ">35:1 Locked" : prev ? `${prev.successPct}%` : act.period}</span>
               </button>`;
             })
             .join("")}
@@ -1062,31 +1081,31 @@ export class HudController {
       const ratio = this.sim.lastTermSummary.ratio.toFixed(1);
       body = `
         <div class="m-status-tabs">
-          <button class="m-stab ${this.mobileStatusTab === "kpi" ? "active" : ""}" data-m-status-tab="kpi">📊 KPI & Hız</button>
-          <button class="m-stab ${this.mobileStatusTab === "ai" ? "active" : ""}" data-m-status-tab="ai">🏆 AI Sıra</button>
-          <button class="m-stab ${this.mobileStatusTab === "global" ? "active" : ""}" data-m-status-tab="global">🌍 Küresel</button>
+          <button class="m-stab ${this.mobileStatusTab === "kpi" ? "active" : ""}" data-m-status-tab="kpi">📊 KPI and speed</button>
+          <button class="m-stab ${this.mobileStatusTab === "ai" ? "active" : ""}" data-m-status-tab="ai">🏆 Rival rank</button>
+          <button class="m-stab ${this.mobileStatusTab === "global" ? "active" : ""}" data-m-status-tab="global">🌍 Global</button>
         </div>
         ${
           this.mobileStatusTab === "kpi"
             ? `
               <div class="m-status-controls">
                 <div class="m-speed-row">
-                  <span class="m-speed-lbl">⏱️ Hız · Dönem ${s.tick}</span>
+                  <span class="m-speed-lbl">⏱️ Speed · Term ${s.tick}</span>
                   <div class="m-speed-btns">
-                    <button class="m-spd-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-m-music" aria-pressed="${this.sound.isLeitmotifEnabled()}" title="Kampüs Melodisi">🎵</button>
+                    <button class="m-spd-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-m-music" aria-pressed="${this.sound.isLeitmotifEnabled()}" title="Campus melody">🎵</button>
                     <button class="m-spd-btn ${this.simSpeed === 0 ? "active" : ""}" data-m-speed="0">⏸</button>
                     <button class="m-spd-btn ${this.simSpeed === 1 ? "active" : ""}" data-m-speed="1">1x</button>
                     <button class="m-spd-btn ${this.simSpeed === 2 ? "active" : ""}" data-m-speed="2">2x</button>
                   </div>
                 </div>
                 <div class="m-quick-stats">
-                  <span>💰 Net: ${net >= 0 ? "+" : ""}${net.toFixed(1)} MB</span>
+                  <span>${GOLD_COIN_HTML} Net: ${net >= 0 ? "+" : ""}${net.toFixed(1)}</span>
                   <span>👥 Oran: ${ratio}:1</span>
                   <span>🏅 ${Math.round(this.sim.scoreBreakdown.totalScore)} TP</span>
                 </div>
               </div>
               <div class="m-kpi-wrap">${this.renderKpiPopover()}</div>
-              <button class="m-wide-btn" id="btn-m-open-score">🏆 Detaylı Puan Dökümünü Gör</button>
+              <button class="m-wide-btn" id="btn-m-open-score">🏆 See the full score breakdown</button>
             `
             : this.mobileStatusTab === "ai"
               ? `<div class="leaderboard-list">
@@ -1094,8 +1113,8 @@ export class HudController {
                     .map(
                       (e) => `<div class="lb-row ${e.isPlayer ? "player" : ""}">
                         <span class="lb-rank">#${e.rank}</span>
-                        <div class="lb-info"><strong>${this.escapeHtml(e.name)}</strong><small>Kademe ${e.tier} · ${e.isPlayer ? "Senin Kampüsün" : "AI Rakip"}</small></div>
-                        <div class="lb-score"><strong>${Math.round(e.tp).toLocaleString("tr-TR")} TP</strong></div>
+                        <div class="lb-info"><strong>${this.escapeHtml(e.name)}</strong><small>Age ${e.tier} · ${e.isPlayer ? "Your campus" : "Rival university"}</small></div>
+                        <div class="lb-score"><strong>${Math.round(e.tp).toLocaleString("en-US")} TP</strong></div>
                       </div>`,
                     )
                     .join("")}
@@ -1107,43 +1126,43 @@ export class HudController {
       `;
     } else if (this.mobileSheet === "menu") {
       const wMap: Record<string, { icon: string; label: string }> = {
-        acik: { icon: "☀️", label: "Açık" },
-        bulutlu: { icon: "⛅", label: "Bulutlu" },
-        yagmurlu: { icon: "🌧️", label: "Yağmurlu" },
+        acik: { icon: "☀️", label: "Clear" },
+        bulutlu: { icon: "⛅", label: "Cloudy" },
+        yagmurlu: { icon: "🌧️", label: "Rainy" },
       };
       const weatherMeta = wMap[this.sim.weather] ?? wMap.acik;
       body = `
-        <div class="m-menu-section-lbl">🎥 Kamera Modları</div>
+        <div class="m-menu-section-lbl">🎥 Camera modes</div>
         <div class="m-menu-grid">
           <button class="m-menu-btn ${this.cameraMode === "orbit" ? "active" : ""}" data-cam-mode="orbit">🛸 Orbit</button>
-          <button class="m-menu-btn ${this.cameraMode === "tour" ? "active" : ""}" data-cam-mode="tour">🎬 Tur</button>
-          <button class="m-menu-btn ${this.cameraMode === "fp" ? "active" : ""}" data-cam-mode="fp">🚶 Yürüyüş</button>
-          <button class="m-menu-btn ${this.cameraMode === "follow" ? "active" : ""}" data-cam-mode="follow">🎯 Takip</button>
+          <button class="m-menu-btn ${this.cameraMode === "tour" ? "active" : ""}" data-cam-mode="tour">🎬 Tour</button>
+          <button class="m-menu-btn ${this.cameraMode === "fp" ? "active" : ""}" data-cam-mode="fp">🚶 Walk</button>
+          <button class="m-menu-btn ${this.cameraMode === "follow" ? "active" : ""}" data-cam-mode="follow">🎯 Follow</button>
         </div>
-        <div class="m-menu-section-lbl">🛠️ Araçlar & Paylaşım</div>
+        <div class="m-menu-section-lbl">🛠️ Tools and sharing</div>
         <div class="m-menu-grid">
           <button class="m-menu-btn" data-m-menu="weather" ${isChamp ? "disabled" : ""}>${weatherMeta.icon} ${weatherMeta.label}</button>
-          <button class="m-menu-btn" data-m-menu="sound">${this.sound.isMuted() ? "🔇 Ses Kapalı" : "🔊 Ses Açık"}</button>
+          <button class="m-menu-btn" data-m-menu="sound">${this.sound.isMuted() ? "🔇 Sound off" : "🔊 Sound on"}</button>
           <button class="m-menu-btn" data-m-menu="encyc">📖 Ansiklopedi</button>
-          <button class="m-menu-btn" data-m-menu="garden">🌳 Başarı Bahçesi</button>
+          <button class="m-menu-btn" data-m-menu="garden">🌳 Achievement garden</button>
           <button class="m-menu-btn" data-m-menu="minimap">🗺️ Mini-Harita</button>
-          <button class="m-menu-btn" data-m-menu="postcard">🖼️ Kartpostal</button>
-          <button class="m-menu-btn" data-m-menu="share">🔗 Paylaş (#s=)</button>
+          <button class="m-menu-btn" data-m-menu="postcard">🖼️ Postcard</button>
+          <button class="m-menu-btn" data-m-menu="share">🔗 Share (#s=)</button>
           <button class="m-menu-btn" data-m-menu="challenge">⚔️ Meydan Oku</button>
-          <button class="m-menu-btn" data-m-menu="new">✨ Yeni Kampüs</button>
+          <button class="m-menu-btn" data-m-menu="new">✨ New campus</button>
         </div>
       `;
     }
 
     return `
       <section class="m-sheet hud-interactive" data-snap="${this.mobileSheetSnap}" role="dialog" aria-modal="false" aria-label="${this.escapeHtml(title)}">
-        <button class="m-sheet-handle-btn" id="btn-m-sheet-toggle" aria-label="Yüksekliği değiştir" title="Yarım / Tam ekran">
+        <button class="m-sheet-handle-btn" id="btn-m-sheet-toggle" aria-label="Change height" title="Half / full screen">
           <span class="m-sheet-handle"></span>
         </button>
         <div class="m-sheet-head">
           <h3>${title}</h3>
           <div class="m-sheet-head-actions">
-            <button class="m-sheet-ico-btn" id="btn-m-sheet-snap" aria-label="Boyut değiştir">${this.mobileSheetSnap === "half" ? "⬆️" : "⬇️"}</button>
+            <button class="m-sheet-ico-btn" id="btn-m-sheet-snap" aria-label="Change size">${this.mobileSheetSnap === "half" ? "⬆️" : "⬇️"}</button>
             <button class="m-sheet-ico-btn" id="btn-m-sheet-close" aria-label="Kapat">✕</button>
           </div>
         </div>
@@ -1159,10 +1178,10 @@ export class HudController {
     return `
       <div class="kpi-popover hud-interactive">
         <h4>
-          <span>7 Çekirdek Gösterge (Kademe ${s.level}/5)</span>
+          <span>7 core indicators (Age ${s.level}/5)</span>
           <button class="icon-btn" id="btn-close-kpi">✕</button>
         </h4>
-        <div class="ghost-legend">👻 Hayalet KPI: <strong>${this.escapeHtml(ghost.sourceLabel)}</strong> (Dönem ${s.tick})</div>
+        <div class="ghost-legend">👻 Ghost KPI: <strong>${this.escapeHtml(ghost.sourceLabel)}</strong> (Term ${s.tick})</div>
         ${keys
           .map((k) => {
             const val = this.safePct(s.kpis[k]);
@@ -1179,14 +1198,14 @@ export class HudController {
           })
           .join("")}
         <div class="kpi-row">
-          <span>Öğrenci / Akad. Kapasite</span>
+          <span>Student / faculty capacity</span>
           <div class="kpi-bar"><span style="width:${this.safePct(s.capacityScore)}%"></span></div>
           <strong>${this.safePct(s.capacityScore)}</strong>
         </div>
         <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-size:11.5px; color:var(--ink-muted); display:flex; justify-content:space-between;">
-          <span>Öğrenci: <strong>${s.enrolled.toLocaleString("tr-TR")}</strong></span>
-          <span>Akademisyen: <strong>${s.faculty}</strong></span>
-          <span>Bina: <strong>${this.sim.buildings.length}</strong></span>
+          <span>Students: <strong>${s.enrolled.toLocaleString("en-US")}</strong></span>
+          <span>Faculty: <strong>${s.faculty}</strong></span>
+          <span>Buildings: <strong>${this.sim.buildings.length}</strong></span>
         </div>
       </div>
     `;
@@ -1206,7 +1225,7 @@ export class HudController {
     const pct = prog.level >= 10 ? 100 : Math.min(100, Math.round(((prog.kp - curFloor) / Math.max(1, nextReq - curFloor)) * 100));
     const inSquad = this.sim.isRoleInSquad(rid);
     const ap = this.sim.getRoleAP(rid);
-    const apDots = inSquad ? (ap >= 2 ? "●●" : ap === 1 ? "●○" : "○○") : "Otonom";
+    const apDots = inSquad ? (ap >= 2 ? "●●" : ap === 1 ? "●○" : "○○") : "Auto";
     const maxSlots = this.sim.getMaxSlots();
 
     return `
@@ -1216,10 +1235,10 @@ export class HudController {
           <div class="rsc-ident">
             <span class="rsc-name"><strong>${meta.emoji} ${this.escapeHtml(cfg.name)}</strong></span>
           </div>
-          <span class="rsc-lvl" title="Karakter Seviyesi & XP">Sv.${charLvl}</span>
-          <span class="rsc-ap" title="Dönemlik Eylem Puanı (AP)">${apDots}</span>
-          <button class="rsc-slot-btn" id="btn-toggle-candidate-picker" title="Bu rol için başka bir aday seç">👤 Aday</button>
-          <button class="rsc-slot-btn ${inSquad ? "in" : ""}" id="btn-toggle-slot" title="İsteğe bağlı kadro sabitleme (${this.sim.activeRoleSlots.length}/${maxSlots})">
+          <span class="rsc-lvl" title="Karakter Seviyesi & XP">Lv.${charLvl}</span>
+          <span class="rsc-ap" title="Term action points (AP)">${apDots}</span>
+          <button class="rsc-slot-btn" id="btn-toggle-candidate-picker" title="Choose another candidate for this role">👤 Candidate</button>
+          <button class="rsc-slot-btn ${inSquad ? "in" : ""}" id="btn-toggle-slot" title="Optional squad pin (${this.sim.activeRoleSlots.length}/${maxSlots})">
             ${inSquad ? `✓ ${this.sim.activeRoleSlots.length}/${maxSlots}` : `+ ${this.sim.activeRoleSlots.length}/${maxSlots}`}
           </button>
         </div>
@@ -1233,7 +1252,7 @@ export class HudController {
                     const cXp = this.sim.getCharacterXp(c.id);
                     return `<button class="candidate-opt ${isCur ? "active" : ""}" data-assign-char="${c.id}">
                       <span class="rpg-avatar sm" style="background:${this.escapeHtml(c.avatarColor)}">${meta.emoji}</span>
-                      <span class="cand-info"><strong>Aday ${ci + 1} · ${this.escapeHtml(cfg.name)}</strong> <small>Sv.${cLvl} (${cXp} XP)</small></span>
+                      <span class="cand-info"><strong>Candidate ${ci + 1} · ${this.escapeHtml(cfg.name)}</strong> <small>Lv.${cLvl} (${cXp} XP)</small></span>
                     </button>`;
                   })
                   .join("")}
@@ -1256,45 +1275,45 @@ export class HudController {
         <div class="modal-card score-modal-card">
           <div class="modal-head">
             <div>
-              <h3>🏆 Puan & Yönetim Kadrosu Dökümü</h3>
-              <p class="modal-sub">Oyuncu: <strong>${this.escapeHtml(this.sim.playerName)}</strong> · ${this.escapeHtml(this.sim.universityName)} · ${SCENARIO_DEFS[this.sim.scenario].name}</p>
+              <h3>🏆 Score & Leadership Breakdown</h3>
+              <p class="modal-sub">${this.escapeHtml(this.sim.universityName)} · ${SCENARIO_DEFS[this.sim.scenario].name}</p>
             </div>
             <button class="icon-btn" id="btn-close-score">✕</button>
           </div>
 
           <div class="score-hero">
-            <div class="score-big">${sc.disqualified ? "0 (Kayyum)" : sc.totalScore.toLocaleString("tr-TR")} <span>TP</span></div>
+            <div class="score-big">${sc.disqualified ? "0 (Receivership)" : sc.totalScore.toLocaleString("en-US")} <span>TP</span></div>
             <div class="score-formula">
-              (${sc.pKampus} Kampüs + ${sc.pKadro} Kadro + ${sc.pSinerji} Sinerji) × ${sc.mDenge.toFixed(2)} Denge × ${sc.mProfil.toFixed(2)} Profil
+              (${sc.pKampus} Campus + ${sc.pKadro} Staff + ${sc.pSinerji} Synergy) × ${sc.mDenge.toFixed(2)} Balance × ${sc.mProfil.toFixed(2)} Profile
             </div>
           </div>
 
           <div class="score-grid">
-            <div class="score-box"><span>P_Kampüs (0–1000)</span><strong>${sc.pKampus}</strong><small>3 Dönem MS Ort: ${sc.msAvg3}</small></div>
-            <div class="score-box"><span>P_Kadro (0–600)</span><strong>${sc.pKadro}</strong><small>${sc.hasAcademicAndAdmin ? "Akad.+İdari Tam Tavan" : "Akad.+İdari ile 600 açılır"}</small></div>
-            <div class="score-box"><span>P_Sinerji (0–400)</span><strong>${sc.pSinerji}</strong><small>Sinerji + Kombo + Rozet</small></div>
+            <div class="score-box"><span>P_Campus (0–1000)</span><strong>${sc.pKampus}</strong><small>3-term finance avg: ${sc.msAvg3}</small></div>
+            <div class="score-box"><span>P_Kadro (0–600)</span><strong>${sc.pKadro}</strong><small>${sc.hasAcademicAndAdmin ? "Academic + admin full cap" : "Academic + admin unlocks 600"}</small></div>
+            <div class="score-box"><span>P_Synergy (0–400)</span><strong>${sc.pSinerji}</strong><small>Sinerji + Kombo + Rozet</small></div>
           </div>
 
-          <div class="modal-section-title">Karar Zinciri Komboları (${this.sim.combosTriggered.size}/4)</div>
+          <div class="modal-section-title">Decision-chain combos (${this.sim.combosTriggered.size}/4)</div>
           <div class="combo-list">
             ${COMBO_DEFS.map((c) => {
               const done = this.sim.combosTriggered.has(c.id);
               return `<div class="combo-item ${done ? "done" : ""}">
                 <span>${c.emoji} <strong>${c.name}</strong> (${c.roles.map((r) => ROLE_META[r].shortLabel).join(" + ")})</span>
-                <small>${done ? "✓ Tetiklendi" : c.bonusText}</small>
+                <small>${done ? "✓ Triggered" : c.bonusText}</small>
               </div>`;
             }).join("")}
           </div>
 
-          <div class="modal-section-title">Aktif Kadro (${this.sim.activeRoleSlots.length}/${this.sim.getMaxSlots()} Slot · Kademe ${s.level}) & Tüm Karakterler</div>
+          <div class="modal-section-title">Active squad (${this.sim.activeRoleSlots.length}/${this.sim.getMaxSlots()} Slot · Age ${s.level}) & All roles</div>
           <div class="char-table">
             ${ROLE_CONFIGS.map((cfg) => {
               const p = this.sim.characterProgress[cfg.id];
               const inSq = this.sim.isRoleInSquad(cfg.id);
               return `<div class="char-row ${inSq ? "in-squad" : ""}">
                 <span>${ROLE_META[cfg.id].emoji} <strong>${cfg.name}</strong></span>
-                <span>Sv.${p.level} · ${p.kp} KP</span>
-                <span>${p.badges.length > 0 ? "🏅 " + p.badges.join(", ") : inSq ? "Aktif Slot" : "Otonom"}</span>
+                <span>Lv.${p.level} · ${p.kp} KP</span>
+                <span>${p.badges.length > 0 ? "🏅 " + p.badges.join(", ") : inSq ? "Active slot" : "Auto"}</span>
               </div>`;
             }).join("")}
           </div>
@@ -1306,14 +1325,14 @@ export class HudController {
   private renderSessionBanner(): string {
     if (this.sim.sessionOrigin === "champion") {
       return `<div class="session-banner champion hud-interactive" id="champion-visit-banner">
-        <span>🏛️ Şampiyon Ziyareti: <strong>${this.escapeHtml(this.sim.visitingChampionName ?? this.sim.universityName)}</strong> — salt okunur önizleme</span>
-        <button class="session-btn" id="btn-exit-champion">🎓 Kendi Kampüsüme Dön</button>
+        <span>🏛️ Champion visit: <strong>${this.escapeHtml(this.sim.visitingChampionName ?? this.sim.universityName)}</strong> — read-only preview</span>
+        <button class="session-btn" id="btn-exit-champion">🎓 Return to my campus</button>
       </div>`;
     }
     if (this.sim.sessionOrigin === "shared") {
       return `<div class="session-banner shared hud-interactive">
-        <span>🔗 Paylaşılan kampüs önizlemesi — kendi kaydın korunuyor.</span>
-        <button class="session-btn" id="btn-adopt-shared">💾 Kendi Kaydım Yap</button>
+        <span>🔗 Shared campus preview — your own save is kept.</span>
+        <button class="session-btn" id="btn-adopt-shared">💾 Save as my campus</button>
       </div>`;
     }
     if (this.sim.activeChallenge) {
@@ -1321,12 +1340,12 @@ export class HudController {
       const diff = ch.targetTp - this.sim.scoreBreakdown.totalScore;
       const notStarted = this.state_tick() <= 1;
       const statusText = diff > 0
-        ? "Hedefe " + diff + " TP kaldı"
+        ? "Target remaining: " + diff + " TP"
         : notStarted
-          ? "Başlangıç puanın hedefin " + Math.abs(diff) + " TP üstünde"
-          : "🎉 Hedefi +" + Math.abs(diff) + " TP geçtin!";
+          ? "Your starting score is " + Math.abs(diff) + " TP above the target"
+          : "🎉 You beat the target by +" + Math.abs(diff) + " TP!";
       return `<div class="session-banner challenge hud-interactive">
-        <span>⚔️ <strong>${this.escapeHtml(ch.challengerName)}</strong> (${this.escapeHtml(ch.challengerUni)}) Meydan Okudu · Hedef: <strong>${ch.targetTp} TP</strong> · ${statusText}</span>
+        <span>⚔️ <strong>${this.escapeHtml(ch.challengerUni)}</strong> issued a challenge · Target: <strong>${ch.targetTp} TP</strong> · ${statusText}</span>
       </div>`;
     }
     return "";
@@ -1341,21 +1360,21 @@ export class HudController {
         <div class="modal-card score-modal-card">
           <div class="modal-head">
             <div>
-              <h3>📊 Üniversite Liderlik Tablosu</h3>
-              <p class="modal-sub">Tohum (Seed): <strong>#${this.sim.seed}</strong> · ${this.sim.mode === "sprint" ? this.escapeHtml(this.sprintTermLabel()) : "Dönem " + this.sim.state.tick + " (Serbest)"}</p>
+              <h3>📊 University Leaderboard</h3>
+              <p class="modal-sub">${this.escapeHtml(this.sim.universityName)} · ${this.sim.mode === "sprint" || this.sim.mode === "years4" ? this.escapeHtml(this.sprintTermLabel()) : "Term " + this.sim.state.tick + " (Free play)"}</p>
             </div>
             <button class="icon-btn" id="btn-close-leaderboard">✕</button>
           </div>
           <div class="drawer-tabs" style="padding:0 0 10px;">
-            <button class="drawer-tab-btn ${this.lbTab === "ai" ? "active" : ""}" data-lb-tab="ai">🏆 AI Rakipler (${board.length})</button>
-            <button class="drawer-tab-btn ${this.lbTab === "global" ? "active" : ""}" data-lb-tab="global">🌍 Küresel Sıralama (${this.liveTotal})</button>
+            <button class="drawer-tab-btn ${this.lbTab === "ai" ? "active" : ""}" data-lb-tab="ai">🏆 Rival universities (${board.length})</button>
+            <button class="drawer-tab-btn ${this.lbTab === "global" ? "active" : ""}" data-lb-tab="global">🌍 Global ranking (${this.liveTotal})</button>
           </div>
-          ${ch ? `<div class="challenge-target-note">⚔️ <strong>${this.escapeHtml(ch.challengerName)}</strong> Meydan Okuma Hedefi: <strong>${ch.targetTp} TP</strong></div>` : ""}
+          ${ch ? `<div class="challenge-target-note">⚔️ <strong>${this.escapeHtml(ch.challengerUni)}</strong> challenge target: <strong>${ch.targetTp} TP</strong></div>` : ""}
           ${
             vr
               ? `<div class="quiz-feedback ${vr.verified ? "ok" : "err"}" style="margin-bottom:8px;">
-                  <strong>${vr.verified ? "✓ Deterministik Tekrar Doğrulandı" : "⚠️ Tekrar Doğrulaması Başarısız"}</strong>
-                  <p>Hesaplanan: <strong>${vr.computedTp} TP</strong> · Dönem ${vr.computedTerm} · Bina ${vr.buildingCount} · Özet: <code>${this.escapeHtml(vr.checksum.slice(0, 12))}</code>${vr.reason ? " — " + this.escapeHtml(vr.reason) : ""}</p>
+                  <strong>${vr.verified ? "✓ Deterministic replay verified" : "⚠️ Replay verification failed"}</strong>
+                  <p>Computed: <strong>${vr.computedTp} TP</strong> · Term ${vr.computedTerm} · Buildings ${vr.buildingCount} · Checksum: <code>${this.escapeHtml(vr.checksum.slice(0, 12))}</code>${vr.reason ? " — " + this.escapeHtml(vr.reason) : ""}</p>
                 </div>`
               : ""
           }
@@ -1367,11 +1386,11 @@ export class HudController {
                       <span class="lb-rank">#${e.rank}</span>
                       <div class="lb-info">
                         <strong>${e.isPlayer ? "⭐ " : ""}${this.escapeHtml(e.name)}</strong>
-                        <small>${this.escapeHtml(e.shortName)} · ${e.profile === "devlet" ? "Devlet" : "Vakıf"} · ${this.escapeHtml(e.personality)} · Kademe ${e.tier}</small>
+                        <small>${e.profile === "devlet" ? "Public" : "Private"} · ${this.escapeHtml(e.personality)} · Age ${e.tier}</small>
                       </div>
                       <div class="lb-score">
-                        <strong>${e.tp.toLocaleString("tr-TR")} TP</strong>
-                        <small>${e.rank === 1 ? "Lider" : "-" + e.gapToAbove + " TP"}</small>
+                        <strong>${e.tp.toLocaleString("en-US")} TP</strong>
+                        <small>${e.rank === 1 ? "Leader" : "-" + e.gapToAbove + " TP"}</small>
                       </div>
                     </div>
                   `).join("")}
@@ -1382,7 +1401,7 @@ export class HudController {
                 </div>`
           }
           <div class="lb-footer-actions">
-            <button class="primary-launch-btn" id="btn-submit-global-score">🛡️ Tekrarı Doğrula & Küresel Tabloya Gönder</button>
+            <button class="primary-launch-btn" id="btn-submit-global-score">🛡️ Verify replay and submit to the global board</button>
             <button class="seg-btn" id="btn-copy-challenge">⚔️ Meydan Okuma (#c=)</button>
           </div>
         </div>
@@ -1392,7 +1411,7 @@ export class HudController {
 
   private renderSprintModal(board: ReturnType<SimulationEngine["getLeaderboardEntries"]>): string {
     const tp = this.sim.scoreBreakdown.totalScore;
-    const medal = computeSprintMedal(tp);
+    const medal = computeModeMedal(tp, this.sim.mode);
     const pEntry = board.find((e) => e.isPlayer);
     const ch = this.sim.activeChallenge;
     const beatChallenge = ch ? tp >= ch.targetTp : null;
@@ -1401,21 +1420,21 @@ export class HudController {
         <div class="modal-card score-modal-card">
           <div class="modal-head">
             <div>
-              <h3>🏁 10 Dönemlik Sprint Tamamlandı!</h3>
-              <p class="modal-sub">${this.escapeHtml(this.sim.playerName)} · ${this.escapeHtml(this.sim.universityName)} · Seed #${this.sim.seed}</p>
+              <h3>🏁 ${this.sim.mode === "years4" ? "4 years complete" : "10-term Sprint complete!"}</h3>
+              <p class="modal-sub">${this.escapeHtml(this.sim.universityName)} · Seed #${this.sim.seed}</p>
             </div>
             <button class="icon-btn" id="btn-close-sprint">✕</button>
           </div>
           <div class="sprint-hero">
             <div class="sprint-medal">${medal.emoji} ${medal.label}</div>
-            <div class="score-big">${tp.toLocaleString("tr-TR")} <span>TP</span></div>
-            <div class="sprint-rank-sub">Sıralama: <strong>#${pEntry?.rank ?? 1} / ${board.length}</strong></div>
-            ${ch ? `<div class="challenge-result ${beatChallenge ? "won" : "lost"}">${beatChallenge ? "🏆 " + this.escapeHtml(ch.challengerName) + " hedefini (" + ch.targetTp + " TP) geçtin!" : "⚔️ " + this.escapeHtml(ch.challengerName) + " hedefi (" + ch.targetTp + " TP) için " + (ch.targetTp - tp) + " TP kaldı."}</div>` : ""}
+            <div class="score-big">${tp.toLocaleString("en-US")} <span>TP</span></div>
+            <div class="sprint-rank-sub">Rank: <strong>#${pEntry?.rank ?? 1} / ${board.length}</strong></div>
+            ${ch ? `<div class="challenge-result ${beatChallenge ? "won" : "lost"}">${beatChallenge ? "🏆 You beat " + this.escapeHtml(ch.challengerUni || ch.challengerName) + "'s target (" + ch.targetTp + " TP)!" : "⚔️ " + this.escapeHtml(ch.challengerUni || "Challenger") + " target (" + ch.targetTp + " TP) is " + (ch.targetTp - tp) + " TP ahead."}</div>` : ""}
           </div>
           <div class="lb-footer-actions">
-            <button class="primary-launch-btn" id="btn-sprint-submit-global">🌍 Küresel Tabloya Gönder</button>
+            <button class="primary-launch-btn" id="btn-sprint-submit-global">🌍 Submit to the global board</button>
             <button class="seg-btn" id="btn-sprint-copy-challenge">⚔️ Meydan Okuma (#c=)</button>
-            <button class="seg-btn" id="btn-sprint-new">✨ Yeni Sprint / Kampüs</button>
+            <button class="seg-btn" id="btn-sprint-new">✨ New game</button>
           </div>
         </div>
       </div>
@@ -1426,10 +1445,10 @@ export class HudController {
     return `
       <div class="minimap-card hud-interactive" id="minimap-card">
         <div class="minimap-head">
-          <span>🗺️ Kampüs Haritası</span>
+          <span>🗺️ Campus map</span>
           <button class="icon-btn minimap-close" id="btn-close-minimap" title="Gizle">✕</button>
         </div>
-        <canvas id="campus-minimap" width="148" height="148" aria-label="Kampüs Mini-Haritası"></canvas>
+        <canvas id="campus-minimap" width="148" height="148" aria-label="Campus mini-map"></canvas>
       </div>
     `;
   }
@@ -1517,60 +1536,43 @@ export class HudController {
   }
 
   private renderStartModal(): string {
+    const saved = this.sim.hasSavedCampus();
     return `
       <div class="modal-backdrop hud-interactive" id="start-modal-backdrop">
         <div class="modal-card start-modal-card">
           <div class="start-modal-scroll">
           <div class="modal-head">
             <div>
-              <h3>🎓 Hayalindeki Üniversite’yi Kur</h3>
-              <p class="modal-sub">Kullanıcı adını ve üniversite adını yazarak yönetime başla.</p>
+              <h3>🎓 Build Your Dream University</h3>
+              <p class="modal-sub">A university name is assigned automatically. Choose how you want to play, then start.</p>
             </div>
           </div>
 
-
-          <div class="start-fields">
-            <label class="field-lbl">
-              <span>Kullanıcı Adı</span>
-              <input id="start-player-name" class="field-input" maxlength="24" autocomplete="nickname" placeholder="Adın veya rumuzun" value="${this.escapeHtml(this.draftPlayerName)}" ${this.startInvalid === "player" ? 'aria-invalid="true"' : ""} />
-            </label>
-            <label class="field-lbl">
-              <span>Üniversite Adı</span>
-              <input id="start-uni-name" class="field-input" maxlength="36" autocomplete="organization" placeholder="Hayalindeki üniversitenin adı" value="${this.escapeHtml(this.draftUniName)}" ${this.startInvalid === "uni" ? 'aria-invalid="true"' : ""} />
-            </label>
+          <div class="start-uni-assigned" aria-live="polite">
+            <span>Your university</span>
+            <strong>${this.escapeHtml(this.assignedUniName)}</strong>
           </div>
           ${this.startError ? `<p class="start-error" role="alert">${this.escapeHtml(this.startError)}</p>` : ""}
 
-          <div class="start-profile-row">
-            <span>Oyun Modu:</span>
-            <button class="seg-btn ${this.draftMode === "free" ? "active" : ""}" data-draft-mode="free">♾️ Serbest Mod</button>
-            <button class="seg-btn ${this.draftMode === "sprint" ? "active" : ""}" data-draft-mode="sprint">🏁 10 Dönemlik Sprint</button>
+          <div class="start-profile-row start-playstyle-row" role="group" aria-label="Play style">
+            <button class="seg-btn ${this.draftPlayStyle === "cards" ? "active" : ""}" data-draft-playstyle="cards">${this.draftPlayStyle === "cards" ? "✓ " : ""}🃏 Card Mode</button>
+            <button class="seg-btn ${this.draftPlayStyle === "classic" ? "active" : ""}" data-draft-playstyle="classic">${this.draftPlayStyle === "classic" ? "✓ " : ""}🏛️ Full Management</button>
           </div>
 
-          ${this.draftMode === "sprint" ? `
-            <div class="sprint-seed-box">
-              <label class="field-lbl">
-                <span>Sabit Seed Kodu (boş bırakılırsa günlük seed kullanılır)</span>
-                <input id="start-seed-input" class="field-input" placeholder="ör. DENGELI-2026" value="${this.escapeHtml(this.draftSeedText)}" />
-              </label>
-              <div class="seed-presets">
-                ${SPRINT_PRESETS.map((p) => `<button class="seed-chip" data-seed-preset="${p.seedCode}" data-preset-scenario="${p.scenario}" data-preset-profile="${p.profile}">🎲 ${p.title}</button>`).join("")}
-              </div>
-            </div>
-          ` : ""}
-
-          <div class="start-profile-row start-playstyle-row" role="group" aria-label="Oynanış">
-            <button class="seg-btn ${this.draftPlayStyle === "cards" && this.draftMode !== "sprint" ? "active" : ""}" data-draft-playstyle="cards" ${this.draftMode === "sprint" ? "disabled" : ""}>🃏 Kart Modu</button>
-            <button class="seg-btn ${this.draftPlayStyle === "classic" || this.draftMode === "sprint" ? "active" : ""}" data-draft-playstyle="classic">🏛️ Tam Yönetim</button>
+          <div class="start-profile-row start-choice-row">
+            <span>Game length</span>
+            <button class="seg-btn ${this.draftMode === "free" ? "active" : ""}" data-draft-mode="free">${this.draftMode === "free" ? "✓ " : ""}♾️ Free play</button>
+            <button class="seg-btn ${this.draftMode === "years4" ? "active" : ""}" data-draft-mode="years4">${this.draftMode === "years4" ? "✓ " : ""}🎓 4 years (8 terms)</button>
           </div>
 
-          <div class="start-profile-row">
-            <span>Üniversite Türü:</span>
-            <button class="seg-btn ${this.draftProfile === "devlet" ? "active" : ""}" data-draft-profile="devlet">🏛️ Devlet Üniversitesi</button>
-            <button class="seg-btn ${this.draftProfile === "vakif" ? "active" : ""}" data-draft-profile="vakif">🏫 Vakıf Üniversitesi</button>
+          <div class="start-profile-row start-choice-row">
+            <span>University type</span>
+            <button class="seg-btn ${this.draftProfile === "devlet" ? "active" : ""}" data-draft-profile="devlet">${this.draftProfile === "devlet" ? "✓ " : ""}🏛️ Public University</button>
+            <button class="seg-btn ${this.draftProfile === "vakif" ? "active" : ""}" data-draft-profile="vakif">${this.draftProfile === "vakif" ? "✓ " : ""}🏫 Private University</button>
           </div>
+          <p class="start-type-hint">${this.draftProfile === "vakif" ? "Private campuses use a more distinctive architecture." : "Public campuses keep the standard architecture."}</p>
 
-          <div class="modal-section-title">Başlangıç Senaryosu Seç</div>
+          <div class="modal-section-title">Choose a starting scenario</div>
           <div class="scenario-grid">
             ${(["yeniKurulan", "tarihi", "denizKenari"] as ScenarioId[]).map((sid) => {
               const sc = SCENARIO_DEFS[sid];
@@ -1583,8 +1585,7 @@ export class HudController {
 
           </div>
           <div class="start-launch-bar">
-          ${this.sim.sessionOrigin !== "shared" && this.sim.hasSavedCampus() ? `<button class="primary-launch-btn continue-saved-btn" id="btn-continue-saved">📂 Kayıtlı kampüse devam et${(() => { const m = this.sim.savedCampusSummary(); return m && m.universityName ? ` · ${this.escapeHtml(m.universityName)}` : ""; })()}</button>` : ""}
-          <button class="primary-launch-btn ${this.sim.sessionOrigin !== "shared" && this.sim.hasSavedCampus() ? "secondary-launch" : ""}" id="btn-launch-campus">${this.sim.sessionOrigin !== "shared" && this.sim.hasSavedCampus() ? (this.confirmNewCampus ? "⚠️ Kayıtlı kampüsün silinecek · Yine de yeni başlat" : "✨ Yeni kampüs başlat") : "🎓 Kampüsü Başlat"}</button>
+          <button class="primary-launch-btn" id="btn-launch-campus">${saved && this.confirmNewCampus ? "⚠️ Your saved campus will be replaced · Start anyway" : "Start new game"}</button>
           </div>
         </div>
       </div>
@@ -1597,16 +1598,16 @@ export class HudController {
 
     const big = this.sim.lastBigCampusEvent;
     const bigBanner = big
-      ? `<div class="event-badge">Kampüs Olayı</div><div class="event-title">${this.escapeHtml(big.title)}</div><p class="event-situation">${this.escapeHtml(big.description)}</p>`
+      ? `<div class="event-badge">Campus event</div><div class="event-title">${this.escapeHtml(big.title)}</div><p class="event-situation">${this.escapeHtml(big.description)}</p>`
       : "";
 
     if (!ev) {
-      bodyHtml = `${bigBanner}<p class="event-situation">Bu dönem için aktif gündem tamamlandı. Yeni döneme geçerek yeni Senato kararları alabilirsiniz.</p>`;
+      bodyHtml = `${bigBanner}<p class="event-situation">This term's agenda is complete. Advance the term for new Senate decisions.</p>`;
     } else if (ev.type === "karar_karti") {
       const card = ev as DecisionCard;
       bodyHtml = `
         ${bigBanner}
-        <span class="event-badge">${card.board === "senato" ? "Senato Karar Kartı" : "Yönetim Kurulu"}</span>
+        <span class="event-badge">${card.board === "senato" ? "Senate decision card" : "Board"}</span>
         <div class="event-title">${this.escapeHtml(card.title)}</div>
         <p class="event-situation">${this.escapeHtml(card.situation)}</p>
         ${card.choices
@@ -1622,10 +1623,10 @@ export class HudController {
       `;
     } else if (ev.type === "senato_gundemi") {
       const ag = ev as SenateAgenda;
-      const stLabels: Record<string, string> = { yonetim: "Yön.", fenMuh: "Fen/Müh", sosyal: "Sosyal", ogrenci: "Öğr.", idari: "İdari" };
+      const stLabels: Record<string, string> = { yonetim: "Admin", fenMuh: "Science", sosyal: "Social", ogrenci: "Student", idari: "Admin" };
       bodyHtml = `
         ${bigBanner}
-        <span class="event-badge">Senato Oylaması (${ag.threshold === "ucte_iki" ? "2/3" : "Salt Çoğunluk"})</span>
+        <span class="event-badge">Senate vote (${ag.threshold === "ucte_iki" ? "2/3" : "Simple majority"})</span>
         <div class="event-title">${this.escapeHtml(ag.title)}</div>
         <p class="event-situation">${this.escapeHtml(ag.situation)}</p>
         <div class="stakeholders-grid">
@@ -1640,7 +1641,7 @@ export class HudController {
           .map(
             (opt) => `
           <button class="choice-btn" data-senate-lobby="${opt.id}">
-            <strong>${this.escapeHtml(opt.label)} ${opt.cost?.cash ? `(-${opt.cost.cash} MB)` : ""}</strong>
+            <strong>${this.escapeHtml(opt.label)} ${opt.cost?.cash ? `(-${opt.cost.cash})` : ""}</strong>
             <span>${this.escapeHtml(opt.description)}</span>
           </button>`,
           )
@@ -1651,7 +1652,7 @@ export class HudController {
       const node = re.nodes[this.sim.roleDialogueNodeId ?? re.startNode] ?? Object.values(re.nodes)[0];
       bodyHtml = `
         ${bigBanner}
-        <span class="event-badge">Rol Olayı • ${ROLE_META[re.role].shortLabel}</span>
+        <span class="event-badge">Role event • ${ROLE_META[re.role].shortLabel}</span>
         <div class="event-title">${this.escapeHtml(re.title)}</div>
         <p class="event-situation"><strong>${this.escapeHtml(node.speaker)}:</strong> ${this.escapeHtml(node.text)}</p>
         ${node.choices
@@ -1668,7 +1669,7 @@ export class HudController {
       const be = ev as BigCampusEvent;
       bodyHtml = `
         ${bigBanner}
-        <span class="event-badge">Kampüs Olayı</span>
+        <span class="event-badge">Campus event</span>
         <div class="event-title">${this.escapeHtml(be.title)}</div>
         <p class="event-situation">${this.escapeHtml(be.description)}</p>
       `;
@@ -1676,7 +1677,7 @@ export class HudController {
 
     return `
       <div class="drawer-header">
-        <h3>⚖️ Senato & Karar Kartları</h3>
+        <h3>⚖️ Senate and decision cards</h3>
         <button class="icon-btn" id="btn-close-drawer">✕</button>
       </div>
       <div class="drawer-body">
@@ -1687,10 +1688,10 @@ export class HudController {
             const f = this.sim.getCelebrationStatus("festival");
             return `
               <button class="mini-pill-btn" id="btn-trig-grad" ${g.ready ? "" : "disabled"}>
-                🎓 Mezuniyet ${g.remainingTerms > 0 ? `(${g.remainingTerms}d)` : `(-${g.cost} MB)`}
+                🎓 Graduation ${g.remainingTerms > 0 ? `(${g.remainingTerms}d)` : `(-${g.cost})`}
               </button>
               <button class="mini-pill-btn" id="btn-trig-fest" ${f.ready ? "" : "disabled"}>
-                🎉 Şenlik ${f.remainingTerms > 0 ? `(${f.remainingTerms}d)` : `(-${f.cost} MB)`}
+                🎉 Festival ${f.remainingTerms > 0 ? `(${f.remainingTerms}d)` : `(-${f.cost})`}
               </button>
             `;
           })()}
@@ -1702,28 +1703,28 @@ export class HudController {
   private renderCameraBar(): string {
     const m = this.cameraMode;
     return `
-      <div class="camera-mode-bar hud-interactive" role="toolbar" aria-label="Kamera Modları">
-        <button class="cam-btn ${m === "orbit" ? "active" : ""}" data-cam-mode="orbit" title="Klasik Orbit Kamera">🌐 Orbit</button>
-        <button class="cam-btn ${m === "tour" ? "active" : ""}" data-cam-mode="tour" title="Otomatik Kampüs Turu">🎬 Tur</button>
-        <button class="cam-btn ${m === "fp" ? "active" : ""}" data-cam-mode="fp" title="Birinci Şahıs Yürüyüş (WASD)">🚶 Yürüyüş</button>
-        <button class="cam-btn ${m === "follow" ? "active" : ""}" data-cam-mode="follow" title="Bir Kampüs Simini Takip Et">🎥 Takip</button>
+      <div class="camera-mode-bar hud-interactive" role="toolbar" aria-label="Camera modes">
+        <button class="cam-btn ${m === "orbit" ? "active" : ""}" data-cam-mode="orbit" title="Orbit camera">🌐 Orbit</button>
+        <button class="cam-btn ${m === "tour" ? "active" : ""}" data-cam-mode="tour" title="Automatic campus tour">🎬 Tour</button>
+        <button class="cam-btn ${m === "fp" ? "active" : ""}" data-cam-mode="fp" title="First-person walk (WASD)">🚶 Walk</button>
+        <button class="cam-btn ${m === "follow" ? "active" : ""}" data-cam-mode="follow" title="Follow a campus sim">🎥 Follow</button>
       </div>
       ${
         m !== "orbit"
           ? `<div class="cam-exit-pill hud-interactive">
-              <span>${m === "tour" ? "🎬 Kampüs Turu" : m === "fp" ? "🚶 Yürüyüş Modu (WASD / Sürükle)" : "🎥 Sim Takibi"}</span>
-              <button class="session-btn" id="btn-cam-exit">✕ Orbit'e Dön (ESC)</button>
+              <span>${m === "tour" ? "🎬 Campus tour" : m === "fp" ? "🚶 Walk mode (WASD / drag)" : "🎥 Sim follow"}</span>
+              <button class="session-btn" id="btn-cam-exit">✕ Back to orbit (ESC)</button>
             </div>`
           : ""
       }
       ${
         m === "fp"
-          ? `<div id="fp-dpad" class="fp-dpad hud-interactive" aria-label="Yürüyüş Kontrolleri">
-              <button class="fp-btn" data-fp="fwd" title="İleri">▲</button>
+          ? `<div id="fp-dpad" class="fp-dpad hud-interactive" aria-label="Walk controls">
+              <button class="fp-btn" data-fp="fwd" title="Forward">▲</button>
               <div class="fp-row">
-                <button class="fp-btn" data-fp="left" title="Sola Dön">◀</button>
+                <button class="fp-btn" data-fp="left" title="Turn left">◀</button>
                 <button class="fp-btn" data-fp="back" title="Geri">▼</button>
-                <button class="fp-btn" data-fp="right" title="Sağa Dön">▶</button>
+                <button class="fp-btn" data-fp="right" title="Turn right">▶</button>
               </div>
             </div>`
           : ""
@@ -1743,9 +1744,9 @@ export class HudController {
           </div>
           <button class="icon-btn" id="btn-close-lot-card" title="Kapat">✕</button>
         </div>
-        <div class="sim-card-status">${lot.accepts === false ? "Oyunda ayrı bir karşılığı yok" : `Oyundaki karşılığı: ${this.escapeHtml(lot.gameName)}`}</div>
-        <div class="sim-card-quote">${lot.accepts === false ? "Bu parseldeki yapı oyunda ayrı bir bina olarak sayılmaz." : `Bu parselde ${n} yapı var${(info.sameTypeLots ?? 1) > 1 ? ` · ${this.escapeHtml(lot.gameName)} türünde toplam ${info.typeTotal ?? n}` : ""}.`}</div>
-        ${info.mismatch ? `<div class="sim-card-sub">Eski kayıttan burada gösterilen farklı türde yapı: ${info.mismatch}</div>` : ""}
+        <div class="sim-card-status">${lot.accepts === false ? "No separate game building" : `Game equivalent: ${this.escapeHtml(lot.gameName)}`}</div>
+        <div class="sim-card-quote">${lot.accepts === false ? "The building on this plot is not counted as a separate game building." : `This plot has ${n} buildings${(info.sameTypeLots ?? 1) > 1 ? ` · ${info.typeTotal ?? n} ${this.escapeHtml(lot.gameName)} buildings in total` : ""}.`}</div>
+        ${info.mismatch ? `<div class="sim-card-sub">Older save shows a different building type here: ${info.mismatch}</div>` : ""}
         ${lot.note ? `<div class="sim-card-sub">${this.escapeHtml(lot.note)}</div>` : ""}
       </div>
     `;
@@ -1764,7 +1765,7 @@ export class HudController {
         <div class="sim-card-status">${this.escapeHtml(sim.statusText)}</div>
         <div class="sim-card-quote">“${this.escapeHtml(sim.speechLine)}”</div>
         <div class="sim-card-actions">
-          <button class="session-btn" id="btn-follow-selected-sim">🎥 Takip Et</button>
+          <button class="session-btn" id="btn-follow-selected-sim">🎥 Follow</button>
         </div>
       </div>
     `;
@@ -1781,7 +1782,7 @@ export class HudController {
     let body = "";
     if (tab === "sinerji") {
       body = `
-        <p style="font-size:12px; color:var(--ink-muted);">Uyumlu binaları yan yana yerleştirerek özel kampüs yapılarını ve ekonomik çarpanları keşfet.</p>
+        <p style="font-size:12px; color:var(--ink-muted);">Place matching buildings side by side to discover special campus structures and income multipliers.</p>
         ${SYNERGY_RULES.map((rule) => {
           const lore = SYNERGY_LORE[rule.id];
           const unlocked = this.sim.discoveredSynergies.has(rule.id);
@@ -1789,11 +1790,11 @@ export class HudController {
           return `
             <div class="synergy-card ${unlocked ? "" : "locked"}">
               <div class="synergy-card-head">
-                <span>${unlocked ? lore.icon + " " + lore.title : "🔒 Keşfedilmemiş Yapı"}</span>
-                <span style="font-size:11px; color:var(--role-accent);">${activeCnt > 0 ? `Aktif ×${activeCnt}` : unlocked ? "Keşfedildi" : "Kilitli"}</span>
+                <span>${unlocked ? lore.icon + " " + lore.title : "🔒 Undiscovered structure"}</span>
+                <span style="font-size:11px; color:var(--role-accent);">${activeCnt > 0 ? `Active ×${activeCnt}` : unlocked ? "Discovered" : "Locked"}</span>
               </div>
               <div style="font-size:11.5px; color:var(--ink-muted);">
-                ${unlocked ? `<strong>${lore.comboText}</strong> — ${lore.bonusText}` : `<em>İpucu: ${lore.hint}</em>`}
+                ${unlocked ? `<strong>${lore.comboText}</strong> — ${lore.bonusText}` : `<em>Hint: ${lore.hint}</em>`}
               </div>
             </div>
           `;
@@ -1803,11 +1804,11 @@ export class HudController {
       body = `
         <div class="quiz-box" id="encyclopedia-quiz-box">
           <div class="quiz-meta">
-            <span>Soru <strong>${(this.quizIndex % ENCYCLOPEDIA_QUIZ.length) + 1}/${ENCYCLOPEDIA_QUIZ.length}</strong> · Çözülen: <strong>${quizSolved}/${ENCYCLOPEDIA_QUIZ.length}</strong></span>
+            <span>Question <strong>${(this.quizIndex % ENCYCLOPEDIA_QUIZ.length) + 1}/${ENCYCLOPEDIA_QUIZ.length}</strong> · Solved: <strong>${quizSolved}/${ENCYCLOPEDIA_QUIZ.length}</strong></span>
             <span>Seri: <strong>🔥 ${this.quizStreak}</strong></span>
           </div>
           <div class="quiz-question">${this.escapeHtml(q.question)}</div>
-          <div class="quiz-reward-note">${alreadyWon ? "✅ Bu sorudan KP ödülü alındı (anti-exploit: soru başına 1 kez)" : `🎁 Doğru yanıt: +${QUIZ_KP_REWARD} KP (aktif role)`}</div>
+          <div class="quiz-reward-note">${alreadyWon ? "✅ The KP reward for this question was already taken (once per question)." : `🎁 Correct answer: +${QUIZ_KP_REWARD} KP (active role)`}</div>
           <div class="quiz-options">
             ${q.options
               .map(
@@ -1820,31 +1821,31 @@ export class HudController {
           ${
             fb
               ? `<div class="quiz-feedback ${fb.correct ? "ok" : "err"}">
-                  <strong>${fb.alreadyAnswered ? "✅ Bu sorunun ödülü zaten alındı." : fb.correct ? `✅ Doğru! +${fb.kpAwarded} KP kazanıldı.` : "❌ Yanlış yanıt."}</strong>
+                  <strong>${fb.alreadyAnswered ? "✅ This question's reward was already taken." : fb.correct ? `✅ Correct! +${fb.kpAwarded} KP earned.` : "❌ Wrong answer."}</strong>
                   <p>${this.escapeHtml(fb.explanation)}</p>
                 </div>`
               : ""
           }
           <div class="quiz-nav">
-            <button class="seg-btn" id="btn-quiz-prev">◀ Önceki</button>
-            <button class="seg-btn active" id="btn-quiz-next">Sonraki Soru ▶</button>
+            <button class="seg-btn" id="btn-quiz-prev">◀ Previous</button>
+            <button class="seg-btn active" id="btn-quiz-next">Sonraki Question ▶</button>
           </div>
         </div>
       `;
     } else {
       body = `
         <div class="garden-head-bar">
-          <span>🌳 Açılan Anıtlar: <strong>${garden.unlockedCount}/${garden.total}</strong></span>
-          <button class="session-btn" id="btn-focus-garden-3d">📍 Bahçeye Odaklan</button>
+          <span>🌳 Unlocked monuments: <strong>${garden.unlockedCount}/${garden.total}</strong></span>
+          <button class="session-btn" id="btn-focus-garden-3d">📍 Focus the garden</button>
         </div>
-        <p style="font-size:11.5px; color:var(--ink-muted); margin:0 0 8px;">Kampüs başarıların kuzeybatıdaki 3D Başarı Bahçesi'nde kalıcı anıtlara dönüşür.</p>
+        <p style="font-size:11.5px; color:var(--ink-muted); margin:0 0 8px;">Campus achievements become lasting monuments in the 3D achievement garden.</p>
         ${garden.items
           .map(
             (m) => `
             <div class="synergy-card ${m.unlocked ? "" : "locked"}">
               <div class="synergy-card-head">
                 <span>${m.unlocked ? "🌳 " + this.escapeHtml(m.name) : "🔒 " + this.escapeHtml(m.name)}</span>
-                <span style="font-size:11px; color:var(--role-accent);">${m.unlocked ? "Açıldı ✓" : "Kilitli"}</span>
+                <span style="font-size:11px; color:var(--role-accent);">${m.unlocked ? "Unlocked ✓" : "Locked"}</span>
               </div>
               <div style="font-size:11.5px; color:var(--ink-muted);">${this.escapeHtml(m.description)}</div>
             </div>`,
@@ -1855,13 +1856,13 @@ export class HudController {
 
     return `
       <div class="drawer-head">
-        <h3>📖 Ansiklopedi, Quiz & Bahçe</h3>
+        <h3>📖 Encyclopedia, quiz and garden</h3>
         <button class="icon-btn" id="btn-close-drawer">✕</button>
       </div>
       <div class="drawer-tabs">
-        <button class="drawer-tab-btn ${tab === "sinerji" ? "active" : ""}" data-encyc-tab="sinerji">🏛️ Sinerji (${this.sim.discoveredSynergies.size}/5)</button>
+        <button class="drawer-tab-btn ${tab === "sinerji" ? "active" : ""}" data-encyc-tab="sinerji">🏛️ Synergy (${this.sim.discoveredSynergies.size}/5)</button>
         <button class="drawer-tab-btn ${tab === "quiz" ? "active" : ""}" data-encyc-tab="quiz">🧠 Quiz (${quizSolved}/${ENCYCLOPEDIA_QUIZ.length})</button>
-        <button class="drawer-tab-btn ${tab === "bahce" ? "active" : ""}" data-encyc-tab="bahce">🌳 Bahçe (${garden.unlockedCount}/${garden.total})</button>
+        <button class="drawer-tab-btn ${tab === "bahce" ? "active" : ""}" data-encyc-tab="bahce">🌳 Garden (${garden.unlockedCount}/${garden.total})</button>
       </div>
       <div class="drawer-body">${body}</div>
     `;
@@ -1871,17 +1872,17 @@ export class HudController {
     // University name inline edit
     const nameInput = this.root.querySelector("#uni-name-input") as HTMLInputElement | null;
     nameInput?.addEventListener("change", () => {
-      this.sim.universityName = nameInput.value.trim() || "Hayalindeki Üniversite";
+      this.sim.universityName = nameInput.value.trim() || this.sim.universityName;
       this.sim.saveToLocalStorage();
     });
 
-    // Profile toggle Devlet <-> Vakıf
+    // University type badge is display-only; type is chosen on the start screen.
     this.root.querySelector("#btn-profile-toggle")?.addEventListener("click", () => {
       const next = this.sim.state.profile === "devlet" ? "vakif" : "devlet";
       this.sim.resetWithProfile(next);
       this.scene.syncBuildings();
       this.scene.applySeasonPalette(this.sim.getSeason());
-      this.showToast(`🏛️ ${next === "devlet" ? "Devlet Üniversitesi" : "Vakıf Üniversitesi"} başlangıç kampüsü yüklendi.`, "info");
+      this.showToast(`🏛️ ${next === "devlet" ? "Public University" : "Private University"} starting campus loaded.`, "info");
     });
 
     // Speed buttons
@@ -1901,8 +1902,8 @@ export class HudController {
 
     this.root.querySelector("#btn-weather-toggle")?.addEventListener("click", () => {
       const next = this.sim.cycleWeather();
-      const label = next === "yagmurlu" ? "🌧️ Yağmurlu (ıslak zemin & şemsiyeler)" : next === "bulutlu" ? "⛅ Bulutlu" : "☀️ Açık Hava";
-      this.showToast(`Hava durumu: ${label}`, "info");
+      const label = next === "yagmurlu" ? "🌧️ Rainy (wet ground and umbrellas)" : next === "bulutlu" ? "⛅ Cloudy" : "☀️ Clear";
+      this.showToast(`Weather: ${label}`, "info");
     });
 
     this.root.querySelector("#btn-toggle-candidate-picker")?.addEventListener("click", () => {
@@ -1921,18 +1922,18 @@ export class HudController {
 
     this.root.querySelector("#btn-music")?.addEventListener("click", () => {
       const on = this.sound.toggleLeitmotif();
-      this.showToast(on ? "🎵 Kampüs melodisi açıldı" : "🎵 Kampüs melodisi kapatıldı", "info");
+      this.showToast(on ? "🎵 Campus melody on" : "🎵 Campus melody off", "info");
       this.render();
     });
     this.root.querySelector("#btn-m-music")?.addEventListener("click", () => {
       const on = this.sound.toggleLeitmotif();
-      this.showToast(on ? "🎵 Kampüs melodisi açıldı" : "🎵 Kampüs melodisi kapatıldı", "info");
+      this.showToast(on ? "🎵 Campus melody on" : "🎵 Campus melody off", "info");
       this.render();
     });
 
     this.root.querySelector("#btn-mute")?.addEventListener("click", () => {
       const muted = this.sound.toggleMute();
-      this.showToast(muted ? "🔇 Ses kapatıldı" : "🔊 Prosedürel kampüs sesi açıldı", "info");
+      this.showToast(muted ? "🔇 Sound muted" : "🔊 Campus sound on", "info");
       this.render();
     });
 
@@ -1980,7 +1981,7 @@ export class HudController {
 
     this.root.querySelector("#btn-adopt-shared")?.addEventListener("click", () => {
       this.sim.adoptSharedSessionAsOwn();
-      this.showToast("💾 Bu kampüs artık kendi yerel kaydın olarak saklanıyor.", "success");
+      this.showToast("💾 This campus is now saved as your local campus.", "success");
     });
     this.root.querySelector("#btn-leaderboard")?.addEventListener("click", () => {
       this.scoreModalOpen = false;
@@ -2024,11 +2025,11 @@ export class HudController {
               this.scene.syncWeather(this.sim.weather);
               this.render();
             } else {
-              this.showToast("⚠️ Şampiyon kampüsü yüklenemedi.", "warn");
+              this.showToast("⚠️ The champion campus could not be loaded.", "warn");
             }
           })
           .catch(() => {
-            this.showToast("⚠️ Şampiyon kampüsü yüklenemedi.", "warn");
+            this.showToast("⚠️ The champion campus could not be loaded.", "warn");
           });
       });
     });
@@ -2072,10 +2073,10 @@ export class HudController {
       const url = window.location.origin + window.location.pathname + "#c=" + hash;
       try {
         await navigator.clipboard.writeText(url);
-        this.showToast("⚔️ Meydan okuma linki (#c=) kopyalandı! Hedef: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
+        this.showToast("⚔️ Challenge link (#c=) copied. Target: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
       } catch {
         window.location.hash = "c=" + hash;
-        this.showToast("⚔️ Meydan okuma linki adres çubuğuna yazıldı!", "info");
+        this.showToast("⚔️ Challenge link written to the address bar.", "info");
       }
     };
     this.root.querySelector("#btn-copy-challenge")?.addEventListener("click", () => void copyChallenge());
@@ -2147,7 +2148,7 @@ export class HudController {
     });
     this.root.querySelector("#btn-continue-saved")?.addEventListener("click", () => {
       if (!this.sim.loadSavedCampusFromStorage()) {
-        this.showToast("Kayıtlı kampüs okunamadı.", "warn");
+        this.showToast("The saved campus could not be read.", "warn");
         this.render();
         return;
       }
@@ -2162,23 +2163,16 @@ export class HudController {
       // Old saves without a stored play style keep the current default.
       if (this.sim.loadedPlayStyle) this.setPlayStyle(this.sim.mode === "sprint" ? "classic" : this.sim.loadedPlayStyle);
       this.render();
-      this.showToast(`📂 ${this.sim.universityName} kaydından devam ediliyor.`, "success");
+      this.showToast(`📂 ${this.sim.universityName} save resumed.`, "success");
     });
 
     this.root.querySelector("#btn-launch-campus")?.addEventListener("click", () => {
-      const player = this.draftPlayerName.trim();
-      const uni = this.draftUniName.trim();
-      if (player.length < 2 || uni.length < 2) {
-        this.startInvalid = player.length < 2 ? "player" : "uni";
-        this.startError = "▲ Lütfen kullanıcı ve üniversite adını yazın";
-        this.render();
-        return;
-      }
-      if (this.sim.sessionOrigin !== "shared" && this.sim.hasSavedCampus() && !this.confirmNewCampus) {
+      if (this.sim.hasSavedCampus() && !this.confirmNewCampus) {
         this.confirmNewCampus = true;
         this.render();
         return;
       }
+      if (this.sim.hasSavedCampus()) this.sim.backupSavedCampus();
       this.confirmNewCampus = false;
       this.startInvalid = null;
       this.startError = "";
@@ -2187,14 +2181,16 @@ export class HudController {
       this.endModalOpen = false;
       this.cardsRunFinished = false;
       this.liveSave = null;
-      const trimmedSeed = this.draftSeedText.trim();
-      const seedVal = trimmedSeed ? (/^\d+$/.test(trimmedSeed) ? Number(trimmedSeed) >>> 0 : hashStringToSeed(trimmedSeed)) : getDailySprintSeed();
+      this.swipeCard = null;
+      this.lastSwipePlateCardId = null;
+      this.lastSwipePlateRole = null;
+      const seedVal = getDailySprintSeed();
       this.sim.startNewCampus({
-        playerName: player,
-        universityName: uni,
+        playerName: "Campus",
+        universityName: this.assignedUniName,
         profile: this.draftProfile,
         scenario: this.draftScenario,
-        mode: this.draftMode,
+        mode: this.draftMode === "years4" ? "years4" : "free",
         seed: seedVal,
         challenge: null,
         sessionOrigin: "own",
@@ -2202,13 +2198,12 @@ export class HudController {
       this.scene.syncBuildings();
       this.scene.syncScenarioVisuals();
       this.scene.applySeasonPalette(this.sim.getSeason());
-      if (this.draftMode === "sprint") this.sound.playSprintWhistle();
-      else this.sound.playSynergy();
-      this.setPlayStyle(this.draftMode === "sprint" ? "classic" : this.draftPlayStyle);
+      this.sound.playSynergy();
+      this.setPlayStyle(this.draftPlayStyle);
       this.sim.saveToLocalStorage();
       this.render();
-      const label = this.draftMode === "sprint" ? "10 Dönem Sprint" : SCENARIO_DEFS[this.sim.scenario].name;
-      this.showToast("🎓 Hoş geldin " + this.sim.playerName + "! " + this.sim.universityName + " (" + label + ") hazır.", "success");
+      const label = this.draftMode === "years4" ? "4 years (8 terms)" : "Free play";
+      this.showToast("🎓 " + this.sim.universityName + " is ready (" + label + ").", "success");
       void this.beginLiveRun();
     });
 
@@ -2227,7 +2222,7 @@ export class HudController {
         this.candidatePickerOpen = false; this.sim.setActiveRole(rid);
         this.sound.playRoleSwitch();
         this.scene.transitionCameraTier(ROLE_META[rid].cameraTier);
-        this.showToast(`${ROLE_META[rid].emoji} Aktif rol: ${ROLE_META[rid].shortLabel}`, "info");
+        this.showToast(`${ROLE_META[rid].emoji} Active role: ${ROLE_META[rid].shortLabel}`, "info");
       });
     });
 
@@ -2250,14 +2245,14 @@ export class HudController {
     this.root.querySelectorAll("[data-build]").forEach((el) => {
       el.addEventListener("click", () => {
         const la = (el as HTMLElement).dataset.lockedAge;
-        if (la) { this.showToast("🔒 Bu bina Kademe " + la + " (" + ageName(Number(la)) + ") ile açılır.", "warn"); return; }
+        if (la) { this.showToast("🔒 Bu bina Age " + la + " (" + ageName(Number(la)) + ") unlocks it.", "warn"); return; }
         this.selectTool((el as HTMLElement).dataset.build as BuildingId);
       });
     });
     this.root.querySelector("#btn-erase")?.addEventListener("click", () => this.selectTool("erase"));
     this.root.querySelector("#btn-rotate")?.addEventListener("click", () => {
       this.scene.rotateTool();
-      this.showToast("🔄 Yapı yönü döndürüldü", "info");
+      this.showToast("🔄 Building rotated", "info");
     });
     this.root.querySelector("#btn-undo")?.addEventListener("click", () => {
       if (this.sim.canUndoLastBuild()) {
@@ -2282,22 +2277,22 @@ export class HudController {
       window.history.replaceState(null, "", `#s=${hash}`);
       try {
         await navigator.clipboard.writeText(url);
-        this.showToast(`🔗 Paylaşım linki kopyalandı (${url.length} karakter)!`, "success");
+        this.showToast(`🔗 Share link copied (${url.length} characters)!`, "success");
       } catch {
-        this.showToast(`🔗 Link adres çubuğuna eklendi (${hash.length} krk)`, "success");
+        this.showToast(`🔗 Link added to the address bar (${hash.length} chars)`, "success");
       }
     });
 
-    // Kademe 3: Diorama 1200x630 Postcard PNG download
+    // Age 3: Diorama 1200x630 Postcard PNG download
     this.root.querySelector("#btn-postcard")?.addEventListener("click", () => {
       const s = this.sim.state;
       const board = this.sim.getLeaderboardEntries();
       const me = board.find((e) => e.isPlayer);
-      const medal = computeSprintMedal(this.sim.scoreBreakdown.totalScore);
+      const medal = computeModeMedal(this.sim.scoreBreakdown.totalScore, this.sim.mode);
       const dataUrl = this.scene.capturePostcard1200x630({
         universityName: this.sim.universityName,
         playerName: this.sim.playerName,
-        profile: s.profile === "devlet" ? "Devlet Üniversitesi" : "Vakıf Üniversitesi",
+        profile: s.profile === "devlet" ? "Public University" : "Private University",
         seasonLabel: this.sim.getSeasonLabel(),
         year: s.year,
         tp: this.sim.scoreBreakdown.totalScore,
@@ -2311,10 +2306,10 @@ export class HudController {
       a.href = dataUrl;
       a.download = `${this.slugifyTr(this.sim.universityName)}-diorama-1200x630.png`;
       a.click();
-      this.showToast("🖼️ 1200×630 Diorama Kartpostalı PNG olarak indirildi!", "success");
+      this.showToast("🖼️ 1200×630 Diorama postcard downloaded as PNG.", "success");
     });
 
-    // Kademe 3: Camera Modes, Garden Focus, Sim Inspect Card & Encyclopedia Quiz
+    // Age 3: Camera Modes, Garden Focus, Sim Inspect Card & Encyclopedia Quiz
     this.root.querySelectorAll("[data-cam-mode]").forEach((el) => {
       el.addEventListener("click", () => {
         const mode = (el as HTMLElement).dataset.camMode as CameraMode;
@@ -2355,7 +2350,7 @@ export class HudController {
 
     this.root.querySelector("#btn-focus-garden-3d")?.addEventListener("click", () => {
       this.scene.focusAchievementGarden();
-      this.showToast("🌳 3D Başarı Bahçesi'ne odaklanıldı.", "info");
+      this.showToast("🌳 Focused on the 3D achievement garden.", "info");
     });
 
     this.root.querySelector("#btn-close-lot-card")?.addEventListener("click", () => {
@@ -2389,13 +2384,13 @@ export class HudController {
           this.quizStreak += 1;
           this.sound.playQuizCorrect();
           this.showToast(
-            res.kpAwarded > 0 ? `🧠 Doğru! +${res.kpAwarded} KP kazanıldı!` : "🧠 Doğru yanıt!",
+            res.kpAwarded > 0 ? `🧠 Correct! +${res.kpAwarded} KP earned!` : "🧠 Correct answer!",
             "success",
           );
         } else {
           this.quizStreak = 0;
           this.sound.playQuizWrong();
-          this.showToast("🧠 Yanlış yanıt — açıklamayı inceleyebilirsin.", "warn");
+          this.showToast("🧠 Wrong answer — you can read the explanation.", "warn");
         }
         this.quizLastFeedback = { qId: qid, ...res };
         this.render();
@@ -2430,7 +2425,7 @@ export class HudController {
       el.addEventListener("click", () => {
         if (this.sim.currentEvent?.type !== "karar_karti") return;
         const outcome = this.sim.resolveDecisionChoice(this.sim.currentEvent, (el as HTMLElement).dataset.decisionChoice!);
-        if (outcome.startsWith("Yetersiz bütçe")) { this.showToast(outcome, "warn"); return; }
+        if (outcome.startsWith("Insufficient budget")) { this.showToast(outcome, "warn"); return; }
         this.sound.playSenateApprove();
         this.showToast(outcome, "success");
       });
@@ -2445,7 +2440,7 @@ export class HudController {
         );
         this.sound.playSenateApprove();
         if (res.outcome === "yetersiz") { this.showToast(res.text, "warn"); return; }
-        this.showToast(`Senato: ${res.outcome.toUpperCase()} — ${res.text}`, res.outcome === "kabul" ? "success" : "warn");
+        this.showToast(`Senate: ${res.outcome === "kabul" ? "Accepted" : res.outcome === "ret" ? "Rejected" : "Postponed"} — ${res.text}`, res.outcome === "kabul" ? "success" : "warn");
       });
     });
 
@@ -2509,7 +2504,7 @@ export class HudController {
     this.root.querySelectorAll("[data-m-build]").forEach((el) => {
       el.addEventListener("click", () => {
         const la = (el as HTMLElement).dataset.lockedAge;
-        if (la) { this.showToast("🔒 Bu bina Kademe " + la + " (" + ageName(Number(la)) + ") ile açılır.", "warn"); return; }
+        if (la) { this.showToast("🔒 Bu bina Age " + la + " (" + ageName(Number(la)) + ") unlocks it.", "warn"); return; }
         const bid = (el as HTMLElement).dataset.mBuild as BuildingId;
         this.selectedTool = bid;
         this.scene.setSelectedTool(bid);
@@ -2531,7 +2526,7 @@ export class HudController {
     // Mobile placement context strip
     this.root.querySelector("#btn-m-confirm")?.addEventListener("click", () => {
       if (!this.scene.confirmPendingPlacement()) {
-        this.showToast("Önce haritada boş bir alana dokunun veya kamerayı kaydırın.", "warn");
+        this.showToast("Tap an empty plot on the map, or pan the camera first.", "warn");
       }
     });
     this.root.querySelector("#btn-m-rotate")?.addEventListener("click", () => {
@@ -2580,8 +2575,8 @@ export class HudController {
         const act = (el as HTMLElement).dataset.mMenu;
         if (act === "weather") {
           const w = this.sim.cycleWeather();
-          const wLabels: Record<string, string> = { acik: "☀️ Açık", bulutlu: "⛅ Bulutlu", yagmurlu: "🌧️ Yağmurlu" };
-          this.showToast(`Hava durumu: ${wLabels[w] ?? w}`, "info");
+          const wLabels: Record<string, string> = { acik: "☀️ Clear", bulutlu: "⛅ Cloudy", yagmurlu: "🌧️ Rainy" };
+          this.showToast(`Weather: ${wLabels[w] ?? w}`, "info");
         } else if (act === "sound") {
           this.sound.toggleMute();
           this.render();
@@ -2608,7 +2603,7 @@ export class HudController {
             const url = window.location.origin + window.location.pathname + "#c=" + hash;
             try {
               await navigator.clipboard.writeText(url);
-              this.showToast("⚔️ Meydan okuma linki (#c=) kopyalandı! Hedef: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
+              this.showToast("⚔️ Challenge link (#c=) copied. Target: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
             } catch {
               // Fallback copy without leaving the current campus (setting the hash would open the challenge).
               let copied = false;
@@ -2625,7 +2620,7 @@ export class HudController {
               } catch {
                 copied = false;
               }
-              if (copied) this.showToast("⚔️ Meydan okuma linki (#c=) kopyalandı! Hedef: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
+              if (copied) this.showToast("⚔️ Challenge link (#c=) copied. Target: " + this.sim.scoreBreakdown.totalScore + " TP", "success");
               else window.prompt("Meydan okuma linki (#c=):", url);
             }
           })();
@@ -2688,10 +2683,11 @@ export class HudController {
   private setPlayStyle(style: "cards" | "classic"): void {
     this.sim.playStyleTag = style;
     if (style === "cards" && this.sim.mode === "sprint") {
-      this.showToast("🏁 Sprint modunda tekrar doğrulaması için Tam Yönetim kullanılır.", "warn");
+      this.showToast("Legacy Sprint links use Full Management so the replay can be verified.", "warn");
       style = "classic";
     }
     this.playStyle = style;
+    this.showToast(style === "cards" ? "Card Mode" : "Full Management", "info");
     this.mobileSheet = null;
     this.scene.setMobileSheetOffset(0);
     if (style === "cards") {
@@ -2701,6 +2697,41 @@ export class HudController {
       if (!this.swipeCard) this.swipeCard = this.sim.drawSwipeCard();
     }
     this.render();
+  }
+
+  private titlePlateHtml(roleId: RoleId, extraClass = "", decorative = false): string {
+    const meta = ROLE_META[roleId];
+    const label = SWIPE_ROLE_LABEL[roleId];
+    const statusAttrs = decorative ? 'aria-hidden="true"' : 'role="status"';
+    return `<div class="swipe-title-plate${extraClass ? " " + extraClass : ""}" ${statusAttrs} style="--plate-accent:${meta.accent}">
+          <span class="swipe-title-plate-icon" aria-hidden="true">${meta.emoji}</span>
+          <span class="swipe-title-plate-text">
+            <span class="swipe-title-plate-kicker">Decision by</span>
+            <span class="swipe-title-plate-name">${this.escapeHtml(label)}</span>
+          </span>
+        </div>`;
+  }
+
+  private playTitlePlateSwap(): void {
+    const fromRole = this.swipePlateSwapFrom;
+    this.swipePlateSwapFrom = null;
+    if (!fromRole) return;
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    const stage = this.root.querySelector<HTMLElement>("#swipe-stage");
+    const plate = this.root.querySelector<HTMLElement>(".swipe-title-plate:not(.is-leave)");
+    if (!stage || !plate) return;
+    const ghost = document.createElement("div");
+    ghost.innerHTML = this.titlePlateHtml(fromRole, "is-leave", true);
+    const ghostPlate = ghost.firstElementChild as HTMLElement | null;
+    if (!ghostPlate) return;
+    const stageRect = stage.getBoundingClientRect();
+    const plateRect = plate.getBoundingClientRect();
+    ghostPlate.style.left = `${plateRect.left - stageRect.left}px`;
+    ghostPlate.style.top = `${plateRect.top - stageRect.top}px`;
+    ghostPlate.style.width = `${plateRect.width}px`;
+    stage.appendChild(ghostPlate);
+    window.setTimeout(() => ghostPlate.remove(), 240);
   }
 
   private kpiPreviewHtml(choice: SwipeChoice | null): { budget: string; academic: string; satisfaction: string; reputation: string } {
@@ -2716,37 +2747,47 @@ export class HudController {
     if (!this.swipeCard) this.swipeCard = this.sim.drawSwipeCard();
     const c = this.swipeCard;
     const untilTerm = 3 - (this.sim.swipeCount % 3);
+    const roleId = swipeCardRole(c);
+    const roleLabel = SWIPE_ROLE_LABEL[roleId];
+    const cardChanged = this.lastSwipePlateCardId !== null && this.lastSwipePlateCardId !== c.id;
+    const roleChanged = cardChanged && this.lastSwipePlateRole !== null && this.lastSwipePlateRole !== roleId;
+    this.swipePlateSwapFrom = roleChanged ? this.lastSwipePlateRole : null;
+    this.lastSwipePlateRole = roleId;
+    this.lastSwipePlateCardId = c.id;
+    const termCap = maxTermsForMode(this.sim.mode);
+    const termText = termCap ? `Term ${s.tick}/${termCap}` : `Term ${s.tick}`;
     return `
-      <header class="card-top-bar hud-interactive" role="banner" aria-label="Kart Modu göstergeleri">
+      <header class="card-top-bar hud-interactive" role="banner" aria-label="Card Mode indicators">
         <div class="card-kpis">
-          <span class="card-kpi" data-card-kpi="budget" title="Bütçe">💰 <b>${s.cash.toFixed(0)}</b><i class="kpi-delta-ind"></i></span>
-          <span class="card-kpi" data-card-kpi="academic" title="Akademik">📚 <b>${Math.round(s.kpis.AK)}</b><i class="kpi-delta-ind"></i></span>
-          <span class="card-kpi" data-card-kpi="satisfaction" title="Öğrenci Memnuniyeti">😊 <b>${Math.round(s.kpis.OM)}</b><i class="kpi-delta-ind"></i></span>
-          <span class="card-kpi" data-card-kpi="reputation" title="İtibar">⭐ <b>${Math.round(s.kpis.AI)}</b><i class="kpi-delta-ind"></i></span>
+          <span class="card-kpi" data-card-kpi="budget" title="Budget">${GOLD_COIN_HTML} <b>${s.cash.toFixed(0)}</b><i class="kpi-delta-ind"></i></span>
+          <span class="card-kpi" data-card-kpi="academic" title="Academic">📚 <b>${Math.round(s.kpis.AK)}</b><i class="kpi-delta-ind"></i></span>
+          <span class="card-kpi" data-card-kpi="satisfaction" title="Student satisfaction">😊 <b>${Math.round(s.kpis.OM)}</b><i class="kpi-delta-ind"></i></span>
+          <span class="card-kpi" data-card-kpi="reputation" title="Reputation">⭐ <b>${Math.round(s.kpis.AI)}</b><i class="kpi-delta-ind"></i></span>
         </div>
         <div class="card-top-actions">
-          <span class="card-term" title="Her 3 kartta bir dönem ilerler">D${s.tick} · ${untilTerm} kart</span>
-          <button class="card-icon-btn" id="btn-card-mute" title="Sesi Aç / Kapat" aria-label="Sesi Aç / Kapat">${this.sound.isMuted() ? "🔇" : "🔊"}</button>
-          <button class="card-icon-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-card-music" title="Kampüs Melodisi" aria-label="Kampüs Melodisi" aria-pressed="${this.sound.isLeitmotifEnabled()}">🎵</button>
-          <button class="card-icon-btn finish-run-btn" id="btn-finish-run" title="Puanı sıralamaya kaydet" aria-label="Puanı sıralamaya kaydet">🏁</button>
-          <button class="card-switch-btn" id="btn-playstyle-classic" title="Tam Yönetim moduna geç">🏛️ <span class="cs-full">Tam Yönetim</span><span class="cs-short">Tam</span></button>
+          <span class="card-term" title="A term advances every 3 cards">${termText} · ${untilTerm} cards</span>
+          <button class="card-icon-btn" id="btn-card-mute" title="Mute or unmute" aria-label="Mute or unmute">${this.sound.isMuted() ? "🔇" : "🔊"}</button>
+          <button class="card-icon-btn ${this.sound.isLeitmotifEnabled() ? "active" : ""}" id="btn-card-music" title="Campus melody" aria-label="Campus melody" aria-pressed="${this.sound.isLeitmotifEnabled()}">🎵</button>
+          <button class="card-icon-btn finish-run-btn" id="btn-finish-run" title="Save score to leaderboard" aria-label="Save score to leaderboard">🏁</button>
+          ${this.playStyleToggleHtml()}
         </div>
       </header>
 
       <div class="swipe-stage hud-interactive" id="swipe-stage">
         ${this.swipeImpact ? `<div class="swipe-impact" role="status">${this.escapeHtml(this.swipeImpact)}</div>` : ""}
-        <article class="swipe-card" id="swipe-card" data-card-id="${this.escapeHtml(c.id)}" tabindex="0" aria-label="${this.escapeHtml(c.title)}">
+        ${this.titlePlateHtml(roleId, roleChanged ? "is-enter" : "")}
+        <article class="swipe-card" id="swipe-card" data-card-id="${this.escapeHtml(c.id)}" tabindex="0" aria-label="Decision by: ${this.escapeHtml(roleLabel)}. ${this.escapeHtml(c.title)}">
           <div class="swipe-stamp left" id="swipe-stamp-left">${this.escapeHtml(c.left.stamp)}</div>
           <div class="swipe-stamp right" id="swipe-stamp-right">${this.escapeHtml(c.right.stamp)}</div>
           <div class="swipe-card-head"><span class="swipe-emoji">${c.emoji}</span><span class="swipe-speaker">${this.escapeHtml(c.speaker)}</span><span class="swipe-cat">${this.escapeHtml(SWIPE_CATEGORY_LABEL[c.category])}</span></div>
           <h3 class="swipe-title">${this.escapeHtml(c.title)}</h3>
           <p class="swipe-prompt">${this.escapeHtml(c.prompt)}</p>
-          ${c.right.buildId ? `<div class="swipe-build-hint">🏗️ Sağa: ${this.escapeHtml(c.right.buildId === "kule" ? "Rektörlük (İdari Bina)" : BUILDING_DEFS[c.right.buildId].name)} kurulur (${BUILDING_DEFS[c.right.buildId].cost} MB)</div>` : ""}
-          <div class="swipe-hints"><span>← Sola</span><span>Sağa →</span></div>
+          ${c.right.buildId ? `<div class="swipe-build-hint">🏗️ Right: build ${this.escapeHtml(c.right.buildId === "kule" ? "Rectorate (Admin Building)" : BUILDING_DEFS[c.right.buildId].name)} (${BUILDING_DEFS[c.right.buildId].cost})</div>` : ""}
+          <div class="swipe-hints"><span>← Left</span><span>Right →</span></div>
         </article>
         <div class="swipe-choice-row">
-          <button class="swipe-choice-btn left" data-swipe-choice="left" title="Sol seçim (←)">← ${this.escapeHtml(c.left.label)}</button>
-          <button class="swipe-choice-btn right" data-swipe-choice="right" title="Sağ seçim (→)">${this.escapeHtml(c.right.label)} →</button>
+          <button class="swipe-choice-btn left" data-swipe-choice="left" title="Left choice (←)">← ${this.escapeHtml(c.left.label)}</button>
+          <button class="swipe-choice-btn right" data-swipe-choice="right" title="Right choice (→)">${this.escapeHtml(c.right.label)} →</button>
         </div>
       </div>
     `;
@@ -2782,7 +2823,7 @@ export class HudController {
       } else {
         this.sound.playDrawerSlide(false);
       }
-      this.swipeImpact = res.ok ? res.summary + (res.termAdvanced ? " · 📅 Yeni dönem" : "") : res.summary;
+      this.swipeImpact = res.ok ? res.summary + (res.termAdvanced ? " · 📅 New term" : "") : res.summary;
       window.clearTimeout(this.swipeImpactTimer);
       this.swipeImpactTimer = window.setTimeout(() => {
         this.swipeImpact = null;
@@ -2809,9 +2850,12 @@ export class HudController {
   }
 
   private bindCardMode(): void {
-    this.root.querySelector("#btn-playstyle-classic")?.addEventListener("click", () => this.setPlayStyle("classic"));
-    this.root.querySelector("#btn-playstyle-cards")?.addEventListener("click", () => this.setPlayStyle("cards"));
-    this.root.querySelector("#btn-m-playstyle-cards")?.addEventListener("click", () => this.setPlayStyle("cards"));
+    this.root.querySelectorAll<HTMLButtonElement>("[data-playstyle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const style = btn.dataset.playstyle === "classic" ? "classic" : "cards";
+        if (style !== this.playStyle) this.setPlayStyle(style);
+      });
+    });
     this.root.querySelector("#btn-card-mute")?.addEventListener("click", () => {
       this.sound.toggleMute();
       this.render();
@@ -2903,8 +2947,13 @@ export class HudController {
   }
 
   private openFreshStartScreen(): void {
+    this.assignedUniName = pickForeignUniversityName();
     this.draftPlayerName = "";
-    this.draftUniName = "";
+    this.draftUniName = this.assignedUniName;
+    this.draftPlayStyle = "cards";
+    this.draftMode = "free";
+    this.draftProfile = "devlet";
+    this.confirmNewCampus = false;
     this.startError = "";
     this.startInvalid = null;
     this.startModalOpen = true;
@@ -2925,8 +2974,8 @@ export class HudController {
       this.liveRunId = session.run_id;
     } catch (err) {
       this.liveRunId = readStoredRunId();
-      const message = err instanceof Error && err.message ? err.message : "Sıralama oturumu alınamadı.";
-      this.showToast(`📡 ${message} Bitirince yeniden denenecek.`, "warn");
+      const message = err instanceof Error && err.message ? err.message : "Could not start a leaderboard session.";
+      this.showToast(`📡 ${message} It will be retried when you finish.`, "warn");
     }
   }
 
@@ -2938,37 +2987,37 @@ export class HudController {
       this.liveBoardError = "";
       this.globalLoaded = true;
     } catch (err) {
-      this.liveBoardError = err instanceof Error && err.message ? err.message : "Canlı sıralama şu an yüklenemedi.";
+      this.liveBoardError = err instanceof Error && err.message ? err.message : "The live leaderboard could not be loaded.";
     }
     if (this.endModalOpen || this.leaderboardModalOpen || this.mobileSheet === "status") this.render();
   }
 
   private renderLiveFilterPills(): string {
-    const pills: Array<[LiveFilter, string]> = [["all", "Tümü"], ["cards", "Kart"], ["classic", "Klasik"], ["sprint", "Sprint"]];
+    const pills: Array<[LiveFilter, string]> = [["all", "All"], ["cards", "Cards"], ["classic", "Full"], ["sprint", "Sprint"]];
     return `<div class="live-filter-row">${pills.map(([id, label]) => `<button class="seg-btn ${this.liveFilter === id ? "active" : ""}" data-live-filter="${id}">${label}</button>`).join("")}</div>`;
   }
 
   private renderLiveRows(): string {
     if (this.liveBoardError) return `<p class="start-error">${this.escapeHtml(this.liveBoardError)}</p>`;
-    if (this.liveEntries.length === 0) return `<p class="modal-sub">Henüz kayıtlı skor yok.</p>`;
+    if (this.liveEntries.length === 0) return `<p class="modal-sub">No scores recorded yet.</p>`;
     const mineId = this.liveSave?.entry.id;
     const rows = this.liveEntries.map((entry) => this.renderLiveRow(entry, entry.id === mineId)).join("");
     const mineVisible = mineId != null && this.liveEntries.some((entry) => entry.id === mineId);
     const pinned = this.liveSave && !mineVisible
-      ? `<div class="live-pin-divider">Senin sıran</div>${this.renderLiveRow(this.liveSave.entry, true)}`
+      ? `<div class="live-pin-divider">Your rank</div>${this.renderLiveRow(this.liveSave.entry, true)}`
       : "";
     return rows + pinned;
   }
 
   private renderLiveRow(entry: LiveScoreEntry, mine: boolean): string {
-    const modeLabel = entry.mode === "cards" ? "Kart" : entry.mode === "sprint" ? "Sprint" : "Klasik";
+    const modeLabel = entry.mode === "cards" ? "Cards" : entry.mode === "sprint" ? "Sprint" : "Full";
     return `<div class="lb-row ${mine ? "is-player" : ""}">
       <span class="lb-rank">#${Math.max(1, Math.round(Number(entry.rank) || 1))}</span>
       <div class="lb-info">
         <strong>${mine ? "⭐ " : ""}${this.escapeHtml(entry.university_name)}</strong>
-        <small>${this.escapeHtml(entry.player_name)} · ${modeLabel} · D${Math.max(1, Math.round(Number(entry.term) || 1))}</small>
+        <small>${modeLabel} · Term ${Math.max(1, Math.round(Number(entry.term) || 1))}${entry.created_at ? " · " + this.escapeHtml(String(entry.created_at).slice(0, 10)) : ""}</small>
       </div>
-      <div class="lb-score"><strong>${Math.max(0, Math.round(Number(entry.score) || 0)).toLocaleString("tr-TR")} TP</strong></div>
+      <div class="lb-score"><strong>${Math.max(0, Math.round(Number(entry.score) || 0)).toLocaleString("en-US")} TP</strong></div>
     </div>`;
   }
 
@@ -2976,10 +3025,10 @@ export class HudController {
     const tp = Math.round(this.sim.scoreBreakdown.totalScore);
     return `<div class="modal-backdrop hud-interactive" id="finish-confirm-backdrop">
       <div class="modal-card finish-confirm-card">
-        <p>Mevcut puanın (${tp} TP) sıralamaya kaydedilsin mi?</p>
+        <p>Save the current score (${tp} TP) to the leaderboard?</p>
         <div class="finish-confirm-actions">
-          <button class="primary-launch-btn" id="btn-finish-save">Kaydet</button>
-          <button class="seg-btn" id="btn-finish-cancel">Vazgeç</button>
+          <button class="primary-launch-btn" id="btn-finish-save">Save</button>
+          <button class="seg-btn" id="btn-finish-cancel">Cancel</button>
         </div>
       </div>
     </div>`;
@@ -2987,28 +3036,29 @@ export class HudController {
 
   private renderEndModal(): string {
     const tp = this.liveSave?.entry.score ?? Math.round(this.sim.scoreBreakdown.totalScore);
-    const medal = computeSprintMedal(tp);
+    const medal = computeModeMedal(tp, this.sim.mode);
     const mine = this.liveSave
       ? this.liveEntries.find((entry) => entry.id === this.liveSave?.entry.id)
       : undefined;
     const rankText = this.liveSave
       ? `🏆 #${mine?.rank ?? this.liveSave.rank} / ${this.liveTotal || this.liveSave.total}`
-      : "🏆 Sıralama bekleniyor";
+      : "🏆 Waiting for the leaderboard";
     return `<div class="modal-backdrop hud-interactive" id="end-modal-backdrop">
       <div class="modal-card end-modal-card">
         <div class="end-hero">
-          <h3>Oyun Sonu & Canlı Sıralama</h3>
+          <h3>Game Over & Live Leaderboard</h3>
           <div class="end-hero-stats">
-            <strong>${tp.toLocaleString("tr-TR")} TP</strong>
-            <span>${medal.emoji} ${this.escapeHtml(medal.label)} · Kademe ${this.sim.state.level}</span>
+            <strong>${this.escapeHtml(this.sim.universityName)}</strong>
+            <strong>${tp.toLocaleString("en-US")} TP</strong>
+            <span>${medal.emoji} ${this.escapeHtml(medal.label)} · Age ${this.sim.state.level}</span>
             <span>${this.escapeHtml(rankText)}</span>
           </div>
         </div>
         ${this.renderLiveFilterPills()}
         <div class="leaderboard-list end-board">${this.renderLiveRows()}</div>
         <div class="end-bottom-bar">
-          <button class="primary-launch-btn" id="btn-end-new">🔄 Yeni Oyun</button>
-          <button class="seg-btn" id="btn-end-tour">👁️ Kampüsü Gez</button>
+          <button class="primary-launch-btn" id="btn-end-new">🔄 New Game</button>
+          <button class="seg-btn" id="btn-end-tour">👁️ Tour the campus</button>
         </div>
       </div>
     </div>`;
@@ -3053,7 +3103,7 @@ export class HudController {
   private async finishAndSaveRun(): Promise<void> {
     if (this.liveSaveBusy) return;
     if (this.sim.sessionOrigin === "champion" || this.sim.sessionOrigin === "shared") {
-      this.showToast("⚠️ Önizleme kampüsü sıralamaya kaydedilemez.", "warn");
+      this.showToast("⚠️ A preview campus cannot be saved to the leaderboard.", "warn");
       return;
     }
     this.liveSaveBusy = true;
@@ -3069,7 +3119,7 @@ export class HudController {
       const k = this.sim.state.kpis;
       const payload = {
         run_id: this.liveRunId,
-        player_name: this.sim.playerName,
+        player_name: this.sim.universityName.slice(0, 24) || "Campus",
         university_name: this.sim.universityName,
         score: Math.round(this.sim.scoreBreakdown.totalScore),
         mode,
@@ -3083,7 +3133,7 @@ export class HudController {
           OM: Math.round(k.OM),
           PM: Math.round(k.PM),
         },
-        replayBundle: mode === "sprint" ? this.sim.exportReplayBundle() : undefined,
+        replayBundle: mode === "sprint" || this.sim.mode === "years4" ? this.sim.exportReplayBundle() : undefined,
       };
       let saved: LiveSaveResult | null = null;
       for (let attempt = 0; attempt < 8; attempt++) {
@@ -3104,7 +3154,7 @@ export class HudController {
     } catch (err) {
       const message = err instanceof Error && err.message && err.message !== "save"
         ? err.message
-        : "Skor kaydedilemedi. Bağlantıyı kontrol edip yeniden dene.";
+        : "The score could not be saved. Check the connection and try again.";
       this.liveBoardError = message;
       this.showToast(`⚠️ ${message}`, "warn");
     } finally {

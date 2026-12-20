@@ -25,12 +25,12 @@ export interface QuizQuestion {
   explanation: string;
 }
 
-export const SIM_FIRST_NAMES_F: readonly string[] = ["Zeynep","Elif","Ayşe","Defne","Ecrin","İrem","Merve","Buse","Selin","Eylül","Ceren","Gizem","Melis","Derya","Esra","Büşra","Sude","Yağmur","Nehir","İlayda","Tuğçe","Aslı","Pelin","Sevgi"];
-export const SIM_FIRST_NAMES_M: readonly string[] = ["Yusuf","Emir","Kerem","Mert","Burak","Emre","Ahmet","Mehmet","Mustafa","Kaan","Arda","Efe","Berk","Can","Oğuz","Furkan","Enes","Barış","Onur","Umut","Cem","Deniz","Tolga","Serkan"];
-export const SIM_LAST_NAMES: readonly string[] = ["Yılmaz","Kaya","Demir","Şahin","Çelik","Yıldız","Yıldırım","Öztürk","Aydın","Özdemir","Arslan","Doğan","Kılıç","Aslan","Çetin","Kara","Koç","Kurt","Özkan","Şimşek","Polat","Korkmaz","Çakır","Erdoğan","Güneş","Aksoy","Yalçın","Tekin","Bulut","Acar"];
-export const SIM_ACADEMIC_TITLES: readonly string[] = ["Prof. Dr.","Doç. Dr.","Dr. Öğr. Üyesi","Öğr. Gör. Dr.","Öğr. Gör.","Arş. Gör.","Arş. Gör. Dr."];
-export const SIM_ADMIN_TITLES: readonly string[] = ["Daire Başkanı","Şube Müdürü","Şef","Uzman","Memur","Bilgisayar İşletmeni","Tekniker","Kütüphaneci","Sekreter","Destek Personeli"];
-export const SIM_UNITS: readonly string[] = ["Yönetim Bilişim Sistemleri","Bilgisayar Mühendisliği","Tıp","Hukuk","Mimarlık","İktisat","Psikoloji","Hemşirelik","İşletme","Uluslararası İlişkiler","Öğrenci İşleri Daire Başkanlığı","Sağlık, Kültür ve Spor Daire Başkanlığı","Yapı İşleri ve Teknik Daire Başkanlığı","Kütüphane ve Dokümantasyon Daire Başkanlığı"];
+export const SIM_FIRST_NAMES_F: readonly string[] = ["Emma","Olivia","Ava","Sophia","Mia","Amelia","Harper","Evelyn","Luna","Chloe","Nora","Aria","Lily","Zoe","Hannah","Layla","Stella","Ruby","Ivy","Clara","Elena","Maya","Sofia","Nina"];
+export const SIM_FIRST_NAMES_M: readonly string[] = ["Liam","Noah","Oliver","Elijah","James","Lucas","Mason","Ethan","Leo","Owen","Henry","Jack","Daniel","Samuel","Benjamin","Adrian","Felix","Julian","Nathan","Caleb","Isaac","Adam","Ryan","Victor"];
+export const SIM_LAST_NAMES: readonly string[] = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Wilson","Anderson","Taylor","Thomas","Moore","Martin","Jackson","Lee","Perez","Thompson","White","Harris","Clark","Lewis","Walker","Hall","Allen","Young","King","Wright","Scott","Green"];
+export const SIM_ACADEMIC_TITLES: readonly string[] = ["Faculty","Senior Faculty","Faculty Lead","Instructor","Teaching Fellow","Research Fellow","Research Associate"];
+export const SIM_ADMIN_TITLES: readonly string[] = ["Office Director","Unit Manager","Supervisor","Specialist","Clerk","Systems Operator","Technician","Librarian","Secretary","Support Staff"];
+export const SIM_UNITS: readonly string[] = ["Management Information Systems","Computer Engineering","Medicine","Law","Architecture","Economics","Psychology","Nursing","Business","International Relations","Student Affairs Office","Student Life Office","Facilities and Technical Office","Library and Documentation Office"];
 
 export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
   {
@@ -39,11 +39,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "ogrenci"
     ],
-    "statusText": "Derse yetişmeye çalışıyor",
+    "statusText": "Trying to make it to class",
     "lines": [
-      "Selam! Bugün üç ders, bir de topluluk toplantısı var.",
-      "Kantin sırası yine uzamış ama idare ederiz.",
-      "Şu ödevi teslim edince biraz nefes alacağım."
+      "Hi! Three classes today, plus a club meeting.",
+      "The cafeteria line is long again, but we'll manage.",
+      "Once I turn in this assignment I can finally breathe."
     ]
   },
   {
@@ -52,11 +52,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "akademisyen"
     ],
-    "statusText": "Ders notlarını gözden geçiriyor",
+    "statusText": "Reviewing lecture notes",
     "lines": [
-      "Merhaba, birazdan danışmanlık saatim başlıyor.",
-      "Hakem raporları geldi, bakalım neler demişler.",
-      "Öğrenciler bu dönem oldukça meraklı."
+      "Hello, my office hours start in a moment.",
+      "The reviewer reports just arrived. Let's see what they said.",
+      "Students are especially curious this term."
     ]
   },
   {
@@ -65,11 +65,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "idari"
     ],
-    "statusText": "EBYS'de evrak kontrol ediyor",
+    "statusText": "Checking documents in the records system",
     "lines": [
-      "Buyurun, hangi belgeyi arıyordunuz?",
-      "Üst yazı imzaya gitti, birazdan döner.",
-      "Bugün gelen evrak sayısı epey fazla."
+      "How can I help? Which document are you looking for?",
+      "The cover memo went for signature. It should be back soon.",
+      "Incoming paperwork is unusually heavy today."
     ]
   },
   {
@@ -80,11 +80,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
       "akademisyen",
       "idari"
     ],
-    "statusText": "Keyfi yerinde, kampüsten memnun",
+    "statusText": "In good spirits and happy with campus",
     "lines": [
-      "Kampüs bu dönem gerçekten iyiye gidiyor!",
-      "Yönetim bizi dinliyor, bu hoşuma gidiyor.",
-      "Arkadaşlarıma bu üniversiteyi tavsiye ediyorum."
+      "Campus is genuinely improving this term!",
+      "Leadership is listening to us, and I like that.",
+      "I recommend this university to my friends."
     ]
   },
   {
@@ -94,11 +94,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
       "ogrenci",
       "idari"
     ],
-    "statusText": "Yemekhaneden memnun çıkıyor",
+    "statusText": "Leaving the dining hall satisfied",
     "lines": [
-      "Bugün menüde kuru fasulye vardı, efsaneydi!",
-      "Porsiyonlar büyümüş, herkes fark etti.",
-      "Yemekhane kartına para yüklemek artık dert değil."
+      "Bean stew was on the menu today. Legendary!",
+      "Portions got bigger. Everyone noticed.",
+      "Topping up the dining card is no longer a hassle."
     ]
   },
   {
@@ -107,11 +107,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "ogrenci"
     ],
-    "statusText": "Yemekhane sırasında söyleniyor",
+    "statusText": "Complaining in the dining-hall line",
     "lines": [
-      "Yine pilav mı? Bari sıcak olsaydı...",
-      "Sıra kapıya kadar uzuyor, ders kaçacak.",
-      "Yemekhane için bir şey yapılacak mı acaba?"
+      "Rice again? At least it could have been hot...",
+      "The line reaches the door. I'm going to miss class.",
+      "Is anyone going to do something about the dining hall?"
     ]
   },
   {
@@ -120,11 +120,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "ogrenci"
     ],
-    "statusText": "Sınav haftası: kütüphanede yer arıyor",
+    "statusText": "Exam week: looking for a seat in the library",
     "lines": [
-      "Kütüphanede boş masa kalmamış!",
-      "Üçüncü kahvem... daha üçüncü gün.",
-      "Final haftası bitsin, sahile ineceğim."
+      "There isn't a free table left in the library!",
+      "Third coffee... and it's only day three.",
+      "When finals end, I'm heading to the shore."
     ]
   },
   {
@@ -133,11 +133,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "akademisyen"
     ],
-    "statusText": "Sınav kâğıdı okuyor",
+    "statusText": "Grading exam papers",
     "lines": [
-      "Kâğıtlar bitmek bilmiyor ama güzel cevaplar var.",
-      "Notları otomasyona girmem gerek, son gün yarın.",
-      "Bütünleme listesi şimdiden kabarık."
+      "The papers never end, but some answers are excellent.",
+      "I need to enter grades in the system. Tomorrow is the last day.",
+      "The makeup list is already getting long."
     ]
   },
   {
@@ -146,11 +146,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "idari"
     ],
-    "statusText": "Bütçe kısıtını hesaplıyor",
+    "statusText": "Working through a budget constraint",
     "lines": [
-      "Kırtasiye siparişini yine erteledik.",
-      "Ödenek gelmeden ihale yapamıyoruz.",
-      "Tasarruf genelgesi panoda asılı."
+      "We postponed the stationery order again.",
+      "We cannot run a tender until the funds arrive.",
+      "The savings notice is posted on the board."
     ]
   },
   {
@@ -159,11 +159,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "akademisyen"
     ],
-    "statusText": "Laboratuvar sarf malzemesi bekliyor",
+    "statusText": "Waiting on lab consumables",
     "lines": [
-      "Sarf malzeme talebi iki aydır bekliyor.",
-      "Kongre desteği bu yıl kısıldı.",
-      "Bütçe toparlanırsa projeyi büyüteceğiz."
+      "The consumables request has been waiting for two months.",
+      "Conference support was cut this year.",
+      "If the budget recovers, we will grow the project."
     ]
   },
   {
@@ -174,11 +174,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
       "akademisyen",
       "idari"
     ],
-    "statusText": "Bahar şenliği coşkusunda",
+    "statusText": "Caught up in the spring festival",
     "lines": [
-      "Akşam konser var, sahne önünden yer tuttum!",
-      "Topluluk standında bileklik dağıtıyoruz.",
-      "Bir günlüğüne notları unutalım!"
+      "There's a concert tonight. I saved a spot in front of the stage!",
+      "We're handing out bracelets at the club stand.",
+      "Let's forget grades for one day!"
     ]
   },
   {
@@ -187,11 +187,11 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
     "kinds": [
       "ogrenci"
     ],
-    "statusText": "Kep ve cübbesiyle törene hazırlanıyor",
+    "statusText": "Getting ready for the ceremony in cap and gown",
     "lines": [
-      "Dört yıl nasıl geçti anlamadım!",
-      "Annem kep atma anını çekmek için en önde.",
-      "Kepimi havaya en yükseğe ben atacağım!"
+      "I can't believe four years went by!",
+      "My mom is right up front to film the cap toss.",
+      "I'm throwing my cap the highest!"
     ]
   }
 ];
@@ -199,98 +199,98 @@ export const SIM_MOOD_LINES: readonly SimMoodEntry[] = [
 export const GARDEN_MILESTONES: readonly GardenMilestone[] = [
   {
     "id": "bahce_bilgelik_cinari",
-    "name": "Bilgelik Çınarı",
+    "name": "Wisdom Plane Tree",
     "category": "agac",
-    "description": "Araştırma (AC) ≥ 58 veya en az 2 rol aksiyonu tamamlandığında açılır.",
-    "flavor": "'Akademik Teşvik ve Q1 Yayın Yarışı' kartında 'Q1 yayınlara ek BAP desteği' seçildiyse.",
+    "description": "Unlocks when Research (AC) ≥ 58 or at least 2 role actions are completed.",
+    "flavor": "Unlocked if the 'Academic Incentive and Q1 Publication Race' card chose 'Extra internal research support for Q1 papers'.",
     "slotIndex": 0
   },
   {
     "id": "bahce_mezunlar_banki",
-    "name": "Mezunlar Bankı",
+    "name": "Alumni Bench",
     "category": "bank",
-    "description": "Dönem 2'ye ulaşıldığında veya kampüste en az 6 bina bulunduğunda açılır.",
-    "flavor": "'Mezuniyet ve Kariyer Fuarı' kartında 'Büyük fuar ve mezun buluşması' seçildiyse.",
+    "description": "Unlocks when Term 2 is reached or the campus has at least 6 buildings.",
+    "flavor": "Unlocked if the 'Graduation and Career Fair' card chose 'Large fair and alumni gathering'.",
     "slotIndex": 1
   },
   {
     "id": "bahce_proje_heykeli",
-    "name": "Proje Meşalesi Heykeli",
+    "name": "Project Torch Statue",
     "category": "heykel",
-    "description": "Araştırma (AC) ≥ 64 veya kampüste bir Laboratuvar kurulduğunda açılır.",
-    "flavor": "'Büyük TÜBİTAK / AB Projesi Kazanımı' olayı yaşandıysa.",
+    "description": "Unlocks when Research (AC) ≥ 64 or a Laboratory is built on campus.",
+    "flavor": "Unlocked if the 'Major TÜBİTAK / EU Grant Award' event occurred.",
     "slotIndex": 2
   },
   {
     "id": "bahce_akreditasyon_plaket_duvari",
-    "name": "Akreditasyon Plaket Duvarı",
+    "name": "Accreditation Plaque Wall",
     "category": "plaket",
-    "description": "Akreditasyon (AK) ≥ 60 veya Akreditasyon Hattı kombosu tetiklendiğinde açılır.",
-    "flavor": "'YÖKAK Kurumsal Akreditasyon Denetimi' kartında 'Kanıt ve iyileştirme seferberliği' seçildiyse ve AK ≥ 70 ise.",
+    "description": "Unlocks when Accreditation (AK) ≥ 60 or the Accreditation Line combo is triggered.",
+    "flavor": "Unlocked if the 'YÖKAK Institutional Accreditation Review' card chose 'Evidence and improvement drive' and AK ≥ 70.",
     "slotIndex": 3
   },
   {
     "id": "bahce_acik_hava_laboratuvari",
-    "name": "Açık Hava Laboratuvarı",
+    "name": "Open-Air Laboratory",
     "category": "yapi",
-    "description": "En az 2 bina sinerjisi keşfedildiğinde veya 2 Laboratuvar kurulduğunda açılır.",
-    "flavor": "'Teknokent ve Sektör İş Birliği' kartında 'Ortak laboratuvarı kur' seçildiyse.",
+    "description": "Unlocks when at least 2 building synergies are discovered or 2 Laboratories are built.",
+    "flavor": "Unlocked if the 'Technopark and Industry Partnership' card chose 'Build the shared laboratory'.",
     "slotIndex": 4
   },
   {
     "id": "bahce_gunes_paneli_cardagi",
-    "name": "Güneş Paneli Çardağı",
+    "name": "Solar Panel Pergola",
     "category": "yapi",
-    "description": "Kampüste hem Avlu hem Kafe birlikte bulunduğunda açılır.",
-    "flavor": "'Yeşil ve Yaya Kampüs Dönüşümü' senato gündemi kabul edildiyse.",
+    "description": "Unlocks when both a Courtyard and a Cafe are on campus.",
+    "flavor": "Unlocked if the 'Green and Pedestrian Campus Transition' senate agenda was accepted.",
     "slotIndex": 5
   },
   {
     "id": "bahce_mezunlar_cesmesi",
-    "name": "Mezunlar Çeşmesi",
+    "name": "Alumni Fountain",
     "category": "su_ogesi",
-    "description": "Kasa ≥ 115 MB olduğunda veya Üniversite Kademe 2'ye yükseldiğinde açılır.",
-    "flavor": "'Mezun Bağış Kampanyası' kartında 'Kampanyayı başlat, isim hakkını ver' seçildiyse.",
+    "description": "Unlocks when cash ≥ 115 or the university reaches Age 2.",
+    "flavor": "Unlocked if the 'Alumni Donation Campaign' card chose 'Launch the campaign and grant naming rights'.",
     "slotIndex": 6
   },
   {
     "id": "bahce_odul_kuresi",
-    "name": "Ödül Küresi",
+    "name": "Award Sphere",
     "category": "anit",
-    "description": "Akademik İtibar (AI) ≥ 70 ve Araştırma (AC) ≥ 65 olduğunda açılır.",
-    "flavor": "Akademik İtibar ≥ 75 ve Araştırma ≥ 70 olduğunda.",
+    "description": "Unlocks when Academic Reputation (AI) ≥ 70 and Research (AC) ≥ 65.",
+    "flavor": "Unlocks when Academic Reputation ≥ 75 and Research ≥ 70.",
     "slotIndex": 7
   },
   {
     "id": "bahce_ogrenci_dostu_salincak",
-    "name": "Öğrenci Dostu Salıncak Köşesi",
+    "name": "Student-Friendly Swing Corner",
     "category": "yapi",
-    "description": "Öğrenci Memnuniyeti (OM) ≥ 65 veya Spor Tesisi kurulduğunda açılır.",
-    "flavor": "'Yemekhane ve Yurt Memnuniyet Krizi' kartında 'Yemek ihalesini yenile, porsiyonu artır' seçildiyse.",
+    "description": "Unlocks when Student Satisfaction (OM) ≥ 65 or a Sports Center is built.",
+    "flavor": "Unlocked if the 'Dining Hall and Dorm Satisfaction Crisis' card chose 'Renew the catering contract and increase portions'.",
     "slotIndex": 8
   },
   {
     "id": "bahce_erasmus_dunya_kuresi",
-    "name": "Dünya Dostluk Küresi",
+    "name": "World Friendship Globe",
     "category": "heykel",
-    "description": "Ansiklopedi Quiz'de en az 3 soru çözüldüğünde veya İtibar (AI) ≥ 62 olduğunda açılır.",
-    "flavor": "'Erasmus+ İkili Anlaşma Teklifi' kartında 'Üç anlaşmayı da imzala' seçildiyse.",
+    "description": "Unlocks when at least 3 Encyclopedia Quiz questions are solved or Reputation (AI) ≥ 62.",
+    "flavor": "Unlocked if the 'Erasmus+ Bilateral Agreement Offer' card chose 'Sign all three agreements'.",
     "slotIndex": 9
   },
   {
     "id": "bahce_dayanisma_taslari",
-    "name": "Dayanışma Taşları",
+    "name": "Solidarity Stones",
     "category": "anit",
-    "description": "Mali Sürdürülebilirlik (MS) ≥ 65 ve Personel Memnuniyeti (PM) ≥ 60 olduğunda açılır.",
-    "flavor": "'Bütçe Kesintisi ve Ödenek Krizi' kartında 'Yatırımları dondur, hizmeti koru' seçildiyse.",
+    "description": "Unlocks when Fiscal Sustainability (MS) ≥ 65 and Staff Satisfaction (PM) ≥ 60.",
+    "flavor": "Unlocked if the 'Budget Cut and Funding Crisis' card chose 'Freeze investments and protect services'.",
     "slotIndex": 10
   },
   {
     "id": "bahce_sprint_sampiyon_kubbesi",
-    "name": "Sprint Şampiyonları Kubbesi",
+    "name": "Sprint Champions Dome",
     "category": "anit",
-    "description": "10 Dönemlik Sprint 900+ TP ile tamamlandığında açılır.",
-    "flavor": "Herhangi bir haftalık 10 dönem sprintte Altın madalya kazanıldıysa.",
+    "description": "Unlocks when a 10-term Sprint is completed with 900+ TP.",
+    "flavor": "Unlocked if a Gold medal was earned in any weekly 10-term sprint.",
     "slotIndex": 11
   }
 ];
@@ -298,147 +298,147 @@ export const GARDEN_MILESTONES: readonly GardenMilestone[] = [
 export const ENCYCLOPEDIA_QUIZ: readonly QuizQuestion[] = [
   {
     "id": "q_senato_yk",
-    "question": "2547 sayılı Yükseköğretim Kanunu'na göre üniversitenin eğitim-öğretim, bilimsel araştırma ve yayın faaliyetlerinde en üst akademik karar organı hangisidir?",
+    "question": "Under higher-education law, which body is the highest academic decision-maker for teaching, research, and publication?",
     "options": [
-      "Üniversite Senatosu",
-      "Üniversite Yönetim Kurulu",
-      "Genel Sekreterlik",
-      "Strateji Geliştirme Daire Başkanlığı"
+      "University Senate",
+      "University Executive Board",
+      "Office of the Secretary",
+      "Strategy Development Office"
     ],
     "correctIndex": 0,
-    "explanation": "Üniversite Senatosu akademik konularda en üst karar organıdır; Yönetim Kurulu ise idari ve mali uygulamalarda Rektöre yardımcı olur."
+    "explanation": "The University Senate is the highest academic decision body; the Executive Board assists the Rector on administrative and financial matters."
   },
   {
     "id": "q_yokak",
-    "question": "Türkiye'de yükseköğretim kurumlarının kurumsal dış değerlendirme ve akreditasyon süreçlerini yürüten bağımsız kamu kurumu hangisidir?",
+    "question": "Which independent public body runs institutional external review and accreditation for higher-education institutions?",
     "options": [
       "ÖSYM",
       "YÖKAK",
       "TÜBİTAK",
-      "KPSS Merkezi"
+      "A civil-service exam board"
     ],
     "correctIndex": 1,
-    "explanation": "Yükseköğretim Kalite Kurulu (YÖKAK), üniversitelerin kalite güvence sistemlerini ve kurumsal akreditasyonlarını değerlendirir."
+    "explanation": "YÖKAK (Turkish Higher Education Quality Council) evaluates university quality-assurance systems and institutional accreditation. ÖSYM runs national placement exams, and TÜBİTAK funds research."
   },
   {
     "id": "q_akts",
-    "question": "Bologna Süreci kapsamında bir akademik yılda tam zamanlı bir lisans öğrencisinin standart iş yükü kaç AKTS (ECTS) kredisine karşılık gelir?",
+    "question": "Under the Bologna Process, how many ECTS credits equal a full-time undergraduate student's standard yearly workload?",
     "options": [
-      "30 AKTS",
-      "45 AKTS",
-      "60 AKTS",
-      "90 AKTS"
+      "30 ECTS",
+      "45 ECTS",
+      "60 ECTS",
+      "90 ECTS"
     ],
     "correctIndex": 2,
-    "explanation": "Bir akademik yıl (Güz + Bahar) 60 AKTS, dört yıllık bir lisans programı ise toplam 240 AKTS kredisinden oluşur."
+    "explanation": "One academic year (Fall + Spring) is 60 ECTS, and a four-year undergraduate program totals 240 ECTS."
   },
   {
     "id": "q_bap",
-    "question": "Üniversite bünyesinde öğretim üyelerinin bilimsel araştırma projelerini öz kaynaklarla destekleyen birim kısaca nasıl adlandırılır?",
+    "question": "What is the short name of the university unit that funds faculty research projects from internal resources?",
     "options": [
-      "ÖİDB",
-      "SKS",
-      "BAP",
-      "EBYS"
+      "Student Affairs",
+      "Student Life",
+      "Internal Research Fund",
+      "Records System"
     ],
     "correctIndex": 2,
-    "explanation": "Bilimsel Araştırma Projeleri (BAP) Koordinasyon Birimi, üniversite içi araştırma fonlarını ve proje desteklerini yönetir."
+    "explanation": "The Internal Research Projects coordination unit manages campus research funds and project support."
   },
   {
     "id": "q_sks",
-    "question": "Kampüste beslenme, barınma, sağlık, spor ve öğrenci toplulukları hizmetlerinden sorumlu daire başkanlığı hangisidir?",
+    "question": "Which office is responsible for dining, housing, health, sports, and student clubs on campus?",
     "options": [
-      "Sağlık, Kültür ve Spor (SKS)",
-      "Öğrenci İşleri (ÖİDB)",
-      "Yapı İşleri ve Teknik",
-      "Bilgi İşlem"
+      "Student Life",
+      "Student Affairs",
+      "Facilities and Technical Services",
+      "Information Technology"
     ],
     "correctIndex": 0,
-    "explanation": "SKS Daire Başkanlığı yemekhane, yurt/sosyal tesis, kulüp etkinlikleri ve kampüs yaşam kalitesini yürütür."
+    "explanation": "Student Life runs the dining hall, dorms and social facilities, club events, and campus quality of life."
   },
   {
     "id": "q_oidb",
-    "question": "Akademik takvim, ders kayıtları, kontenjan/doluluk takibi ve diploma işlemlerini yürüten temel idari birim hangisidir?",
+    "question": "Which core administrative unit handles the academic calendar, course registration, quota and occupancy tracking, and diplomas?",
     "options": [
-      "Strateji Geliştirme",
-      "Öğrenci İşleri Daire Başkanlığı (ÖİDB)",
-      "Kütüphane ve Dokümantasyon",
-      "Personel Daire Başkanlığı"
+      "Strategy",
+      "Student Affairs",
+      "Library and Documentation",
+      "Human Resources"
     ],
     "correctIndex": 1,
-    "explanation": "ÖİDB öğrencinin üniversiteye girişinden mezuniyetine kadar tüm kayıt, takvim ve mezuniyet süreçlerini yönetir."
+    "explanation": "Student Affairs manages registration, the calendar, and graduation processes from entry through commencement."
   },
   {
     "id": "q_oran",
-    "question": "Öğrenci / Akademisyen oranının aşırı yükselmesi (ör. 35:1 üstü) üniversite yönetiminde öncelikle hangi riski tetikler?",
+    "question": "If the student-to-faculty ratio rises too far (for example above 35:1), which risk does university leadership face first?",
     "options": [
-      "Araştırma fonlarının otomatik ikiye katlanması",
-      "Eğitim kalitesi ve öğrenci memnuniyetinde düşüş",
-      "Bina bakım giderlerinin sıfırlanması",
-      "Kütüphane kapasitesinin artması"
+      "Research funds automatically double",
+      "A drop in teaching quality and student satisfaction",
+      "Building maintenance costs fall to zero",
+      "Library capacity increases"
     ],
     "correctIndex": 1,
-    "explanation": "Aşırı kalabalık sınıflar ve yüksek danışmanlık yükü hem akademik kaliteyi hem de öğrenci ve personel memnuniyetini hızla düşürür."
+    "explanation": "Overcrowded classes and heavy advising loads quickly reduce academic quality and both student and staff satisfaction."
   },
   {
     "id": "q_vakif_devlet",
-    "question": "Türkiye'de vakıf üniversitelerinin mali yapısını devlet üniversitelerinden ayıran temel gelir unsuru hangisidir?",
+    "question": "What is the main revenue difference between foundation universities and public universities?",
     "options": [
-      "Merkezi bütçeden tam hazine ödeneği",
-      "Öğrenim ücretleri, burs dengesi ve vakıf katkıları",
-      "Belediye vergileri",
-      "Sadece yemekhane gelirleri"
+      "A full treasury grant from the central budget",
+      "Tuition, scholarship balance, and foundation contributions",
+      "Municipal taxes",
+      "Dining-hall income alone"
     ],
     "correctIndex": 1,
-    "explanation": "Vakıf üniversiteleri öğrenim ücreti ve burs dengesiyle finanse edilirken, devlet üniversitelerinin ana kaynağı merkezi bütçe ödenekleridir."
+    "explanation": "Foundation universities are financed by tuition and scholarship balance, while public universities rely mainly on central-budget appropriations."
   },
   {
     "id": "q_q1",
-    "question": "Akademik yayıncılıkta bir derginin kendi alanındaki etki faktörü sıralamasında en üst %25'lik dilimde yer alması nasıl ifade edilir?",
+    "question": "In academic publishing, what is it called when a journal sits in the top 25% of impact-factor rankings in its field?",
     "options": [
       "Q1",
       "Q4",
       "TR-100",
-      "B-Sınıfı"
+      "Class B"
     ],
     "correctIndex": 0,
-    "explanation": "Q1 (Quartile 1), alanındaki en yüksek etki değerine sahip ilk %25'lik uluslararası hakemli dergi grubunu ifade eder."
+    "explanation": "Q1 (Quartile 1) is the top 25% of internationally peer-reviewed journals by impact in a field."
   },
   {
     "id": "q_teknokent",
-    "question": "Üniversite laboratuvarları ile sanayi kuruluşlarının ortak Ar-Ge ve girişimcilik yürüttüğü bölgeye ne ad verilir?",
+    "question": "What is the name of the zone where university labs and industry run joint R&D and entrepreneurship?",
     "options": [
-      "Teknoloji Geliştirme Bölgesi (Teknokent)",
-      "Açıköğretim Merkezi",
-      "Genel Evrak Arşivi",
-      "Rektörlük Protokol Alanı"
+      "Technology Development Zone (Technopark)",
+      "Open Education Center",
+      "Central Records Archive",
+      "Rectorate Protocol Grounds"
     ],
     "correctIndex": 0,
-    "explanation": "Teknokentler üniversite-sanayi iş birliğini, patent üretimini ve öğrenci/akademisyen girişimciliğini destekler."
+    "explanation": "Technoparks support university-industry collaboration, patent output, and student and faculty entrepreneurship."
   },
   {
     "id": "q_genel_sekreter",
-    "question": "Üniversitenin tüm idari teşkilatının (daire başkanlıklarının) eşgüdümünden ve Senato/Yönetim Kurulu raportörlüğünden kim sorumludur?",
+    "question": "Who coordinates the university's administrative offices and serves as rapporteur to the Senate and Executive Board?",
     "options": [
-      "Dekan",
-      "Genel Sekreter",
-      "Bölüm Başkanı",
-      "Öğrenci Temsilcisi"
+      "Dean",
+      "Secretary",
+      "Department Head",
+      "Student Representative"
     ],
     "correctIndex": 1,
-    "explanation": "Genel Sekreter, üniversite idari teşkilatının başıdır ve üst kurullarda oy hakkı olmaksızın raportörlük yapar."
+    "explanation": "The Secretary heads the administrative organization and reports to senior boards without a vote."
   },
   {
     "id": "q_erasmus",
-    "question": "Avrupa yükseköğretim alanında öğrenci ve akademisyen hareketliliğini destekleyen uluslararası değişim programı hangisidir?",
+    "question": "Which international exchange program supports student and faculty mobility in European higher education?",
     "options": [
       "Erasmus+",
-      "KPSS+",
-      "YKS-Global",
-      "BAP-EU"
+      "Civil Service+",
+      "Global Entrance Exam",
+      "Research Fund EU"
     ],
     "correctIndex": 0,
-    "explanation": "Erasmus+ programı ikili anlaşmalarla öğrenci ve öğretim elemanlarının yurtdışında eğitim, staj ve ders verme hareketliliğini sağlar."
+    "explanation": "Erasmus+ uses bilateral agreements so students and faculty can study, intern, or teach abroad."
   }
 ];
 

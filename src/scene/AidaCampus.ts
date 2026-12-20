@@ -43,18 +43,18 @@ export interface AidaLot {
 }
 
 export const AIDA_LOTS: AidaLot[] = [
-  { id: 0, name: "University Hall", tr: "Rektörlük", xz: [-6.5, 0], gameType: "kule", gameName: "Kule / İdari Bina" },
-  { id: 1, name: "Central Library", tr: "Merkez Kütüphane", xz: [-19.5, 0], gameType: "kutuphane", gameName: "Kütüphane" },
-  { id: 2, name: "Generative AI Center", tr: "Üretken YZ Merkezi", xz: [19.5, 0], gameType: "laboratuvar", gameName: "Laboratuvar", note: "YZ merkezi; oyunda ayrı YZ binası yok, ikinci laboratuvar parseli" },
-  { id: 4, name: "Research Laboratory", tr: "Araştırma Laboratuvarı", xz: [6.5, -11], gameType: "laboratuvar", gameName: "Laboratuvar" },
-  { id: 7, name: "Computer Laboratory", tr: "Bilgisayar Laboratuvarı", xz: [19.5, 11], gameType: "laboratuvar", gameName: "Laboratuvar", note: "Bilgisayar laboratuvarı; oyunda ayrı tür yok" },
-  { id: 3, name: "Lecture Hall", tr: "Derslik", xz: [6.5, 11], gameType: "derslik", gameName: "Derslik" },
-  { id: 5, name: "Cafeteria", tr: "Kafeterya", xz: [-6.5, 11], gameType: "kafe", gameName: "Kafe / Yemekhane" },
-  { id: 6, name: "Student Dormitory", tr: "Öğrenci Yurdu", xz: [-19.5, -11], gameType: "yurt", gameName: "Yurt" },
-  { id: 8, name: "Student Club", tr: "Öğrenci Kulübü", xz: [-19.5, 11], gameType: "spor", gameName: "Spor / Sosyal Tesis", note: "Yaklaşık eşleşme: oyundaki en yakın tür Spor / Sosyal Tesis." },
-  { id: 9, name: "Central Park", tr: "Merkez Park", xz: [6.5, 0], gameType: "avlu", gameName: "Avlu / Meydan" },
-  { id: 10, name: "Faculty Office", tr: "Akademik Ofis", xz: [-6.5, -11], gameType: "kule", gameName: "Kule / İdari Bina", accepts: false, note: "Akademik birim; oyunda ayrı bir karşılığı yok." },
-  { id: 11, name: "Project Center", tr: "Proje Merkezi", xz: [19.5, -11], gameType: "amfi", gameName: "Amfi", note: "Oyunda ayrı Proje Merkezi türü yok; kurulan Amfiler bu parselde gösterilir." },
+  { id: 0, name: "University Hall", tr: "University Hall", xz: [-6.5, 0], gameType: "kule", gameName: "Tower / Admin Building" },
+  { id: 1, name: "Central Library", tr: "Central Library", xz: [-19.5, 0], gameType: "kutuphane", gameName: "Library" },
+  { id: 2, name: "Generative AI Center", tr: "Generative AI Center", xz: [19.5, 0], gameType: "laboratuvar", gameName: "Laboratory", note: "AI center; the game has no separate AI building, so this is a second laboratory lot" },
+  { id: 4, name: "Research Laboratory", tr: "Research Laboratory", xz: [6.5, -11], gameType: "laboratuvar", gameName: "Laboratory" },
+  { id: 7, name: "Computer Laboratory", tr: "Computer Laboratory", xz: [19.5, 11], gameType: "laboratuvar", gameName: "Laboratory", note: "Computer laboratory; the game has no separate type" },
+  { id: 3, name: "Lecture Hall", tr: "Lecture Hall", xz: [6.5, 11], gameType: "derslik", gameName: "Classroom" },
+  { id: 5, name: "Cafeteria", tr: "Cafeteria", xz: [-6.5, 11], gameType: "kafe", gameName: "Cafe / Dining Hall" },
+  { id: 6, name: "Student Dormitory", tr: "Student Dormitory", xz: [-19.5, -11], gameType: "yurt", gameName: "Dormitory" },
+  { id: 8, name: "Student Club", tr: "Student Club", xz: [-19.5, 11], gameType: "spor", gameName: "Sports / Social Center", note: "Approximate match: the closest in-game type is Sports / Social Center." },
+  { id: 9, name: "Central Park", tr: "Central Park", xz: [6.5, 0], gameType: "avlu", gameName: "Courtyard / Plaza" },
+  { id: 10, name: "Faculty Office", tr: "Faculty Office", xz: [-6.5, -11], gameType: "kule", gameName: "Tower / Admin Building", accepts: false, note: "Academic unit; it has no separate in-game counterpart." },
+  { id: 11, name: "Project Center", tr: "Project Center", xz: [19.5, -11], gameType: "amfi", gameName: "Amphitheater", note: "The game has no separate Project Center type; built Amphitheaters are shown on this lot." },
 ];
 
 export function isPortraitViewport(w: number, h: number): boolean {
@@ -500,8 +500,8 @@ export function assignBuildingsToLots(
   return out;
 }
 
-/** Short Turkish labels for minimap / badges. */
+/** Short labels for minimap / badges. */
 export const LOT_SHORT: Record<number, string> = {
-  0: "Rektörlük", 1: "Kütüphane", 2: "YZ Merk.", 3: "Derslik", 4: "Arş. Lab.", 5: "Kafeterya",
-  6: "Yurt", 7: "Bilg. Lab.", 8: "Kulüp", 9: "Park", 10: "Akad. Ofis", 11: "Proje Merk.",
+  0: "Hall", 1: "Library", 2: "AI Center", 3: "Classroom", 4: "Res. Lab", 5: "Cafeteria",
+  6: "Dormitory", 7: "Comp. Lab", 8: "Club", 9: "Park", 10: "Faculty Office", 11: "Project Center",
 };

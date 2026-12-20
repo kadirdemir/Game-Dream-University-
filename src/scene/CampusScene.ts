@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { AidaGrowthVisuals, AidaLandClip } from "./AidaGrowth";
 import { AidaCampus, AIDA_LOTS, AIDA_SEA, applyAidaOpeningCamera, isPortraitViewport, assignBuildingsToLots, lotBlock, lotsForType, AidaLotMarkers, type AidaLot, type LotVisualState } from "./AidaCampus";
+import { applyUniversityStyle } from "./AidaUniversityStyle";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { BuildingId, Season } from "../data/schema";
 import { isMobileHudViewport } from "../ui/mobileViewport";
@@ -301,6 +302,7 @@ export class CampusScene {
   private landClip: AidaLandClip | null = null;
   private labelBuiltLots = new Set<number>();
   private growthVisualsSyncedOnce = false;
+  private lastUniversityStyle: "devlet" | "vakif" | null = null;
   private growthFramedLots = "";
   private growthFraming: { zoom: number; pan: THREE.Vector3 } | null = null;
   private lotAssign = new Map<number, { uid: string; type: BuildingId; x: number; z: number; rotation: number }[]>();
@@ -857,7 +859,7 @@ export class CampusScene {
       if (portrait) v.set(lot.xz[0], 0.1, lot.xz[1] + 4.6);
       else v.set(lot.xz[0], 7.4, lot.xz[1]);
       v.project(this.camera);
-      return { id, text: lot.tr, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, visible: v.z < 1 && this.cameraMode === "orbit", portrait };
+      return { id, text: lot.name, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, visible: v.z < 1 && this.cameraMode === "orbit", portrait };
     });
   }
 
@@ -888,6 +890,15 @@ export class CampusScene {
     }
     this.lotMarkers.update(state, links);
     this.applyGrowthVisuals(state);
+    this.syncUniversityStyle();
+  }
+
+  private syncUniversityStyle(): void {
+    if (!this.aida?.campusRoot) return;
+    const profile = this.sim.state.profile === "vakif" ? "vakif" : "devlet";
+    if (this.lastUniversityStyle === profile && this.growthVisualsSyncedOnce) return;
+    applyUniversityStyle(this.aida.campusRoot, this.aida.root, profile);
+    this.lastUniversityStyle = profile;
   }
 
   /** Lots shown with their AIDA building, the unlocked land, and camera framing for the current growth stage. */
@@ -999,14 +1010,14 @@ export class CampusScene {
 
   private handleAidaBuildClick(lot: AidaLot | null, erase: boolean): void {
     if (!lot) {
-      this.onAidaNotice?.("Bir parsel seçin.", "info");
+      this.onAidaNotice?.("Select a lot.", "info");
       return;
     }
     if (erase) {
       const list = this.lotAssign.get(lot.id) ?? [];
       const b = list[list.length - 1];
       if (!b) {
-        this.onAidaNotice?.(`${lot.tr} parselinde silinecek yapı yok.`, "warn");
+        this.onAidaNotice?.(`There is no building to remove on ${lot.name}.`, "warn");
         return;
       }
       this.onEraseAction?.(b.x, b.z);
@@ -1019,15 +1030,15 @@ export class CampusScene {
       return;
     }
     if (lot.accepts === false || lot.gameType !== tool) {
-      const targets = lotsForType(tool).map((l) => l.tr).join(", ");
-      this.onAidaNotice?.(targets ? `Bu parsel ${lot.tr}. Seçili bina şuraya kurulabilir: ${targets}.` : `Bu parsel ${lot.tr}; oyunda ayrı bir karşılığı yok.`, "warn");
+      const targets = lotsForType(tool).map((l) => l.name).join(", ");
+      this.onAidaNotice?.(targets ? `This lot is ${lot.name}. The selected building can be placed on: ${targets}.` : `This lot is ${lot.name}; it has no separate in-game counterpart.`, "warn");
       this.aida?.highlightLot(lot);
       return;
     }
     const cell = this.findCellForLot(lot, tool);
     if (!cell) {
       const probe = this.sim.canPlace(tool, lot ? 0 : 0, 0, 0);
-      this.onAidaNotice?.(probe.reason && probe.reason !== "Bu alan dolu" ? probe.reason : "Kampüste bu bina için yer kalmadı.", "warn");
+      this.onAidaNotice?.(probe.reason && probe.reason !== "This space is occupied" ? probe.reason : "There is no remaining space on campus for this building.", "warn");
       return;
     }
     this.onPlaceAction?.(tool, cell.x, cell.z, cell.rotation);
@@ -1265,7 +1276,7 @@ export class CampusScene {
           ? SIM_ACADEMIC_TITLES[i % SIM_ACADEMIC_TITLES.length]
           : kind === "admin"
             ? SIM_ADMIN_TITLES[i % SIM_ADMIN_TITLES.length]
-            : `${(i % 4) + 1}. Sınıf Öğrencisi`;
+            : `Year ${(i % 4) + 1} Student`;
       // Title holders show their title only; no personal names.
 
       this.agents.push({
@@ -1280,7 +1291,7 @@ export class CampusScene {
         kind,
         scale: kind === "student" ? 0.96 + (i % 3) * 0.04 : 1.08,
         name: roleLabel,
-        roleLabel: kind === "faculty" ? "Akademisyen" : kind === "admin" ? "İdari Personel" : "Öğrenci",
+        roleLabel: kind === "faculty" ? "Faculty" : kind === "admin" ? "Staff" : "Student",
         unit,
         socialState: i % 9 === 0 ? "chat" : "walk",
         stateTimer: 2 + (i % 6),
@@ -1818,7 +1829,7 @@ export class CampusScene {
       kind: a.kind,
       state: a.socialState,
       moodEmoji: m.moodEmoji,
-      statusText: a.socialState === "chat" ? "Kampüste sohbet ediyor" : a.socialState === "rest" ? "Meydanda dinleniyor" : m.statusText,
+      statusText: a.socialState === "chat" ? "Chatting on campus" : a.socialState === "rest" ? "Resting in the plaza" : m.statusText,
       speechLine: m.speechLine,
     };
   }
@@ -1914,7 +1925,7 @@ export class CampusScene {
     ctx.fillRect(pad + 16, pad + 16, 260, 40);
     ctx.fillStyle = "#fef3c7";
     ctx.font = "700 17px system-ui, -apple-system, sans-serif";
-    ctx.fillText(`🏆 ${meta.tp.toLocaleString("tr-TR")} TP  •  ${meta.rankText}`, pad + 28, pad + 42);
+    ctx.fillText(`🏆 ${meta.tp.toLocaleString("en-US")} TP  •  ${meta.rankText}`, pad + 28, pad + 42);
 
     // Footer metadata bar
     const fy = pad + frameH + 14;
@@ -1925,7 +1936,7 @@ export class CampusScene {
     ctx.fillStyle = "#4b5563";
     ctx.font = "600 16px system-ui, -apple-system, sans-serif";
     ctx.fillText(
-      `Rektör: ${meta.playerName.slice(0, 28)}  •  ${meta.profile}  •  Kademe ${meta.tier}  •  Yıl ${meta.year} (${meta.seasonLabel})`,
+      `${meta.profile}  •  Age ${meta.tier}  •  Year ${meta.year} (${meta.seasonLabel})`,
       pad + 6,
       fy + 62,
     );
@@ -1939,7 +1950,7 @@ export class CampusScene {
 
     ctx.fillStyle = "#6b7280";
     ctx.font = "600 14px system-ui, -apple-system, sans-serif";
-    const brand = `${meta.medalText}  •  Hayalindeki Üniversite`;
+    const brand = `${meta.medalText}  •  Dream University`;
     const bw = ctx.measureText(brand).width;
     ctx.fillText(brand, W - pad - bw - 8, fy + 62);
 
@@ -1971,7 +1982,7 @@ export class CampusScene {
 
     ctx.fillStyle = "#6b7280";
     ctx.font = "500 16px system-ui, -apple-system, sans-serif";
-    ctx.fillText(subtitle + "  •  Hayalindeki Üniversite", pad + 8, src.height + pad + 64);
+    ctx.fillText(subtitle + "  •  Dream University", pad + 8, src.height + pad + 64);
 
     return out.toDataURL("image/png");
   }
@@ -1992,11 +2003,11 @@ export class CampusScene {
         if (!lot) { this.onHoverInfo?.(null); return; }
         if (this.selectedTool === "erase") {
           const n = (this.lotAssign.get(lot.id) ?? []).length;
-          this.onHoverInfo?.(n ? `${lot.tr}: son kurulan yapı silinir` : `${lot.tr}: silinecek yapı yok`);
+          this.onHoverInfo?.(n ? `${lot.name}: the last placed building will be removed` : `${lot.name}: nothing to remove`);
         } else if (lot.accepts === false || lot.gameType !== this.selectedTool) {
-          this.onHoverInfo?.(`Bu parsel ${lot.tr}; seçili bina buraya kurulamaz`);
+          this.onHoverInfo?.(`This lot is ${lot.name}; the selected building cannot be placed here`);
         } else {
-          this.onHoverInfo?.(`${lot.tr}: kurmak için tıklayın`);
+          this.onHoverInfo?.(`${lot.name}: click to place`);
         }
         return;
       }
@@ -2034,10 +2045,10 @@ export class CampusScene {
         // Accessibility: invalid placement shown with a hatched/wireframe (dashed) ghost, valid stays solid.
         this.ghostMat.wireframe = !check.ok;
         this.ghostSynergyRing.visible = Boolean(syn);
-        this.onHoverInfo?.(syn ? `✨ Sinerji doğacak: ${syn.name}` : check.ok ? null : (check.reason ?? null));
+        this.onHoverInfo?.(syn ? `✨ Synergy will form: ${syn.name}` : check.ok ? null : (check.reason ?? null));
       } else {
         this.ghostGroup.visible = false;
-        this.onHoverInfo?.(this.selectedTool === "erase" ? "Silmek istediğiniz binaya tıklayın" : null);
+        this.onHoverInfo?.(this.selectedTool === "erase" ? "Click the building you want to remove" : null);
       }
     };
 
@@ -2098,7 +2109,7 @@ export class CampusScene {
             this.aidaPreviewLotId = lot.id;
             this.aida?.highlightLot(lot);
             this.onPreviewLock?.();
-            this.onAidaNotice?.(lot.tr + ": önizleme. Kurmak için tekrar dokunun veya ✅ Yerleştir'e basın.", "info");
+            this.onAidaNotice?.(lot.name + ": preview. Tap again or press ✅ Place to build.", "info");
             return;
           }
           this.aidaPreviewLotId = null;
@@ -2204,7 +2215,7 @@ export class CampusScene {
           return true;
         }
       }
-      this.onAidaNotice?.("Önce uygun parsele dokunarak önizleyin.", "info");
+      this.onAidaNotice?.("Tap a suitable lot first to preview it.", "info");
       return true;
     }
     if (!this.selectedTool || this.selectedTool === "erase") return false;
@@ -2629,6 +2640,9 @@ export class CampusScene {
         this.landClip = new AidaLandClip(this.aida.campusRoot);
         this.landClip.prepare();
         this.growthVisualsSyncedOnce = false;
+        this.lastUniversityStyle = null;
+        applyUniversityStyle(this.aida.campusRoot, this.aida.root, this.sim.state.profile);
+        this.lastUniversityStyle = this.sim.state.profile === "vakif" ? "vakif" : "devlet";
         this.syncAidaLots();
       }
     }).catch((err) => {
@@ -2654,9 +2668,9 @@ export class CampusScene {
     box.setAttribute("role", "alert");
     box.innerHTML = `
       <div class="aida-load-error-card">
-        <div class="aida-load-error-title">Kampüs görüntüsü yüklenemedi</div>
-        <p>Kampüs modeli indirilemedi. İnternet bağlantını kontrol edip tekrar dene.</p>
-        <button type="button" id="btn-aida-retry">Tekrar dene</button>
+        <div class="aida-load-error-title">Campus view failed to load</div>
+        <p>The campus model could not be downloaded. Check your internet connection and try again.</p>
+        <button type="button" id="btn-aida-retry">Try again</button>
       </div>`;
     (this.host.parentElement ?? document.body).appendChild(box);
     box.querySelector("#btn-aida-retry")?.addEventListener("click", () => window.location.reload());

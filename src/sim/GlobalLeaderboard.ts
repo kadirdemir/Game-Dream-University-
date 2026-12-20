@@ -57,8 +57,8 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
   }> = [
     {
       id: "champ_bogaz_bilim",
-      playerName: "Prof. Dr. Deniz Kaya",
-      universityName: "Boğaziçi Bilim ve Kültür Üniv.",
+      playerName: "Campus",
+      universityName: "Bosphorus Science University",
       profile: "devlet",
       scenario: "denizKenari",
       seed: 20261201,
@@ -71,8 +71,8 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
     },
     {
       id: "champ_anadolu_teknik",
-      playerName: "Doç. Dr. Mert Arslan",
-      universityName: "Anadolu İleri Teknoloji Üniv.",
+      playerName: "Campus",
+      universityName: "Anatolian Institute of Technology",
       profile: "devlet",
       scenario: "yeniKurulan",
       seed: 20261202,
@@ -84,8 +84,8 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
     },
     {
       id: "champ_ege_vakif",
-      playerName: "Dr. Selin Demir",
-      universityName: "İzmir Yenilikçi Vakıf Üniv.",
+      playerName: "Campus",
+      universityName: "Izmir Innovation University",
       profile: "vakif",
       scenario: "tarihi",
       seed: 20261203,
@@ -97,8 +97,8 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
     },
     {
       id: "champ_marmara_ekol",
-      playerName: "Prof. Dr. Emre Aydın",
-      universityName: "Marmara Tarihî Kampüs Üniv.",
+      playerName: "Campus",
+      universityName: "Marmara Historic Campus University",
       profile: "devlet",
       scenario: "tarihi",
       seed: 20261204,
@@ -107,8 +107,8 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
     },
     {
       id: "champ_akdeniz_kampus",
-      playerName: "Zeynep Çelik",
-      universityName: "Akdeniz Sahil Üniversitesi",
+      playerName: "Campus",
+      universityName: "Mediterranean Coast University",
       profile: "vakif",
       scenario: "denizKenari",
       seed: 20261205,
@@ -166,7 +166,7 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
 }
 
 
-const VALID_MODES = new Set(["free", "sprint"]);
+const VALID_MODES = new Set(["free", "sprint", "years4"]);
 const VALID_SCENARIOS = new Set(["tarihi", "yeniKurulan", "denizKenari"]);
 const VALID_MEDALS = new Set(["none", "bronze", "silver", "gold", "platinum"]);
 
@@ -184,8 +184,8 @@ function sanitizeChampionEntry(raw: unknown): GlobalChampionEntry | null {
   const campusHash = typeof e.campusHash === "string" && e.campusHash.length <= 4096 ? e.campusHash : "";
   return {
     id: e.id.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64),
-    playerName: e.playerName.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 40) || "Oyuncu",
-    universityName: e.universityName.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 60) || "Üniversite",
+    playerName: e.playerName.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 40) || "Campus",
+    universityName: e.universityName.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 60) || "University",
     profile: e.profile === "vakif" ? "vakif" : "devlet",
     scenario: typeof e.scenario === "string" && VALID_SCENARIOS.has(e.scenario) ? (e.scenario as ScenarioId) : "tarihi",
     mode: typeof e.mode === "string" && VALID_MODES.has(e.mode) ? (e.mode as GameMode) : "sprint",

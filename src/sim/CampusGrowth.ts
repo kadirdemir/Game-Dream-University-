@@ -50,11 +50,11 @@ export interface AgeDef {
 }
 
 export const AGES: AgeDef[] = [
-  { level: 1, name: "Kuruluş Çağı", newLots: [0, 9, 3, 5], newTypes: ["derslik", "kafe", "avlu"], upgrades: ["2 rol slotu"] },
-  { level: 2, name: "Gelişim Çağı", newLots: [1, 10, 4], newTypes: ["kutuphane", "laboratuvar", "kule"], upgrades: ["3. rol slotu", "İdari bina kartı"] },
-  { level: 3, name: "Yerleşke Çağı", newLots: [6, 8], newTypes: ["yurt"], upgrades: ["4. rol slotu", "Etki çarpanı artar"] },
-  { level: 4, name: "Araştırma Çağı", newLots: [2, 7], newTypes: ["spor"], upgrades: ["5. rol slotu"] },
-  { level: 5, name: "Prestij Çağı", newLots: [11], newTypes: ["amfi"], upgrades: ["Tüm ada açık", "En yüksek etki çarpanı"] },
+  { level: 1, name: "Founding Age", newLots: [0, 9, 3, 5], newTypes: ["derslik", "kafe", "avlu"], upgrades: ["2 role slots"] },
+  { level: 2, name: "Growth Age", newLots: [1, 10, 4], newTypes: ["kutuphane", "laboratuvar", "kule"], upgrades: ["3rd role slot", "Admin building card"] },
+  { level: 3, name: "Campus Age", newLots: [6, 8], newTypes: ["yurt"], upgrades: ["4th role slot", "Effect multiplier increases"] },
+  { level: 4, name: "Research Age", newLots: [2, 7], newTypes: ["spor"], upgrades: ["5th role slot"] },
+  { level: 5, name: "Prestige Age", newLots: [11], newTypes: ["amfi"], upgrades: ["Entire island open", "Highest effect multiplier"] },
 ];
 
 export interface AgeRequirement {
@@ -96,12 +96,12 @@ export function unlockAgeOfType(t: BuildingId): Kademe {
 }
 
 export const TYPE_TR: Record<BuildingId, string> = {
-  derslik: "Derslik", laboratuvar: "Laboratuvar", kutuphane: "Kütüphane", yurt: "Yurt", kafe: "Kafe / Yemekhane",
-  kule: "İdari Bina", avlu: "Avlu / Meydan", amfi: "Amfi", spor: "Spor / Sosyal Tesis",
+  derslik: "Classroom", laboratuvar: "Laboratory", kutuphane: "Library", yurt: "Dormitory", kafe: "Cafe / Dining Hall",
+  kule: "Admin Building", avlu: "Courtyard / Plaza", amfi: "Amphitheater", spor: "Sports / Social Center",
 };
 
 export function ageName(level: number): string {
-  return AGES.find((a) => a.level === level)?.name ?? "Kuruluş Çağı";
+  return AGES.find((a) => a.level === level)?.name ?? "Founding Age";
 }
 
 export interface AgeAdvanceInfo {
@@ -114,6 +114,6 @@ export interface AgeAdvanceInfo {
 }
 
 export const LOT_SHORT_TR: Record<number, string> = {
-  0: "Rektörlük", 1: "Kütüphane", 2: "YZ Merkezi", 3: "Derslik", 4: "Arş. Lab.", 5: "Kafeterya",
-  6: "Yurt", 7: "Bilg. Lab.", 8: "Kulüp", 9: "Park", 10: "Akad. Ofis", 11: "Proje Merkezi",
+  0: "Rectorate", 1: "Library", 2: "AI Center", 3: "Classroom", 4: "Res. Lab", 5: "Cafeteria",
+  6: "Dormitory", 7: "Comp. Lab", 8: "Club", 9: "Park", 10: "Faculty Office", 11: "Project Center",
 };

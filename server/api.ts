@@ -115,7 +115,6 @@ function publicEntry(row: ScoreRow, rank: number) {
   return {
     id: row.id,
     run_id: row.run_id,
-    player_name: row.player_name,
     university_name: row.university_name,
     score: row.score,
     mode: row.mode,
@@ -141,7 +140,7 @@ async function readJsonBody(raw: string): Promise<Record<string, unknown> | null
 async function handleSession(req: ApiRequest): Promise<Response> {
   const ipHash = hashIp(req.ip);
   if (await hitRateLimit(ipHash, "session-min", 60_000, 10)) {
-    return json(429, { error: "Çok fazla istek. Lütfen biraz bekleyin." });
+    return json(429, { error: "Too many requests. Please wait a moment." });
   }
   const runId = randomUUID();
   const issuedAt = Date.now();
@@ -162,18 +161,18 @@ async function existingScoreResponse(runId: string): Promise<Response | null> {
 
 async function handleScores(req: ApiRequest): Promise<Response> {
   if (Buffer.byteLength(req.rawBody, "utf8") > MAX_BODY_BYTES) {
-    return json(413, { error: "İstek gövdesi çok büyük." });
+    return json(413, { error: "Request body is too large." });
   }
   const ipHash = hashIp(req.ip);
   if (await hitRateLimit(ipHash, "scores-min", 60_000, 5) || await hitRateLimit(ipHash, "scores-hour", 3_600_000, 30)) {
-    return json(429, { error: "Çok fazla skor gönderimi. Lütfen biraz bekleyin." });
+    return json(429, { error: "Too many score submissions. Please wait a moment." });
   }
 
   const body = await readJsonBody(req.rawBody);
-  if (!body) return json(400, { error: "Geçersiz JSON." });
+  if (!body) return json(400, { error: "Invalid JSON." });
 
   const runId = typeof body.run_id === "string" ? body.run_id.trim() : "";
-  if (!/^[0-9a-f-]{36}$/i.test(runId)) return json(400, { error: "Geçersiz oturum." });
+  if (!/^[0-9a-f-]{36}$/i.test(runId)) return json(400, { error: "Invalid session." });
 
   const replay = await existingScoreResponse(runId);
   if (replay) return replay;
@@ -183,26 +182,26 @@ async function handleScores(req: ApiRequest): Promise<Response> {
     [runId],
   );
   const session = sessions[0];
-  if (!session) return json(403, { error: "Oturum bulunamadı." });
+  if (!session) return json(403, { error: "Session not found." });
   if (Number(session.consumed) === 1) {
     const again = await existingScoreResponse(runId);
-    return again ?? json(409, { error: "Bu oturum zaten kullanıldı." });
+    return again ?? json(409, { error: "This session has already been used." });
   }
 
   const issuedAt = Number(session.issued_at);
   if (!Number.isFinite(issuedAt) || Date.now() - issuedAt < MIN_PLAY_MS) {
-    return json(425, { error: "Skor için oyun süresi henüz dolmadı." });
+    return json(425, { error: "Play time is not long enough to submit a score yet." });
   }
 
-  const playerName = cleanName(body.player_name, 2, 24);
-  const universityName = cleanName(body.university_name, 2, 40);
+  const universityName = cleanName(body.university_name, 2, 64);
+  const playerName = cleanName(body.player_name, 2, 24) ?? (universityName ? universityName.slice(0, 24) : null);
   const mode = typeof body.mode === "string" && MODES.has(body.mode) ? (body.mode as ScoreMode) : null;
   const score = asInt(body.score, 0, 50000);
   const term = asInt(body.term, 1, 200);
   const buildingCount = asInt(body.building_count, 0, 200);
   const kpi = parseKpi(body.kpi);
   if (!playerName || !universityName || !mode || score === null || term === null || buildingCount === null || !kpi) {
-    return json(400, { error: "Skor alanları geçersiz." });
+    return json(400, { error: "Score fields are invalid." });
   }
 
   let storedScore = score;
@@ -210,13 +209,14 @@ async function handleScores(req: ApiRequest): Promise<Response> {
   let storedBuildings = buildingCount;
   let verified = 1;
 
-  if (mode === "sprint") {
-    const bundle = body.replayBundle as { claimedTp?: unknown } | undefined;
-    if (!bundle || typeof bundle !== "object") return json(400, { error: "Sprint skoru için tekrar paketi gerekli." });
+  const replayBundle = body.replayBundle as { claimedTp?: unknown; mode?: unknown } | undefined;
+  const years4Replay = Boolean(replayBundle && typeof replayBundle === "object" && replayBundle.mode === "years4");
+  if (mode === "sprint" || years4Replay) {
+    if (!replayBundle || typeof replayBundle !== "object") return json(400, { error: "A replay bundle is required for this score." });
     const { verifyReplay } = await import("../src/sim/ReplayVerifier.ts");
-    const result = verifyReplay(bundle as Parameters<typeof verifyReplay>[0]);
-    if (!result.verified || result.computedTp !== Math.round(Number(bundle.claimedTp))) {
-      return json(422, { error: result.reason ?? "Tekrar doğrulaması başarısız." });
+    const result = verifyReplay(replayBundle as Parameters<typeof verifyReplay>[0]);
+    if (!result.verified || result.computedTp !== Math.round(Number(replayBundle.claimedTp))) {
+      return json(422, { error: result.reason ?? "Replay verification failed." });
     }
     storedScore = result.computedTp;
     storedTerm = Math.max(1, Math.min(200, result.computedTerm));
@@ -241,18 +241,18 @@ async function handleScores(req: ApiRequest): Promise<Response> {
     console.error(JSON.stringify({ level: "error", path: "/api/scores", error: message }));
     const again = await existingScoreResponse(runId);
     if (again) return again;
-    return json(500, { error: "Skor kaydedilemedi." });
+    return json(500, { error: "The score could not be saved." });
   }
 }
 
 async function handleLeaderboard(req: ApiRequest): Promise<Response> {
   const ipHash = hashIp(req.ip);
   if (await hitRateLimit(ipHash, "leaderboard-min", 60_000, 60)) {
-    return json(429, { error: "Çok fazla istek. Lütfen biraz bekleyin." });
+    return json(429, { error: "Too many requests. Please wait a moment." });
   }
   const modeRaw = req.query.get("mode") ?? "all";
   const mode = modeRaw === "all" || MODES.has(modeRaw) ? modeRaw : null;
-  if (!mode) return json(400, { error: "Geçersiz mod." });
+  if (!mode) return json(400, { error: "Invalid mode." });
   const limitRaw = Number(req.query.get("limit") ?? "50");
   const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(200, Math.round(limitRaw))) : 50;
 
@@ -283,7 +283,7 @@ async function handleHealth(): Promise<Response> {
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown";
     console.error(JSON.stringify({ level: "error", path: "/api/health", error: message }));
-    return json(500, { ok: false, error: "Veritabanına bağlanılamadı." });
+    return json(500, { ok: false, error: "Could not connect to the database." });
   }
 }
 
@@ -294,17 +294,17 @@ export async function handleApi(req: ApiRequest): Promise<Response | null> {
     if (req.path === "/api/session" && req.method === "POST") return await handleSession(req);
     if (req.path === "/api/scores" && req.method === "POST") return await handleScores(req);
     if (req.path === "/api/leaderboard" && req.method === "GET") return await handleLeaderboard(req);
-    if (req.path.startsWith("/api/")) return json(404, { error: "Bulunamadı." });
+    if (req.path.startsWith("/api/")) return json(404, { error: "Not found." });
     return null;
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown";
     console.error(JSON.stringify({ level: "error", path: req.path, method: req.method, error: message }));
-    return json(500, { error: "Sunucu hatası." });
+    return json(500, { error: "Server error." });
   }
 }
 
 export async function handleWebRequest(request: Request): Promise<Response> {
   const { serveApi } = await import("./handler.ts");
   const response = await serveApi(request);
-  return response ?? json(404, { error: "Bulunamadı." });
+  return response ?? json(404, { error: "Not found." });
 }
