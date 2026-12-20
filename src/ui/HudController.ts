@@ -2392,7 +2392,7 @@ export class HudController {
     return `<div class="swipe-title-plate${extraClass ? " " + extraClass : ""}" ${statusAttrs} style="--plate-accent:${meta.accent}">
           <span class="swipe-title-plate-icon" aria-hidden="true">${meta.emoji}</span>
           <span class="swipe-title-plate-text">
-            <span class="swipe-title-plate-kicker">Kararı veren unvan</span>
+            <span class="swipe-title-plate-kicker">Kararı veren</span>
             <span class="swipe-title-plate-name">${this.escapeHtml(label)}</span>
           </span>
         </div>`;
