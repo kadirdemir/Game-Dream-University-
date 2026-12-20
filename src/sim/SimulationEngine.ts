@@ -60,6 +60,20 @@ import {
 } from "./Gamification";
 import { getDailySprintSeed, SeededRng } from "./prng";
 import {
+  AGE_REQUIREMENTS,
+  AGES,
+  REKTORLUK_LOT,
+  TYPE_TR,
+  ageName,
+  lotIdAtCell,
+  lotsForAge,
+  typesForAge,
+  unlockAgeOfLot,
+  unlockAgeOfType,
+  type Kademe,
+  type AgeAdvanceInfo,
+} from "./CampusGrowth";
+import {
   AI_RIVALS,
   SPRINT_MAX_TERMS,
   computeRivalTpAtTick,
@@ -156,6 +170,10 @@ export interface CampusSavePayload {
   swipeCardId?: string;
   swipeShownTerm?: string[];
   curEv?: string;
+  /** 2 = campus started with the Age-of-Empires growth rules (missing on older saves = legacy campus). */
+  gv?: number;
+  /** Current age (kademe) under the growth rules. */
+  age?: number;
 }
 
 export interface VisualEventTrigger {
@@ -272,6 +290,9 @@ export class SimulationEngine {
   private ownCampusBackup: CampusSavePayload | null = null;
   private previousSessionOrigin: "own" | "shared" | "challenge" | "champion" = "own";
   public actionLog: ReplayAction[] = [];
+  /** True while ReplayVerifier replays a log, so replayed actions are not recorded again. */
+  public replaying = false;
+  public replayingSwipe = false;
   public ghostStore: GhostStore = loadGhostStore();
   private lastPlayerRank = 6;
   public combosTriggered: Set<ComboId> = new Set();
@@ -326,6 +347,8 @@ export class SimulationEngine {
   public onToast?: (message: string, tone?: "info" | "success" | "warn") => void;
   public onVisualEvent?: (evt: VisualEventTrigger) => void;
   public onRankUp?: (newRank: number) => void;
+  /** Age-of-Empires growth: fired when the campus advances to a new kademe (age). */
+  public onAgeAdvance?: (info: AgeAdvanceInfo) => void;
   public onSprintFinish?: (tp: number, medal: SprintMedal, rank: number) => void;
   public onComboAudio?: (step: 2 | 3) => void;
   public onGardenUnlock?: (milestone: GardenMilestone) => void;
@@ -447,6 +470,12 @@ export class SimulationEngine {
   }
 
   public toggleRoleInSquad(roleId: RoleId): { ok: boolean; message: string } {
+    const res = this.toggleRoleInSquadInner(roleId);
+    if (res.ok) this.recordAction({ term: this.state.tick, type: "toggleSquad", role: roleId });
+    return res;
+  }
+
+  private toggleRoleInSquadInner(roleId: RoleId): { ok: boolean; message: string } {
     if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Geçersiz rol." };
     const idx = this.activeRoleSlots.indexOf(roleId);
     if (idx !== -1) {
@@ -547,7 +576,11 @@ export class SimulationEngine {
     seed?: number;
     challenge?: ChallengePayload | null;
     sessionOrigin?: "own" | "shared" | "challenge" | "champion";
+    /** Replay of an older Sprint bundle: use the old multi-building starter and old level rule. */
+    legacyGrowth?: boolean;
   }): void {
+    this.growthLegacy = Boolean(opts.legacyGrowth);
+    this.legacyStarterForReplay = Boolean(opts.legacyGrowth);
     this.persistEnabled = true;
     this.playerName = safeStr(opts.playerName, "Kadir", 40);
     this.scenario = Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, opts.scenario) ? opts.scenario : "tarihi";
@@ -575,6 +608,7 @@ export class SimulationEngine {
     this.quizAnsweredIds.clear();
     this.unlockedGardenIds.clear();
     this.actionLog = [];
+    if (!this.growthLegacy && !this.replaying) this.actionLog.push({ term: this.state.tick, type: "growthRules", gv: 2 });
     this.undoStack = [];
     this.redoStack = [];
     this.buildCmdStack = [];
@@ -749,8 +783,27 @@ export class SimulationEngine {
     return "Yetersiz bütçe! Gerekli: " + f(cost) + " MB, Kasa: " + f(this.state.cash) + " MB — Dönem ilerletip gelir topla veya bütçe aksiyonu kullan.";
   }
 
+  /**
+   * Growth rules (gv 2): a new campus starts with exactly one building, the Rektörlük, on AIDA lot 0.
+   * Legacy (gv 1): the old multi-building starter campus, kept so old Sprint replays verify unchanged.
+   */
+  public growthLegacy = false;
+  /** Current age under the growth rules (1..5). Legacy campuses mirror the old automatic level. */
+  public age: Kademe = 1;
+  /** Lots that hold a building of a loaded campus (old saves never lose their land). */
+  private keptLots: Set<number> = new Set();
+  private legacyStarterForReplay = false;
+
   private loadStarterCampus(profile: ProfileId, scenario: ScenarioId = "tarihi"): void {
     this.buildings = [];
+    this.keptLots = new Set();
+    if (!this.growthLegacy) {
+      // Rektörlük (AIDA lot 0, block x -4..-1, z -2..2): one 1x1 building in the middle of the lot.
+      this.buildings.push({ uid: this.nextUid(), type: "kule", x: -3, z: 0, rotation: 0, builtAtTick: 1 });
+      this.age = 1;
+      this.syncStateBuildings();
+      return;
+    }
     // Carefully arranged living starter campus around central plaza (0, 0)
     // Leaves room for players to immediately discover Araştırma Enstitüsü, Öğrenci Yaşam Merkezi, Bahar Şenliği Alanı, etc.
     let starter: { type: BuildingId; x: number; z: number; rot: number }[];
@@ -797,13 +850,13 @@ export class SimulationEngine {
             ];
     }
 
-    for (const s of starter) {
+    for (const st of starter) {
       this.buildings.push({
         uid: this.nextUid(),
-        type: s.type,
-        x: s.x,
-        z: s.z,
-        rotation: s.rot,
+        type: st.type,
+        x: st.x,
+        z: st.z,
+        rotation: st.rot,
         builtAtTick: 1,
       });
     }
@@ -893,11 +946,122 @@ export class SimulationEngine {
         return { ok: false, reason: "Bu alan dolu" };
       }
     }
+    if (!this.growthLegacy) {
+      if (!this.isBuildingTypeUnlocked(type)) {
+        return { ok: false, reason: `🔒 ${TYPE_TR[type]} Kademe ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}) ile açılır.` };
+      }
+      const unlocked = this.getUnlockedLots();
+      for (const [cx, cz] of cells) {
+        const lot = lotIdAtCell(cx, cz);
+        if (lot === null || !unlocked.has(lot)) {
+          return { ok: false, reason: lot === null ? "Ada sınırları dışında" : `🔒 Bu arazi henüz açılmadı (Kademe ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
+        }
+      }
+    }
     const cost = this.getEffectiveBuildingCost(type);
     if (Math.round((this.state.cash - cost) * 10) / 10 < SimulationEngine.BUILD_CASH_FLOOR) {
       return { ok: false, reason: this.insufficientBudgetMessage(cost) };
     }
     return { ok: true };
+  }
+
+  public static readonly FOUNDING_STUDENTS = 650;
+
+  /** Lots where building is allowed. Legacy campuses: the whole island. */
+  public getUnlockedLots(): Set<number> {
+    if (this.growthLegacy) return new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    const s = lotsForAge(this.age);
+    for (const l of this.keptLots) s.add(l);
+    for (const l of this.lotsWithBuildings()) s.add(l);
+    s.add(REKTORLUK_LOT);
+    return s;
+  }
+
+  public isLotUnlocked(lotId: number): boolean {
+    return this.getUnlockedLots().has(lotId);
+  }
+
+  public cellOnUnlockedLand(x: number, z: number): boolean {
+    if (this.growthLegacy) return true;
+    const l = lotIdAtCell(x, z);
+    return l !== null && this.getUnlockedLots().has(l);
+  }
+
+  public lockedLotMessage(lotId: number): string {
+    const ua = unlockAgeOfLot(lotId);
+    return "🔒 Bu arazi henüz açılmadı. Kademe " + ua + " (" + ageName(ua) + ") ile açılır.";
+  }
+
+  public isBuildingTypeUnlocked(type: BuildingId): boolean {
+    if (this.growthLegacy) return true;
+    if (typesForAge(this.age).has(type)) return true;
+    // Types already standing on a loaded campus stay buildable.
+    return this.buildings.some((b) => b.type === type);
+  }
+
+  private lotsWithBuildings(): Set<number> {
+    const out = new Set<number>();
+    for (const b of this.buildings) {
+      for (const [cx, cz] of this.getOccupiedCells(b.x, b.z, b.type, b.rotation)) {
+        const l = lotIdAtCell(cx, cz);
+        if (l !== null) out.add(l);
+      }
+    }
+    return out;
+  }
+
+  /** Progress toward the next kademe (null at Kademe 5 or for legacy campuses). */
+  public getAgeProgress(): { current: Kademe; next: Kademe; name: string; items: { label: string; have: number; need: number; ok: boolean }[]; ready: boolean } | null {
+    if (this.growthLegacy || this.age >= 5) return null;
+    const req = AGE_REQUIREMENTS.find((r) => r.to === this.age + 1)!;
+    const avg = (this.state.kpis.AI + this.state.kpis.AK + this.state.kpis.AC + this.state.kpis.OM) / 4;
+    const items = [
+      { label: "Öğrenci", have: this.state.enrolled, need: req.students },
+      { label: "Prestij (İtibar)", have: this.state.kpis.AI, need: req.prestige },
+      { label: "Bina", have: this.buildings.length, need: req.buildings },
+      { label: "Gösterge ort.", have: Math.round(avg), need: req.avgKpi },
+    ].map((i) => ({ ...i, ok: i.have >= i.need }));
+    return { current: this.age, next: req.to, name: ageName(req.to), items, ready: items.every((i) => i.ok) };
+  }
+
+  private pendingAgeAdvance: AgeAdvanceInfo | null = null;
+
+  /** Advances the age while every condition of the next kademe is met. */
+  private checkAgeAdvance(): void {
+    if (this.growthLegacy) return;
+    let guard = 0;
+    while (this.age < 5 && guard++ < 5) {
+      const p = this.getAgeProgress();
+      if (!p || !p.ready) break;
+      const from = this.age;
+      this.age = p.next;
+      this.state.level = this.age;
+      const def = AGES.find((a) => a.level === this.age)!;
+      const info: AgeAdvanceInfo = {
+        from,
+        to: this.age,
+        name: def.name,
+        newLots: [...def.newLots],
+        newTypes: [...def.newTypes],
+        upgrades: [...def.upgrades],
+      };
+      this.addLog(`🏛️ Kademe ${this.age} · ${def.name}: yeni çağ başladı.`);
+      this.pendingAgeAdvance = info;
+    }
+  }
+
+  private ageFlushScheduled = false;
+  private flushAgeAdvance(): void {
+    if (!this.pendingAgeAdvance || this.ageFlushScheduled) return;
+    this.ageFlushScheduled = true;
+    const run = () => {
+      this.ageFlushScheduled = false;
+      const info = this.pendingAgeAdvance;
+      this.pendingAgeAdvance = null;
+      if (info) this.onAgeAdvance?.(info);
+    };
+    if (typeof queueMicrotask === "function") queueMicrotask(run);
+    else setTimeout(run, 0);
   }
 
   public previewSynergyAt(type: BuildingId, x: number, z: number, rotation: number): SynergyRule | null {
@@ -1102,16 +1266,30 @@ export class SimulationEngine {
     return best;
   }
 
+  /**
+   * Kart Modu growth rule: build proposals for building types that the current kademe has not
+   * unlocked yet are not offered (they would fail). Legacy campuses use the full deck.
+   */
+  private growthDeck(): SwipeCard[] {
+    if (this.growthLegacy) return SWIPE_DECK;
+    const ok = SWIPE_DECK.filter((c) => {
+      const ids = [c.left.buildId, c.right.buildId].filter((b): b is BuildingId => !!b);
+      return ids.every((b) => this.isBuildingTypeUnlocked(b));
+    });
+    return ok.length ? ok : SWIPE_DECK;
+  }
+
   /** Picks the next swipe card: rescue when cash is critical, a building proposal in the first two cards, no immediate repeats. */
   public drawSwipeCard(): SwipeCard {
     if (this.pendingSwipeCardId) {
       const pending = SWIPE_DECK.find((c) => c.id === this.pendingSwipeCardId);
       if (pending) return pending;
     }
+    const deck = this.growthDeck();
     const card = this.eventRulesVersion === EVENT_RULES_V1
       ? this.drawSwipeCardLegacy()
       : pickVariedSwipeCard({
-          deck: SWIPE_DECK,
+          deck,
           cash: this.state.cash,
           swipeCount: this.swipeCount,
           recent: this.swipeRecent,
@@ -1133,15 +1311,15 @@ export class SimulationEngine {
     const recent = new Set(this.swipeRecent.slice(-6));
     let pool: SwipeCard[];
     if (this.state.cash < 12) {
-      pool = SWIPE_DECK.filter((c) => c.rescue);
+      pool = this.growthDeck().filter((c) => c.rescue);
     } else if (this.swipeCount < 2) {
-      pool = SWIPE_DECK.filter((c) => c.category === "insa" && !recent.has(c.id));
+      pool = this.growthDeck().filter((c) => c.category === "insa" && !recent.has(c.id));
     } else {
-      pool = SWIPE_DECK.filter((c) => !c.rescue && !recent.has(c.id));
+      pool = this.growthDeck().filter((c) => !c.rescue && !recent.has(c.id));
       const varied = pool.filter((c) => c.category !== this.swipeLastCategory);
       if (varied.length > 0) pool = varied;
     }
-    if (pool.length === 0) pool = SWIPE_DECK.filter((c) => !c.rescue);
+    if (pool.length === 0) pool = this.growthDeck().filter((c) => !c.rescue);
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -1153,16 +1331,34 @@ export class SimulationEngine {
     buildFailed?: string;
     termAdvanced: boolean;
   } {
-    if (this.sessionOrigin === "champion" || this.sessionOrigin === "shared") {
+    if (this.sessionOrigin === "champion" || (this.sessionOrigin === "shared" && !this.replayingSwipe)) {
       return { ok: false, summary: "Önizleme kampüsünde kart oynanamaz.", built: null, termAdvanced: false };
     }
+    this.swipeDepth++;
+    try {
+      return this.applySwipeDecisionInner(card, dir);
+    } finally {
+      this.swipeDepth--;
+    }
+  }
+
+  private applySwipeDecisionInner(card: SwipeCard, dir: "left" | "right"): {
+    ok: boolean;
+    summary: string;
+    built: BuildingId | null;
+    buildFailed?: string;
+    termAdvanced: boolean;
+  } {
     const choice = dir === "left" ? card.left : card.right;
     const e = choice.effects;
     const parts: string[] = [];
     let built: BuildingId | null = null;
     let buildFailed: string | undefined;
 
-    if (choice.buildId) {
+    if (choice.buildId && !this.isBuildingTypeUnlocked(choice.buildId)) {
+      const ua = unlockAgeOfType(choice.buildId);
+      buildFailed = "🔒 " + TYPE_TR[choice.buildId] + " Kademe " + ua + " (" + ageName(ua) + ") ile açılır; bina kurulmadı";
+    } else if (choice.buildId) {
       const tile = this.findBestAutoBuildTile(choice.buildId);
       if (tile) {
         const res = this.placeBuilding(choice.buildId, tile.x, tile.z, tile.rotation);
@@ -1203,6 +1399,7 @@ export class SimulationEngine {
       this.advanceTerm();
       termAdvanced = true;
     }
+    this.recordAction({ term: this.state.tick, type: "swipe", id: card.id, dir });
     this.saveToLocalStorage();
     this.onStateChange?.();
     return { ok: true, summary: parts.join(" · ") || choice.label, built, buildFailed, termAdvanced };
@@ -1292,7 +1489,13 @@ export class SimulationEngine {
     if (this.buildings.length >= 13 && synCount >= 2 && avgKpi >= 58) lvl = 3;
     if (this.buildings.length >= 16 && synCount >= 3 && avgKpi >= 68) lvl = 4;
     if (this.buildings.length >= 20 && synCount >= 4 && avgKpi >= 78) lvl = 5;
-    this.state.level = lvl;
+    if (this.growthLegacy) {
+      this.state.level = lvl;
+    } else {
+      this.state.level = this.age;
+      this.checkAgeAdvance();
+    }
+    this.flushAgeAdvance();
 
     // Preview term financial estimate
     const fin = this.estimateTermFinance(this.getSeason());
@@ -1654,6 +1857,7 @@ export class SimulationEngine {
       }
     }
     if (alreadyActive && !squadNotice) return;
+    this.recordAction({ term: this.state.tick, type: "setActiveRole", role: roleId });
     this.state.activeRole = roleId;
     this.pickNextEvent(roleId);
     if (squadNotice) this.onToast?.(squadNotice, "info");
@@ -1968,6 +2172,7 @@ export class SimulationEngine {
         });
       }
     }
+    this.recordAction({ term: this.state.tick, type: "decision", id: card.id, choice: choiceId });
     this.lastInvestmentTick = this.state.tick;
     this.usedEventCooldowns[card.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(card) : Math.max(2, card.cooldownTerms));
     this.recordDecision(card.id, choiceId);
@@ -1997,6 +2202,7 @@ export class SimulationEngine {
       scaled[k as KpiKey] = Math.round((v ?? 0) * scale);
     }
     this.state.kpis = applyEffects(this.state.kpis, scaled);
+    this.recordAction({ term: this.state.tick, type: "senate", id: agenda.id, lobby: lobbyId });
     this.lastInvestmentTick = this.state.tick;
     this.usedEventCooldowns[agenda.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(agenda) : Math.max(3, agenda.cooldownTerms));
     this.recordDecision(agenda.id, lobbyId);
@@ -2026,11 +2232,13 @@ export class SimulationEngine {
       this.state.cash = Math.round((this.state.cash + choice.cashDelta) * 10) / 10;
     }
     if (choice.next) {
+      this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
       this.roleDialogueNodeId = choice.next;
       this.onStateChange?.();
       return { finished: false };
     }
     const outcome = choice.outcome ?? "Kararınız kayda geçti.";
+    this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
     this.usedEventCooldowns[ev.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(ev) : 3);
     this.recordDecision(ev.id, choiceId);
     this.addLog(`${ev.title}: ${outcome}`);
@@ -2065,6 +2273,7 @@ export class SimulationEngine {
       return { ok: false, message: msg };
     }
 
+    this.recordAction({ term: this.state.tick, type: "celebration", kind });
     this.state.cash = Math.round((this.state.cash - status.cost) * 10) / 10;
     this.celebrationCooldowns[kind] = this.state.tick + 3;
     this.lastInvestmentTick = this.state.tick;
@@ -2149,6 +2358,7 @@ export class SimulationEngine {
       challengerUni: this.universityName,
       targetTp: this.scoreBreakdown.totalScore,
       mode: "sprint",
+      ...(this.growthLegacy ? {} : { gv: 2 as const }),
     });
   }
 
@@ -2226,7 +2436,11 @@ export class SimulationEngine {
     return { unlockedCount: this.unlockedGardenIds.size, total: GARDEN_MILESTONES.length, items };
   }
 
+  private swipeDepth = 0;
   private recordAction(act: ReplayAction): void {
+    if (this.replaying) return;
+    // Placements and term advances caused by a card swipe are replayed by the swipe action itself.
+    if (this.swipeDepth > 0 && (act.type === "place" || act.type === "advanceTerm")) return;
     if (this.actionLog.length < 500) this.actionLog.push(act);
   }
 
@@ -2242,6 +2456,7 @@ export class SimulationEngine {
       claimedTp: this.scoreBreakdown.totalScore,
       actions: this.actionLog.slice(0, 500),
       eventRules: this.eventRulesVersion,
+      ...(this.growthLegacy ? {} : { gv: 2 }),
     };
   }
 
@@ -2358,6 +2573,8 @@ export class SimulationEngine {
       swipeRecent: [...this.swipeRecent],
       swipeCount: this.swipeCount,
       ...(this.playStyleTag ? { play: this.playStyleTag } : {}),
+      gv: this.growthLegacy ? 1 : 2,
+      ...(this.growthLegacy ? {} : { age: this.age }),
       swipeLastCats: [...this.swipeLastCategories],
       swipeCardId: this.pendingSwipeCardId ?? undefined,
       swipeShownTerm: [...this.swipeShownThisTerm],
@@ -2368,6 +2585,14 @@ export class SimulationEngine {
   public applySavePayload(data: CampusSavePayload): boolean {
     this.persistEnabled = true;
     if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+    // Saves written by the growth version carry gv: 2. Older saves (and older #s= links) keep the legacy rules:
+    // the whole island stays open and the kademe keeps the old automatic rule, so nothing shrinks.
+    this.growthLegacy = (data as { gv?: unknown }).gv !== 2;
+    this.pendingAgeAdvance = null;
+    if (!this.growthLegacy) {
+      const a = (data as { age?: unknown }).age;
+      this.age = (typeof a === "number" && a >= 1 && a <= 5 ? Math.round(a) : 1) as Kademe;
+    }
     if (data.v !== 1 || !Array.isArray(data.buildings)) return false;
     if (data.buildings.length > MAX_BUILDINGS) return false;
 
@@ -2675,6 +2900,8 @@ export class SimulationEngine {
           mode: "sprint",
           seed: ch.seed,
           challenge: ch,
+          // Older #c= links (no gv) were played on the old multi-building starter campus.
+          legacyGrowth: ch.gv !== 2,
           sessionOrigin: "challenge",
         });
         this.onToast?.(`⚔️ ${ch.challengerName} meydan okudu! Hedef: ${ch.targetTp} TP (10 Dönem Sprint)`, "info");

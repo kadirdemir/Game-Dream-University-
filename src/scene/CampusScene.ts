@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { AidaGrowthVisuals, AidaLandClip } from "./AidaGrowth";
 import { AidaCampus, AIDA_LOTS, AIDA_SEA, applyAidaOpeningCamera, isPortraitViewport, assignBuildingsToLots, lotBlock, lotsForType, AidaLotMarkers, type AidaLot, type LotVisualState } from "./AidaCampus";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { BuildingId, Season } from "../data/schema";
@@ -296,6 +297,12 @@ export class CampusScene {
   private aidaSelectedLot: AidaLot | null = null;
   public onLotSelected?: (info: AidaLotInfo | null) => void;
   private lotMarkers: AidaLotMarkers | null = null;
+  private growthVisuals: AidaGrowthVisuals | null = null;
+  private landClip: AidaLandClip | null = null;
+  private labelBuiltLots = new Set<number>();
+  private growthVisualsSyncedOnce = false;
+  private growthFramedLots = "";
+  private growthFraming: { zoom: number; pan: THREE.Vector3 } | null = null;
   private lotAssign = new Map<number, { uid: string; type: BuildingId; x: number; z: number; rotation: number }[]>();
   private hoverLot: AidaLot | null = null;
   public onAidaNotice?: (text: string, kind: "warn" | "info") => void;
@@ -841,7 +848,7 @@ export class CampusScene {
     if (!this.aida || !this.aida.ready) return [];
     const w = this.host.clientWidth || window.innerWidth;
     const h = this.host.clientHeight || window.innerHeight;
-    const ids = [0, 1, 2, 9];
+    const ids = [0, 1, 2, 9].filter((id) => this.labelBuiltLots.has(id));
     const portrait = isPortraitViewport(w, h);
     const v = new THREE.Vector3();
     return ids.map((id) => {
@@ -880,6 +887,75 @@ export class CampusScene {
       if (ids.length === 2 && ids[0] !== ids[1]) links.push([ids[0], ids[1]]);
     }
     this.lotMarkers.update(state, links);
+    this.applyGrowthVisuals(state);
+  }
+
+  /** Lots shown with their AIDA building, the unlocked land, and camera framing for the current growth stage. */
+  private applyGrowthVisuals(state: Map<number, LotVisualState>): void {
+    const unlocked = this.sim.getUnlockedLots();
+    const legacy = this.sim.growthLegacy;
+    const built = new Set<number>();
+    for (const lot of AIDA_LOTS) {
+      const st = state.get(lot.id);
+      if (st && st.count > 0) built.add(lot.id);
+      // Display-only lot (Akademik Ofis) has no game building: it appears as part of its land once that land is open.
+      if (lot.accepts === false && (legacy || unlocked.has(lot.id))) built.add(lot.id);
+    }
+    if (this.growthVisuals?.isReady) {
+      this.growthVisuals.apply({ built, unlocked, legacy }, this.growthVisualsSyncedOnce);
+      this.growthVisualsSyncedOnce = true;
+    }
+    const frameLots = legacy ? new Set(AIDA_LOTS.map((l) => l.id)) : new Set([...unlocked, ...built]);
+    this.labelBuiltLots = built;
+    if (this.landClip) {
+      this.landClip.setClaimed(frameLots, legacy);
+      const clip = this.landClip;
+      if (this.aida) this.aida.studentVisibleFilter = legacy ? null : (x, z) => clip.isClaimedPoint(x, z, frameLots, false);
+    }
+    const key = [...frameLots].sort((a, b) => a - b).join(",");
+    if (key !== this.growthFramedLots) {
+      this.growthFramedLots = key;
+      this.growthFraming = this.computeGrowthFraming(frameLots);
+      if (this.aidaOrbitAz === null) this.resetAidaOpeningView();
+    }
+  }
+
+  /**
+   * Frames the unlocked land: keeps the approved azimuth/elevation, pans to the centre of the
+   * unlocked lots and zooms in while the campus is small. Full land = the approved opening view.
+   */
+  private computeGrowthFraming(lots: Set<number>): { zoom: number; pan: THREE.Vector3 } | null {
+    if (lots.size >= AIDA_LOTS.length) return null;
+    const w = this.host.clientWidth || window.innerWidth;
+    const h = this.host.clientHeight || window.innerHeight;
+    const portrait = isPortraitViewport(w, h);
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const lot of AIDA_LOTS) {
+      if (!lots.has(lot.id)) continue;
+      x0 = Math.min(x0, lot.xz[0] - 6.2); x1 = Math.max(x1, lot.xz[0] + 6.2);
+      z0 = Math.min(z0, lot.xz[1] - 5.4); z1 = Math.max(z1, lot.xz[1] + 5.4);
+    }
+    if (!Number.isFinite(x0)) return null;
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const probe = new THREE.OrthographicCamera();
+    const base = applyAidaOpeningCamera(probe, w, h);
+    probe.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(probe.matrixWorld).invert();
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const x of [x0, x1]) for (const z of [z0, z1]) for (const y of [0, 9]) {
+      const v = new THREE.Vector3(x, y, z).applyMatrix4(inv);
+      minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
+      minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
+    }
+    const viewW = probe.right - probe.left;
+    const viewH = probe.top - probe.bottom;
+    // Leave room for the HUD: top bar and bottom build bar / cards.
+    const usableW = portrait ? 0.94 : 0.9;
+    const usableH = portrait ? 0.56 : 0.74;
+    const fit = Math.min((viewW * usableW) / (maxX - minX), (viewH * usableH) / (maxY - minY));
+    const zoom = Math.max(1, Math.min(portrait ? 3.2 : 2.4, fit));
+    void base;
+    return { zoom, pan: new THREE.Vector3(cx, 0, cz) };
   }
 
   public getLotAssignment(): Map<number, { uid: string; type: BuildingId; x: number; z: number; rotation: number }[]> {
@@ -904,6 +980,7 @@ export class CampusScene {
     if (best) return best;
     for (const rotation of [0, 1]) {
       for (let x = -8; x <= 7; x++) for (let z = -8; z <= 7; z++) {
+        if (!this.sim.cellOnUnlockedLand(x, z)) continue;
         if (this.sim.canPlace(type, x, z, rotation).ok) return { x, z, rotation };
       }
     }
@@ -915,6 +992,7 @@ export class CampusScene {
   private isAidaLotBuildable(lot: AidaLot): boolean {
     const tool = this.selectedTool as BuildingId;
     if (!tool || (tool as string) === "erase") return false;
+    if (!this.sim.isLotUnlocked(lot.id)) return false;
     if (lot.accepts === false || lot.gameType !== tool) return false;
     return !!this.findCellForLot(lot, tool);
   }
@@ -935,6 +1013,11 @@ export class CampusScene {
       return;
     }
     const tool = this.selectedTool as BuildingId;
+    if (!this.sim.isLotUnlocked(lot.id)) {
+      this.onAidaNotice?.(this.sim.lockedLotMessage(lot.id), "warn");
+      this.aida?.highlightLot(lot);
+      return;
+    }
     if (lot.accepts === false || lot.gameType !== tool) {
       const targets = lotsForType(tool).map((l) => l.tr).join(", ");
       this.onAidaNotice?.(targets ? `Bu parsel ${lot.tr}. Seçili bina şuraya kurulabilir: ${targets}.` : `Bu parsel ${lot.tr}; oyunda ayrı bir karşılığı yok.`, "warn");
@@ -2449,6 +2532,7 @@ export class CampusScene {
 
     this.updateDayNight(dt);
     this.aida?.update(dt);
+    this.growthVisuals?.update(dt);
     this.updateAgents(dt, elapsed);
     this.updateParticles(dt);
     this.updateRain(dt);
@@ -2539,6 +2623,14 @@ export class CampusScene {
     this.scene.add(this.aida.root);
     void this.aida.load(100).then(() => {
       (window as unknown as Record<string, unknown>).__AIDA_READY__ = true;
+      if (this.aida?.campusRoot) {
+        this.growthVisuals = new AidaGrowthVisuals(this.aida.root);
+        this.growthVisuals.prepare(this.aida.campusRoot);
+        this.landClip = new AidaLandClip(this.aida.campusRoot);
+        this.landClip.prepare();
+        this.growthVisualsSyncedOnce = false;
+        this.syncAidaLots();
+      }
     }).catch((err) => {
       console.error("AIDA campus failed to load", err);
       this.showAidaLoadError();
@@ -2575,7 +2667,10 @@ export class CampusScene {
     const h = this.host.clientHeight || window.innerHeight;
     this.aidaPortrait = isPortraitViewport(w, h);
     this.aidaOrbitAz = null;
-    const res = applyAidaOpeningCamera(this.camera, w, h);
+    const f = this.growthFraming;
+    const res = applyAidaOpeningCamera(this.camera, w, h, f ? { zoomFactor: f.zoom, pan: f.pan } : undefined);
+    this.camera.zoom = 1;
+    this.camera.updateProjectionMatrix();
     this.controls.target.copy(res.target);
     this.controls.update();
   }
@@ -2590,7 +2685,8 @@ export class CampusScene {
       ? { az: undefined as number | undefined, el: undefined as number | undefined }
       : { az: undefined as number | undefined, el: undefined as number | undefined };
     void base;
-    const res = applyAidaOpeningCamera(cam, w, h, this.aidaOrbitAz === null ? undefined : { az: this.aidaOrbitAz, el: portrait ? 28 : 38 });
+    const gf = this.aidaOrbitAz === null ? this.growthFraming : null;
+    const res = applyAidaOpeningCamera(cam, w, h, this.aidaOrbitAz === null ? (gf ? { zoomFactor: gf.zoom, pan: gf.pan } : undefined) : { az: this.aidaOrbitAz, el: portrait ? 28 : 38 });
     cam.zoom = zoom;
     cam.updateProjectionMatrix();
     this.controls.target.copy(res.target);
@@ -2607,14 +2703,31 @@ export class CampusScene {
   }
 
   private pickAidaLot(clientX: number, clientY: number): AidaLot | null {
+    return this.pickAidaLotInner(clientX, clientY);
+  }
+
+  /** Campus model plus the empty-plot overlays (their lot pads stay pickable when the building is hidden). */
+  private growthPickTargets(): THREE.Object3D[] {
+    const out: THREE.Object3D[] = [];
+    if (this.aida?.campusRoot) out.push(this.aida.campusRoot);
+    if (this.growthVisuals) for (const o of (this.growthVisuals as unknown as { overlays: Map<number, THREE.Mesh> }).overlays.values()) if (o.visible) out.push(o);
+    return out;
+  }
+
+  private pickAidaLotInner(clientX: number, clientY: number): AidaLot | null {
     if (!this.aida || !this.aida.campusRoot) return null;
     const dom = this.renderer.domElement;
     const rect = dom.getBoundingClientRect();
     const ptr = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(ptr, this.camera);
-    const hits = this.raycaster.intersectObject(this.aida.campusRoot, true);
+    const hits = this.raycaster.intersectObjects(this.growthPickTargets(), true);
     for (const h of hits) {
       if (!h.object.visible) continue;
+      const ovId = h.object.userData?.lotId;
+      if (typeof ovId === "number") {
+        const l = AIDA_LOTS.find((x) => x.id === ovId);
+        if (l) return l;
+      }
       const lot = this.aida.lotFromObject(h.object);
       if (lot) return lot;
     }

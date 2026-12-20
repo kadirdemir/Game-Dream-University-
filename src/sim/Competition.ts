@@ -60,6 +60,8 @@ export interface ChallengePayload {
   challengerUni: string;
   targetTp: number;
   mode: "sprint";
+  /** 2 = created by the growth version (campus starts with one building). Missing = older challenge link. */
+  gv?: 2;
 }
 
 export interface SprintPreset {
@@ -274,6 +276,7 @@ export function encodeChallengeHash(payload: ChallengePayload): string {
     challengerUni: sanitizeLabel(payload.challengerUni, "Ege Bilim Üniversitesi", 50),
     targetTp: Number.isFinite(payload.targetTp) ? Math.max(0, Math.min(5000, Math.round(payload.targetTp))) : 800,
     mode: "sprint",
+    ...(payload.gv === 2 ? { gv: 2 as const } : {}),
   };
   const bytes = new TextEncoder().encode(JSON.stringify(safe));
   let bin = "";
@@ -314,6 +317,7 @@ export function decodeChallengeHash(b64url: string): ChallengePayload | null {
       challengerUni: sanitizeLabel(o.challengerUni, "Rakip Üniversite", 50),
       targetTp,
       mode: "sprint",
+      ...(o.gv === 2 ? { gv: 2 as const } : {}),
     };
   } catch {
     return null;

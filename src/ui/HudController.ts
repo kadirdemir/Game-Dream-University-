@@ -9,6 +9,7 @@ import {
 import type { BigCampusEvent, DecisionCard, RoleEvent, SenateAgenda } from "../data/events.types";
 import { GRID_MAX, GRID_MIN, GRID_SIZE, ROLE_META, SYNERGY_LORE, type SimulationEngine } from "../sim/SimulationEngine";
 import { isMobileHudViewport } from "./mobileViewport";
+import { AGES, AGE_REQUIREMENTS as AGE_REQUIREMENTS_UI, LOT_SHORT_TR, TYPE_TR, ageName, unlockAgeOfType, type AgeAdvanceInfo } from "../sim/CampusGrowth";
 import { SWIPE_CATEGORY_LABEL, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
 import { SPRINT_MAX_TERMS, SPRINT_PRESETS, computeSprintMedal, type GameMode } from "../sim/Competition";
 import { getDailySprintSeed, hashStringToSeed } from "../sim/prng";
@@ -353,7 +354,9 @@ export class HudController {
     const hide = this.startModalOpen || this.scoreModalOpen || this.leaderboardModalOpen || this.sprintModalOpen || this.endModalOpen;
     const pts = hide ? [] : this.scene.getAidaLabelPoints();
     const layer = this.aidaLabelLayer;
-    if (layer.childElementCount !== pts.length) {
+    const labelKey = pts.map((p) => p.id).join(",");
+    if (layer.childElementCount !== pts.length || layer.dataset.key !== labelKey) {
+      layer.dataset.key = labelKey;
       layer.innerHTML = pts.map((p) => `<span class="aida-lot-label" data-lot="${p.id}">${this.escapeHtml(p.text)}</span>`).join("");
     }
     const portrait = pts.length > 0 && !!pts[0].portrait;
@@ -715,7 +718,9 @@ export class HudController {
           .map((bid) => {
             const def = BUILDING_DEFS[bid];
             const meta = BUILD_ICONS[bid];
-            return `<button class="build-btn ${this.selectedTool === bid ? "active" : ""}" data-build="${bid}" title="${def.name} (${def.cost} MB)">
+            const lockedAge = this.sim.isBuildingTypeUnlocked(bid) ? 0 : unlockAgeOfType(bid);
+            return `<button class="build-btn ${this.selectedTool === bid ? "active" : ""}${lockedAge ? " growth-locked" : ""}" data-build="${bid}" ${lockedAge ? `data-locked-age="${lockedAge}"` : ""} title="${lockedAge ? `🔒 ${def.name}: Kademe ${lockedAge} (${ageName(lockedAge)}) ile açılır` : `${def.name} (${def.cost} MB)`}">
+              ${lockedAge ? `<span class="growth-lock-badge">🔒 K${lockedAge}</span>` : ""}
               <span class="b-ico">${meta.icon}</span>
               <span class="b-lbl">${meta.short}</span>
               <span class="b-cost">${def.cost} MB</span>
@@ -757,6 +762,7 @@ export class HudController {
       ${this.cardsActive() ? this.renderCardMode() : ""}
     `;
     document.body.classList.toggle("play-cards", this.cardsActive());
+    document.body.classList.toggle("m-sheet-open", !!this.mobileSheet);
 
     this.syncOverlayOffsets();
     this.restoreActiveToast();
@@ -776,6 +782,89 @@ export class HudController {
     }
     this.applyKpiPulse();
     if (this.minimapOpen) this.drawMinimap();
+    this.updateGrowthPanel();
+  }
+
+  // ---------------------------------------------------------------- Age-of-Empires growth panel
+  private growthPanel: HTMLElement | null = null;
+  private growthDetailsOpen = false;
+  private ageBanner: HTMLElement | null = null;
+
+  private updateGrowthPanel(): void {
+    const parent = this.root.parentElement ?? document.body;
+    if (!this.growthPanel) {
+      const el = document.createElement("div");
+      el.id = "growth-panel";
+      el.className = "growth-panel hud-interactive";
+      parent.appendChild(el);
+      this.growthPanel = el;
+      el.addEventListener("click", (ev) => {
+        const t = ev.target as HTMLElement;
+        if (t.closest("[data-growth-toggle]")) {
+          this.growthDetailsOpen = !this.growthDetailsOpen;
+          this.updateGrowthPanel();
+        }
+      });
+      this.sim.onAgeAdvance = (info) => this.showAgeBanner(info);
+    }
+    const el = this.growthPanel;
+    const hide = this.startModalOpen || this.scoreModalOpen || this.leaderboardModalOpen || this.sprintModalOpen || this.endModalOpen;
+    if (hide) { el.style.display = "none"; return; }
+    el.style.display = "";
+    const sim = this.sim;
+    const lots = sim.getUnlockedLots().size;
+    if (sim.growthLegacy) {
+      el.innerHTML = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Kayıtlı kampüs">🏛️ Kademe ' + sim.state.level + ' · ' + lots + '/12 parsel</button>' +
+        (this.growthDetailsOpen ? '<div class="growth-details"><div class="growth-sub">Kayıtlı kampüs: tüm ada açık, binaların korunur.</div>' + this.growthAgeList() + '</div>' : '');
+      return;
+    }
+    const prog = sim.getAgeProgress();
+    let html = '<button type="button" class="growth-chip" data-growth-toggle="1" title="Çağ ve gelişim koşulları">🏛️ Kademe ' + sim.age + ' · ' + this.escapeHtml(ageName(sim.age)) + ' · 🗺️ ' + lots + '/12</button>';
+    if (prog) {
+      const done = prog.items.filter((i) => i.ok).length;
+      html += '<div class="growth-next' + (prog.ready ? " ready" : "") + '"><span class="growth-next-title">Kademe ' + prog.next + ' için ' + done + '/' + prog.items.length + ' koşul tamam</span>' +
+        prog.items.map((i) => '<span class="' + (i.ok ? "ok" : "todo") + '">' + (i.ok ? "✓ " : "○ ") + this.escapeHtml(i.label) + ' ' +
+          (i.ok ? i.have.toLocaleString("tr-TR") + ' (en az ' + i.need.toLocaleString("tr-TR") + ')' : i.have.toLocaleString("tr-TR") + ' / ' + i.need.toLocaleString("tr-TR")) + '</span>').join("") + '</div>';
+    } else {
+      html += '<div class="growth-next ready">Son çağ: tüm ada açık</div>';
+    }
+    if (this.growthDetailsOpen) html += '<div class="growth-details">' + this.growthAgeList() + '</div>';
+    el.innerHTML = html;
+  }
+
+  private growthAgeList(): string {
+    const sim = this.sim;
+    return AGES.map((a) => {
+      const reached = sim.growthLegacy || a.level <= sim.age;
+      const req = AGE_REQUIREMENTS_UI.find((r) => r.to === a.level);
+      const cond = req ? 'Geçiş: ' + req.students.toLocaleString("tr-TR") + ' öğrenci · Prestij ' + req.prestige + ' · ' + req.buildings + ' bina · Gösterge ort. ' + req.avgKpi : 'Başlangıç çağı';
+      return '<div class="growth-age' + (reached ? " reached" : "") + '"><strong>' + (reached ? "✅" : "🔒") + ' Kademe ' + a.level + ' · ' + this.escapeHtml(a.name) + '</strong>' +
+        '<small>' + this.escapeHtml(cond) + '</small>' +
+        '<small>Arazi: +' + a.newLots.length + ' parsel (' + a.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + ')</small>' +
+        '<small>Binalar: ' + a.newTypes.map((t) => TYPE_TR[t]).join(", ") + ' · ' + a.upgrades.join(", ") + '</small></div>';
+    }).join("");
+  }
+
+  private showAgeBanner(info: AgeAdvanceInfo): void {
+    if (!this.ageBanner) {
+      const el = document.createElement("div");
+      el.id = "age-banner";
+      el.className = "age-banner hud-interactive";
+      el.setAttribute("role", "status");
+      (this.root.parentElement ?? document.body).appendChild(el);
+      this.ageBanner = el;
+      el.addEventListener("click", () => { el.classList.remove("show"); });
+    }
+    const el = this.ageBanner;
+    el.innerHTML = '<div class="age-banner-kicker">ÇAĞ ATLANDI</div><div class="age-banner-title">🏛️ Kademe ' + info.to + ' · ' + this.escapeHtml(info.name) + '</div>' +
+      '<div class="age-banner-line">🗺️ Yeni arazi: ' + info.newLots.map((l) => LOT_SHORT_TR[l]).join(", ") + '</div>' +
+      '<div class="age-banner-line">🏗️ Yeni binalar: ' + info.newTypes.map((t) => TYPE_TR[t]).join(", ") + '</div>' +
+      '<div class="age-banner-line">⬆️ ' + info.upgrades.map((u) => this.escapeHtml(u)).join(" · ") + '</div>';
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
+    window.setTimeout(() => el.classList.remove("show"), 6500);
+    this.sound.playGardenUnlock();
   }
 
   private openMobileSheet(tab: "build" | "role" | "senato" | "status" | "menu" | "encyc", snap: "half" | "full" = "half"): void {
@@ -909,7 +998,9 @@ export class HudController {
               const def = BUILDING_DEFS[bid];
               const meta = BUILD_ICONS[bid];
               const effCost = this.sim.getEffectiveBuildingCost(bid);
-              return `<button class="m-build-tile ${this.selectedTool === bid ? "active" : ""}" data-m-build="${bid}">
+              const lockedAge = this.sim.isBuildingTypeUnlocked(bid) ? 0 : unlockAgeOfType(bid);
+              return `<button class="m-build-tile ${this.selectedTool === bid ? "active" : ""}${lockedAge ? " growth-locked" : ""}" data-m-build="${bid}" ${lockedAge ? `data-locked-age="${lockedAge}"` : ""}>
+                ${lockedAge ? `<span class="growth-lock-badge">🔒 K${lockedAge}</span>` : ""}
                 <span class="m-bt-ico">${meta.icon}</span>
                 <span class="m-bt-lbl">${meta.short}</span>
                 <span class="m-bt-cost">${effCost} MB</span>
@@ -2158,6 +2249,8 @@ export class HudController {
     // Build Bar
     this.root.querySelectorAll("[data-build]").forEach((el) => {
       el.addEventListener("click", () => {
+        const la = (el as HTMLElement).dataset.lockedAge;
+        if (la) { this.showToast("🔒 Bu bina Kademe " + la + " (" + ageName(Number(la)) + ") ile açılır.", "warn"); return; }
         this.selectTool((el as HTMLElement).dataset.build as BuildingId);
       });
     });
@@ -2415,6 +2508,8 @@ export class HudController {
     // Mobile build sheet -> pick tool & close sheet so 3D campus opens up + context strip shows
     this.root.querySelectorAll("[data-m-build]").forEach((el) => {
       el.addEventListener("click", () => {
+        const la = (el as HTMLElement).dataset.lockedAge;
+        if (la) { this.showToast("🔒 Bu bina Kademe " + la + " (" + ageName(Number(la)) + ") ile açılır.", "warn"); return; }
         const bid = (el as HTMLElement).dataset.mBuild as BuildingId;
         this.selectedTool = bid;
         this.scene.setSelectedTool(bid);

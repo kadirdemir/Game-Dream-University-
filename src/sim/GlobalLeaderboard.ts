@@ -129,6 +129,7 @@ export async function getCuratedChampions(): Promise<GlobalChampionEntry[]> {
       mode: "sprint",
       seed: sp.seed,
       sessionOrigin: "shared",
+      legacyGrowth: true, // curated champion campuses keep their original multi-building layout
     });
     for (const eb of sp.extraBuildings) sim.placeBuilding(eb.type, eb.x, eb.z, 0);
     for (let t = 0; t < sp.turns; t++) {

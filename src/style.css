@@ -2474,3 +2474,49 @@ body.cards-mode .aida-lot-card { bottom: 120px; }
 }
 .start-modal-card .start-launch-bar { flex: 0 0 auto; }
 @media (min-width: 769px) { .start-modal-card { padding-bottom: 18px; } }
+
+/* Age-of-Empires growth panel */
+.growth-panel { position: fixed; left: 12px; top: 108px; z-index: 40; display: flex; flex-direction: column; gap: 4px; max-width: 330px; font-family: inherit; pointer-events: auto; }
+.growth-chip { border: 1px solid rgba(28,71,82,.25); background: rgba(255,252,244,.94); color: #1c4752; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-self: flex-start; }
+.growth-next { display: flex; flex-wrap: wrap; gap: 3px 6px; background: rgba(255,252,244,.88); border-radius: 10px; padding: 4px 8px; font-size: 11px; color: #5b4a3a; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.growth-next span { background: rgba(0,0,0,.05); border-radius: 6px; padding: 1px 5px; }
+.growth-next span.ok { background: rgba(47,125,91,.18); color: #1f6a45; font-weight: 700; }
+.growth-details { background: rgba(255,252,244,.97); border-radius: 12px; padding: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.16); max-height: 60vh; overflow: auto; }
+.growth-age { display: flex; flex-direction: column; padding: 5px 6px; border-radius: 8px; opacity: .75; font-size: 11.5px; color: #3b3b3b; }
+.growth-age.reached { opacity: 1; background: rgba(47,125,91,.08); }
+.growth-age small { font-size: 10.5px; color: #5d564b; }
+.growth-sub { font-size: 11px; margin-bottom: 4px; color: #5d564b; }
+.build-btn.growth-locked, .m-build-tile.growth-locked { opacity: .55; filter: grayscale(.6); position: relative; }
+.growth-lock-badge { position: absolute; top: -6px; right: -4px; background: #3b3b3b; color: #fff; font-size: 9px; border-radius: 6px; padding: 0 4px; line-height: 14px; }
+.age-banner { position: fixed; left: 50%; top: 18%; transform: translate(-50%, -20px) scale(.92); z-index: 80; min-width: 280px; max-width: 90vw; text-align: center; background: linear-gradient(180deg, #fff8e6, #f6e3b4); border: 2px solid #d4a63a; border-radius: 18px; padding: 14px 22px; box-shadow: 0 12px 40px rgba(0,0,0,.28); opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,1.4,.4,1); color: #3e2f12; }
+.age-banner.show { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+.age-banner-kicker { font-size: 11px; letter-spacing: 3px; font-weight: 800; color: #a8741a; }
+.age-banner-title { font-size: 22px; font-weight: 800; margin: 4px 0 8px; }
+.age-banner-line { font-size: 13px; margin-top: 2px; }
+@media (max-width: 768px), (orientation: portrait) {
+  .growth-panel { top: auto; bottom: 132px; left: 8px; max-width: 240px; }
+  .growth-chip { font-size: 11px; padding: 4px 9px; }
+  .growth-next { font-size: 9.5px; }
+  .age-banner-title { font-size: 18px; }
+}
+.growth-next span.growth-next-title { background: transparent; font-weight: 700; color: #1c4752; }
+.growth-next span.todo { background: rgba(180, 90, 40, .10); }
+
+/* Desktop kademe details: wider panel, clearer separation between ages */
+@media (min-width: 769px) and (orientation: landscape) {
+  .growth-panel { max-width: 380px; }
+  .growth-details { width: 370px; padding: 10px 12px; }
+  .growth-age { padding: 7px 9px; gap: 2px; line-height: 1.45; font-size: 12px; margin-bottom: 4px; border: 1px solid rgba(28,71,82,.08); }
+  .growth-age small { font-size: 11.5px; }
+}
+
+/* Portrait Card Mode: keep the kademe panel above the swipe card instead of on top of it */
+@media (max-width: 768px), (orientation: portrait) {
+  body.play-cards .growth-panel { bottom: auto; top: 150px; }
+  body.play-cards .growth-details { max-height: 290px; overflow-y: auto; }
+}
+
+/* Portrait: hide the kademe panel while a bottom sheet (İnşa, Rektör, Senato, Durum) is open */
+@media (max-width: 768px), (orientation: portrait) {
+  body.m-sheet-open .growth-panel { display: none; }
+}

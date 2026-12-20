@@ -8095,6 +8095,78 @@ var SeededRng = class {
   }
 };
 
+// src/sim/CampusGrowth.ts
+var COL_RANGE = [[-8, -5], [-4, -1], [0, 3], [4, 7]];
+var ROW_RANGE = [[-8, -3], [-2, 2], [3, 7]];
+var LOT_CR = {
+  6: [0, 0],
+  10: [1, 0],
+  4: [2, 0],
+  11: [3, 0],
+  1: [0, 1],
+  0: [1, 1],
+  9: [2, 1],
+  2: [3, 1],
+  8: [0, 2],
+  5: [1, 2],
+  3: [2, 2],
+  7: [3, 2]
+};
+var LOT_RECTS = Object.keys(LOT_CR).map(Number).sort((a, b) => a - b).map((id) => {
+  const [c, r] = LOT_CR[id];
+  return { id, x0: COL_RANGE[c][0], x1: COL_RANGE[c][1], z0: ROW_RANGE[r][0], z1: ROW_RANGE[r][1] };
+});
+function lotIdAtCell(x, z) {
+  for (const l of LOT_RECTS) if (x >= l.x0 && x <= l.x1 && z >= l.z0 && z <= l.z1) return l.id;
+  return null;
+}
+var REKTORLUK_LOT = 0;
+var AGES = [
+  { level: 1, name: "Kurulu\u015F \xC7a\u011F\u0131", newLots: [0, 9, 3, 5], newTypes: ["derslik", "kafe", "avlu"], upgrades: ["2 rol slotu"] },
+  { level: 2, name: "Geli\u015Fim \xC7a\u011F\u0131", newLots: [1, 10, 4], newTypes: ["kutuphane", "laboratuvar", "kule"], upgrades: ["3. rol slotu", "\u0130dari bina kart\u0131"] },
+  { level: 3, name: "Yerle\u015Fke \xC7a\u011F\u0131", newLots: [6, 8], newTypes: ["yurt"], upgrades: ["4. rol slotu", "Etki \xE7arpan\u0131 artar"] },
+  { level: 4, name: "Ara\u015Ft\u0131rma \xC7a\u011F\u0131", newLots: [2, 7], newTypes: ["spor"], upgrades: ["5. rol slotu"] },
+  { level: 5, name: "Prestij \xC7a\u011F\u0131", newLots: [11], newTypes: ["amfi"], upgrades: ["T\xFCm ada a\xE7\u0131k", "En y\xFCksek etki \xE7arpan\u0131"] }
+];
+var AGE_REQUIREMENTS = [
+  { to: 2, students: 1300, prestige: 42, buildings: 4, avgKpi: 42 },
+  { to: 3, students: 1900, prestige: 50, buildings: 7, avgKpi: 48 },
+  { to: 4, students: 2400, prestige: 56, buildings: 10, avgKpi: 55 },
+  { to: 5, students: 2800, prestige: 62, buildings: 13, avgKpi: 62 }
+];
+function lotsForAge(age) {
+  const s = /* @__PURE__ */ new Set();
+  for (const a of AGES) if (a.level <= age) for (const l of a.newLots) s.add(l);
+  return s;
+}
+function typesForAge(age) {
+  const s = /* @__PURE__ */ new Set();
+  for (const a of AGES) if (a.level <= age) for (const t of a.newTypes) s.add(t);
+  return s;
+}
+function unlockAgeOfLot(lotId) {
+  for (const a of AGES) if (a.newLots.includes(lotId)) return a.level;
+  return 5;
+}
+function unlockAgeOfType(t) {
+  for (const a of AGES) if (a.newTypes.includes(t)) return a.level;
+  return 1;
+}
+var TYPE_TR = {
+  derslik: "Derslik",
+  laboratuvar: "Laboratuvar",
+  kutuphane: "K\xFCt\xFCphane",
+  yurt: "Yurt",
+  kafe: "Kafe / Yemekhane",
+  kule: "\u0130dari Bina",
+  avlu: "Avlu / Meydan",
+  amfi: "Amfi",
+  spor: "Spor / Sosyal Tesis"
+};
+function ageName(level) {
+  return AGES.find((a) => a.level === level)?.name ?? "Kurulu\u015F \xC7a\u011F\u0131";
+}
+
 // src/sim/Competition.ts
 var SPRINT_MAX_TERMS = 10;
 var GHOST_STORAGE_KEY = "hu_ghost_best_v1";
@@ -8285,7 +8357,8 @@ function encodeChallengeHash(payload) {
     challengerName: sanitizeLabel(payload.challengerName, "Kadir", 40),
     challengerUni: sanitizeLabel(payload.challengerUni, "Ege Bilim \xDCniversitesi", 50),
     targetTp: Number.isFinite(payload.targetTp) ? Math.max(0, Math.min(5e3, Math.round(payload.targetTp))) : 800,
-    mode: "sprint"
+    mode: "sprint",
+    ...payload.gv === 2 ? { gv: 2 } : {}
   };
   const bytes = new TextEncoder().encode(JSON.stringify(safe));
   let bin = "";
@@ -8318,7 +8391,8 @@ function decodeChallengeHash(b64url) {
       challengerName: sanitizeLabel(o.challengerName, "Rakip", 40),
       challengerUni: sanitizeLabel(o.challengerUni, "Rakip \xDCniversite", 50),
       targetTp,
-      mode: "sprint"
+      mode: "sprint",
+      ...o.gv === 2 ? { gv: 2 } : {}
     };
   } catch {
     return null;
@@ -8814,6 +8888,9 @@ var SimulationEngine = class _SimulationEngine {
   ownCampusBackup = null;
   previousSessionOrigin = "own";
   actionLog = [];
+  /** True while ReplayVerifier replays a log, so replayed actions are not recorded again. */
+  replaying = false;
+  replayingSwipe = false;
   ghostStore = loadGhostStore();
   lastPlayerRank = 6;
   combosTriggered = /* @__PURE__ */ new Set();
@@ -8866,6 +8943,8 @@ var SimulationEngine = class _SimulationEngine {
   onToast;
   onVisualEvent;
   onRankUp;
+  /** Age-of-Empires growth: fired when the campus advances to a new kademe (age). */
+  onAgeAdvance;
   onSprintFinish;
   onComboAudio;
   onGardenUnlock;
@@ -8971,6 +9050,11 @@ var SimulationEngine = class _SimulationEngine {
     return roleId === "bolum" && actionId === "kont" || roleId === "oidb" && (actionId === "doluluk" || actionId === "yos" || actionId === "ulus");
   }
   toggleRoleInSquad(roleId) {
+    const res = this.toggleRoleInSquadInner(roleId);
+    if (res.ok) this.recordAction({ term: this.state.tick, type: "toggleSquad", role: roleId });
+    return res;
+  }
+  toggleRoleInSquadInner(roleId) {
     if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Ge\xE7ersiz rol." };
     const idx = this.activeRoleSlots.indexOf(roleId);
     if (idx !== -1) {
@@ -9050,6 +9134,8 @@ var SimulationEngine = class _SimulationEngine {
     };
   }
   startNewCampus(opts) {
+    this.growthLegacy = Boolean(opts.legacyGrowth);
+    this.legacyStarterForReplay = Boolean(opts.legacyGrowth);
     this.persistEnabled = true;
     this.playerName = safeStr(opts.playerName, "Kadir", 40);
     this.scenario = Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, opts.scenario) ? opts.scenario : "tarihi";
@@ -9076,6 +9162,7 @@ var SimulationEngine = class _SimulationEngine {
     this.quizAnsweredIds.clear();
     this.unlockedGardenIds.clear();
     this.actionLog = [];
+    if (!this.growthLegacy && !this.replaying) this.actionLog.push({ term: this.state.tick, type: "growthRules", gv: 2 });
     this.undoStack = [];
     this.redoStack = [];
     this.buildCmdStack = [];
@@ -9241,8 +9328,25 @@ var SimulationEngine = class _SimulationEngine {
     const f = (n) => (Math.round(n * 10) / 10).toLocaleString("tr-TR");
     return "Yetersiz b\xFCt\xE7e! Gerekli: " + f(cost) + " MB, Kasa: " + f(this.state.cash) + " MB \u2014 D\xF6nem ilerletip gelir topla veya b\xFCt\xE7e aksiyonu kullan.";
   }
+  /**
+   * Growth rules (gv 2): a new campus starts with exactly one building, the Rektörlük, on AIDA lot 0.
+   * Legacy (gv 1): the old multi-building starter campus, kept so old Sprint replays verify unchanged.
+   */
+  growthLegacy = false;
+  /** Current age under the growth rules (1..5). Legacy campuses mirror the old automatic level. */
+  age = 1;
+  /** Lots that hold a building of a loaded campus (old saves never lose their land). */
+  keptLots = /* @__PURE__ */ new Set();
+  legacyStarterForReplay = false;
   loadStarterCampus(profile, scenario = "tarihi") {
     this.buildings = [];
+    this.keptLots = /* @__PURE__ */ new Set();
+    if (!this.growthLegacy) {
+      this.buildings.push({ uid: this.nextUid(), type: "kule", x: -3, z: 0, rotation: 0, builtAtTick: 1 });
+      this.age = 1;
+      this.syncStateBuildings();
+      return;
+    }
     let starter;
     if (scenario === "yeniKurulan") {
       starter = [
@@ -9283,13 +9387,13 @@ var SimulationEngine = class _SimulationEngine {
         { type: "derslik", x: 1, z: 3, rot: 0 }
       ];
     }
-    for (const s of starter) {
+    for (const st of starter) {
       this.buildings.push({
         uid: this.nextUid(),
-        type: s.type,
-        x: s.x,
-        z: s.z,
-        rotation: s.rot,
+        type: st.type,
+        x: st.x,
+        z: st.z,
+        rotation: st.rot,
         builtAtTick: 1
       });
     }
@@ -9371,11 +9475,110 @@ var SimulationEngine = class _SimulationEngine {
         return { ok: false, reason: "Bu alan dolu" };
       }
     }
+    if (!this.growthLegacy) {
+      if (!this.isBuildingTypeUnlocked(type)) {
+        return { ok: false, reason: `\u{1F512} ${TYPE_TR[type]} Kademe ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}) ile a\xE7\u0131l\u0131r.` };
+      }
+      const unlocked = this.getUnlockedLots();
+      for (const [cx, cz] of cells) {
+        const lot = lotIdAtCell(cx, cz);
+        if (lot === null || !unlocked.has(lot)) {
+          return { ok: false, reason: lot === null ? "Ada s\u0131n\u0131rlar\u0131 d\u0131\u015F\u0131nda" : `\u{1F512} Bu arazi hen\xFCz a\xE7\u0131lmad\u0131 (Kademe ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
+        }
+      }
+    }
     const cost = this.getEffectiveBuildingCost(type);
     if (Math.round((this.state.cash - cost) * 10) / 10 < _SimulationEngine.BUILD_CASH_FLOOR) {
       return { ok: false, reason: this.insufficientBudgetMessage(cost) };
     }
     return { ok: true };
+  }
+  static FOUNDING_STUDENTS = 650;
+  /** Lots where building is allowed. Legacy campuses: the whole island. */
+  getUnlockedLots() {
+    if (this.growthLegacy) return /* @__PURE__ */ new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    const s = lotsForAge(this.age);
+    for (const l of this.keptLots) s.add(l);
+    for (const l of this.lotsWithBuildings()) s.add(l);
+    s.add(REKTORLUK_LOT);
+    return s;
+  }
+  isLotUnlocked(lotId) {
+    return this.getUnlockedLots().has(lotId);
+  }
+  cellOnUnlockedLand(x, z) {
+    if (this.growthLegacy) return true;
+    const l = lotIdAtCell(x, z);
+    return l !== null && this.getUnlockedLots().has(l);
+  }
+  lockedLotMessage(lotId) {
+    const ua = unlockAgeOfLot(lotId);
+    return "\u{1F512} Bu arazi hen\xFCz a\xE7\u0131lmad\u0131. Kademe " + ua + " (" + ageName(ua) + ") ile a\xE7\u0131l\u0131r.";
+  }
+  isBuildingTypeUnlocked(type) {
+    if (this.growthLegacy) return true;
+    if (typesForAge(this.age).has(type)) return true;
+    return this.buildings.some((b) => b.type === type);
+  }
+  lotsWithBuildings() {
+    const out = /* @__PURE__ */ new Set();
+    for (const b of this.buildings) {
+      for (const [cx, cz] of this.getOccupiedCells(b.x, b.z, b.type, b.rotation)) {
+        const l = lotIdAtCell(cx, cz);
+        if (l !== null) out.add(l);
+      }
+    }
+    return out;
+  }
+  /** Progress toward the next kademe (null at Kademe 5 or for legacy campuses). */
+  getAgeProgress() {
+    if (this.growthLegacy || this.age >= 5) return null;
+    const req = AGE_REQUIREMENTS.find((r) => r.to === this.age + 1);
+    const avg = (this.state.kpis.AI + this.state.kpis.AK + this.state.kpis.AC + this.state.kpis.OM) / 4;
+    const items = [
+      { label: "\xD6\u011Frenci", have: this.state.enrolled, need: req.students },
+      { label: "Prestij (\u0130tibar)", have: this.state.kpis.AI, need: req.prestige },
+      { label: "Bina", have: this.buildings.length, need: req.buildings },
+      { label: "G\xF6sterge ort.", have: Math.round(avg), need: req.avgKpi }
+    ].map((i) => ({ ...i, ok: i.have >= i.need }));
+    return { current: this.age, next: req.to, name: ageName(req.to), items, ready: items.every((i) => i.ok) };
+  }
+  pendingAgeAdvance = null;
+  /** Advances the age while every condition of the next kademe is met. */
+  checkAgeAdvance() {
+    if (this.growthLegacy) return;
+    let guard = 0;
+    while (this.age < 5 && guard++ < 5) {
+      const p = this.getAgeProgress();
+      if (!p || !p.ready) break;
+      const from = this.age;
+      this.age = p.next;
+      this.state.level = this.age;
+      const def = AGES.find((a) => a.level === this.age);
+      const info = {
+        from,
+        to: this.age,
+        name: def.name,
+        newLots: [...def.newLots],
+        newTypes: [...def.newTypes],
+        upgrades: [...def.upgrades]
+      };
+      this.addLog(`\u{1F3DB}\uFE0F Kademe ${this.age} \xB7 ${def.name}: yeni \xE7a\u011F ba\u015Flad\u0131.`);
+      this.pendingAgeAdvance = info;
+    }
+  }
+  ageFlushScheduled = false;
+  flushAgeAdvance() {
+    if (!this.pendingAgeAdvance || this.ageFlushScheduled) return;
+    this.ageFlushScheduled = true;
+    const run = () => {
+      this.ageFlushScheduled = false;
+      const info = this.pendingAgeAdvance;
+      this.pendingAgeAdvance = null;
+      if (info) this.onAgeAdvance?.(info);
+    };
+    if (typeof queueMicrotask === "function") queueMicrotask(run);
+    else setTimeout(run, 0);
   }
   previewSynergyAt(type, x, z, rotation) {
     const candidateCells = this.getOccupiedCells(x, z, type, rotation);
@@ -9564,14 +9767,27 @@ var SimulationEngine = class _SimulationEngine {
     }
     return best;
   }
+  /**
+   * Kart Modu growth rule: build proposals for building types that the current kademe has not
+   * unlocked yet are not offered (they would fail). Legacy campuses use the full deck.
+   */
+  growthDeck() {
+    if (this.growthLegacy) return SWIPE_DECK;
+    const ok = SWIPE_DECK.filter((c) => {
+      const ids = [c.left.buildId, c.right.buildId].filter((b) => !!b);
+      return ids.every((b) => this.isBuildingTypeUnlocked(b));
+    });
+    return ok.length ? ok : SWIPE_DECK;
+  }
   /** Picks the next swipe card: rescue when cash is critical, a building proposal in the first two cards, no immediate repeats. */
   drawSwipeCard() {
     if (this.pendingSwipeCardId) {
       const pending = SWIPE_DECK.find((c) => c.id === this.pendingSwipeCardId);
       if (pending) return pending;
     }
+    const deck = this.growthDeck();
     const card = this.eventRulesVersion === EVENT_RULES_V1 ? this.drawSwipeCardLegacy() : pickVariedSwipeCard({
-      deck: SWIPE_DECK,
+      deck,
       cash: this.state.cash,
       swipeCount: this.swipeCount,
       recent: this.swipeRecent,
@@ -9592,28 +9808,39 @@ var SimulationEngine = class _SimulationEngine {
     const recent = new Set(this.swipeRecent.slice(-6));
     let pool;
     if (this.state.cash < 12) {
-      pool = SWIPE_DECK.filter((c) => c.rescue);
+      pool = this.growthDeck().filter((c) => c.rescue);
     } else if (this.swipeCount < 2) {
-      pool = SWIPE_DECK.filter((c) => c.category === "insa" && !recent.has(c.id));
+      pool = this.growthDeck().filter((c) => c.category === "insa" && !recent.has(c.id));
     } else {
-      pool = SWIPE_DECK.filter((c) => !c.rescue && !recent.has(c.id));
+      pool = this.growthDeck().filter((c) => !c.rescue && !recent.has(c.id));
       const varied = pool.filter((c) => c.category !== this.swipeLastCategory);
       if (varied.length > 0) pool = varied;
     }
-    if (pool.length === 0) pool = SWIPE_DECK.filter((c) => !c.rescue);
+    if (pool.length === 0) pool = this.growthDeck().filter((c) => !c.rescue);
     return pool[Math.floor(Math.random() * pool.length)];
   }
   /** Applies a swipe choice: KPI/cash deltas, optional auto-build, counters, and advances the term every 3 cards. */
   applySwipeDecision(card, dir) {
-    if (this.sessionOrigin === "champion" || this.sessionOrigin === "shared") {
+    if (this.sessionOrigin === "champion" || this.sessionOrigin === "shared" && !this.replayingSwipe) {
       return { ok: false, summary: "\xD6nizleme kamp\xFCs\xFCnde kart oynanamaz.", built: null, termAdvanced: false };
     }
+    this.swipeDepth++;
+    try {
+      return this.applySwipeDecisionInner(card, dir);
+    } finally {
+      this.swipeDepth--;
+    }
+  }
+  applySwipeDecisionInner(card, dir) {
     const choice = dir === "left" ? card.left : card.right;
     const e = choice.effects;
     const parts = [];
     let built = null;
     let buildFailed;
-    if (choice.buildId) {
+    if (choice.buildId && !this.isBuildingTypeUnlocked(choice.buildId)) {
+      const ua = unlockAgeOfType(choice.buildId);
+      buildFailed = "\u{1F512} " + TYPE_TR[choice.buildId] + " Kademe " + ua + " (" + ageName(ua) + ") ile a\xE7\u0131l\u0131r; bina kurulmad\u0131";
+    } else if (choice.buildId) {
       const tile = this.findBestAutoBuildTile(choice.buildId);
       if (tile) {
         const res = this.placeBuilding(choice.buildId, tile.x, tile.z, tile.rotation);
@@ -9652,6 +9879,7 @@ var SimulationEngine = class _SimulationEngine {
       this.advanceTerm();
       termAdvanced = true;
     }
+    this.recordAction({ term: this.state.tick, type: "swipe", id: card.id, dir });
     this.saveToLocalStorage();
     this.onStateChange?.();
     return { ok: true, summary: parts.join(" \xB7 ") || choice.label, built, buildFailed, termAdvanced };
@@ -9730,7 +9958,13 @@ var SimulationEngine = class _SimulationEngine {
     if (this.buildings.length >= 13 && synCount >= 2 && avgKpi >= 58) lvl = 3;
     if (this.buildings.length >= 16 && synCount >= 3 && avgKpi >= 68) lvl = 4;
     if (this.buildings.length >= 20 && synCount >= 4 && avgKpi >= 78) lvl = 5;
-    this.state.level = lvl;
+    if (this.growthLegacy) {
+      this.state.level = lvl;
+    } else {
+      this.state.level = this.age;
+      this.checkAgeAdvance();
+    }
+    this.flushAgeAdvance();
     const fin = this.estimateTermFinance(this.getSeason());
     this.lastTermSummary = { ...fin, ratio, load };
     this.scoreBreakdown = computeTotalScore({
@@ -10019,6 +10253,7 @@ var SimulationEngine = class _SimulationEngine {
       }
     }
     if (alreadyActive && !squadNotice) return;
+    this.recordAction({ term: this.state.tick, type: "setActiveRole", role: roleId });
     this.state.activeRole = roleId;
     this.pickNextEvent(roleId);
     if (squadNotice) this.onToast?.(squadNotice, "info");
@@ -10435,6 +10670,7 @@ var SimulationEngine = class _SimulationEngine {
         });
       }
     }
+    this.recordAction({ term: this.state.tick, type: "decision", id: card.id, choice: choiceId });
     this.lastInvestmentTick = this.state.tick;
     this.usedEventCooldowns[card.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(card) : Math.max(2, card.cooldownTerms));
     this.recordDecision(card.id, choiceId);
@@ -10466,6 +10702,7 @@ var SimulationEngine = class _SimulationEngine {
       scaled[k] = Math.round((v ?? 0) * scale);
     }
     this.state.kpis = applyEffects(this.state.kpis, scaled);
+    this.recordAction({ term: this.state.tick, type: "senate", id: agenda.id, lobby: lobbyId });
     this.lastInvestmentTick = this.state.tick;
     this.usedEventCooldowns[agenda.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(agenda) : Math.max(3, agenda.cooldownTerms));
     this.recordDecision(agenda.id, lobbyId);
@@ -10496,11 +10733,13 @@ var SimulationEngine = class _SimulationEngine {
       this.state.cash = Math.round((this.state.cash + choice.cashDelta) * 10) / 10;
     }
     if (choice.next) {
+      this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
       this.roleDialogueNodeId = choice.next;
       this.onStateChange?.();
       return { finished: false };
     }
     const outcome = choice.outcome ?? "Karar\u0131n\u0131z kayda ge\xE7ti.";
+    this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
     this.usedEventCooldowns[ev.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(ev) : 3);
     this.recordDecision(ev.id, choiceId);
     this.addLog(`${ev.title}: ${outcome}`);
@@ -10531,6 +10770,7 @@ var SimulationEngine = class _SimulationEngine {
       this.onToast?.(msg, "warn");
       return { ok: false, message: msg };
     }
+    this.recordAction({ term: this.state.tick, type: "celebration", kind });
     this.state.cash = Math.round((this.state.cash - status.cost) * 10) / 10;
     this.celebrationCooldowns[kind] = this.state.tick + 3;
     this.lastInvestmentTick = this.state.tick;
@@ -10607,7 +10847,8 @@ var SimulationEngine = class _SimulationEngine {
       challengerName: this.playerName,
       challengerUni: this.universityName,
       targetTp: this.scoreBreakdown.totalScore,
-      mode: "sprint"
+      mode: "sprint",
+      ...this.growthLegacy ? {} : { gv: 2 }
     });
   }
   /** Kademe 3: Answer an Encyclopedia Quiz question with anti-exploit once-per-question KP cap. */
@@ -10677,7 +10918,10 @@ var SimulationEngine = class _SimulationEngine {
     }));
     return { unlockedCount: this.unlockedGardenIds.size, total: GARDEN_MILESTONES.length, items };
   }
+  swipeDepth = 0;
   recordAction(act) {
+    if (this.replaying) return;
+    if (this.swipeDepth > 0 && (act.type === "place" || act.type === "advanceTerm")) return;
     if (this.actionLog.length < 500) this.actionLog.push(act);
   }
   exportReplayBundle() {
@@ -10691,7 +10935,8 @@ var SimulationEngine = class _SimulationEngine {
       universityName: this.universityName,
       claimedTp: this.scoreBreakdown.totalScore,
       actions: this.actionLog.slice(0, 500),
-      eventRules: this.eventRulesVersion
+      eventRules: this.eventRulesVersion,
+      ...this.growthLegacy ? {} : { gv: 2 }
     };
   }
   /** Kademe 5: Enter read-only Champion Campus preview without overwriting primary localStorage. */
@@ -10801,6 +11046,8 @@ var SimulationEngine = class _SimulationEngine {
       swipeRecent: [...this.swipeRecent],
       swipeCount: this.swipeCount,
       ...this.playStyleTag ? { play: this.playStyleTag } : {},
+      gv: this.growthLegacy ? 1 : 2,
+      ...this.growthLegacy ? {} : { age: this.age },
       swipeLastCats: [...this.swipeLastCategories],
       swipeCardId: this.pendingSwipeCardId ?? void 0,
       swipeShownTerm: [...this.swipeShownThisTerm],
@@ -10810,6 +11057,12 @@ var SimulationEngine = class _SimulationEngine {
   applySavePayload(data) {
     this.persistEnabled = true;
     if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+    this.growthLegacy = data.gv !== 2;
+    this.pendingAgeAdvance = null;
+    if (!this.growthLegacy) {
+      const a = data.age;
+      this.age = typeof a === "number" && a >= 1 && a <= 5 ? Math.round(a) : 1;
+    }
     if (data.v !== 1 || !Array.isArray(data.buildings)) return false;
     if (data.buildings.length > MAX_BUILDINGS) return false;
     const cleanBuildings = [];
@@ -11088,6 +11341,8 @@ var SimulationEngine = class _SimulationEngine {
           mode: "sprint",
           seed: ch.seed,
           challenge: ch,
+          // Older #c= links (no gv) were played on the old multi-building starter campus.
+          legacyGrowth: ch.gv !== 2,
           sessionOrigin: "challenge"
         });
         this.onToast?.(`\u2694\uFE0F ${ch.challengerName} meydan okudu! Hedef: ${ch.targetTp} TP (10 D\xF6nem Sprint)`, "info");
@@ -11269,8 +11524,12 @@ function verifyReplay(bundle) {
     return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Aksiyon g\xFCnl\xFC\u011F\xFC s\u0131n\u0131r\u0131 (500) a\u015F\u0131ld\u0131." };
   }
   const engine = new SimulationEngine();
+  let swipeMismatch = false;
   engine.sessionOrigin = "shared";
+  engine.replaying = true;
   engine.eventRulesVersion = bundle.eventRules === 2 ? 2 : 1;
+  const hasGrowthMarker = bundle.actions.some((a) => a && typeof a === "object" && a.type === "growthRules");
+  const growth = bundle.gv === 2 || hasGrowthMarker;
   engine.startNewCampus({
     playerName: bundle.playerName,
     universityName: bundle.universityName,
@@ -11278,7 +11537,8 @@ function verifyReplay(bundle) {
     scenario: bundle.scenario,
     mode: bundle.mode,
     seed: bundle.seed,
-    sessionOrigin: "shared"
+    sessionOrigin: "shared",
+    legacyGrowth: !growth
   });
   for (const act of bundle.actions) {
     if (!act || typeof act !== "object") continue;
@@ -11305,6 +11565,43 @@ function verifyReplay(bundle) {
       case "quiz":
         engine.answerQuizQuestion(act.q, act.choice);
         break;
+      case "growthRules":
+        break;
+      case "setActiveRole":
+        engine.setActiveRole(act.role);
+        break;
+      case "toggleSquad":
+        engine.toggleRoleInSquad(act.role);
+        break;
+      case "decision": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "karar_karti" && ev.id === act.id) engine.resolveDecisionChoice(ev, act.choice);
+        break;
+      }
+      case "senate": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "senato_gundemi" && ev.id === act.id) engine.resolveSenateOption(ev, act.lobby);
+        break;
+      }
+      case "dialogue": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "rol_olayi" && ev.id === act.id) engine.advanceRoleDialogue(ev, act.choice);
+        break;
+      }
+      case "celebration":
+        if (act.kind === "graduation" || act.kind === "festival") engine.triggerCelebration(act.kind);
+        break;
+      case "swipe": {
+        const drawn = engine.drawSwipeCard();
+        if (drawn.id !== act.id) swipeMismatch = true;
+        const card = SWIPE_DECK.find((c) => c.id === act.id);
+        if (card && (act.dir === "left" || act.dir === "right")) {
+          engine.replayingSwipe = true;
+          engine.applySwipeDecision(card, act.dir);
+          engine.replayingSwipe = false;
+        }
+        break;
+      }
     }
   }
   const computedTp = engine.scoreBreakdown.totalScore;

@@ -300,6 +300,9 @@ export class AidaCampus {
     this.syncStudentInstances();
   }
 
+  /** Growth: hide students standing on unclaimed land (null = show all). */
+  public studentVisibleFilter: ((x: number, z: number) => boolean) | null = null;
+
   private syncStudentInstances(): void {
     if (!this.studentParts.length) return;
     this.root.updateMatrixWorld(true);
@@ -311,6 +314,10 @@ export class AidaCampus {
         let mesh: THREE.Object3D = src;
         src.traverse((o) => { if (mesh === src && (o as THREE.Mesh).isMesh) mesh = o; });
         m.multiplyMatrices(inv, mesh.matrixWorld);
+        const st = this.students[i];
+        if (this.studentVisibleFilter && st && !this.studentVisibleFilter(st.obj.position.x, st.obj.position.z)) {
+          m.multiply(new THREE.Matrix4().makeScale(0, 0, 0));
+        }
         part.mesh.setMatrixAt(i, m);
       });
       part.mesh.instanceMatrix.needsUpdate = true;
@@ -363,26 +370,9 @@ export interface LotVisualState {
   mismatch: number; // buildings of another type standing on this lot (old saves)
 }
 
-function makeBadgeTexture(text: string, fill: string, stroke: string): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 128; c.height = 128;
-  const g = c.getContext("2d")!;
-  g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2);
-  g.fillStyle = fill; g.fill();
-  g.lineWidth = 8; g.strokeStyle = stroke; g.stroke();
-  g.fillStyle = "#ffffff";
-  g.font = "bold 62px system-ui, sans-serif";
-  g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText(text, 64, 68);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-/** Visible state of the simulation on the lots: count badges, synergy rings and links. */
+/** Visible state of the simulation on the lots: synergy rings and links (count badges removed). */
 export class AidaLotMarkers {
   public readonly group = new THREE.Group();
-  private badges = new Map<number, THREE.Sprite>();
   private rings = new Map<number, THREE.Mesh>();
   private links = new THREE.Group();
   private last = "";
@@ -398,26 +388,7 @@ export class AidaLotMarkers {
     this.last = key;
     for (const lot of AIDA_LOTS) {
       const st = state.get(lot.id) ?? { count: 0, synergy: false, mismatch: 0 };
-      let badge = this.badges.get(lot.id);
-      if (st.count > 0) {
-        const label = st.count > 1 ? `×${st.count}` : "✓";
-        const tex = makeBadgeTexture(label, st.count > 1 ? "#1c4752" : "#2f7d5b", "#ffffff");
-        if (!badge) {
-          badge = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-          badge.renderOrder = 20;
-          this.badges.set(lot.id, badge);
-          this.group.add(badge);
-        } else {
-          (badge.material as THREE.SpriteMaterial).map?.dispose();
-          (badge.material as THREE.SpriteMaterial).map = tex;
-          (badge.material as THREE.SpriteMaterial).needsUpdate = true;
-        }
-        badge.scale.set(2.3, 2.3, 1);
-        badge.position.set(lot.xz[0] + 3.6, 8.6, lot.xz[1] + 2.6);
-        badge.visible = true;
-      } else if (badge) {
-        badge.visible = false;
-      }
+      // Green check / xN count badges removed: lots now show their own AIDA buildings once built.
       let ring = this.rings.get(lot.id);
       const wantRing = st.synergy || st.count > 1;
       if (wantRing) {

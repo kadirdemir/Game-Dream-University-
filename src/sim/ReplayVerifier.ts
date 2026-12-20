@@ -3,6 +3,7 @@ import type { BuildingId, ProfileId, RoleId } from "../data/schema";
 import type { GameMode } from "./Competition";
 import type { ScenarioId } from "./Gamification";
 import { SimulationEngine } from "./SimulationEngine";
+import { SWIPE_DECK } from "./SwipeDeck";
 
 export type ReplayAction =
   | { term: number; type: "place"; b: BuildingId; x: number; z: number; r: number }
@@ -11,7 +12,16 @@ export type ReplayAction =
   | { term: number; type: "advanceTerm" }
   | { term: number; type: "assignChar"; role: RoleId; charId: string }
   | { term: number; type: "emergencyBailout" }
-  | { term: number; type: "quiz"; q: string; choice: number };
+  | { term: number; type: "quiz"; q: string; choice: number }
+  | { term: number; type: "setActiveRole"; role: RoleId }
+  | { term: number; type: "toggleSquad"; role: RoleId }
+  | { term: number; type: "decision"; id: string; choice: string }
+  | { term: number; type: "senate"; id: string; lobby: "ikna" | "taviz" | "oldugu_gibi" }
+  | { term: number; type: "dialogue"; id: string; node: string; choice: string }
+  | { term: number; type: "celebration"; kind: "graduation" | "festival" }
+  | { term: number; type: "swipe"; id: string; dir: "left" | "right" }
+  /** Marker written at the start of a campus that began with the growth rules (one building). */
+  | { term: number; type: "growthRules"; gv: 2 };
 
 export interface ReplayBundle {
   v: 1;
@@ -25,6 +35,8 @@ export interface ReplayBundle {
   actions: ReplayAction[];
   /** 1 = legacy event picker. Missing on old bundles, which stay on v1. */
   eventRules?: 1 | 2;
+  /** 2 = played on a campus that started with the growth rules (one building). Missing = older bundle. */
+  gv?: number;
 }
 
 export interface ReplayVerifyResult {
@@ -72,9 +84,15 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
   }
 
   const engine = new SimulationEngine();
+  let swipeMismatch = false;
   // Headless replay: never clobber localStorage
   engine.sessionOrigin = "shared";
+  engine.replaying = true;
   engine.eventRulesVersion = bundle.eventRules === 2 ? 2 : 1;
+  // Growth rules (one starting building) apply when the bundle says gv 2 or carries the growth marker action.
+  // Stripping only gv, or only the marker, therefore does not switch the rules.
+  const hasGrowthMarker = bundle.actions.some((a) => a && typeof a === "object" && (a as { type?: unknown }).type === "growthRules");
+  const growth = bundle.gv === 2 || hasGrowthMarker;
   engine.startNewCampus({
     playerName: bundle.playerName,
     universityName: bundle.universityName,
@@ -83,6 +101,7 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
     mode: bundle.mode,
     seed: bundle.seed,
     sessionOrigin: "shared",
+    legacyGrowth: !growth,
   });
 
   for (const act of bundle.actions) {
@@ -110,6 +129,44 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
       case "quiz":
         engine.answerQuizQuestion(act.q, act.choice);
         break;
+      case "growthRules":
+        break;
+      case "setActiveRole":
+        engine.setActiveRole(act.role);
+        break;
+      case "toggleSquad":
+        engine.toggleRoleInSquad(act.role);
+        break;
+      case "decision": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "karar_karti" && ev.id === act.id) engine.resolveDecisionChoice(ev, act.choice);
+        break;
+      }
+      case "senate": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "senato_gundemi" && ev.id === act.id) engine.resolveSenateOption(ev, act.lobby);
+        break;
+      }
+      case "dialogue": {
+        const ev = engine.currentEvent;
+        if (ev && ev.type === "rol_olayi" && ev.id === act.id) engine.advanceRoleDialogue(ev, act.choice);
+        break;
+      }
+      case "celebration":
+        if (act.kind === "graduation" || act.kind === "festival") engine.triggerCelebration(act.kind);
+        break;
+      case "swipe": {
+        // Drawing the card advances the card RNG/history exactly as the live game did.
+        const drawn = engine.drawSwipeCard();
+        if (drawn.id !== act.id) swipeMismatch = true;
+        const card = SWIPE_DECK.find((c) => c.id === act.id);
+        if (card && (act.dir === "left" || act.dir === "right")) {
+          engine.replayingSwipe = true;
+          engine.applySwipeDecision(card, act.dir);
+          engine.replayingSwipe = false;
+        }
+        break;
+      }
     }
   }
 
