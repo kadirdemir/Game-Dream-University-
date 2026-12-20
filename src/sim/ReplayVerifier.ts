@@ -23,6 +23,8 @@ export interface ReplayBundle {
   universityName: string;
   claimedTp: number;
   actions: ReplayAction[];
+  /** 1 = legacy event picker. Missing on old bundles, which stay on v1. */
+  eventRules?: 1 | 2;
 }
 
 export interface ReplayVerifyResult {
@@ -72,6 +74,7 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
   const engine = new SimulationEngine();
   // Headless replay: never clobber localStorage
   engine.sessionOrigin = "shared";
+  engine.eventRulesVersion = bundle.eventRules === 2 ? 2 : 1;
   engine.startNewCampus({
     playerName: bundle.playerName,
     universityName: bundle.universityName,

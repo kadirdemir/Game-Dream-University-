@@ -6,7 +6,7 @@ import {
   type KpiKey,
   type RoleId,
 } from "../data/schema";
-import type { DecisionCard, RoleEvent, SenateAgenda } from "../data/events.types";
+import type { BigCampusEvent, DecisionCard, RoleEvent, SenateAgenda } from "../data/events.types";
 import { GRID_MAX, GRID_MIN, GRID_SIZE, ROLE_META, SYNERGY_LORE, type SimulationEngine } from "../sim/SimulationEngine";
 import { isMobileHudViewport } from "./mobileViewport";
 import { SWIPE_CATEGORY_LABEL, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
@@ -1381,11 +1381,17 @@ export class HudController {
     const ev = this.sim.currentEvent;
     let bodyHtml = "";
 
+    const big = this.sim.lastBigCampusEvent;
+    const bigBanner = big
+      ? `<div class="event-badge">Kampüs Olayı</div><div class="event-title">${this.escapeHtml(big.title)}</div><p class="event-situation">${this.escapeHtml(big.description)}</p>`
+      : "";
+
     if (!ev) {
-      bodyHtml = `<p class="event-situation">Bu dönem için aktif gündem tamamlandı. Yeni döneme geçerek yeni Senato kararları alabilirsiniz.</p>`;
+      bodyHtml = `${bigBanner}<p class="event-situation">Bu dönem için aktif gündem tamamlandı. Yeni döneme geçerek yeni Senato kararları alabilirsiniz.</p>`;
     } else if (ev.type === "karar_karti") {
       const card = ev as DecisionCard;
       bodyHtml = `
+        ${bigBanner}
         <span class="event-badge">${card.board === "senato" ? "Senato Karar Kartı" : "Yönetim Kurulu"}</span>
         <div class="event-title">${this.escapeHtml(card.title)}</div>
         <p class="event-situation">${this.escapeHtml(card.situation)}</p>
@@ -1404,6 +1410,7 @@ export class HudController {
       const ag = ev as SenateAgenda;
       const stLabels: Record<string, string> = { yonetim: "Yön.", fenMuh: "Fen/Müh", sosyal: "Sosyal", ogrenci: "Öğr.", idari: "İdari" };
       bodyHtml = `
+        ${bigBanner}
         <span class="event-badge">Senato Oylaması (${ag.threshold === "ucte_iki" ? "2/3" : "Salt Çoğunluk"})</span>
         <div class="event-title">${this.escapeHtml(ag.title)}</div>
         <p class="event-situation">${this.escapeHtml(ag.situation)}</p>
@@ -1429,6 +1436,7 @@ export class HudController {
       const re = ev as RoleEvent;
       const node = re.nodes[this.sim.roleDialogueNodeId ?? re.startNode] ?? Object.values(re.nodes)[0];
       bodyHtml = `
+        ${bigBanner}
         <span class="event-badge">Rol Olayı • ${ROLE_META[re.role].shortLabel}</span>
         <div class="event-title">${this.escapeHtml(re.title)}</div>
         <p class="event-situation"><strong>${this.escapeHtml(node.speaker)}:</strong> ${this.escapeHtml(node.text)}</p>
@@ -1441,6 +1449,14 @@ export class HudController {
           </button>`,
           )
           .join("")}
+      `;
+    } else if (ev.type === "buyuk_olay") {
+      const be = ev as BigCampusEvent;
+      bodyHtml = `
+        ${bigBanner}
+        <span class="event-badge">Kampüs Olayı</span>
+        <div class="event-title">${this.escapeHtml(be.title)}</div>
+        <p class="event-situation">${this.escapeHtml(be.description)}</p>
       `;
     }
 
