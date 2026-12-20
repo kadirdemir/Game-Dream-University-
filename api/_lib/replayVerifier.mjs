@@ -1,253 +1,253 @@
 // src/sim/RpgCharacters.ts
 var RPG_CHARACTERS = [
-  // 1. Rektör
+  // 1. Rector
   {
     id: "char_rektor_selin",
     roleId: "rektor",
-    name: "Prof. Dr. Selin Aksoy",
-    title: "Vizyoner Rekt\xF6r",
-    specialty: "Stratejik Y\xF6netim & Uluslararas\u0131la\u015Fma",
+    name: "Candidate A",
+    title: "Strategic Rector",
+    specialty: "Strategic Management & Internationalization",
     avatarColor: "#1d4ed8",
-    initials: "SA",
-    traitName: "Vizyoner Lider",
-    traitDesc: "Rekt\xF6r aksiyonlar\u0131nda +1 AI \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Strategic Planner",
+    traitDesc: "Rector actions: +1 AI \xB7 +10% KP",
     perk: { kpiBonus: { AI: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_rektor_murat",
     roleId: "rektor",
-    name: "Prof. Dr. Murat Demirta\u015F",
-    title: "Kriz & Maliye Rekt\xF6r\xFC",
-    specialty: "Kamu Maliyesi & Kurumsal Dayan\u0131kl\u0131l\u0131k",
+    name: "Candidate B",
+    title: "Crisis & Finance Rector",
+    specialty: "Public Finance & Institutional Resilience",
     avatarColor: "#0f766e",
-    initials: "MD",
-    traitName: "Kriz Y\xF6neticisi",
-    traitDesc: "Rekt\xF6r aksiyonlar\u0131nda +1 MS \xB7 Kriz cezalar\u0131nda -%25",
+    initials: "CB",
+    traitName: "Crisis Manager",
+    traitDesc: "Rector actions: +1 MS \xB7 Crisis penalties \u221225%",
     perk: { kpiBonus: { MS: 1 }, crisisShieldPct: 0.25 }
   },
-  // 2. Dekan
+  // 2. Dean
   {
     id: "char_dekan_kerem",
     roleId: "dekan",
-    name: "Prof. Dr. Kerem Yal\xE7\u0131n",
-    title: "Akreditasyon Mimar\u0131",
-    specialty: "M\xFChendislik & Kalite G\xFCvencesi",
+    name: "Candidate A",
+    title: "Accreditation Architect",
+    specialty: "Engineering & Quality Assurance",
     avatarColor: "#7c3aed",
-    initials: "KY",
-    traitName: "Kalite \xD6nc\xFCs\xFC",
-    traitDesc: "Dekan aksiyonlar\u0131nda +1 AK \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Quality Pioneer",
+    traitDesc: "Dean actions: +1 AK \xB7 +10% KP",
     perk: { kpiBonus: { AK: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_dekan_elif",
     roleId: "dekan",
-    name: "Prof. Dr. Elif \xC7etinkaya",
-    title: "Disiplinleraras\u0131 Dekan",
-    specialty: "Sosyal Bilimler & M\xFCfredat Yenili\u011Fi",
+    name: "Candidate B",
+    title: "Interdisciplinary Dean",
+    specialty: "Social Sciences & Curriculum Innovation",
     avatarColor: "#be185d",
-    initials: "E\xC7",
-    traitName: "Akademik Uyum",
-    traitDesc: "Dekan aksiyonlar\u0131nda +1 PM & +1 OM",
+    initials: "CB",
+    traitName: "Academic Alignment",
+    traitDesc: "Dean actions: +1 PM & +1 OM",
     perk: { kpiBonus: { PM: 1, OM: 1 } }
   },
-  // 3. Profesör
+  // 3. Professor
   {
     id: "char_prof_zeynep",
     roleId: "profesor",
-    name: "Do\xE7. Dr. Zeynep Karahan",
-    title: "Ar-Ge \xD6nc\xFCs\xFC",
-    specialty: "Yapay Zek\xE2 & Q1 Yay\u0131n Stratejisi",
+    name: "Candidate A",
+    title: "R&D Pioneer",
+    specialty: "Artificial Intelligence & Q1 Publication Strategy",
     avatarColor: "#0284c7",
-    initials: "ZK",
-    traitName: "Ar-Ge \xD6nc\xFCs\xFC",
-    traitDesc: "Ara\u015Ft\u0131rma aksiyonlar\u0131nda +1 AC & +1 AK",
+    initials: "CA",
+    traitName: "R&D Pioneer",
+    traitDesc: "Research actions: +1 AC & +1 AK",
     perk: { kpiBonus: { AC: 1, AK: 1 } }
   },
   {
     id: "char_prof_hakan",
     roleId: "profesor",
-    name: "Prof. Dr. Hakan \xD6zt\xFCrk",
-    title: "Proje Koordinat\xF6r\xFC",
-    specialty: "T\xDCB\u0130TAK & AB Ufuk Fonlar\u0131",
+    name: "Candidate B",
+    title: "Project Coordinator",
+    specialty: "National Science & EU Horizon Funds",
     avatarColor: "#0369a1",
-    initials: "H\xD6",
-    traitName: "H\u0131zl\u0131 Proje",
-    traitDesc: "Proje aksiyonlar\u0131nda +1 AI \xB7 +%12 KP",
+    initials: "CB",
+    traitName: "Fast Project",
+    traitDesc: "Project actions: +1 AI \xB7 +12% KP",
     perk: { kpiBonus: { AI: 1 }, kpBonusPct: 0.12 }
   },
-  // 4. Genel Sekreter
+  // 4. Secretary
   {
     id: "char_gs_aylin",
     roleId: "genelsekreter",
-    name: "Dr. Aylin Arslan",
-    title: "\u0130dari Koordinat\xF6r",
-    specialty: "Kurumsal Y\xF6neti\u015Fim & EBYS",
+    name: "Candidate A",
+    title: "Administrative Coordinator",
+    specialty: "Institutional Governance & Records Systems",
     avatarColor: "#475569",
-    initials: "AA",
-    traitName: "S\xFCre\xE7 Ustas\u0131",
-    traitDesc: "\u0130dari aksiyonlarda +1 PM \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Process Craft",
+    traitDesc: "Admin actions: +1 PM \xB7 +10% KP",
     perk: { kpiBonus: { PM: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_gs_tamer",
     roleId: "genelsekreter",
-    name: "Tamer Ko\xE7ak",
-    title: "B\xFCrokrasi \xC7\xF6zen",
-    specialty: "Sat\u0131n Alma & \u0130hale Optimizasyonu",
+    name: "Candidate B",
+    title: "Process Unblocker",
+    specialty: "Procurement & Tender Optimization",
     avatarColor: "#334155",
-    initials: "TK",
-    traitName: "B\xFCt\xE7e Disiplini",
-    traitDesc: "Aktif roldeyken bina maliyetinde -%6 indirim",
+    initials: "CB",
+    traitName: "Budget Discipline",
+    traitDesc: "While this role is active, building cost \u22126%",
     perk: { buildDiscountPct: 0.06, kpiBonus: { MS: 1 } }
   },
-  // 5. SKS
+  // 5. Student Life
   {
     id: "char_sks_deniz",
     roleId: "sks",
-    name: "Deniz Y\u0131ld\u0131r\u0131m",
-    title: "Kamp\xFCs Ya\u015Fam Lideri",
-    specialty: "\xD6\u011Frenci Kul\xFCpleri & Beslenme",
+    name: "Candidate A",
+    title: "Campus Life Lead",
+    specialty: "Student Clubs & Dining",
     avatarColor: "#059669",
-    initials: "DY",
-    traitName: "\xD6\u011Frenci Dostu",
-    traitDesc: "SKS aksiyonlar\u0131nda +1 OM \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Student Friendly",
+    traitDesc: "Student Life actions: +1 OM \xB7 +10% KP",
     perk: { kpiBonus: { OM: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_sks_emre",
     roleId: "sks",
-    name: "Emre \u015Eahin",
-    title: "Spor & \u015Eenlik Direkt\xF6r\xFC",
-    specialty: "Sosyal Tesisler & Burs Y\xF6netimi",
+    name: "Candidate B",
+    title: "Sports & Festival Director",
+    specialty: "Social Facilities & Scholarship Management",
     avatarColor: "#16a34a",
-    initials: "E\u015E",
-    traitName: "Canl\u0131 Kamp\xFCs",
-    traitDesc: "SKS aksiyonlar\u0131nda +1 OM & +1 AI",
+    initials: "CB",
+    traitName: "Lively Campus",
+    traitDesc: "Student Life actions: +1 OM & +1 AI",
     perk: { kpiBonus: { OM: 1, AI: 1 } }
   },
-  // 6. Bölüm Başkanı
+  // 6. Department Head
   {
     id: "char_bolum_canan",
     roleId: "bolum",
-    name: "Do\xE7. Dr. Canan Ayd\u0131n",
-    title: "B\xF6l\xFCm Ba\u015Fkan\u0131",
-    specialty: "Ders Y\xFCk\xFC Dengesi & Akreditasyon",
+    name: "Candidate A",
+    title: "Department Head",
+    specialty: "Teaching-Load Balance & Accreditation",
     avatarColor: "#9333ea",
     initials: "CA",
-    traitName: "Dengeli M\xFCfredat",
-    traitDesc: "B\xF6l\xFCm aksiyonlar\u0131nda +1 AK & +1 PM",
+    traitName: "Balanced Curriculum",
+    traitDesc: "Department actions: +1 AK & +1 PM",
     perk: { kpiBonus: { AK: 1, PM: 1 } }
   },
   {
     id: "char_bolum_burak",
     roleId: "bolum",
-    name: "Dr. \xD6\u011Fr. \xDCyesi Burak Kaya",
-    title: "Yenilik\xE7i B\xF6l\xFCm Ba\u015Fkan\u0131",
-    specialty: "Laboratuvar & Uygulamal\u0131 E\u011Fitim",
+    name: "Candidate B",
+    title: "Innovative Department Head",
+    specialty: "Laboratories & Applied Teaching",
     avatarColor: "#6d28d9",
-    initials: "BK",
-    traitName: "Uygulama Lideri",
-    traitDesc: "B\xF6l\xFCm aksiyonlar\u0131nda +1 AC \xB7 +%10 KP",
+    initials: "CB",
+    traitName: "Applied Lead",
+    traitDesc: "Department actions: +1 AC \xB7 +10% KP",
     perk: { kpiBonus: { AC: 1 }, kpBonusPct: 0.1 }
   },
-  // 7. ÖİDB
+  // 7. Student Affairs
   {
     id: "char_oidb_melis",
     roleId: "oidb",
-    name: "Melis Erdem",
-    title: "\xD6\u0130DB Daire Ba\u015Fkan\u0131",
-    specialty: "Akademik Takvim & Bologna AKTS",
+    name: "Candidate A",
+    title: "Student Affairs Director",
+    specialty: "Academic Calendar & Bologna ECTS",
     avatarColor: "#0d9488",
-    initials: "ME",
-    traitName: "Kusursuz Takvim",
-    traitDesc: "\xD6\u0130DB aksiyonlar\u0131nda +1 OM \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Perfect Calendar",
+    traitDesc: "Student Affairs actions: +1 OM \xB7 +10% KP",
     perk: { kpiBonus: { OM: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_oidb_onur",
     roleId: "oidb",
-    name: "Onur Polat",
-    title: "Uluslararas\u0131 Kay\u0131t Uzman\u0131",
-    specialty: "Erasmus+ & Uluslararas\u0131 Hareketlilik",
+    name: "Candidate B",
+    title: "International Records Specialist",
+    specialty: "Erasmus+ & International Mobility",
     avatarColor: "#0f766e",
-    initials: "OP",
-    traitName: "K\xFCresel K\xF6pr\xFC",
-    traitDesc: "\xD6\u0130DB aksiyonlar\u0131nda +1 AI",
+    initials: "CB",
+    traitName: "Global Bridge",
+    traitDesc: "Student Affairs actions: +1 AI",
     perk: { kpiBonus: { AI: 1 } }
   },
-  // 8. Strateji Geliştirme
+  // 8. Strategy
   {
     id: "char_strat_serkan",
     roleId: "strateji",
-    name: "Serkan G\xFCne\u015F",
-    title: "Strateji & B\xFCt\xE7e Ba\u015Fkan\u0131",
-    specialty: "Mali S\xFCrd\xFCr\xFClebilirlik & \u015Eeffafl\u0131k",
+    name: "Candidate A",
+    title: "Strategy & Budget Lead",
+    specialty: "Fiscal Sustainability & Transparency",
     avatarColor: "#b45309",
-    initials: "SG",
-    traitName: "B\xFCt\xE7e Disiplini",
-    traitDesc: "Aktif roldeyken bina maliyetinde -%8 indirim",
+    initials: "CA",
+    traitName: "Budget Discipline",
+    traitDesc: "While this role is active, building cost \u22128%",
     perk: { buildDiscountPct: 0.08, kpiBonus: { MS: 1 } }
   },
   {
     id: "char_strat_neslihan",
     roleId: "strateji",
-    name: "Neslihan Do\u011Fan",
-    title: "Performans Analisti",
-    specialty: "KPI \u0130zleme & Risk Y\xF6netimi",
+    name: "Candidate B",
+    title: "Performance Analyst",
+    specialty: "KPI Monitoring & Risk Management",
     avatarColor: "#d97706",
-    initials: "ND",
-    traitName: "Kriz Kalkan\u0131",
-    traitDesc: "Kriz cezalar\u0131nda -%20 \xB7 +%10 KP",
+    initials: "CB",
+    traitName: "Crisis Shield",
+    traitDesc: "Crisis penalties \u221220% \xB7 +10% KP",
     perk: { crisisShieldPct: 0.2, kpBonusPct: 0.1 }
   },
-  // 9. Yapı İşleri
+  // 9. Facilities
   {
     id: "char_yapi_kemal",
     roleId: "yapi",
-    name: "Y\xFCk. M\xFCh. Kemal Ta\u015F",
-    title: "Ba\u015F Mimar",
-    specialty: "Ye\u015Fil Kamp\xFCs & Altyap\u0131",
+    name: "Candidate A",
+    title: "Lead Architect",
+    specialty: "Green Campus & Infrastructure",
     avatarColor: "#b91c1c",
-    initials: "KT",
-    traitName: "H\u0131zl\u0131 \u015Eantiye",
-    traitDesc: "Aktif roldeyken bina maliyetinde -%8 indirim",
+    initials: "CA",
+    traitName: "Fast Site",
+    traitDesc: "While this role is active, building cost \u22128%",
     perk: { buildDiscountPct: 0.08, kpiBonus: { OM: 1 } }
   },
   {
     id: "char_yapi_seda",
     roleId: "yapi",
-    name: "Mimar Seda K\u0131l\u0131\xE7",
-    title: "S\xFCrd\xFCr\xFClebilirlik Uzman\u0131",
-    specialty: "Enerji Verimlili\u011Fi & Eri\u015Filebilirlik",
+    name: "Candidate B",
+    title: "Sustainability Specialist",
+    specialty: "Energy Efficiency & Accessibility",
     avatarColor: "#dc2626",
-    initials: "SK",
-    traitName: "Ye\u015Fil Tasar\u0131m",
-    traitDesc: "Yap\u0131 aksiyonlar\u0131nda +1 PM & +1 OM",
+    initials: "CB",
+    traitName: "Green Design",
+    traitDesc: "Facilities actions: +1 PM & +1 OM",
     perk: { kpiBonus: { PM: 1, OM: 1 } }
   },
-  // 10. Öğrenci Temsilcisi
+  // 10. Student Representative
   {
     id: "char_ogr_arda",
     roleId: "ogrenci",
-    name: "Arda \xC7elik",
-    title: "\xD6\u011Frenci Konseyi Ba\u015Fkan\u0131",
-    specialty: "Kat\u0131l\u0131mc\u0131 Senato & Sosyal Etkinlik",
+    name: "Candidate A",
+    title: "Student Council Chair",
+    specialty: "Participatory Senate & Social Events",
     avatarColor: "#ea580c",
-    initials: "A\xC7",
-    traitName: "\xD6\u011Frenci Sesi",
-    traitDesc: "\xD6\u011Frenci aksiyonlar\u0131nda +1 OM \xB7 +%10 KP",
+    initials: "CA",
+    traitName: "Student Voice",
+    traitDesc: "Student actions: +1 OM \xB7 +10% KP",
     perk: { kpiBonus: { OM: 1 }, kpBonusPct: 0.1 }
   },
   {
     id: "char_ogr_defne",
     roleId: "ogrenci",
-    name: "Defne Y\u0131lmaz",
-    title: "Topluluklar Koordinat\xF6r\xFC",
-    specialty: "Giri\u015Fimcilik & Akran Mentorlu\u011Fu",
+    name: "Candidate B",
+    title: "Club Coordinator",
+    specialty: "Entrepreneurship & Peer Mentoring",
     avatarColor: "#f97316",
-    initials: "DY",
-    traitName: "Giri\u015Fimci Ruh",
-    traitDesc: "\xD6\u011Frenci aksiyonlar\u0131nda +1 AI & +1 OM",
+    initials: "CB",
+    traitName: "Entrepreneurial Spirit",
+    traitDesc: "Student actions: +1 AI & +1 OM",
     perk: { kpiBonus: { AI: 1, OM: 1 } }
   }
 ];
@@ -269,391 +269,396 @@ function characterLevelFromXp(xp) {
 var GARDEN_MILESTONES = [
   {
     "id": "bahce_bilgelik_cinari",
-    "name": "Bilgelik \xC7\u0131nar\u0131",
+    "name": "Wisdom Plane Tree",
     "category": "agac",
-    "description": "Ara\u015Ft\u0131rma (AC) \u2265 58 veya en az 2 rol aksiyonu tamamland\u0131\u011F\u0131nda a\xE7\u0131l\u0131r.",
-    "flavor": "'Akademik Te\u015Fvik ve Q1 Yay\u0131n Yar\u0131\u015F\u0131' kart\u0131nda 'Q1 yay\u0131nlara ek BAP deste\u011Fi' se\xE7ildiyse.",
+    "description": "Unlocks when Research (AC) \u2265 58 or at least 2 role actions are completed.",
+    "flavor": "Unlocked if the 'Academic Incentive and Q1 Publication Race' card chose 'Extra internal research support for Q1 papers'.",
     "slotIndex": 0
   },
   {
     "id": "bahce_mezunlar_banki",
-    "name": "Mezunlar Bank\u0131",
+    "name": "Alumni Bench",
     "category": "bank",
-    "description": "D\xF6nem 2'ye ula\u015F\u0131ld\u0131\u011F\u0131nda veya kamp\xFCste en az 6 bina bulundu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'Mezuniyet ve Kariyer Fuar\u0131' kart\u0131nda 'B\xFCy\xFCk fuar ve mezun bulu\u015Fmas\u0131' se\xE7ildiyse.",
+    "description": "Unlocks when Term 2 is reached or the campus has at least 6 buildings.",
+    "flavor": "Unlocked if the 'Graduation and Career Fair' card chose 'Large fair and alumni gathering'.",
     "slotIndex": 1
   },
   {
     "id": "bahce_proje_heykeli",
-    "name": "Proje Me\u015Falesi Heykeli",
+    "name": "Project Torch Statue",
     "category": "heykel",
-    "description": "Ara\u015Ft\u0131rma (AC) \u2265 64 veya kamp\xFCste bir Laboratuvar kuruldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'B\xFCy\xFCk T\xDCB\u0130TAK / AB Projesi Kazan\u0131m\u0131' olay\u0131 ya\u015Fand\u0131ysa.",
+    "description": "Unlocks when Research (AC) \u2265 64 or a Laboratory is built on campus.",
+    "flavor": "Unlocked if the 'Major T\xDCB\u0130TAK / EU Grant Award' event occurred.",
     "slotIndex": 2
   },
   {
     "id": "bahce_akreditasyon_plaket_duvari",
-    "name": "Akreditasyon Plaket Duvar\u0131",
+    "name": "Accreditation Plaque Wall",
     "category": "plaket",
-    "description": "Akreditasyon (AK) \u2265 60 veya Akreditasyon Hatt\u0131 kombosu tetiklendi\u011Finde a\xE7\u0131l\u0131r.",
-    "flavor": "'Y\xD6KAK Kurumsal Akreditasyon Denetimi' kart\u0131nda 'Kan\u0131t ve iyile\u015Ftirme seferberli\u011Fi' se\xE7ildiyse ve AK \u2265 70 ise.",
+    "description": "Unlocks when Accreditation (AK) \u2265 60 or the Accreditation Line combo is triggered.",
+    "flavor": "Unlocked if the 'Y\xD6KAK Institutional Accreditation Review' card chose 'Evidence and improvement drive' and AK \u2265 70.",
     "slotIndex": 3
   },
   {
     "id": "bahce_acik_hava_laboratuvari",
-    "name": "A\xE7\u0131k Hava Laboratuvar\u0131",
+    "name": "Open-Air Laboratory",
     "category": "yapi",
-    "description": "En az 2 bina sinerjisi ke\u015Ffedildi\u011Finde veya 2 Laboratuvar kuruldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'Teknokent ve Sekt\xF6r \u0130\u015F Birli\u011Fi' kart\u0131nda 'Ortak laboratuvar\u0131 kur' se\xE7ildiyse.",
+    "description": "Unlocks when at least 2 building synergies are discovered or 2 Laboratories are built.",
+    "flavor": "Unlocked if the 'Technopark and Industry Partnership' card chose 'Build the shared laboratory'.",
     "slotIndex": 4
   },
   {
     "id": "bahce_gunes_paneli_cardagi",
-    "name": "G\xFCne\u015F Paneli \xC7arda\u011F\u0131",
+    "name": "Solar Panel Pergola",
     "category": "yapi",
-    "description": "Kamp\xFCste hem Avlu hem Kafe birlikte bulundu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'Ye\u015Fil ve Yaya Kamp\xFCs D\xF6n\xFC\u015F\xFCm\xFC' senato g\xFCndemi kabul edildiyse.",
+    "description": "Unlocks when both a Courtyard and a Cafe are on campus.",
+    "flavor": "Unlocked if the 'Green and Pedestrian Campus Transition' senate agenda was accepted.",
     "slotIndex": 5
   },
   {
     "id": "bahce_mezunlar_cesmesi",
-    "name": "Mezunlar \xC7e\u015Fmesi",
+    "name": "Alumni Fountain",
     "category": "su_ogesi",
-    "description": "Kasa \u2265 115 MB oldu\u011Funda veya \xDCniversite Kademe 2'ye y\xFCkseldi\u011Finde a\xE7\u0131l\u0131r.",
-    "flavor": "'Mezun Ba\u011F\u0131\u015F Kampanyas\u0131' kart\u0131nda 'Kampanyay\u0131 ba\u015Flat, isim hakk\u0131n\u0131 ver' se\xE7ildiyse.",
+    "description": "Unlocks when cash \u2265 115 or the university reaches Age 2.",
+    "flavor": "Unlocked if the 'Alumni Donation Campaign' card chose 'Launch the campaign and grant naming rights'.",
     "slotIndex": 6
   },
   {
     "id": "bahce_odul_kuresi",
-    "name": "\xD6d\xFCl K\xFCresi",
+    "name": "Award Sphere",
     "category": "anit",
-    "description": "Akademik \u0130tibar (AI) \u2265 70 ve Ara\u015Ft\u0131rma (AC) \u2265 65 oldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "Akademik \u0130tibar \u2265 75 ve Ara\u015Ft\u0131rma \u2265 70 oldu\u011Funda.",
+    "description": "Unlocks when Academic Reputation (AI) \u2265 70 and Research (AC) \u2265 65.",
+    "flavor": "Unlocks when Academic Reputation \u2265 75 and Research \u2265 70.",
     "slotIndex": 7
   },
   {
     "id": "bahce_ogrenci_dostu_salincak",
-    "name": "\xD6\u011Frenci Dostu Sal\u0131ncak K\xF6\u015Fesi",
+    "name": "Student-Friendly Swing Corner",
     "category": "yapi",
-    "description": "\xD6\u011Frenci Memnuniyeti (OM) \u2265 65 veya Spor Tesisi kuruldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'Yemekhane ve Yurt Memnuniyet Krizi' kart\u0131nda 'Yemek ihalesini yenile, porsiyonu art\u0131r' se\xE7ildiyse.",
+    "description": "Unlocks when Student Satisfaction (OM) \u2265 65 or a Sports Center is built.",
+    "flavor": "Unlocked if the 'Dining Hall and Dorm Satisfaction Crisis' card chose 'Renew the catering contract and increase portions'.",
     "slotIndex": 8
   },
   {
     "id": "bahce_erasmus_dunya_kuresi",
-    "name": "D\xFCnya Dostluk K\xFCresi",
+    "name": "World Friendship Globe",
     "category": "heykel",
-    "description": "Ansiklopedi Quiz'de en az 3 soru \xE7\xF6z\xFCld\xFC\u011F\xFCnde veya \u0130tibar (AI) \u2265 62 oldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'Erasmus+ \u0130kili Anla\u015Fma Teklifi' kart\u0131nda '\xDC\xE7 anla\u015Fmay\u0131 da imzala' se\xE7ildiyse.",
+    "description": "Unlocks when at least 3 Encyclopedia Quiz questions are solved or Reputation (AI) \u2265 62.",
+    "flavor": "Unlocked if the 'Erasmus+ Bilateral Agreement Offer' card chose 'Sign all three agreements'.",
     "slotIndex": 9
   },
   {
     "id": "bahce_dayanisma_taslari",
-    "name": "Dayan\u0131\u015Fma Ta\u015Flar\u0131",
+    "name": "Solidarity Stones",
     "category": "anit",
-    "description": "Mali S\xFCrd\xFCr\xFClebilirlik (MS) \u2265 65 ve Personel Memnuniyeti (PM) \u2265 60 oldu\u011Funda a\xE7\u0131l\u0131r.",
-    "flavor": "'B\xFCt\xE7e Kesintisi ve \xD6denek Krizi' kart\u0131nda 'Yat\u0131r\u0131mlar\u0131 dondur, hizmeti koru' se\xE7ildiyse.",
+    "description": "Unlocks when Fiscal Sustainability (MS) \u2265 65 and Staff Satisfaction (PM) \u2265 60.",
+    "flavor": "Unlocked if the 'Budget Cut and Funding Crisis' card chose 'Freeze investments and protect services'.",
     "slotIndex": 10
   },
   {
     "id": "bahce_sprint_sampiyon_kubbesi",
-    "name": "Sprint \u015Eampiyonlar\u0131 Kubbesi",
+    "name": "Sprint Champions Dome",
     "category": "anit",
-    "description": "10 D\xF6nemlik Sprint 900+ TP ile tamamland\u0131\u011F\u0131nda a\xE7\u0131l\u0131r.",
-    "flavor": "Herhangi bir haftal\u0131k 10 d\xF6nem sprintte Alt\u0131n madalya kazan\u0131ld\u0131ysa.",
+    "description": "Unlocks when a 10-term Sprint is completed with 900+ TP.",
+    "flavor": "Unlocked if a Gold medal was earned in any weekly 10-term sprint.",
     "slotIndex": 11
   }
 ];
 var ENCYCLOPEDIA_QUIZ = [
   {
     "id": "q_senato_yk",
-    "question": "2547 say\u0131l\u0131 Y\xFCksek\xF6\u011Fretim Kanunu'na g\xF6re \xFCniversitenin e\u011Fitim-\xF6\u011Fretim, bilimsel ara\u015Ft\u0131rma ve yay\u0131n faaliyetlerinde en \xFCst akademik karar organ\u0131 hangisidir?",
+    "question": "Under higher-education law, which body is the highest academic decision-maker for teaching, research, and publication?",
     "options": [
-      "\xDCniversite Senatosu",
-      "\xDCniversite Y\xF6netim Kurulu",
-      "Genel Sekreterlik",
-      "Strateji Geli\u015Ftirme Daire Ba\u015Fkanl\u0131\u011F\u0131"
+      "University Senate",
+      "University Executive Board",
+      "Office of the Secretary",
+      "Strategy Development Office"
     ],
     "correctIndex": 0,
-    "explanation": "\xDCniversite Senatosu akademik konularda en \xFCst karar organ\u0131d\u0131r; Y\xF6netim Kurulu ise idari ve mali uygulamalarda Rekt\xF6re yard\u0131mc\u0131 olur."
+    "explanation": "The University Senate is the highest academic decision body; the Executive Board assists the Rector on administrative and financial matters."
   },
   {
     "id": "q_yokak",
-    "question": "T\xFCrkiye'de y\xFCksek\xF6\u011Fretim kurumlar\u0131n\u0131n kurumsal d\u0131\u015F de\u011Ferlendirme ve akreditasyon s\xFCre\xE7lerini y\xFCr\xFCten ba\u011F\u0131ms\u0131z kamu kurumu hangisidir?",
+    "question": "Which independent public body runs institutional external review and accreditation for higher-education institutions?",
     "options": [
       "\xD6SYM",
       "Y\xD6KAK",
       "T\xDCB\u0130TAK",
-      "KPSS Merkezi"
+      "A civil-service exam board"
     ],
     "correctIndex": 1,
-    "explanation": "Y\xFCksek\xF6\u011Fretim Kalite Kurulu (Y\xD6KAK), \xFCniversitelerin kalite g\xFCvence sistemlerini ve kurumsal akreditasyonlar\u0131n\u0131 de\u011Ferlendirir."
+    "explanation": "Y\xD6KAK (Turkish Higher Education Quality Council) evaluates university quality-assurance systems and institutional accreditation. \xD6SYM runs national placement exams, and T\xDCB\u0130TAK funds research."
   },
   {
     "id": "q_akts",
-    "question": "Bologna S\xFCreci kapsam\u0131nda bir akademik y\u0131lda tam zamanl\u0131 bir lisans \xF6\u011Frencisinin standart i\u015F y\xFCk\xFC ka\xE7 AKTS (ECTS) kredisine kar\u015F\u0131l\u0131k gelir?",
+    "question": "Under the Bologna Process, how many ECTS credits equal a full-time undergraduate student's standard yearly workload?",
     "options": [
-      "30 AKTS",
-      "45 AKTS",
-      "60 AKTS",
-      "90 AKTS"
+      "30 ECTS",
+      "45 ECTS",
+      "60 ECTS",
+      "90 ECTS"
     ],
     "correctIndex": 2,
-    "explanation": "Bir akademik y\u0131l (G\xFCz + Bahar) 60 AKTS, d\xF6rt y\u0131ll\u0131k bir lisans program\u0131 ise toplam 240 AKTS kredisinden olu\u015Fur."
+    "explanation": "One academic year (Fall + Spring) is 60 ECTS, and a four-year undergraduate program totals 240 ECTS."
   },
   {
     "id": "q_bap",
-    "question": "\xDCniversite b\xFCnyesinde \xF6\u011Fretim \xFCyelerinin bilimsel ara\u015Ft\u0131rma projelerini \xF6z kaynaklarla destekleyen birim k\u0131saca nas\u0131l adland\u0131r\u0131l\u0131r?",
+    "question": "What is the short name of the university unit that funds faculty research projects from internal resources?",
     "options": [
-      "\xD6\u0130DB",
-      "SKS",
-      "BAP",
-      "EBYS"
+      "Student Affairs",
+      "Student Life",
+      "Internal Research Fund",
+      "Records System"
     ],
     "correctIndex": 2,
-    "explanation": "Bilimsel Ara\u015Ft\u0131rma Projeleri (BAP) Koordinasyon Birimi, \xFCniversite i\xE7i ara\u015Ft\u0131rma fonlar\u0131n\u0131 ve proje desteklerini y\xF6netir."
+    "explanation": "The Internal Research Projects coordination unit manages campus research funds and project support."
   },
   {
     "id": "q_sks",
-    "question": "Kamp\xFCste beslenme, bar\u0131nma, sa\u011Fl\u0131k, spor ve \xF6\u011Frenci topluluklar\u0131 hizmetlerinden sorumlu daire ba\u015Fkanl\u0131\u011F\u0131 hangisidir?",
+    "question": "Which office is responsible for dining, housing, health, sports, and student clubs on campus?",
     "options": [
-      "Sa\u011Fl\u0131k, K\xFClt\xFCr ve Spor (SKS)",
-      "\xD6\u011Frenci \u0130\u015Fleri (\xD6\u0130DB)",
-      "Yap\u0131 \u0130\u015Fleri ve Teknik",
-      "Bilgi \u0130\u015Flem"
+      "Student Life",
+      "Student Affairs",
+      "Facilities and Technical Services",
+      "Information Technology"
     ],
     "correctIndex": 0,
-    "explanation": "SKS Daire Ba\u015Fkanl\u0131\u011F\u0131 yemekhane, yurt/sosyal tesis, kul\xFCp etkinlikleri ve kamp\xFCs ya\u015Fam kalitesini y\xFCr\xFCt\xFCr."
+    "explanation": "Student Life runs the dining hall, dorms and social facilities, club events, and campus quality of life."
   },
   {
     "id": "q_oidb",
-    "question": "Akademik takvim, ders kay\u0131tlar\u0131, kontenjan/doluluk takibi ve diploma i\u015Flemlerini y\xFCr\xFCten temel idari birim hangisidir?",
+    "question": "Which core administrative unit handles the academic calendar, course registration, quota and occupancy tracking, and diplomas?",
     "options": [
-      "Strateji Geli\u015Ftirme",
-      "\xD6\u011Frenci \u0130\u015Fleri Daire Ba\u015Fkanl\u0131\u011F\u0131 (\xD6\u0130DB)",
-      "K\xFCt\xFCphane ve Dok\xFCmantasyon",
-      "Personel Daire Ba\u015Fkanl\u0131\u011F\u0131"
+      "Strategy",
+      "Student Affairs",
+      "Library and Documentation",
+      "Human Resources"
     ],
     "correctIndex": 1,
-    "explanation": "\xD6\u0130DB \xF6\u011Frencinin \xFCniversiteye giri\u015Finden mezuniyetine kadar t\xFCm kay\u0131t, takvim ve mezuniyet s\xFCre\xE7lerini y\xF6netir."
+    "explanation": "Student Affairs manages registration, the calendar, and graduation processes from entry through commencement."
   },
   {
     "id": "q_oran",
-    "question": "\xD6\u011Frenci / Akademisyen oran\u0131n\u0131n a\u015F\u0131r\u0131 y\xFCkselmesi (\xF6r. 35:1 \xFCst\xFC) \xFCniversite y\xF6netiminde \xF6ncelikle hangi riski tetikler?",
+    "question": "If the student-to-faculty ratio rises too far (for example above 35:1), which risk does university leadership face first?",
     "options": [
-      "Ara\u015Ft\u0131rma fonlar\u0131n\u0131n otomatik ikiye katlanmas\u0131",
-      "E\u011Fitim kalitesi ve \xF6\u011Frenci memnuniyetinde d\xFC\u015F\xFC\u015F",
-      "Bina bak\u0131m giderlerinin s\u0131f\u0131rlanmas\u0131",
-      "K\xFCt\xFCphane kapasitesinin artmas\u0131"
+      "Research funds automatically double",
+      "A drop in teaching quality and student satisfaction",
+      "Building maintenance costs fall to zero",
+      "Library capacity increases"
     ],
     "correctIndex": 1,
-    "explanation": "A\u015F\u0131r\u0131 kalabal\u0131k s\u0131n\u0131flar ve y\xFCksek dan\u0131\u015Fmanl\u0131k y\xFCk\xFC hem akademik kaliteyi hem de \xF6\u011Frenci ve personel memnuniyetini h\u0131zla d\xFC\u015F\xFCr\xFCr."
+    "explanation": "Overcrowded classes and heavy advising loads quickly reduce academic quality and both student and staff satisfaction."
   },
   {
     "id": "q_vakif_devlet",
-    "question": "T\xFCrkiye'de vak\u0131f \xFCniversitelerinin mali yap\u0131s\u0131n\u0131 devlet \xFCniversitelerinden ay\u0131ran temel gelir unsuru hangisidir?",
+    "question": "What is the main revenue difference between foundation universities and public universities?",
     "options": [
-      "Merkezi b\xFCt\xE7eden tam hazine \xF6dene\u011Fi",
-      "\xD6\u011Frenim \xFCcretleri, burs dengesi ve vak\u0131f katk\u0131lar\u0131",
-      "Belediye vergileri",
-      "Sadece yemekhane gelirleri"
+      "A full treasury grant from the central budget",
+      "Tuition, scholarship balance, and foundation contributions",
+      "Municipal taxes",
+      "Dining-hall income alone"
     ],
     "correctIndex": 1,
-    "explanation": "Vak\u0131f \xFCniversiteleri \xF6\u011Frenim \xFCcreti ve burs dengesiyle finanse edilirken, devlet \xFCniversitelerinin ana kayna\u011F\u0131 merkezi b\xFCt\xE7e \xF6denekleridir."
+    "explanation": "Foundation universities are financed by tuition and scholarship balance, while public universities rely mainly on central-budget appropriations."
   },
   {
     "id": "q_q1",
-    "question": "Akademik yay\u0131nc\u0131l\u0131kta bir derginin kendi alan\u0131ndaki etki fakt\xF6r\xFC s\u0131ralamas\u0131nda en \xFCst %25'lik dilimde yer almas\u0131 nas\u0131l ifade edilir?",
+    "question": "In academic publishing, what is it called when a journal sits in the top 25% of impact-factor rankings in its field?",
     "options": [
       "Q1",
       "Q4",
       "TR-100",
-      "B-S\u0131n\u0131f\u0131"
+      "Class B"
     ],
     "correctIndex": 0,
-    "explanation": "Q1 (Quartile 1), alan\u0131ndaki en y\xFCksek etki de\u011Ferine sahip ilk %25'lik uluslararas\u0131 hakemli dergi grubunu ifade eder."
+    "explanation": "Q1 (Quartile 1) is the top 25% of internationally peer-reviewed journals by impact in a field."
   },
   {
     "id": "q_teknokent",
-    "question": "\xDCniversite laboratuvarlar\u0131 ile sanayi kurulu\u015Flar\u0131n\u0131n ortak Ar-Ge ve giri\u015Fimcilik y\xFCr\xFCtt\xFC\u011F\xFC b\xF6lgeye ne ad verilir?",
+    "question": "What is the name of the zone where university labs and industry run joint R&D and entrepreneurship?",
     "options": [
-      "Teknoloji Geli\u015Ftirme B\xF6lgesi (Teknokent)",
-      "A\xE7\u0131k\xF6\u011Fretim Merkezi",
-      "Genel Evrak Ar\u015Fivi",
-      "Rekt\xF6rl\xFCk Protokol Alan\u0131"
+      "Technology Development Zone (Technopark)",
+      "Open Education Center",
+      "Central Records Archive",
+      "Rectorate Protocol Grounds"
     ],
     "correctIndex": 0,
-    "explanation": "Teknokentler \xFCniversite-sanayi i\u015F birli\u011Fini, patent \xFCretimini ve \xF6\u011Frenci/akademisyen giri\u015Fimcili\u011Fini destekler."
+    "explanation": "Technoparks support university-industry collaboration, patent output, and student and faculty entrepreneurship."
   },
   {
     "id": "q_genel_sekreter",
-    "question": "\xDCniversitenin t\xFCm idari te\u015Fkilat\u0131n\u0131n (daire ba\u015Fkanl\u0131klar\u0131n\u0131n) e\u015Fg\xFCd\xFCm\xFCnden ve Senato/Y\xF6netim Kurulu raport\xF6rl\xFC\u011F\xFCnden kim sorumludur?",
+    "question": "Who coordinates the university's administrative offices and serves as rapporteur to the Senate and Executive Board?",
     "options": [
-      "Dekan",
-      "Genel Sekreter",
-      "B\xF6l\xFCm Ba\u015Fkan\u0131",
-      "\xD6\u011Frenci Temsilcisi"
+      "Dean",
+      "Secretary",
+      "Department Head",
+      "Student Representative"
     ],
     "correctIndex": 1,
-    "explanation": "Genel Sekreter, \xFCniversite idari te\u015Fkilat\u0131n\u0131n ba\u015F\u0131d\u0131r ve \xFCst kurullarda oy hakk\u0131 olmaks\u0131z\u0131n raport\xF6rl\xFCk yapar."
+    "explanation": "The Secretary heads the administrative organization and reports to senior boards without a vote."
   },
   {
     "id": "q_erasmus",
-    "question": "Avrupa y\xFCksek\xF6\u011Fretim alan\u0131nda \xF6\u011Frenci ve akademisyen hareketlili\u011Fini destekleyen uluslararas\u0131 de\u011Fi\u015Fim program\u0131 hangisidir?",
+    "question": "Which international exchange program supports student and faculty mobility in European higher education?",
     "options": [
       "Erasmus+",
-      "KPSS+",
-      "YKS-Global",
-      "BAP-EU"
+      "Civil Service+",
+      "Global Entrance Exam",
+      "Research Fund EU"
     ],
     "correctIndex": 0,
-    "explanation": "Erasmus+ program\u0131 ikili anla\u015Fmalarla \xF6\u011Frenci ve \xF6\u011Fretim elemanlar\u0131n\u0131n yurtd\u0131\u015F\u0131nda e\u011Fitim, staj ve ders verme hareketlili\u011Fini sa\u011Flar."
+    "explanation": "Erasmus+ uses bilateral agreements so students and faculty can study, intern, or teach abroad."
   }
 ];
 var QUIZ_KP_REWARD = 15;
 
 // src/data/schema.ts
 var BUILDING_DEFS = {
-  derslik: { id: "derslik", name: "Derslik", cost: 12, upkeep: 0.5, studentCap: 600, dormCap: 0, facultyCap: 20, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
-  laboratuvar: { id: "laboratuvar", name: "Laboratuvar", cost: 18, upkeep: 1, studentCap: 120, dormCap: 0, facultyCap: 10, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
-  kutuphane: { id: "kutuphane", name: "K\xFCt\xFCphane", cost: 20, upkeep: 0.8, studentCap: 300, dormCap: 0, facultyCap: 0, footprint: [3, 2], buildableBy: ["rektor", "yapi"] },
-  yurt: { id: "yurt", name: "Yurt", cost: 25, upkeep: 1.2, studentCap: 0, dormCap: 600, facultyCap: 0, footprint: [2, 3], buildableBy: ["rektor", "yapi"] },
-  kafe: { id: "kafe", name: "Kafe / Yemekhane", cost: 8, upkeep: 0.4, studentCap: 400, dormCap: 0, facultyCap: 0, footprint: [2, 1], buildableBy: ["rektor", "yapi"] },
-  kule: { id: "kule", name: "Kule / \u0130dari Bina", cost: 15, upkeep: 0.6, studentCap: 0, dormCap: 0, facultyCap: 40, footprint: [1, 1], buildableBy: ["rektor", "yapi"] },
-  avlu: { id: "avlu", name: "Avlu / Meydan", cost: 3, upkeep: 0.1, studentCap: 800, dormCap: 0, facultyCap: 0, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
-  amfi: { id: "amfi", name: "Amfi", cost: 14, upkeep: 0.6, studentCap: 500, dormCap: 0, facultyCap: 0, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
-  spor: { id: "spor", name: "Spor / Sosyal Tesis", cost: 16, upkeep: 0.9, studentCap: 300, dormCap: 0, facultyCap: 0, footprint: [3, 2], buildableBy: ["rektor", "yapi"] }
+  derslik: { id: "derslik", name: "Classroom", cost: 12, upkeep: 0.5, studentCap: 600, dormCap: 0, facultyCap: 20, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
+  laboratuvar: { id: "laboratuvar", name: "Laboratory", cost: 18, upkeep: 1, studentCap: 120, dormCap: 0, facultyCap: 10, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
+  kutuphane: { id: "kutuphane", name: "Library", cost: 20, upkeep: 0.8, studentCap: 300, dormCap: 0, facultyCap: 0, footprint: [3, 2], buildableBy: ["rektor", "yapi"] },
+  yurt: { id: "yurt", name: "Dormitory", cost: 25, upkeep: 1.2, studentCap: 0, dormCap: 600, facultyCap: 0, footprint: [2, 3], buildableBy: ["rektor", "yapi"] },
+  kafe: { id: "kafe", name: "Cafe / Dining Hall", cost: 8, upkeep: 0.4, studentCap: 400, dormCap: 0, facultyCap: 0, footprint: [2, 1], buildableBy: ["rektor", "yapi"] },
+  kule: { id: "kule", name: "Tower / Admin Building", cost: 15, upkeep: 0.6, studentCap: 0, dormCap: 0, facultyCap: 40, footprint: [1, 1], buildableBy: ["rektor", "yapi"] },
+  avlu: { id: "avlu", name: "Courtyard / Plaza", cost: 3, upkeep: 0.1, studentCap: 800, dormCap: 0, facultyCap: 0, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
+  amfi: { id: "amfi", name: "Amphitheater", cost: 14, upkeep: 0.6, studentCap: 500, dormCap: 0, facultyCap: 0, footprint: [2, 2], buildableBy: ["rektor", "yapi"] },
+  spor: { id: "spor", name: "Sports / Social Center", cost: 16, upkeep: 0.9, studentCap: 300, dormCap: 0, facultyCap: 0, footprint: [3, 2], buildableBy: ["rektor", "yapi"] }
 };
 var SYNERGY_RULES = [
-  { id: "saatKulesi", name: "Saat Kulesi / Rekt\xF6rl\xFCk", requires: ["derslik", "kule"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { industry: 1.03 }, kpiBonus: { AI: 4, AK: 2 } },
-  { id: "arastirmaEnstitusu", name: "Ara\u015Ft\u0131rma Enstit\xFCs\xFC", requires: ["laboratuvar", "avlu"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { project: 1.25 }, kpiBonus: { AC: 5 } },
-  { id: "yasamMerkezi", name: "\xD6\u011Frenci Ya\u015Fam Merkezi", requires: ["yurt", "kafe"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { sks: 1.15 }, kpiBonus: { OM: 4 } },
-  { id: "senlikAmfisi", name: "\u015Eenlik Amfisi", requires: ["amfi", "avlu"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { industry: 1.05 }, kpiBonus: { OM: 3, AI: 2, PM: 1 } },
-  { id: "calismaKompleksi", name: "Akademik \xC7al\u0131\u015Fma Kompleksi", requires: ["kutuphane", "derslik"], adjacency: "orthogonal", maxActive: 2, incomeMultipliers: {}, kpiBonus: { AK: 3, AC: 2, OM: 2 } }
+  { id: "saatKulesi", name: "Clock Tower / Rectorate", requires: ["derslik", "kule"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { industry: 1.03 }, kpiBonus: { AI: 4, AK: 2 } },
+  { id: "arastirmaEnstitusu", name: "Research Institute", requires: ["laboratuvar", "avlu"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { project: 1.25 }, kpiBonus: { AC: 5 } },
+  { id: "yasamMerkezi", name: "Student Life Center", requires: ["yurt", "kafe"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { sks: 1.15 }, kpiBonus: { OM: 4 } },
+  { id: "senlikAmfisi", name: "Festival Amphitheater", requires: ["amfi", "avlu"], adjacency: "orthogonal", maxActive: 3, incomeMultipliers: { industry: 1.05 }, kpiBonus: { OM: 3, AI: 2, PM: 1 } },
+  { id: "calismaKompleksi", name: "Academic Study Complex", requires: ["kutuphane", "derslik"], adjacency: "orthogonal", maxActive: 2, incomeMultipliers: {}, kpiBonus: { AK: 3, AC: 2, OM: 2 } }
 ];
 var ROLE_CONFIGS = [
   {
     id: "rektor",
-    name: "Rekt\xF6r",
+    name: "Rector",
     group: "akademik",
     canBuild: ["derslik", "laboratuvar", "kutuphane", "yurt", "kafe", "kule", "avlu", "amfi", "spor"],
     canRequest: [],
-    actions: [{ id: "butce", label: "Y\u0131ll\u0131k b\xFCt\xE7eyi onayla", period: "yillik", cooldownTerms: 3 }, { id: "kadro", label: "Kadro tahsis et", period: "donemlik", cooldownTerms: 1 }, { id: "oncelik", label: "Stratejik \xF6ncelik se\xE7", period: "yillik", cooldownTerms: 3 }, { id: "kriz", label: "Kriz paketi ba\u015Flat", period: "anlik", cooldownTerms: 2 }],
-    approvals: ["Senato", "\xDCYK", "Y\xD6K / Strateji B\xFCt\xE7e (devlet)", "M\xFCtevelli Heyeti (vak\u0131f)"],
-    goals: [{ id: "r1", label: "3 y\u0131lda \xFCst kademeye \xE7\u0131k", reward: 3 }, { id: "r2", label: "MS \u2265 55 iken AI +10", kpi: "AI", target: 10, reward: 2 }],
+    actions: [{ id: "butce", label: "Approve the annual budget", period: "yillik", cooldownTerms: 3 }, { id: "kadro", label: "Allocate faculty posts", period: "donemlik", cooldownTerms: 1 }, { id: "oncelik", label: "Set a strategic priority", period: "yillik", cooldownTerms: 3 }, { id: "kriz", label: "Launch a crisis package", period: "anlik", cooldownTerms: 2 }],
+    approvals: ["Senate", "Executive Board", "Higher Education Council / Strategy Budget (public)", "Board of Trustees (foundation)"],
+    goals: [{ id: "r1", label: "Reach the next age within 3 years", reward: 3 }, { id: "r2", label: "Raise AI by 10 while MS \u2265 55", kpi: "AI", target: 10, reward: 2 }],
     affects: ["MS", "AI", "PM"],
     aiPolicy: "balancedGrowth"
   },
   {
     id: "dekan",
-    name: "Dekan",
+    name: "Dean",
     group: "akademik",
     canBuild: [],
     canRequest: ["derslik", "laboratuvar", "amfi"],
-    actions: [{ id: "pay", label: "Fak\xFClte b\xFCt\xE7e pay\u0131n\u0131 da\u011F\u0131t", period: "yillik", cooldownTerms: 3 }, { id: "akred", label: "Program akreditasyonu ba\u015Fvurusu", period: "donemlik", cooldownTerms: 2 }, { id: "kadroTalep", label: "\xD6\u011Fretim \xFCyesi talebi", period: "donemlik", cooldownTerms: 1 }, { id: "sektor", label: "Sekt\xF6r bulu\u015Fmas\u0131", period: "donemlik", cooldownTerms: 2 }],
-    approvals: ["Fak\xFClte Kurulu", "Fak\xFClte Y\xF6netim Kurulu", "Senato"],
-    goals: [{ id: "d1", label: "Bir program\u0131 akredite ettir", kpi: "AK", target: 60, reward: 3 }, { id: "d2", label: "Oran\u0131 25 alt\u0131nda tut", reward: 2 }],
+    actions: [{ id: "pay", label: "Allocate the faculty budget share", period: "yillik", cooldownTerms: 3 }, { id: "akred", label: "Apply for program accreditation", period: "donemlik", cooldownTerms: 2 }, { id: "kadroTalep", label: "Request teaching staff", period: "donemlik", cooldownTerms: 1 }, { id: "sektor", label: "Host an industry meetup", period: "donemlik", cooldownTerms: 2 }],
+    approvals: ["Faculty Board", "Faculty Executive Board", "Senate"],
+    goals: [{ id: "d1", label: "Accredit one program", kpi: "AK", target: 60, reward: 3 }, { id: "d2", label: "Keep the ratio under 25", reward: 2 }],
     affects: ["AK", "AC", "OM"],
     aiPolicy: "facultyBalance"
   },
   {
     id: "bolum",
-    name: "B\xF6l\xFCm Ba\u015Fkan\u0131",
+    name: "Department Head",
     group: "akademik",
     canBuild: [],
     canRequest: ["derslik", "laboratuvar"],
-    actions: [{ id: "yuk", label: "Ders y\xFCk\xFCn\xFC dengele", period: "donemlik", cooldownTerms: 1 }, { id: "kont", label: "Kontenjan \xF6nerisi", period: "yillik", cooldownTerms: 3 }, { id: "mufredat", label: "M\xFCfredat\u0131 g\xFCncelle", period: "yillik", cooldownTerms: 3 }, { id: "seminer", label: "Seminer / proje pazar\u0131", period: "donemlik", cooldownTerms: 1 }],
-    approvals: ["B\xF6l\xFCm Kurulu", "B\xF6l\xFCm Akademik Kurulu", "Dekan"],
-    goals: [{ id: "b1", label: "Ders y\xFCk\xFC dengesizli\u011Fi < %10", reward: 2 }, { id: "b2", label: "2 BAP projesi", kpi: "AC", reward: 2 }],
+    actions: [{ id: "yuk", label: "Balance teaching load", period: "donemlik", cooldownTerms: 1 }, { id: "kont", label: "Propose enrollment quota", period: "yillik", cooldownTerms: 3 }, { id: "mufredat", label: "Update the curriculum", period: "yillik", cooldownTerms: 3 }, { id: "seminer", label: "Seminar / project fair", period: "donemlik", cooldownTerms: 1 }],
+    approvals: ["Department Board", "Department Academic Board", "Dean"],
+    goals: [{ id: "b1", label: "Teaching-load imbalance < 10%", reward: 2 }, { id: "b2", label: "Complete 2 internal research projects", kpi: "AC", reward: 2 }],
     affects: ["AK", "OM", "AC"],
     aiPolicy: "scheduleBalance"
   },
   {
     id: "profesor",
-    name: "Profes\xF6r / Ara\u015Ft\u0131rmac\u0131",
+    name: "Professor / Researcher",
     group: "akademik",
     canBuild: [],
     canRequest: ["laboratuvar"],
-    actions: [{ id: "bap", label: "BAP ba\u015Fvurusu", period: "donemlik", cooldownTerms: 1 }, { id: "tubitak", label: "T\xDCB\u0130TAK / AB ba\u015Fvurusu", period: "donemlik", cooldownTerms: 2 }, { id: "yayin", label: "Yay\u0131n / patent \xFCret", period: "donemlik", cooldownTerms: 1 }, { id: "lisansustu", label: "Lisans\xFCst\xFC \xF6\u011Frenci al", period: "yillik", cooldownTerms: 3 }],
-    approvals: ["BAP Komisyonu", "Etik Kurul", "T\xDCB\u0130TAK / AB"],
-    goals: [{ id: "p1", label: "2 y\u0131lda 4 nitelikli yay\u0131n", reward: 3 }, { id: "p2", label: "D\u0131\u015F fonlu proje kazan", reward: 2 }],
+    actions: [{ id: "bap", label: "Apply for internal research funding", period: "donemlik", cooldownTerms: 1 }, { id: "tubitak", label: "Apply for national / EU funding", period: "donemlik", cooldownTerms: 2 }, { id: "yayin", label: "Produce a paper / patent", period: "donemlik", cooldownTerms: 1 }, { id: "lisansustu", label: "Admit graduate students", period: "yillik", cooldownTerms: 3 }],
+    approvals: ["Research Funding Committee", "Ethics Board", "National / EU Funders"],
+    goals: [{ id: "p1", label: "Publish 4 quality papers in 2 years", reward: 3 }, { id: "p2", label: "Win an externally funded project", reward: 2 }],
     affects: ["AC", "AI", "PM"],
     aiPolicy: "researchSeeking"
   },
   {
     id: "ogrenci",
-    name: "\xD6\u011Frenci (Temsilci)",
+    name: "Student (Representative)",
     group: "ogrenci",
     optional: true,
     canBuild: [],
     canRequest: ["avlu", "kafe", "spor"],
-    actions: [{ id: "talep", label: "Talep g\xFCndemi olu\u015Ftur", period: "anlik", cooldownTerms: 1 }, { id: "kulup", label: "Kul\xFCp / \u015Fenlik \xF6ner", period: "donemlik", cooldownTerms: 1 }, { id: "anket", label: "Geri bildirim topla", period: "donemlik", cooldownTerms: 1 }, { id: "mentor", label: "Akran mentorlu\u011Fu", period: "donemlik", cooldownTerms: 2 }],
-    approvals: ["\xD6\u011Frenci Konseyi", "Senato (temsilci kat\u0131l\u0131m\u0131)", "SKS"],
-    goals: [{ id: "o1", label: "OM +5", kpi: "OM", target: 5, reward: 2 }, { id: "o2", label: "\u015Eenlik Amfisi sinerjisini etkinle\u015Ftir", reward: 2 }],
+    actions: [{ id: "talep", label: "Build a request agenda", period: "anlik", cooldownTerms: 1 }, { id: "kulup", label: "Propose a club / festival", period: "donemlik", cooldownTerms: 1 }, { id: "anket", label: "Collect feedback", period: "donemlik", cooldownTerms: 1 }, { id: "mentor", label: "Peer mentoring", period: "donemlik", cooldownTerms: 2 }],
+    approvals: ["Student Council", "Senate (representative seat)", "Student Life"],
+    goals: [{ id: "o1", label: "OM +5", kpi: "OM", target: 5, reward: 2 }, { id: "o2", label: "Activate the Festival Amphitheater synergy", reward: 2 }],
     affects: ["OM", "AK"],
     aiPolicy: "studentVoice"
   },
   {
     id: "genelsekreter",
-    name: "Genel Sekreter",
+    name: "Secretary",
     group: "idari",
     canBuild: [],
     canRequest: ["kule"],
-    actions: [{ id: "idari", label: "\u0130dari personeli da\u011F\u0131t", period: "donemlik", cooldownTerms: 1 }, { id: "gundem", label: "Kurul g\xFCndemi ve uygulama", period: "anlik", cooldownTerms: 0 }, { id: "satin", label: "Sat\u0131n alma s\xFCre\xE7leri", period: "anlik", cooldownTerms: 0 }, { id: "surec", label: "S\xFCre\xE7 iyile\u015Ftirme", period: "donemlik", cooldownTerms: 2 }],
-    approvals: ["\xDCYK", "Rekt\xF6r"],
-    goals: [{ id: "g1", label: "\u0130\u015Flem s\xFCresini k\u0131salt (PM +3)", kpi: "PM", target: 3, reward: 2 }],
+    actions: [{ id: "idari", label: "Assign administrative staff", period: "donemlik", cooldownTerms: 1 }, { id: "gundem", label: "Set the board agenda and follow through", period: "anlik", cooldownTerms: 0 }, { id: "satin", label: "Run procurement", period: "anlik", cooldownTerms: 0 }, { id: "surec", label: "Improve processes", period: "donemlik", cooldownTerms: 2 }],
+    approvals: ["Executive Board", "Rector"],
+    goals: [{ id: "g1", label: "Shorten processing time (PM +3)", kpi: "PM", target: 3, reward: 2 }],
     affects: ["PM", "MS"],
     aiPolicy: "processCoordinator"
   },
   {
     id: "oidb",
-    name: "\xD6\u0130DB",
+    name: "Student Affairs",
     group: "idari",
     canBuild: [],
     canRequest: ["kule"],
-    actions: [{ id: "doluluk", label: "Kontenjan ve doluluk analizi", period: "yillik", cooldownTerms: 3 }, { id: "takvim", label: "Akademik takvim", period: "donemlik", cooldownTerms: 1 }, { id: "yos", label: "Uluslararas\u0131 \xF6\u011Frenci kampanyas\u0131", period: "yillik", cooldownTerms: 3 }, { id: "mezun", label: "Mezun takip sistemi", period: "donemlik", cooldownTerms: 2 }],
-    approvals: ["Senato", "Y\xD6K"],
-    goals: [{ id: "s1", label: "Doluluk > %90", reward: 2 }, { id: "s2", label: "Uluslararas\u0131 \xF6\u011Frenci pay\u0131 +3 puan", reward: 2 }],
+    actions: [{ id: "doluluk", label: "Analyze quota and occupancy", period: "yillik", cooldownTerms: 3 }, { id: "takvim", label: "Publish the academic calendar", period: "donemlik", cooldownTerms: 1 }, { id: "yos", label: "Run an international student campaign", period: "yillik", cooldownTerms: 3 }, { id: "mezun", label: "Track alumni outcomes", period: "donemlik", cooldownTerms: 2 }],
+    approvals: ["Senate", "Higher Education Council"],
+    goals: [{ id: "s1", label: "Occupancy > 90%", reward: 2 }, { id: "s2", label: "Raise international student share by 3 points", reward: 2 }],
     affects: ["KAP", "OM", "MS"],
     aiPolicy: "enrollmentBalance"
   },
   {
     id: "sks",
-    name: "SKS",
+    name: "Student Life",
     group: "idari",
     canBuild: [],
     canRequest: ["yurt", "kafe", "spor"],
-    actions: [{ id: "yemek", label: "Yemek / yurt dengesi", period: "donemlik", cooldownTerms: 1 }, { id: "burs", label: "Burs da\u011F\u0131t\u0131m\u0131", period: "donemlik", cooldownTerms: 1 }, { id: "senlik", label: "\u015Eenlik ve spor etkinli\u011Fi", period: "donemlik", cooldownTerms: 2 }, { id: "topluluk", label: "Topluluk deste\u011Fi", period: "donemlik", cooldownTerms: 1 }],
-    approvals: ["SKS Y\xF6netim Kurulu", "Rekt\xF6r", "Strateji Geli\u015Ftirme"],
-    goals: [{ id: "k1", label: "OM \u2265 70", kpi: "OM", target: 70, reward: 3 }, { id: "k2", label: "Yurt kar\u015F\u0131lama > %80", reward: 2 }],
+    actions: [{ id: "yemek", label: "Balance dining and housing", period: "donemlik", cooldownTerms: 1 }, { id: "burs", label: "Distribute scholarships", period: "donemlik", cooldownTerms: 1 }, { id: "senlik", label: "Host a festival and sports event", period: "donemlik", cooldownTerms: 2 }, { id: "topluluk", label: "Support student clubs", period: "donemlik", cooldownTerms: 1 }],
+    approvals: ["Student Life Board", "Rector", "Strategy"],
+    goals: [{ id: "k1", label: "OM \u2265 70", kpi: "OM", target: 70, reward: 3 }, { id: "k2", label: "Dorm coverage > 80%", reward: 2 }],
     affects: ["OM", "MS"],
     aiPolicy: "campusLife"
   },
   {
     id: "strateji",
-    name: "Strateji Geli\u015Ftirme",
+    name: "Strategy",
     group: "idari",
     canBuild: [],
     canRequest: [],
-    actions: [{ id: "rapor", label: "B\xFCt\xE7e ger\xE7ekle\u015Fme raporu", period: "donemlik", cooldownTerms: 1 }, { id: "aktarim", label: "\xD6denek aktar\u0131m\u0131 \xF6ner", period: "donemlik", cooldownTerms: 1 }, { id: "uygunluk", label: "Yat\u0131r\u0131m uygunluk kontrol\xFC", period: "anlik", cooldownTerms: 0 }, { id: "uyari", label: "Mali risk erken uyar\u0131s\u0131", period: "anlik", cooldownTerms: 0 }],
-    approvals: ["Rekt\xF6r", "\xDCYK", "Strateji ve B\xFCt\xE7e Ba\u015Fkanl\u0131\u011F\u0131 (devlet)", "M\xFCtevelli Heyeti (vak\u0131f)"],
-    goals: [{ id: "m1", label: "MS \u2265 60", kpi: "MS", target: 60, reward: 3 }, { id: "m2", label: "Sapma < %5", reward: 2 }],
+    actions: [{ id: "rapor", label: "Publish a budget execution report", period: "donemlik", cooldownTerms: 1 }, { id: "aktarim", label: "Propose a budget transfer", period: "donemlik", cooldownTerms: 1 }, { id: "uygunluk", label: "Check investment eligibility", period: "anlik", cooldownTerms: 0 }, { id: "uyari", label: "Issue an early fiscal-risk warning", period: "anlik", cooldownTerms: 0 }],
+    approvals: ["Rector", "Executive Board", "Strategy and Budget Office (public)", "Board of Trustees (foundation)"],
+    goals: [{ id: "m1", label: "MS \u2265 60", kpi: "MS", target: 60, reward: 3 }, { id: "m2", label: "Variance < 5%", reward: 2 }],
     affects: ["MS"],
     aiPolicy: "fiscalWatch"
   },
   {
     id: "yapi",
-    name: "Yap\u0131 \u0130\u015Fleri ve Teknik",
+    name: "Facilities",
     group: "idari",
     canBuild: ["derslik", "laboratuvar", "kutuphane", "yurt", "kafe", "kule", "avlu", "amfi", "spor"],
     canRequest: [],
-    actions: [{ id: "insaat", label: "\u0130n\u015Faat ba\u015Flat", period: "anlik", cooldownTerms: 0 }, { id: "bakim", label: "Bak\u0131m-onar\u0131m program\u0131", period: "donemlik", cooldownTerms: 1 }, { id: "enerji", label: "Enerji verimlili\u011Fi (\u2212%8 bak\u0131m)", period: "yillik", cooldownTerms: 6 }, { id: "sinerji", label: "Sinerji yerle\u015Fimi planla", period: "anlik", cooldownTerms: 0 }],
-    approvals: ["\u0130hale Komisyonu", "Rekt\xF6r", "M\xFCtevelli Heyeti (vak\u0131f)"],
-    goals: [{ id: "y1", label: "Y\xFCk 0,75\u20130,95", kpi: "KAP", reward: 2 }, { id: "y2", label: "3 sinerji etkinle\u015Ftir", reward: 3 }],
+    actions: [{ id: "insaat", label: "Start construction", period: "anlik", cooldownTerms: 0 }, { id: "bakim", label: "Run a maintenance program", period: "donemlik", cooldownTerms: 1 }, { id: "enerji", label: "Improve energy efficiency (\u22128% upkeep)", period: "yillik", cooldownTerms: 6 }, { id: "sinerji", label: "Plan synergy placement", period: "anlik", cooldownTerms: 0 }],
+    approvals: ["Tender Committee", "Rector", "Board of Trustees (foundation)"],
+    goals: [{ id: "y1", label: "Load 0.75\u20130.95", kpi: "KAP", reward: 2 }, { id: "y2", label: "Activate 3 synergies", reward: 3 }],
     affects: ["KAP", "MS", "OM"],
     aiPolicy: "campusPlanner"
   }
 ];
+var STARTING_POPULATION = {
+  devlet: { startQuota: 3e3, startFaculty: 130, enrolledRatio: 0.94, adminRatio: 0.55, v3Enrolled: 650, v3Faculty: 40 },
+  vakif: { startQuota: 2e3, startFaculty: 90, enrolledRatio: 0.94, adminRatio: 0.55, v3Enrolled: 650, v3Faculty: 35 }
+};
+var V3_STUDENT_GROWTH = 0.25;
 var TERM_BALANCE = {
   inflationPerYear: 0.02,
   summer: { centralState: 0.95, tuitionState: 0.4, tuitionVakif: 0.2, revolving: 0.7, project: 0.5, sks: 0.5, industry: 0.6, personnel: 1, maintenance: 1.15, labLibrary: 0.6, scholarshipSks: 0.5, rdCofinance: 0.6, construction: 1.2 },
@@ -664,8 +669,8 @@ var TERM_BALANCE = {
   idealLoad: 0.85,
   profiles: {
     devlet: {
-      startQuota: 3e3,
-      startFaculty: 130,
+      startQuota: STARTING_POPULATION.devlet.startQuota,
+      startFaculty: STARTING_POPULATION.devlet.startFaculty,
       startCash: 100,
       startTreasury: 0,
       rdShare: 0.08,
@@ -680,8 +685,8 @@ var TERM_BALANCE = {
       startKpis: { MS: 60, AI: 35, AK: 40, AC: 25, OM: 55, PM: 55 }
     },
     vakif: {
-      startQuota: 2e3,
-      startFaculty: 90,
+      startQuota: STARTING_POPULATION.vakif.startQuota,
+      startFaculty: STARTING_POPULATION.vakif.startFaculty,
       startCash: 85,
       startTreasury: 150,
       rdShare: 0.06,
@@ -729,6 +734,573 @@ function resolveSenateVote(agenda, lobbyShift = 0) {
   return "ret";
 }
 
+// src/sim/SwipeDeck.ts
+var VALID_SWIPE_ROLES = /* @__PURE__ */ new Set([
+  "rektor",
+  "dekan",
+  "bolum",
+  "profesor",
+  "ogrenci",
+  "genelsekreter",
+  "oidb",
+  "sks",
+  "strateji",
+  "yapi"
+]);
+var SWIPE_SPEAKER_ROLE = {
+  "Library Directorate": "genelsekreter",
+  "Student Council": "ogrenci",
+  "Research Deanery": "dekan",
+  "Student Life Office": "sks",
+  "Student Affairs": "oidb",
+  "Sports Clubs Union": "ogrenci",
+  "Arts and Culture Club": "ogrenci",
+  "Landscape Team": "yapi",
+  "Secretary General's Office": "genelsekreter",
+  "Professors' Council": "profesor",
+  "International Office": "oidb",
+  "Computer Science Department": "bolum",
+  "Distance Education Center": "dekan",
+  "Graduate Institute": "profesor",
+  "Publications Committee": "profesor",
+  "Library Staff": "genelsekreter",
+  "Campus Transport Unit": "genelsekreter",
+  "Dining Committee": "sks",
+  "Robotics and Esports Club": "ogrenci",
+  "Counseling Service": "sks",
+  "Strategy Director": "strateji",
+  Senate: "rektor",
+  Facilities: "yapi",
+  "Accreditation Board": "dekan",
+  "Personnel Directorate": "genelsekreter",
+  "Alumni Association": "oidb",
+  "Finance Office": "strateji",
+  "Veterinary Club": "ogrenci",
+  "Media Society": "ogrenci",
+  "IT Services": "genelsekreter",
+  "History Department": "bolum",
+  "Continuing Education Center": "dekan",
+  Library: "genelsekreter",
+  "Revolving Fund Office": "strateji",
+  "Accessibility Committee": "yapi",
+  // Turkish speakers kept so older in-memory cards still resolve.
+  "K\xFCt\xFCphane Daire Ba\u015Fkan\u0131": "genelsekreter",
+  "\xD6\u011Frenci Konseyi": "ogrenci",
+  "Ara\u015Ft\u0131rma Dekanl\u0131\u011F\u0131": "dekan",
+  "Sa\u011Fl\u0131k, K\xFClt\xFCr ve Spor": "sks",
+  "\xD6\u011Frenci \u0130\u015Fleri": "oidb",
+  "Spor Kul\xFCpleri Birli\u011Fi": "ogrenci",
+  "K\xFClt\xFCr Sanat Kul\xFCb\xFC": "ogrenci",
+  "Peyzaj Ekibi": "yapi",
+  "Genel Sekreterlik": "genelsekreter",
+  "Profes\xF6rler Kurulu": "profesor",
+  "Uluslararas\u0131 \u0130li\u015Fkiler": "oidb",
+  "Bilgisayar B\xF6l\xFCm\xFC": "bolum",
+  "Uzaktan E\u011Fitim Merkezi": "dekan",
+  "Lisans\xFCst\xFC Enstit\xFC": "profesor",
+  "Yay\u0131n Komisyonu": "profesor",
+  "K\xFCt\xFCphane Personeli": "genelsekreter",
+  "Kamp\xFCs Ula\u015F\u0131m Birimi": "genelsekreter",
+  "Yemekhane Komisyonu": "sks",
+  "Robotik ve E-Spor Kul\xFCb\xFC": "ogrenci",
+  "Psikolojik Dan\u0131\u015Fmanl\u0131k": "sks",
+  "Strateji Daire Ba\u015Fkan\u0131": "strateji",
+  Senato: "rektor",
+  "Yap\u0131 \u0130\u015Fleri": "yapi",
+  "Akreditasyon Kurulu": "dekan",
+  "Personel Daire Ba\u015Fkanl\u0131\u011F\u0131": "genelsekreter",
+  "Mezunlar Derne\u011Fi": "oidb",
+  "Mali \u0130\u015Fler": "strateji",
+  "Veterinerlik Kul\xFCb\xFC": "ogrenci",
+  "\u0130leti\u015Fim Toplulu\u011Fu": "ogrenci",
+  "Bilgi \u0130\u015Flem": "genelsekreter",
+  "Tarih B\xF6l\xFCm\xFC": "bolum",
+  "S\xFCrekli E\u011Fitim Merkezi": "dekan",
+  K\u00FCt\u00FCphane: "genelsekreter",
+  "D\xF6ner Sermaye": "strateji",
+  "Eri\u015Filebilirlik Komisyonu": "yapi"
+};
+var CATEGORY_ROLE = {
+  insa: "yapi",
+  akademik: "dekan",
+  ogrenci: "ogrenci",
+  butce: "strateji"
+};
+function isSwipeRoleId(value) {
+  return typeof value === "string" && VALID_SWIPE_ROLES.has(value);
+}
+function swipeCardRole(card) {
+  if (isSwipeRoleId(card.role)) return card.role;
+  const fromSpeaker = SWIPE_SPEAKER_ROLE[card.speaker];
+  if (fromSpeaker) return fromSpeaker;
+  return CATEGORY_ROLE[card.category] ?? "dekan";
+}
+var approve = (label, effects, buildId) => ({
+  label,
+  stamp: "\u2713 " + label.toUpperCase(),
+  effects,
+  buildId
+});
+var decline = (label, effects) => ({
+  label,
+  stamp: "\u2715 " + label.toUpperCase(),
+  effects
+});
+var SWIPE_DECK = [
+  {
+    id: "b_kutuphane",
+    category: "insa",
+    emoji: "\u{1F4DA}",
+    speaker: "Library Directorate",
+    title: "New Central Library",
+    prompt: "Students want quiet study space and a central library open 24/7. Shall we build it?",
+    role: "genelsekreter",
+    left: decline("Postpone for now", { satisfaction: -3 }),
+    right: approve("Build the library", { academic: 6, satisfaction: 3 }, "kutuphane")
+  },
+  {
+    id: "b_kafe",
+    category: "insa",
+    emoji: "\u2615",
+    speaker: "Student Council",
+    title: "Campus Cafe",
+    prompt: "Should we open an affordable cafe and dining hall for breaks between classes?",
+    role: "ogrenci",
+    left: decline("No need", { satisfaction: -2 }),
+    right: approve("Open the cafe", { satisfaction: 6, budget: 1 }, "kafe")
+  },
+  {
+    id: "b_lab",
+    category: "insa",
+    emoji: "\u{1F9EA}",
+    speaker: "Research Deanery",
+    title: "Research Laboratory",
+    prompt: "A proposal arrived to build a modern research laboratory for new projects.",
+    role: "dekan",
+    left: decline("Hold off", { research: -2 }),
+    right: approve("Build the lab", { academic: 4, reputation: 4 }, "laboratuvar")
+  },
+  {
+    id: "b_yurt",
+    category: "insa",
+    emoji: "\u{1F6CF}\uFE0F",
+    speaker: "Student Life Office",
+    title: "Student Dormitory",
+    prompt: "Demand is rising for on-campus housing for students coming from outside the city.",
+    role: "sks",
+    left: decline("Leave it to private halls", { satisfaction: -3, reputation: -1 }),
+    right: approve("Build the dormitory", { satisfaction: 7 }, "yurt")
+  },
+  {
+    id: "b_derslik",
+    category: "insa",
+    emoji: "\u{1F3EB}",
+    speaker: "Student Affairs",
+    title: "New Lecture Block",
+    prompt: "Lecture halls are overflowing as enrollment grows. Shall we build a new block?",
+    role: "oidb",
+    left: decline("Stay cramped", { academic: -3, satisfaction: -2 }),
+    right: approve("Build the lecture block", { academic: 5 }, "derslik")
+  },
+  {
+    id: "b_spor",
+    category: "insa",
+    emoji: "\u26BD",
+    speaker: "Sports Clubs Union",
+    title: "Sports and Social Center",
+    prompt: "Clubs collected signatures for an indoor sports hall and social center.",
+    role: "ogrenci",
+    left: decline("Decline", { satisfaction: -4 }),
+    right: approve("Build the center", { satisfaction: 6, reputation: 2 }, "spor")
+  },
+  {
+    id: "b_amfi",
+    category: "insa",
+    emoji: "\u{1F3AD}",
+    speaker: "Arts and Culture Club",
+    title: "Open-Air Amphitheater",
+    prompt: "A proposal suggests an amphitheater for concerts, talks, and graduations.",
+    role: "ogrenci",
+    left: decline("Rent a hall", { budget: -2, satisfaction: 1 }),
+    right: approve("Build the amphitheater", { satisfaction: 4, reputation: 3 }, "amfi")
+  },
+  {
+    id: "b_avlu",
+    category: "insa",
+    emoji: "\u{1F333}",
+    speaker: "Landscape Team",
+    title: "Campus Courtyard and Square",
+    prompt: "Shall we add a green courtyard and meeting square between the buildings?",
+    role: "yapi",
+    left: decline("Build a car park", { budget: 2, satisfaction: -2 }),
+    right: approve("Lay out the courtyard", { satisfaction: 5 }, "avlu")
+  },
+  {
+    id: "b_kule",
+    category: "insa",
+    emoji: "\u{1F570}\uFE0F",
+    speaker: "Secretary General's Office",
+    title: "Clock Tower and Admin Building",
+    prompt: "A project is ready for a clock tower and administration building as the campus landmark.",
+    role: "genelsekreter",
+    left: decline("Drop the plan", {}),
+    right: approve("Strengthen the Rectorate", { reputation: 6, academic: 1 }, "kule")
+  },
+  {
+    id: "a_tubitak",
+    category: "akademik",
+    emoji: "\u{1F52C}",
+    speaker: "Professors' Council",
+    title: "T\xDCB\u0130TAK Project Call",
+    prompt: "Matching funds are needed to apply for a major T\xDCB\u0130TAK (The Scientific and Technological Research Council of T\xFCrkiye) call.",
+    role: "profesor",
+    left: decline("Skip this year", { research: -2 }),
+    right: approve("Set aside matching funds", { budget: -6, research: 7, reputation: 3 })
+  },
+  {
+    id: "a_degisim",
+    category: "akademik",
+    emoji: "\u{1F30D}",
+    speaker: "International Office",
+    title: "International Exchange",
+    prompt: "Three universities abroad offered an Erasmus-style exchange agreement.",
+    role: "oidb",
+    left: decline("Postpone", { reputation: -2 }),
+    right: approve("Sign the agreement", { budget: -4, reputation: 5, satisfaction: 3 })
+  },
+  {
+    id: "a_yz",
+    category: "akademik",
+    emoji: "\u{1F916}",
+    speaker: "Computer Science Department",
+    title: "Artificial Intelligence Lab",
+    prompt: "Students and faculty want a GPU lab for artificial intelligence work.",
+    role: "bolum",
+    left: decline("Buy cloud credits", { budget: -3, research: 2 }),
+    right: approve("Build the lab", { academic: 3, research: 5 }, "laboratuvar")
+  },
+  {
+    id: "a_acikders",
+    category: "akademik",
+    emoji: "\u{1F9D1}\u200D\u{1F3EB}",
+    speaker: "Distance Education Center",
+    title: "Open Course Archive",
+    prompt: "Shall we publish lecture recordings in an archive open to everyone?",
+    role: "dekan",
+    left: decline("Keep them closed", { reputation: -1 }),
+    right: approve("Open the archive", { budget: -2, reputation: 4, academic: 2 })
+  },
+  {
+    id: "a_doktora",
+    category: "akademik",
+    emoji: "\u{1F393}",
+    speaker: "Graduate Institute",
+    title: "Doctoral Scholarship Program",
+    prompt: "Shall we start a scholarship program to attract strong doctoral students?",
+    role: "profesor",
+    left: decline("Protect the budget", { research: -1 }),
+    right: approve("Start the scholarships", { budget: -7, research: 6, reputation: 2 })
+  },
+  {
+    id: "a_yayin",
+    category: "akademik",
+    emoji: "\u{1F4F0}",
+    speaker: "Publications Committee",
+    title: "Publication Incentive",
+    prompt: "Shall we reward faculty who publish in international indexes?",
+    role: "profesor",
+    left: decline("Do not award", { reputation: -2 }),
+    right: approve("Grant the incentive", { budget: -4, reputation: 5, research: 2 })
+  },
+  {
+    id: "o_senlik",
+    category: "ogrenci",
+    emoji: "\u{1F389}",
+    speaker: "Student Council",
+    title: "Spring Festival",
+    prompt: "We want to hold a large spring festival on campus this year!",
+    role: "ogrenci",
+    left: decline("No budget", { satisfaction: -5 }),
+    right: approve("Support the festival", { budget: -5, satisfaction: 8, reputation: 1 })
+  },
+  {
+    id: "o_724",
+    category: "ogrenci",
+    emoji: "\u{1F319}",
+    speaker: "Library Staff",
+    title: "Library Open 24/7",
+    prompt: "Should the library stay open through the night in exam season? Extra staff will be needed.",
+    role: "genelsekreter",
+    left: decline("Keep normal hours", { satisfaction: -2 }),
+    right: approve("Keep it open at night", { budget: -3, satisfaction: 4, academic: 3 })
+  },
+  {
+    id: "o_ring",
+    category: "ogrenci",
+    emoji: "\u{1F68C}",
+    speaker: "Campus Transport Unit",
+    title: "Campus Shuttle Buses",
+    prompt: "Shall we start free shuttle routes between dormitories and faculties?",
+    role: "genelsekreter",
+    left: decline("No need", { satisfaction: -3 }),
+    right: approve("Start the shuttles", { budget: -4, satisfaction: 5 })
+  },
+  {
+    id: "o_menu",
+    category: "ogrenci",
+    emoji: "\u{1F37D}\uFE0F",
+    speaker: "Dining Committee",
+    title: "Dining Hall Menu",
+    prompt: "Students want a better dining-hall menu and stable prices.",
+    role: "sks",
+    left: decline("Raise prices", { budget: 4, satisfaction: -5 }),
+    right: approve("Improve the menu", { budget: -4, satisfaction: 6 })
+  },
+  {
+    id: "o_robotik",
+    category: "ogrenci",
+    emoji: "\u{1F579}\uFE0F",
+    speaker: "Robotics and Esports Club",
+    title: "Robotics and Esports Club",
+    prompt: "The club wants equipment and sponsorship support to enter competitions.",
+    role: "ogrenci",
+    left: decline("Do not support", { satisfaction: -2, reputation: -1 }),
+    right: approve("Support the club", { budget: -3, satisfaction: 4, reputation: 3 })
+  },
+  {
+    id: "o_psikoloji",
+    category: "ogrenci",
+    emoji: "\u{1F9E0}",
+    speaker: "Counseling Service",
+    title: "Counseling Center",
+    prompt: "Extra staff are requested so students can receive free psychological counseling.",
+    role: "sks",
+    left: decline("Current staff is enough", { satisfaction: -3 }),
+    right: approve("Add staff", { budget: -3, satisfaction: 5 })
+  },
+  {
+    id: "k_sponsor",
+    category: "butce",
+    emoji: "\u{1F91D}",
+    speaker: "Strategy Director",
+    title: "Sponsorship Agreement",
+    prompt: "A technology company wants to sponsor the campus and asks for naming rights on a building.",
+    role: "strateji",
+    left: decline("Stay independent", { reputation: 2 }),
+    right: approve("Accept the sponsorship", { budget: 14, reputation: -2 })
+  },
+  {
+    id: "k_burs",
+    category: "butce",
+    emoji: "\u{1F393}",
+    speaker: "Senate",
+    title: "Scholarships and Fees",
+    prompt: "The Senate is discussing a budget share to increase the number of scholarships.",
+    role: "rektor",
+    left: decline("Keep scholarships flat", { satisfaction: -2, budget: 2 }),
+    right: approve("Increase scholarships", { budget: -6, satisfaction: 5, reputation: 2 })
+  },
+  {
+    id: "k_enerji",
+    category: "butce",
+    emoji: "\u{1F4A1}",
+    speaker: "Facilities",
+    title: "Energy Saving",
+    prompt: "Shall we invest in LED lighting and solar panels to cut energy costs?",
+    role: "yapi",
+    left: decline("Leave it for later", { budget: -2 }),
+    right: approve("Make the investment", { budget: -5, reputation: 3 })
+  },
+  {
+    id: "k_yagmur",
+    category: "butce",
+    emoji: "\u{1F327}\uFE0F",
+    speaker: "Facilities",
+    title: "Stormwater Drainage",
+    prompt: "Campus roads flood in heavy rain. Shall we renew the drainage?",
+    role: "yapi",
+    left: decline("Take the risk", { satisfaction: -3, academic: -1 }),
+    right: approve("Renew the drainage", { budget: -5, satisfaction: 3 })
+  },
+  {
+    id: "k_yok",
+    category: "butce",
+    emoji: "\u{1F4CB}",
+    speaker: "Accreditation Board",
+    title: "Y\xD6K Accreditation Visit",
+    prompt: "A Y\xD6K (Council of Higher Education) accreditation team will be on campus next month. Shall we fund extra preparation?",
+    role: "dekan",
+    left: decline("Go in as we are", { academic: -4 }),
+    right: approve("Invest in preparation", { budget: -5, academic: 7 })
+  },
+  {
+    id: "k_personel",
+    category: "butce",
+    emoji: "\u{1F469}\u200D\u{1F3EB}",
+    speaker: "Personnel Directorate",
+    title: "Faculty Hiring Request",
+    prompt: "Departments want new teaching posts to cover the course load.",
+    role: "genelsekreter",
+    left: decline("Freeze hiring", { academic: -3 }),
+    right: approve("Open posts", { budget: -6, academic: 4, reputation: 2 })
+  },
+  {
+    id: "k_mezun",
+    category: "butce",
+    emoji: "\u{1F397}\uFE0F",
+    speaker: "Alumni Association",
+    title: "Alumni Giving Campaign",
+    prompt: "The alumni association proposes a fundraising campaign for the campus.",
+    role: "oidb",
+    left: decline("No need", {}),
+    right: approve("Launch the campaign", { budget: 9, reputation: 1 })
+  },
+  {
+    id: "s_kedi",
+    category: "ogrenci",
+    emoji: "\u{1F408}",
+    speaker: "Veterinary Club",
+    title: "Campus Cats",
+    prompt: "Shall we start a shelter and neutering program for campus cats?",
+    role: "ogrenci",
+    left: decline("Leave it to the club", { satisfaction: 1 }),
+    right: approve("Start the program", { budget: -2, satisfaction: 3, reputation: 1 })
+  },
+  {
+    id: "s_maskot",
+    category: "ogrenci",
+    emoji: "\u{1F54A}\uFE0F",
+    speaker: "Student Council",
+    title: "Campus Mascot",
+    prompt: "A vote is underway to choose a mascot among a gull, an olive tree, and a robot. Shall we adopt the result?",
+    role: "ogrenci",
+    left: decline("Postpone", { satisfaction: -2 }),
+    right: approve("Unveil the mascot", { budget: -1.5, satisfaction: 4, reputation: 1 })
+  },
+  {
+    id: "s_radyo",
+    category: "ogrenci",
+    emoji: "\u{1F4FB}",
+    speaker: "Media Society",
+    title: "Campus Radio",
+    prompt: "Shall the old security booth become a radio studio?",
+    role: "ogrenci",
+    left: decline("Refuse permission", { satisfaction: -2 }),
+    right: approve("Build the studio", { budget: -2.5, satisfaction: 4, reputation: 2 })
+  },
+  {
+    id: "s_siber",
+    category: "butce",
+    emoji: "\u{1F6E1}\uFE0F",
+    speaker: "IT Services",
+    title: "Phishing Attack",
+    prompt: "Fake scholarship emails compromised dozens of accounts. Shall we bring in outside security support?",
+    role: "genelsekreter",
+    left: decline("Handle it internally", { academic: -1 }),
+    right: approve("Hire specialist support", { budget: -6, academic: 3, reputation: 1 })
+  },
+  {
+    id: "s_afet",
+    category: "butce",
+    emoji: "\u{1F6A8}",
+    speaker: "Facilities",
+    title: "Disaster Drill",
+    prompt: "Emergency planners want an updated assembly plan and a drill. Shall we run a full-scale drill?",
+    role: "yapi",
+    left: decline("Only update the documents", { academic: 1 }),
+    right: approve("Run the drill", { budget: -3, academic: 3, satisfaction: 1 })
+  },
+  {
+    id: "s_arkeoloji",
+    category: "insa",
+    emoji: "\u{1F3FA}",
+    speaker: "History Department",
+    title: "Remains in the Excavation",
+    prompt: "Ancient stone walls appeared in a foundation trench. Shall we turn the site into an open-air exhibit?",
+    role: "bolum",
+    left: decline("Continue construction", { reputation: -2 }),
+    right: approve("Open-air exhibit", { budget: -5, reputation: 4, research: 2 })
+  },
+  {
+    id: "s_vegan",
+    category: "ogrenci",
+    emoji: "\u{1F957}",
+    speaker: "Dining Committee",
+    title: "Vegan Menu",
+    prompt: "Students want a vegan option every day. Shall we add one?",
+    role: "sks",
+    left: decline("No need", { satisfaction: -2, budget: 1 }),
+    right: approve("Add a vegan option", { budget: -2, satisfaction: 3 })
+  },
+  {
+    id: "s_cocuk",
+    category: "akademik",
+    emoji: "\u{1F9D2}",
+    speaker: "Continuing Education Center",
+    title: "Children's University",
+    prompt: "Shall we run science workshops for children in the summer holiday?",
+    role: "dekan",
+    left: decline("Not this summer", { reputation: -1 }),
+    right: approve("Run the workshops", { budget: -3, reputation: 3, satisfaction: 2 })
+  },
+  {
+    id: "s_acikders",
+    category: "akademik",
+    emoji: "\u{1F4D6}",
+    speaker: "Library",
+    title: "Open Lecture Notes",
+    prompt: "Shall we encourage faculty open notes instead of expensive textbooks?",
+    role: "genelsekreter",
+    left: decline("Buy extra textbook copies", { budget: -2, satisfaction: 2 }),
+    right: approve("Encourage open notes", { budget: -3, academic: 3, satisfaction: 3 })
+  },
+  {
+    id: "s_doner",
+    category: "butce",
+    emoji: "\u{1F9FE}",
+    speaker: "Revolving Fund Office",
+    title: "Consulting Income",
+    prompt: "Local institutions want paid consulting. Shall we accept?",
+    role: "strateji",
+    left: decline("Protect teaching load", { reputation: 0 }),
+    right: approve("Accept the consulting", { budget: 6, research: 2 })
+  },
+  {
+    id: "s_engelsiz",
+    category: "insa",
+    emoji: "\u267F",
+    speaker: "Accessibility Committee",
+    title: "Accessible Campus",
+    prompt: "Shall we add elevators and automatic doors to two buildings?",
+    role: "yapi",
+    left: decline("Small adjustments", { budget: -1.5, satisfaction: 1 }),
+    right: approve("Fix the gaps", { budget: -8, satisfaction: 3, academic: 3, reputation: 2 })
+  },
+  {
+    id: "s_pilav",
+    category: "ogrenci",
+    emoji: "\u{1F35A}",
+    speaker: "Alumni Association",
+    title: "Alumni Reunion Day",
+    prompt: "Shall the traditional alumni gathering be held on campus?",
+    role: "oidb",
+    left: decline("Skip this year", { reputation: -1 }),
+    right: approve("Hold the reunion", { budget: -1.5, reputation: 2, satisfaction: 2 })
+  },
+  {
+    id: "r_acil",
+    category: "butce",
+    emoji: "\u{1F6DF}",
+    speaker: "Finance Office",
+    title: "Emergency Budget Support",
+    prompt: "Cash is at a critical level. Alumni donors are ready to provide emergency support.",
+    role: "strateji",
+    left: decline("Tighten spending", { budget: 4, satisfaction: -3 }),
+    right: approve("Accept emergency support", { budget: 22, reputation: -2 }),
+    rescue: true
+  }
+];
+
 // src/sim/EventVariety.ts
 var EVENT_RULES_V1 = 1;
 var EVENT_RULES_V2 = 2;
@@ -747,9 +1319,9 @@ var FOLLOW_UP_RULES = {
 };
 var TEXT_VARIANTS = {
   kk41: {
-    a: "\xDCnl\xFC sanat\xE7\u0131n\u0131n menajeri s\xF6zle\u015Fmede olmayan ek \xFCcret talep ediyor.",
-    b: "Yerel grup se\xE7ilmi\u015Fti; \xF6\u011Frenciler gelecek y\u0131l daha b\xFCy\xFCk bir sahne i\xE7in imza topluyor.",
-    c: "\u015Eenlik k\xFC\xE7\xFCk \xF6l\xE7ekli yap\u0131lm\u0131\u015Ft\u0131; konsey 'bu y\u0131l hi\xE7 konser yoktu' diye tepkili."
+    a: "The famous artist's manager is asking for an extra fee that was not in the contract.",
+    b: "A local group was chosen; students are collecting signatures for a bigger stage next year.",
+    c: "The festival stayed small; the council complains that there was no concert this year."
   }
 };
 var ANNUAL_BIG_EVENTS = /* @__PURE__ */ new Set(["buyuk_guz_acilisi", "buyuk_bahar_senligi", "buyuk_mezuniyet"]);
@@ -978,52 +1550,130 @@ function visualKindForBigEvent(ev) {
   if (ev.kind === "kriz" || ev.kind === "hava") return "crisis";
   return "bell";
 }
+function cardsOfOtherTitle(pool, lastRole) {
+  if (!lastRole || pool.length === 0) return pool;
+  return pool.filter((c) => swipeCardRole(c) !== lastRole);
+}
 function pickVariedSwipeCard(ctx) {
   if (ctx.cash < 12) {
     const rescue = ctx.deck.find((c) => c.rescue);
     if (rescue) return rescue;
   }
   const normal = ctx.deck.filter((c) => !c.rescue);
-  let pool;
+  const window2 = Math.min(SWIPE_RECENT_WINDOW, Math.max(3, Math.floor(normal.length / 2)));
+  const recent = new Set(ctx.recent.slice(-window2));
+  const lastTwo = ctx.lastCategories.slice(-2);
+  const stages = [];
   if (ctx.swipeCount < 2) {
-    pool = normal.filter((c) => c.category === "insa" && !ctx.recent.includes(c.id) && !ctx.shownThisTerm.has(c.id));
-    if (pool.length === 0) pool = normal.filter((c) => c.category === "insa" && !ctx.shownThisTerm.has(c.id));
+    const opening = normal.filter((c) => c.category === "insa");
+    const fresh = opening.filter((c) => !ctx.recent.includes(c.id) && !ctx.shownThisTerm.has(c.id));
+    stages.push(fresh.length > 0 ? fresh : opening.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(opening);
+    stages.push(normal.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(normal);
   } else {
-    const window2 = Math.min(SWIPE_RECENT_WINDOW, Math.max(3, Math.floor(normal.length / 2)));
-    const recent = new Set(ctx.recent.slice(-window2));
-    pool = normal.filter((c) => !recent.has(c.id) && !ctx.shownThisTerm.has(c.id));
-    const lastTwo = ctx.lastCategories.slice(-2);
-    if (lastTwo.length > 0) {
-      const varied = pool.filter((c) => !lastTwo.includes(c.category));
-      if (varied.length > 0) pool = varied;
-    }
-    if (pool.length === 0) {
-      pool = normal.filter((c) => !ctx.shownThisTerm.has(c.id));
-    }
-    if (pool.length === 0) {
-      const oldest = [...normal].sort((a, b) => ctx.recent.lastIndexOf(a.id) - ctx.recent.lastIndexOf(b.id));
-      return oldest[0] ?? normal[0];
-    }
+    const unseen = normal.filter((c) => !recent.has(c.id) && !ctx.shownThisTerm.has(c.id));
+    const varied = lastTwo.length > 0 ? unseen.filter((c) => !lastTwo.includes(c.category)) : unseen;
+    stages.push(varied.length > 0 ? varied : unseen);
+    stages.push(unseen);
+    stages.push(normal.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(normal);
   }
-  if (pool.length === 0) pool = normal.filter((c) => !c.rescue);
-  return pool[ctx.rng.nextInt(pool.length)] ?? normal[0];
+  for (const stage of stages) {
+    const rotated = cardsOfOtherTitle(stage, ctx.lastRole);
+    if (rotated.length > 0) return rotated[ctx.rng.nextInt(rotated.length)] ?? rotated[0];
+  }
+  const lastId = ctx.recent[ctx.recent.length - 1];
+  const notSameCard = normal.filter((c) => c.id !== lastId);
+  const fallback = notSameCard.length > 0 ? notSameCard : normal;
+  return fallback[ctx.rng.nextInt(fallback.length)] ?? normal[0];
 }
 function rememberShow(shows, ev, tick, cap = 48) {
   const next = [...shows, { id: ev.id, tick, category: eventCategory(ev), tone: eventTone(ev) }];
   return next.length > cap ? next.slice(-cap) : next;
 }
 
+// src/sim/UniversityCatalog.ts
+var FOREIGN_UNIVERSITIES = [
+  { name: "University of Oxford", shortName: "Oxford" },
+  { name: "University of Cambridge", shortName: "Cambridge" },
+  { name: "University of Edinburgh", shortName: "Edinburgh" },
+  { name: "ETH Zurich", shortName: "ETH Zurich" },
+  { name: "EPFL", shortName: "EPFL" },
+  { name: "Sorbonne University", shortName: "Sorbonne University" },
+  { name: "Technical University of Munich", shortName: "TU Munich" },
+  { name: "Heidelberg University", shortName: "Heidelberg" },
+  { name: "University of Amsterdam", shortName: "Amsterdam" },
+  { name: "Delft University of Technology", shortName: "TU Delft" },
+  { name: "KU Leuven", shortName: "KU Leuven" },
+  { name: "University of Bologna", shortName: "Bologna" },
+  { name: "University of Copenhagen", shortName: "Copenhagen" },
+  { name: "Trinity College Dublin", shortName: "Trinity College Dublin" },
+  { name: "University of Helsinki", shortName: "Helsinki" },
+  { name: "University of Vienna", shortName: "Vienna" },
+  { name: "Uppsala University", shortName: "Uppsala" },
+  { name: "University of Barcelona", shortName: "Barcelona" },
+  { name: "Charles University", shortName: "Charles University" },
+  { name: "Harvard University", shortName: "Harvard" },
+  { name: "Stanford University", shortName: "Stanford" },
+  { name: "Massachusetts Institute of Technology", shortName: "MIT" },
+  { name: "University of California, Berkeley", shortName: "UC Berkeley" },
+  { name: "Yale University", shortName: "Yale" },
+  { name: "Princeton University", shortName: "Princeton" },
+  { name: "University of Toronto", shortName: "Toronto" },
+  { name: "McGill University", shortName: "McGill" },
+  { name: "University of British Columbia", shortName: "UBC" },
+  { name: "University of Tokyo", shortName: "Tokyo" },
+  { name: "Kyoto University", shortName: "Kyoto" },
+  { name: "Seoul National University", shortName: "Seoul National" },
+  { name: "Tsinghua University", shortName: "Tsinghua" },
+  { name: "Peking University", shortName: "Peking University" },
+  { name: "National University of Singapore", shortName: "NUS" },
+  { name: "Nanyang Technological University", shortName: "NTU Singapore" },
+  { name: "University of Hong Kong", shortName: "Hong Kong" },
+  { name: "Indian Institute of Technology Bombay", shortName: "IIT Bombay" },
+  { name: "University of Malaya", shortName: "Malaya" },
+  { name: "American University of Beirut", shortName: "AUB" },
+  { name: "Hebrew University of Jerusalem", shortName: "Hebrew University" },
+  { name: "Qatar University", shortName: "Qatar University" },
+  { name: "King Abdullah University of Science and Technology", shortName: "KAUST" },
+  { name: "University of Jordan", shortName: "Jordan" },
+  { name: "University of S\xE3o Paulo", shortName: "S\xE3o Paulo" },
+  { name: "National Autonomous University of Mexico", shortName: "UNAM" },
+  { name: "University of Buenos Aires", shortName: "Buenos Aires" },
+  { name: "University of Chile", shortName: "Chile" },
+  { name: "Pontifical Catholic University of Chile", shortName: "UC Chile" },
+  { name: "University of the Andes (Colombia)", shortName: "Uniandes" },
+  { name: "University of Cape Town", shortName: "Cape Town" },
+  { name: "Stellenbosch University", shortName: "Stellenbosch" },
+  { name: "Cairo University", shortName: "Cairo University" },
+  { name: "University of Nairobi", shortName: "Nairobi" },
+  { name: "University of Ghana", shortName: "Ghana" },
+  { name: "Makerere University", shortName: "Makerere" },
+  { name: "University of Melbourne", shortName: "Melbourne" },
+  { name: "University of Sydney", shortName: "Sydney" },
+  { name: "Australian National University", shortName: "ANU" },
+  { name: "University of Auckland", shortName: "Auckland" },
+  { name: "University of Otago", shortName: "Otago" }
+];
+var FOREIGN_UNIVERSITY_NAMES = FOREIGN_UNIVERSITIES.map((u) => u.name);
+function pickForeignUniversityName(rng = Math.random) {
+  const i = Math.floor(rng() * FOREIGN_UNIVERSITIES.length) % FOREIGN_UNIVERSITIES.length;
+  return FOREIGN_UNIVERSITIES[i]?.name ?? "University of Oxford";
+}
+var CAMPUS_PLAYER_PLACEHOLDER = "Campus";
+
 // src/data/events.json
 var events_default = {
   schemaVersion: "1.0.0",
-  locale: "tr-TR",
+  locale: "en-US",
   kpiKeys: {
-    MS: "B\xFCt\xE7e",
-    AI: "Akademik \u0130tibar",
-    AC: "Ara\u015Ft\u0131rma",
-    OM: "\xD6\u011Frenci Memnuniyeti",
-    PM: "Personel Memnuniyeti",
-    AK: "Akreditasyon"
+    MS: "Budget",
+    AI: "Academic Reputation",
+    AC: "Research",
+    OM: "Student Satisfaction",
+    PM: "Staff Satisfaction",
+    AK: "Accreditation"
   },
   seasons: [
     "guz",
@@ -1052,23 +1702,23 @@ var events_default = {
     },
     roleEventsPerTerm: {
       max: 1,
-      note: "Yaln\u0131zca aktif rol i\xE7in"
+      note: "Only for the active role"
     },
     bigEventsPerTerm: {
       max: 2
     },
     rules: [
-      "Ayn\u0131 kart cooldownTerms dolmadan yeniden gelmez.",
-      "Kriz kartlar\u0131 tetik ko\u015Fulu sa\u011Fland\u0131\u011F\u0131nda \xF6ncelik kazan\u0131r.",
-      "Zincir: karar kart\u0131 chainTo ile b\xFCy\xFCk olay\u0131 tetikleyebilir; delayed etkiler afterTerms d\xF6nem sonra uygulan\u0131r.",
-      "Yaz d\xF6neminde ders yoktur; b\xFCt\xE7e, kadro ve bak\u0131m kartlar\u0131 a\u011F\u0131rl\u0131k kazan\u0131r."
+      "The same card does not return until cooldownTerms has elapsed.",
+      "Crisis cards take priority when their trigger condition is met.",
+      "Chain: a decision card can trigger a major event through chainTo; delayed effects apply afterTerms later.",
+      "There are no classes in the summer term; budget, staffing, and maintenance cards gain weight."
     ]
   },
   events: [
     {
       id: "kk01",
       type: "karar_karti",
-      title: "Y\xD6KAK Kurumsal Akreditasyon Denetimi",
+      title: "Y\xD6KAK Institutional Accreditation Review",
       board: "senato",
       category: "akreditasyon",
       seasons: [
@@ -1086,29 +1736,29 @@ var events_default = {
       },
       cooldownTerms: 4,
       weight: 8,
-      situation: "Kurumsal D\u0131\u015F De\u011Ferlendirme tak\u0131m\u0131 gelecek ay kamp\xFCste. K\u0130DR dosyas\u0131nda \xF6\u011Frenci geri bildirimlerinin 'iyile\u015Ftirmeye yans\u0131t\u0131ld\u0131\u011F\u0131na' dair kan\u0131t zay\u0131f; kalite komisyonu koridorda dosya ta\u015F\u0131yor.",
+      situation: "The Y\xD6KAK (Turkish Higher Education Quality Council) external review team will be on campus next month. Evidence in the self-evaluation file that student feedback has been reflected in improvement is weak; the quality commission is carrying files down the corridor.",
       choices: [
         {
           id: "a",
-          label: "Kan\u0131t ve iyile\u015Ftirme seferberli\u011Fi",
-          description: "T\xFCm birimler iki hafta i\xE7inde PUK\xD6 d\xF6ng\xFCs\xFC kan\u0131tlar\u0131n\u0131 tamamlar; ders programlar\u0131 aksar.",
+          label: "Evidence and improvement drive",
+          description: "Every unit completes PDCA-cycle evidence within two weeks; class schedules slip.",
           effects: {
             AK: 6,
             PM: -3,
             OM: -1
           },
-          outcome: "Denetim ekibi 's\xFCrekli iyile\u015Ftirme k\xFClt\xFCr\xFC'n\xFC olumlu buldu; iki geli\u015Fmeye a\xE7\u0131k y\xF6n yaz\u0131ld\u0131.",
+          outcome: "The review team praised a culture of continuous improvement; two areas for development were noted.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "G\xFC\xE7l\xFC y\xF6nlere odaklan, zay\u0131f alan\u0131 ertele",
-          description: "Sunum ara\u015Ft\u0131rma ve topluma katk\u0131 \xFCzerine kurulur; geri bildirim eksi\u011Fi 'planland\u0131' diye ge\xE7er.",
+          label: "Focus on strengths and defer the weak area",
+          description: 'The presentation is built around research and community contribution; the feedback gap is passed off as "planned."',
           effects: {
             AK: 2,
             AI: 1
           },
-          outcome: "Rapor nazik ama net: geri bildirim eksikli\u011Fi ko\u015Fullu izleme maddesi oldu.",
+          outcome: "The report was polite but clear: the feedback gap became a conditional monitoring item.",
           cashDelta: -1,
           delayed: [
             {
@@ -1116,20 +1766,20 @@ var events_default = {
               effects: {
                 AK: -4
               },
-              note: "\u0130zleme ziyaretinde ayn\u0131 eksik yeniden soruldu; akreditasyon puan\u0131 geriledi."
+              note: "The same gap was raised again at the follow-up visit; the accreditation score slipped."
             }
           ]
         },
         {
           id: "c",
-          label: "\xD6\u011Frencileri s\xFCrece kat",
-          description: "\xD6\u011Frenci temsilcileri odak gruplarda konu\u015Fur; haz\u0131rl\u0131k uzar ama ger\xE7ek veri \xE7\u0131kar.",
+          label: "Bring students into the process",
+          description: "Student representatives speak in focus groups; preparation takes longer, but real data emerges.",
           effects: {
             AK: 4,
             OM: 3,
             PM: -1
           },
-          outcome: "De\u011Ferlendiriciler \xF6\u011Frencilerle yap\u0131lan g\xF6r\xFC\u015Fmeyi raporun en g\xFC\xE7l\xFC b\xF6l\xFCm\xFC olarak yazd\u0131.",
+          outcome: "The reviewers wrote that the student interviews were the strongest part of the report.",
           cashDelta: -3
         }
       ],
@@ -1140,7 +1790,7 @@ var events_default = {
     {
       id: "kk02",
       type: "karar_karti",
-      title: "B\xFCt\xE7e Kesintisi ve \xD6denek Krizi",
+      title: "Budget Cut and Appropriation Crisis",
       board: "yonetim_kurulu",
       category: "butce",
       seasons: [
@@ -1156,43 +1806,43 @@ var events_default = {
       },
       cooldownTerms: 3,
       weight: 9,
-      situation: "Y\u0131l\u0131n ikinci yar\u0131s\u0131nda serbest b\u0131rak\u0131lan \xF6denek beklenenin alt\u0131nda geldi. Strateji Geli\u015Ftirme'nin tablosunda k\u0131rm\u0131z\u0131 h\xFCcreler \xE7o\u011Fal\u0131yor; laboratuvar sarf\u0131 ve k\u0131smi zamanl\u0131 \xF6\u011Frenci \xF6demeleri s\u0131rada.",
+      situation: "The appropriation released in the second half of the year came in below expectations. Red cells are multiplying on the Strategy Development spreadsheet; lab consumables and part-time student pay are next in line.",
       choices: [
         {
           id: "a",
-          label: "Yat\u0131r\u0131mlar\u0131 dondur, hizmeti koru",
-          description: "Yeni bina ihaleleri ertelenir; yemekhane ve k\xFCt\xFCphane saatleri ayn\u0131 kal\u0131r.",
+          label: "Freeze investments and protect services",
+          description: "New building tenders are postponed; dining-hall and library hours stay the same.",
           effects: {
             MS: 4,
             OM: 1,
             AI: -1
           },
-          outcome: "\xD6\u011Frenciler kesintiyi pek hissetmedi; in\u015Faat sahas\u0131ndaki vin\xE7 bir d\xF6nem daha bekledi.",
+          outcome: "Students barely felt the cut; the crane on the construction site waited another term.",
           cashDelta: 6
         },
         {
           id: "b",
-          label: "Her kalemden e\u015Fit kesinti",
-          description: "Adil g\xF6r\xFCn\xFCr ama ara\u015Ft\u0131rma ve \xF6\u011Frenci hizmetleri de pay\u0131n\u0131 al\u0131r.",
+          label: "Equal cuts across every line",
+          description: "It looks fair, but research and student services also take a share.",
           effects: {
             MS: 3,
             AC: -3,
             OM: -3,
             PM: -2
           },
-          outcome: "Kimse ayr\u0131cal\u0131kl\u0131 hissetmedi; laboratuvar sipari\u015Fleri ve topluluk b\xFCt\xE7eleri ayn\u0131 anda inceldi.",
+          outcome: "No one felt singled out; lab orders and club budgets thinned at the same time.",
           cashDelta: 8
         },
         {
           id: "c",
-          label: "Proje ve d\xF6ner sermaye gelirini art\u0131r",
-          description: "\xD6\u011Fretim \xFCyelerinden dan\u0131\u015Fmanl\u0131k ve proje geliri beklenir; i\u015F y\xFCk\xFC artar.",
+          label: "Increase project and revolving-fund income",
+          description: "Faculty are expected to bring in consulting and project income; workload rises.",
           effects: {
             MS: 2,
             AC: 3,
             PM: -4
           },
-          outcome: "D\xF6ner sermaye giri\u015Fi artt\u0131; baz\u0131 hocalar 'biz akademisyen miyiz, pazarlamac\u0131 m\u0131' diye sordu.",
+          outcome: 'Revolving-fund income rose; some faculty asked, "Are we academics or salespeople?"',
           cashDelta: 5,
           delayed: [
             {
@@ -1201,7 +1851,7 @@ var events_default = {
                 AC: 2,
                 PM: -2
               },
-              note: "Proje temposu s\xFCrd\xFC; yorgunluk da."
+              note: "The project pace continued; so did the fatigue."
             }
           ]
         }
@@ -1213,7 +1863,7 @@ var events_default = {
     {
       id: "kk03",
       type: "karar_karti",
-      title: "T\xDCB\u0130TAK 1001 / Ufuk Avrupa \xC7a\u011Fr\u0131s\u0131",
+      title: "T\xDCB\u0130TAK 1001 / Horizon Europe Call",
       board: "yonetim_kurulu",
       category: "arastirma",
       seasons: [
@@ -1231,18 +1881,18 @@ var events_default = {
       },
       cooldownTerms: 3,
       weight: 7,
-      situation: "\xC7a\u011Fr\u0131 takvimi a\xE7\u0131ld\u0131; son ba\u015Fvuruya alt\u0131 hafta var. \xDC\xE7 ara\u015Ft\u0131rma grubu ayn\u0131 laboratuvar\u0131 ve ayn\u0131 iki doktora \xF6\u011Frencisini istiyor; Teknoloji Transfer Ofisi 'ortak ba\u015Fvuru yap\u0131n' diyor.",
+      situation: "The call calendar is open; six weeks remain until the deadline. Three research groups want the same lab and the same two doctoral students; the Technology Transfer Office says to apply jointly.",
       choices: [
         {
           id: "a",
-          label: "Ortak konsorsiyum ba\u015Fvurusu",
-          description: "Gruplar tek b\xFCy\xFCk projede birle\u015Fir; koordinasyon y\xFCk\xFC BAP birimine d\xFC\u015Fer.",
+          label: "Joint consortium application",
+          description: "The groups merge into one large project; coordination falls to the research-projects office.",
           effects: {
             AC: 5,
             PM: 1,
             AI: 2
           },
-          outcome: "Ba\u015Fvuru g\xFC\xE7l\xFC bir konsorsiyumla gitti; sonu\xE7 bir sonraki d\xF6nemde a\xE7\u0131klanacak.",
+          outcome: "The application went in with a strong consortium; the result will be announced next term.",
           cashDelta: -3,
           delayed: [
             {
@@ -1252,31 +1902,31 @@ var events_default = {
                 MS: 2
               },
               cashDelta: 4,
-              note: "Konsorsiyum desteklendi; proje ofisi kamp\xFCste yeni bir oda istedi."
+              note: "The consortium was funded; the project office asked for a new room on campus."
             }
           ]
         },
         {
           id: "b",
-          label: "Ayr\u0131 ayr\u0131 ba\u015Fvursunlar",
-          description: "Her grup kendi projesini yazar; rekabet artar, kabul \u015Fans\u0131 da\u011F\u0131l\u0131r.",
+          label: "Let them apply separately",
+          description: "Each group writes its own proposal; competition rises and the chance of funding is split.",
           effects: {
             AC: 3,
             PM: -1
           },
-          outcome: "\xDC\xE7 ba\u015Fvuru gitti; biri desteklendi, ikisi 'b\xFCt\xE7e yetersiz' gerek\xE7esiyle d\xF6nd\xFC.",
+          outcome: "Three applications went out; one was funded, and two came back citing insufficient budget.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Bu \xE7a\u011Fr\u0131y\u0131 pas ge\xE7, altyap\u0131ya yat\u0131r",
-          description: "Ekip yorgun; \xF6nce cihaz altyap\u0131s\u0131 tamamlan\u0131r.",
+          label: "Skip this call and invest in infrastructure",
+          description: "The team is tired; equipment infrastructure is completed first.",
           effects: {
             MS: 2,
             AC: -2,
             PM: 2
           },
-          outcome: "Hocalar dinlendi ama bir sonraki \xE7a\u011Fr\u0131da rakip \xFCniversiteler \xF6ne ge\xE7ti.",
+          outcome: "Faculty rested, but rival universities pulled ahead in the next call.",
           cashDelta: -2
         }
       ],
@@ -1287,7 +1937,7 @@ var events_default = {
     {
       id: "kk04",
       type: "karar_karti",
-      title: "Bahar \u015Eenli\u011Fi Konser Tart\u0131\u015Fmas\u0131",
+      title: "Spring Festival Concert Dispute",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       seasons: [
@@ -1300,42 +1950,42 @@ var events_default = {
       trigger: {},
       cooldownTerms: 2,
       weight: 8,
-      situation: "\xD6\u011Frenci konseyi \u015Fenlik i\xE7in \xFCnl\xFC bir sanat\xE7\u0131 istiyor; maliyeci 'bu b\xFCt\xE7eyle ancak yerel grup' diyor. Sosyal medyada #\u015Eenlik\u0130stiyoruz etiketi kamp\xFCs hesab\u0131n\u0131 ge\xE7ti.",
+      situation: "The student council wants a famous artist for the festival; the finance officer says this budget can only cover a local band. The hashtag #WeWantTheFestival has overtaken the campus account on social media.",
       choices: [
         {
           id: "a",
-          label: "B\xFCy\xFCk konser, b\xFCy\xFCk b\xFCt\xE7e",
-          description: "Sahne, g\xFCvenlik ve sanat\xE7\u0131 \xFCcreti kar\u015F\u0131lan\u0131r; topluluk b\xFCt\xE7eleri k\u0131s\u0131l\u0131r.",
+          label: "Big concert, big budget",
+          description: "Stage, security, and the artist's fee are covered; club budgets are cut.",
           effects: {
             OM: 6,
             AI: 2,
             MS: -3
           },
-          outcome: "Meydan doldu, konser videolar\u0131 milyonlarca izlendi; topluluklar b\xFCt\xE7e kesintisine i\xE7erledi.",
+          outcome: "The square filled, concert videos drew millions of views; clubs resented the budget cut.",
           cashDelta: -8
         },
         {
           id: "b",
-          label: "\xD6\u011Frenci gruplar\u0131 ve yerel sanat\xE7\u0131lar",
-          description: "Sahne \xF6\u011Frenci topluluklar\u0131na ve \u015Fehirdeki gen\xE7 m\xFCzisyenlere a\xE7\u0131l\u0131r.",
+          label: "Student groups and local artists",
+          description: "The stage opens to student clubs and young musicians from the city.",
           effects: {
             OM: 3,
             PM: 1,
             AC: 0
           },
-          outcome: "Samimi bir \u015Fenlik oldu; 'bizim \u015Fenli\u011Fimiz' havas\u0131 sosyal medyada tuttu.",
+          outcome: 'It was a warm festival; the "our festival" feeling caught on social media.',
           cashDelta: -3
         },
         {
           id: "c",
-          label: "\u015Eenli\u011Fi k\xFC\xE7\xFClt, akademik takvime sayg\u0131",
-          description: "Final haftas\u0131na yak\u0131n oldu\u011Fu i\xE7in \u015Fenlik iki g\xFCne iner.",
+          label: "Scale down the festival and respect the academic calendar",
+          description: "Because it falls near finals week, the festival is cut to two days.",
           effects: {
             OM: -4,
             PM: 2,
             MS: 2
           },
-          outcome: "Finaller sakindi ama \xF6\u011Frenci konseyi karar\u0131 '\u015Fenliksiz bahar' diye duyurdu.",
+          outcome: 'Finals were quiet, but the student council announced the decision as a "festival-free spring."',
           cashDelta: 2,
           delayed: [
             {
@@ -1343,7 +1993,7 @@ var events_default = {
               effects: {
                 OM: -2
               },
-              note: "Bir sonraki d\xF6nem topluluk kat\u0131l\u0131m\u0131 d\xFC\u015Ft\xFC."
+              note: "Club participation fell the following term."
             }
           ]
         }
@@ -1355,7 +2005,7 @@ var events_default = {
     {
       id: "kk05",
       type: "karar_karti",
-      title: "\xD6\u011Frenci Toplulu\u011Fu Etkinlik \u0130zni",
+      title: "Student Club Event Permit",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       seasons: [
@@ -1368,40 +2018,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 2,
       weight: 5,
-      situation: "Yapay Zek\xE2 ve Oyun Geli\u015Ftirme Toplulu\u011Fu, meydanda 48 saatlik 'hackathon' yapmak istiyor. G\xFCvenlik gece kamp\xFCste kalma iznine, SKS ise elektrik ve internet y\xFCk\xFCne itiraz ediyor.",
+      situation: "The AI and Game Development Club wants to hold a 48-hour hackathon in the square. Security objects to overnight campus access, and Student Life objects to the power and internet load.",
       choices: [
         {
           id: "a",
-          label: "\u0130zin ver, altyap\u0131y\u0131 destekle",
-          description: "Gece a\xE7\u0131k laboratuvar, jenerat\xF6r ve ment\xF6r deste\u011Fi sa\u011Flan\u0131r.",
+          label: "Grant permission and support the infrastructure",
+          description: "An overnight lab, a generator, and mentor support are provided.",
           effects: {
             OM: 4,
             AC: 2,
             MS: -1
           },
-          outcome: "Hackathon kamp\xFCs\xFCn en \xE7ok konu\u015Fulan etkinli\u011Fi oldu; iki proje Teknokent'e ta\u015F\u0131nd\u0131.",
+          outcome: "The hackathon became the most talked-about campus event; two projects moved to the technology park.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "G\xFCnd\xFCz saatleriyle s\u0131n\u0131rla",
-          description: "Etkinlik yap\u0131l\u0131r ama gece kamp\xFCs kapan\u0131r.",
+          label: "Limit it to daytime hours",
+          description: "The event goes ahead, but campus closes at night.",
           effects: {
             OM: 1,
             PM: 1
           },
-          outcome: "Etkinlik yap\u0131ld\u0131; \xF6\u011Frenciler '48 saat dedik, 16 saat oldu' diye tak\u0131ld\u0131.",
+          outcome: 'The event went ahead; students joked, "We said 48 hours, it became 16."',
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Reddet",
-          description: "G\xFCvenlik gerek\xE7esiyle izin verilmez.",
+          label: "Decline",
+          description: "Permission is refused on security grounds.",
           effects: {
             OM: -4,
             AI: -1
           },
-          outcome: "Topluluk etkinli\u011Fi \u015Fehirdeki bir kafeye ta\u015F\u0131d\u0131; foto\u011Fraflarda \xFCniversitenin logosu yoktu."
+          outcome: "The club moved the event to a cafe in the city; the university logo was missing from the photos."
         }
       ],
       tone: "etkinlik",
@@ -1411,7 +2061,7 @@ var events_default = {
     {
       id: "kk06",
       type: "karar_karti",
-      title: "Yemekhane ve Yurt Memnuniyet Krizi",
+      title: "Dining Hall and Dormitory Satisfaction Crisis",
       board: "yonetim_kurulu",
       category: "ogrenci_hizmetleri",
       seasons: [
@@ -1429,47 +2079,47 @@ var events_default = {
       },
       cooldownTerms: 3,
       weight: 8,
-      situation: "Yemekhane s\u0131ras\u0131nda \xE7ekilen tepsi foto\u011Fraf\u0131 viral oldu. Yurtta s\u0131cak su saatleri de \u015Fik\xE2yet listesinde; \xF6\u011Frenci konseyi rekt\xF6rl\xFC\u011Fe dilek\xE7e verdi.",
+      situation: "A photo of a tray taken in the dining-hall line went viral. Hot-water hours in the dormitory are also on the complaint list; the student council petitioned the rectorate.",
       choices: [
         {
           id: "a",
-          label: "Yemek ihalesini yenile, porsiyonu art\u0131r",
-          description: "Yeni men\xFC ve denetim; maliyet y\xFCkselir.",
+          label: "Retender the dining contract and increase portions",
+          description: "A new menu and oversight; costs rise.",
           effects: {
             OM: 6,
             MS: -3
           },
-          outcome: "Tepsiler doldu, foto\u011Fraflar bu kez olumlu y\xF6nde yay\u0131ld\u0131.",
+          outcome: "Trays filled up, and this time the photos spread in a positive way.",
           cashDelta: -6
         },
         {
           id: "b",
-          label: "\xD6\u011Frenci denetim komisyonu kur",
-          description: "\xD6\u011Frenciler mutfa\u011F\u0131 ve yurdu d\xFCzenli denetler; iyile\u015Fme yava\u015F ama kal\u0131c\u0131.",
+          label: "Form a student oversight committee",
+          description: "Students inspect the kitchen and dormitory regularly; improvement is slow but lasting.",
           effects: {
             OM: 3,
             AK: 2,
             PM: -1
           },
-          outcome: "Komisyon ilk raporunu yay\u0131nlad\u0131; k\xFC\xE7\xFCk sorunlar h\u0131zla \xE7\xF6z\xFCld\xFC.",
+          outcome: "The committee published its first report; small problems were fixed quickly.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "\u015Eik\xE2yetleri zamana b\u0131rak",
-          description: "G\xFCndem de\u011Fi\u015Fir beklentisiyle beklenir.",
+          label: "Leave the complaints to time",
+          description: "The hope is that the agenda will move on.",
           effects: {
             OM: -5,
             AI: -2
           },
-          outcome: "\u015Eik\xE2yetler dinmedi; yerel bas\u0131n 'yurt krizi' haberi yapt\u0131.",
+          outcome: "Complaints did not fade; local press ran a dormitory-crisis story.",
           delayed: [
             {
               afterTerms: 1,
               effects: {
                 OM: -3
               },
-              note: "Yurt kay\u0131t d\xF6neminde doluluk d\xFC\u015Ft\xFC."
+              note: "Occupancy fell during dormitory registration."
             }
           ]
         }
@@ -1479,7 +2129,7 @@ var events_default = {
     {
       id: "kk07",
       type: "karar_karti",
-      title: "Mezuniyet ve Kariyer Fuar\u0131",
+      title: "Graduation and Career Fair",
       board: "yonetim_kurulu",
       category: "ogrenci_hizmetleri",
       seasons: [
@@ -1492,41 +2142,41 @@ var events_default = {
       trigger: {},
       cooldownTerms: 2,
       weight: 6,
-      situation: "Mezuniyet haftas\u0131 yakla\u015F\u0131yor. Kariyer Merkezi 40 firma \xE7a\u011F\u0131rd\u0131 ama firmalar 'stajyer havuzu ne kadar g\xFC\xE7l\xFC?' diye soruyor; mezunlar derne\u011Fi kendi stand\u0131n\u0131 istiyor.",
+      situation: "Graduation week is approaching. The Career Center invited 40 companies, but firms are asking how strong the intern pool is; the alumni association wants its own booth.",
       choices: [
         {
           id: "a",
-          label: "B\xFCy\xFCk fuar ve mezun bulu\u015Fmas\u0131",
-          description: "Firma stantlar\u0131, mezun panelleri ve t\xF6ren ayn\u0131 haftada.",
+          label: "Large fair and alumni gathering",
+          description: "Company booths, alumni panels, and the ceremony in the same week.",
           effects: {
             OM: 4,
             AI: 3,
             MS: -1
           },
-          outcome: "Firmalar staj anla\u015Fmalar\u0131 imzalad\u0131; mezunlar kamp\xFCse geri d\xF6nd\xFC.",
+          outcome: "Companies signed internship agreements; alumni returned to campus.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "\xC7evrim i\xE7i kariyer platformu",
-          description: "D\xFC\u015F\xFCk maliyetli dijital fuar; y\xFCz y\xFCze etkile\u015Fim az.",
+          label: "Online career platform",
+          description: "A low-cost digital fair; little face-to-face interaction.",
           effects: {
             OM: 1,
             MS: 1,
             AK: 1
           },
-          outcome: "Kat\u0131l\u0131m y\xFCksek oldu ama 'y\xFCz y\xFCze olsa daha iyiydi' yorumlar\u0131 geldi.",
+          outcome: "Turnout was high, but comments came in that it would have been better in person.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Sadece t\xF6ren",
-          description: "Kaynaklar mezuniyet t\xF6renine ayr\u0131l\u0131r.",
+          label: "Ceremony only",
+          description: "Resources are reserved for the graduation ceremony.",
           effects: {
             OM: -1,
             MS: 2
           },
-          outcome: "T\xF6ren g\xFCzeldi; kariyer fuar\u0131n\u0131 bekleyen son s\u0131n\u0131flar hayal k\u0131r\u0131kl\u0131\u011F\u0131na u\u011Frad\u0131.",
+          outcome: "The ceremony was lovely; final-year students waiting for the career fair were disappointed.",
           cashDelta: 1
         }
       ],
@@ -1537,7 +2187,7 @@ var events_default = {
     {
       id: "kk08",
       type: "karar_karti",
-      title: "Akademik Te\u015Fvik ve Q1 Yay\u0131n Yar\u0131\u015F\u0131",
+      title: "Academic Incentive and the Q1 Publication Race",
       board: "senato",
       category: "personel",
       seasons: [
@@ -1551,41 +2201,41 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 6,
-      situation: "Akademik te\u015Fvik ba\u015Fvurular\u0131 ba\u015Flad\u0131. Baz\u0131 b\xF6l\xFCmler 'Q1 d\u0131\u015F\u0131nda yay\u0131n say\u0131lmas\u0131n' derken gen\xE7 ara\u015Ft\u0131rmac\u0131lar 'ilk yay\u0131n\u0131m\u0131z nerede yay\u0131mlanacak?' diye soruyor.",
+      situation: "Academic incentive applications have opened. Some departments say publications outside Q1 should not count, while early-career researchers ask where their first paper will appear.",
       choices: [
         {
           id: "a",
-          label: "Q1 yay\u0131nlara ek BAP deste\u011Fi",
-          description: "Y\xFCksek etkili yay\u0131nlara a\xE7\u0131k eri\u015Fim ve dil d\xFCzenleme deste\u011Fi verilir.",
+          label: "Extra internal research support for Q1 papers",
+          description: "Open-access and language-editing support is given for high-impact papers.",
           effects: {
             AC: 5,
             AI: 3,
             PM: -2
           },
-          outcome: "Q1 yay\u0131n say\u0131s\u0131 artt\u0131; gen\xE7 ara\u015Ft\u0131rmac\u0131lar destek d\u0131\u015F\u0131nda kald\u0131klar\u0131n\u0131 hissetti.",
+          outcome: "Q1 publications rose; early-career researchers felt left out of the support.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Kademeli te\u015Fvik: her nitelikli yay\u0131n",
-          description: "Ulusal ve uluslararas\u0131 nitelikli yay\u0131nlar kademeli desteklenir.",
+          label: "Tiered incentive: every quality publication",
+          description: "National and international quality publications are supported on a sliding scale.",
           effects: {
             AC: 3,
             PM: 3
           },
-          outcome: "Te\u015Fvik adil bulundu; yay\u0131n say\u0131s\u0131 istikrarl\u0131 artt\u0131.",
+          outcome: "The incentive was seen as fair; publication numbers rose steadily.",
           cashDelta: -3
         },
         {
           id: "c",
-          label: "Te\u015Fviki dondur, kayna\u011F\u0131 laboratuvara aktar",
-          description: "Te\u015Fvik \xF6demesi yerine ortak cihaz al\u0131m\u0131 yap\u0131l\u0131r.",
+          label: "Freeze the incentive and move the funds to the laboratory",
+          description: "Shared equipment is purchased instead of incentive payments.",
           effects: {
             AC: 1,
             MS: 2,
             PM: -4
           },
-          outcome: "Cihaz geldi ama te\u015Fvik listesini bekleyen hocalar k\u0131r\u0131ld\u0131.",
+          outcome: "The equipment arrived, but faculty waiting on the incentive list were hurt.",
           cashDelta: 2
         }
       ],
@@ -1594,7 +2244,7 @@ var events_default = {
     {
       id: "kk09",
       type: "karar_karti",
-      title: "Dekanl\u0131k G\xF6revlendirmesi",
+      title: "Dean Appointment",
       board: "yonetim_kurulu",
       category: "yonetim",
       seasons: [
@@ -1611,39 +2261,39 @@ var events_default = {
       },
       cooldownTerms: 4,
       weight: 5,
-      situation: "M\xFChendislik Fak\xFCltesi dekan\u0131n\u0131n g\xF6rev s\xFCresi doldu. \xDC\xE7 aday var: k\u0131demli bir profes\xF6r, gen\xE7 ve proje odakl\u0131 bir do\xE7ent, bir de d\u0131\u015Far\u0131dan tan\u0131nm\u0131\u015F bir isim.",
+      situation: "The engineering dean's term has ended. There are three candidates: a senior professor, a young project-focused associate professor, and a well-known external name.",
       choices: [
         {
           id: "a",
-          label: "K\u0131demli profes\xF6r",
-          description: "Deneyim ve denge; de\u011Fi\u015Fim yava\u015F olur.",
+          label: "Senior professor",
+          description: "Experience and balance; change will be slow.",
           effects: {
             PM: 2,
             AI: 1,
             AC: -1
           },
-          outcome: "Fak\xFClte sakin bir ge\xE7i\u015F ya\u015Fad\u0131; yenilik bekleyenler sab\u0131rs\u0131z."
+          outcome: "The faculty had a calm transition; those hoping for change grew impatient."
         },
         {
           id: "b",
-          label: "Gen\xE7 ve proje odakl\u0131 do\xE7ent",
-          description: "Enerji ve d\u0131\u015F fon; k\u0131demliler temkinli.",
+          label: "Young, project-focused associate professor",
+          description: "Energy and outside funding; senior staff are cautious.",
           effects: {
             AC: 3,
             PM: -1,
             AI: 1
           },
-          outcome: "Yeni dekan ilk ay\u0131nda iki proje ba\u015Fvurusu ba\u015Flatt\u0131."
+          outcome: "The new dean launched two grant applications in the first month."
         },
         {
           id: "c",
-          label: "D\u0131\u015Far\u0131dan isim",
-          description: "Taze bak\u0131\u015F ve itibar; kurum k\xFClt\xFCr\xFC uyumu riski.",
+          label: "External candidate",
+          description: "A fresh view and prestige; a risk of poor fit with institutional culture.",
           effects: {
             AI: 3,
             PM: -3
           },
-          outcome: "Atama bas\u0131nda yer buldu; fak\xFClte kurulunda ilk toplant\u0131 gergin ge\xE7ti.",
+          outcome: "The appointment made the press; the first faculty-board meeting was tense.",
           cashDelta: -1,
           delayed: [
             {
@@ -1651,7 +2301,7 @@ var events_default = {
               effects: {
                 PM: 2
               },
-              note: "Yeni dekan ekiple uyum sa\u011Flad\u0131."
+              note: "The new dean settled in with the team."
             }
           ]
         }
@@ -1661,7 +2311,7 @@ var events_default = {
     {
       id: "kk10",
       type: "karar_karti",
-      title: "Erasmus+ \u0130kili Anla\u015Fma Teklifi",
+      title: "Erasmus+ Bilateral Agreement Offer",
       board: "yonetim_kurulu",
       category: "uluslararasi",
       seasons: [
@@ -1675,40 +2325,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 6,
-      situation: "Avrupa'dan \xFC\xE7 \xFCniversite ikili anla\u015Fma \xF6nerdi. D\u0131\u015F \u0130li\u015Fkiler Ofisi kontenjan ve dil yeterli\u011Fi konusunda haz\u0131r; ama giden \xF6\u011Frenci hibeleri i\xE7in e\u015F finansman gerekiyor.",
+      situation: "Three European universities have proposed bilateral agreements. The International Office is ready on quotas and language requirements, but matching funds are needed for outbound student grants.",
       choices: [
         {
           id: "a",
-          label: "\xDC\xE7 anla\u015Fmay\u0131 da imzala",
-          description: "Geni\u015F hareketlilik; e\u015F finansman y\xFCk\xFC artar.",
+          label: "Sign all three agreements",
+          description: "Broad mobility; the matching-fund burden grows.",
           effects: {
             AI: 4,
             OM: 3,
             MS: -2
           },
-          outcome: "Giden \xF6\u011Frenci say\u0131s\u0131 iki kat\u0131na \xE7\u0131kt\u0131; gelen \xF6\u011Frenciler kamp\xFCse renk katt\u0131.",
+          outcome: "Outbound student numbers doubled; incoming students added color to campus.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "En g\xFC\xE7l\xFC ortakla ba\u015Fla",
-          description: "Tek anla\u015Fma, kontroll\xFC b\xFCy\xFCme.",
+          label: "Start with the strongest partner",
+          description: "One agreement, controlled growth.",
           effects: {
             AI: 2,
             OM: 1
           },
-          outcome: "\u0130lk de\u011Fi\u015Fim d\xF6nemi sorunsuz ge\xE7ti; yeni ortakl\u0131klar i\xE7in referans oldu.",
+          outcome: "The first exchange term went smoothly and became a reference for new partnerships.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "\u015Eimdilik bekle",
-          description: "B\xFCt\xE7e toparlanana kadar anla\u015Fmalar bekletilir.",
+          label: "Wait for now",
+          description: "Agreements are held until the budget recovers.",
           effects: {
             MS: 1,
             AI: -2
           },
-          outcome: "Ortak \xFCniversiteler ba\u015Fka kurumlarla anla\u015Ft\u0131."
+          outcome: "The partner universities signed with other institutions."
         }
       ],
       tone: "firsat"
@@ -1716,7 +2366,7 @@ var events_default = {
     {
       id: "kk11",
       type: "karar_karti",
-      title: "Kamp\xFCs Elektrik ve \u0130nternet Kesintisi",
+      title: "Campus Power and Internet Outage",
       board: "yonetim_kurulu",
       category: "altyapi",
       seasons: [
@@ -1729,43 +2379,43 @@ var events_default = {
       trigger: {},
       cooldownTerms: 2,
       weight: 7,
-      situation: "Sa\u011Fanak sonras\u0131 ana trafo ar\u0131zaland\u0131; \xF6\u011Frenci bilgi sistemi ve uzaktan e\u011Fitim platformu \xFC\xE7 saattir kapal\u0131. S\u0131nav haftas\u0131 olmas\u0131 i\u015Fleri zorla\u015Ft\u0131r\u0131yor.",
+      situation: "After a downpour the main transformer failed; the student information system and the distance-learning platform have been down for three hours. Exam week makes it harder.",
       choices: [
         {
           id: "a",
-          label: "Acil jenerat\xF6r ve yedek hat yat\u0131r\u0131m\u0131",
-          description: "Kal\u0131c\u0131 \xE7\xF6z\xFCm; maliyeti y\xFCksek.",
+          label: "Emergency generator and backup-line investment",
+          description: "A lasting solution; the cost is high.",
           effects: {
             OM: 3,
             PM: 3,
             AK: 1,
             MS: -3
           },
-          outcome: "Bir sonraki kesinti fark edilmeden atlat\u0131ld\u0131.",
+          outcome: "The next outage passed almost unnoticed.",
           cashDelta: -7
         },
         {
           id: "b",
-          label: "Ge\xE7ici onar\u0131m ve s\u0131navlar\u0131 ertele",
-          description: "H\u0131zl\u0131 ve ucuz; s\u0131nav takvimi kayar.",
+          label: "Make a temporary repair and postpone exams",
+          description: "Fast and cheap; the exam calendar slips.",
           effects: {
             OM: -2,
             PM: -1,
             MS: 1
           },
-          outcome: "S\u0131navlar iki g\xFCn ertelendi; \xF6\u011Frenciler takvim karma\u015Fas\u0131ndan yak\u0131nd\u0131.",
+          outcome: "Exams were postponed by two days; students complained about the calendar confusion.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "Bulut yedekleme ve mobil eri\u015Fim plan\u0131",
-          description: "Sistemler yedek sunucuya ta\u015F\u0131n\u0131r; ge\xE7i\u015F birka\xE7 hafta s\xFCrer.",
+          label: "Cloud backup and mobile access plan",
+          description: "Systems move to a backup server; the transition takes a few weeks.",
           effects: {
             AK: 2,
             OM: 1,
             PM: 1
           },
-          outcome: "Bir sonraki kesintide sistemler ayakta kald\u0131.",
+          outcome: "Systems stayed up during the next outage.",
           cashDelta: -4
         }
       ],
@@ -1774,7 +2424,7 @@ var events_default = {
     {
       id: "kk12",
       type: "karar_karti",
-      title: "Teknokent ve Sekt\xF6r \u0130\u015F Birli\u011Fi",
+      title: "Technology Park and Industry Partnership",
       board: "yonetim_kurulu",
       category: "arastirma",
       seasons: [
@@ -1790,40 +2440,40 @@ var events_default = {
       },
       cooldownTerms: 3,
       weight: 6,
-      situation: "\u015Eehirdeki bir yaz\u0131l\u0131m firmas\u0131 Teknokent'te ortak Ar-Ge laboratuvar\u0131 kurmay\u0131 \xF6neriyor. Kar\u015F\u0131l\u0131\u011F\u0131nda staj kontenjan\u0131 ve fikri m\xFClkiyet payla\u015F\u0131m\u0131 istiyor.",
+      situation: "A software company in the city proposes a joint R&D lab in the technology park. In return it wants internship places and shared intellectual property.",
       choices: [
         {
           id: "a",
-          label: "Ortak laboratuvar\u0131 kur",
-          description: "Firma cihaz sa\u011Flar, \xFCniversite ara\u015Ft\u0131rmac\u0131; fikri m\xFClkiyet ortak.",
+          label: "Set up the joint laboratory",
+          description: "The company supplies equipment, the university supplies researchers; IP is shared.",
           effects: {
             AC: 5,
             AI: 3,
             MS: 2
           },
-          outcome: "Laboratuvar a\xE7\u0131ld\u0131; \xF6\u011Frenciler ger\xE7ek projelerde \xE7al\u0131\u015Fmaya ba\u015Flad\u0131.",
+          outcome: "The lab opened; students began working on real projects.",
           cashDelta: 3
         },
         {
           id: "b",
-          label: "Sadece staj protokol\xFC",
-          description: "D\xFC\u015F\xFCk ba\u011Fl\u0131l\u0131k, d\xFC\u015F\xFCk risk.",
+          label: "Internship protocol only",
+          description: "Low commitment, low risk.",
           effects: {
             OM: 3,
             AC: 1
           },
-          outcome: "Staj kontenjan\u0131 artt\u0131; ara\u015Ft\u0131rma taraf\u0131 s\u0131n\u0131rl\u0131 kald\u0131."
+          outcome: "Internship places increased; the research side stayed limited."
         },
         {
           id: "c",
-          label: "Fikri m\xFClkiyet \u015Fartlar\u0131 nedeniyle reddet",
-          description: "\xDCniversitenin haklar\u0131 korunur; f\u0131rsat ka\xE7ar.",
+          label: "Decline because of the intellectual-property terms",
+          description: "The university's rights are protected; the opportunity is lost.",
           effects: {
             PM: 1,
             AC: -2,
             AI: -1
           },
-          outcome: "Firma ba\u015Fka bir \xFCniversiteyle anla\u015Ft\u0131."
+          outcome: "The company signed with another university."
         }
       ],
       tone: "firsat"
@@ -1831,7 +2481,7 @@ var events_default = {
     {
       id: "kk13",
       type: "karar_karti",
-      title: "Kontenjan Art\u0131\u015F\u0131 Talebi",
+      title: "Request to Raise Enrollment Quotas",
       board: "senato",
       category: "egitim",
       seasons: [
@@ -1846,42 +2496,42 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 6,
-      situation: "Tercih d\xF6nemi \xF6ncesi baz\u0131 programlar\u0131n kontenjan\u0131n\u0131n art\u0131r\u0131lmas\u0131 g\xFCndemde. B\xF6l\xFCm ba\u015Fkanlar\u0131 'derslik ve hoca yetmez' diyor; mali i\u015Fler '\xF6\u011Frenci ba\u015F\u0131na gelir' diye bak\u0131yor.",
+      situation: "Before the preference period, raising quotas in some programs is on the table. Department chairs say there are not enough classrooms or faculty; finance is looking at revenue per student.",
       choices: [
         {
           id: "a",
-          label: "Kontenjan\u0131 art\u0131r",
-          description: "Daha \xE7ok \xF6\u011Frenci; s\u0131n\u0131f mevcutlar\u0131 b\xFCy\xFCr.",
+          label: "Increase the quota",
+          description: "More students; class sizes grow.",
           effects: {
             MS: 4,
             OM: -3,
             AK: -3
           },
-          outcome: "Kay\u0131tlar doldu; amfiler ayakta \xF6\u011Frenci ald\u0131.",
+          outcome: "Enrollment filled; lecture halls took standing students.",
           cashDelta: 5
         },
         {
           id: "b",
-          label: "Kontenjan\u0131 koru, niteli\u011Fe odaklan",
-          description: "Mevcut kapasite korunur.",
+          label: "Keep the quota and focus on quality",
+          description: "Current capacity is preserved.",
           effects: {
             AK: 2,
             OM: 1,
             MS: -1
           },
-          outcome: "S\u0131n\u0131flar dengeli kald\u0131; kalite g\xF6stergeleri iyile\u015Fti.",
+          outcome: "Class sizes stayed balanced; quality indicators improved.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Kontenjan\u0131 azalt, bursla nitelikli \xF6\u011Frenci \xE7ek",
-          description: "Az ama motive \xF6\u011Frenci; gelir d\xFC\u015Fer.",
+          label: "Cut the quota and attract strong students with scholarships",
+          description: "Fewer but motivated students; revenue falls.",
           effects: {
             AI: 3,
             AK: 2,
             MS: -3
           },
-          outcome: "Yerle\u015Fen \xF6\u011Frencilerin ba\u015Far\u0131 s\u0131ralamas\u0131 y\xFCkseldi.",
+          outcome: "The achievement ranking of admitted students rose.",
           cashDelta: -4
         }
       ],
@@ -1890,7 +2540,7 @@ var events_default = {
     {
       id: "kk14",
       type: "karar_karti",
-      title: "Yeni Ara\u015Ft\u0131rma G\xF6revlisi Kadrolar\u0131",
+      title: "New Research Assistant Posts",
       board: "yonetim_kurulu",
       category: "personel",
       seasons: [
@@ -1904,40 +2554,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 5,
-      situation: "B\xF6l\xFCmler toplam 18 ara\u015Ft\u0131rma g\xF6revlisi kadrosu istiyor. Kadro izni s\u0131n\u0131rl\u0131; baz\u0131 b\xF6l\xFCmlerde ders y\xFCk\xFC \xF6\u011Fretim \xFCyesi ba\u015F\u0131na 20 saati a\u015Fm\u0131\u015F durumda.",
+      situation: "Departments are requesting 18 research-assistant posts in total. Hiring authorization is limited; in some departments teaching load has passed 20 hours per faculty member.",
       choices: [
         {
           id: "a",
-          label: "\xD6ncelikli b\xF6l\xFCmlere kadro a\xE7",
-          description: "Y\xFCk\xFC en a\u011F\u0131r b\xF6l\xFCmlere kadro verilir.",
+          label: "Open posts in priority departments",
+          description: "Posts go to the departments with the heaviest load.",
           effects: {
             PM: 3,
             AK: 2,
             MS: -2
           },
-          outcome: "Ders y\xFCk\xFC dengelendi; kadro alamayan b\xF6l\xFCmler itiraz etti.",
+          outcome: "Teaching load was balanced; departments that received no posts objected.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Ders y\xFCk\xFCn\xFC yeniden da\u011F\u0131t",
-          description: "Kadro yerine mevcut kadro aras\u0131nda dengeleme.",
+          label: "Redistribute the teaching load",
+          description: "Rebalancing among current staff instead of new posts.",
           effects: {
             PM: -3,
             MS: 1
           },
-          outcome: "Baz\u0131 hocalar yeni dersler \xFCstlendi; memnuniyet d\xFC\u015Ft\xFC."
+          outcome: "Some faculty took on new courses; satisfaction fell."
         },
         {
           id: "c",
-          label: "Doktora \xF6\u011Frencilerine ders asistanl\u0131\u011F\u0131",
-          description: "Ge\xE7ici \xE7\xF6z\xFCm; ara\u015Ft\u0131rma s\xFCreleri uzayabilir.",
+          label: "Teaching assistantships for doctoral students",
+          description: "A temporary fix; research timelines may stretch.",
           effects: {
             PM: 1,
             AC: -1,
             OM: -1
           },
-          outcome: "Asistanlar ders y\xFCk\xFCn\xFC hafifletti; tez s\xFCre\xE7leri yava\u015Flad\u0131.",
+          outcome: "Assistants eased the teaching load; thesis timelines slowed.",
           cashDelta: -1
         }
       ],
@@ -1946,7 +2596,7 @@ var events_default = {
     {
       id: "kk15",
       type: "karar_karti",
-      title: "K\xFCt\xFCphane Veri Taban\u0131 Abonelikleri",
+      title: "Library Database Subscriptions",
       board: "yonetim_kurulu",
       category: "arastirma",
       seasons: [
@@ -1959,42 +2609,42 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 5,
-      situation: "Uluslararas\u0131 veri taban\u0131 aboneliklerinin yenileme fiyat\u0131 artt\u0131. K\xFCt\xFCphane 'paket daral\u0131rsa yay\u0131n performans\u0131 d\xFC\u015Fer' uyar\u0131s\u0131 yap\u0131yor.",
+      situation: "Renewal prices for international database subscriptions have risen. The library warns that publication performance will drop if the package shrinks.",
       choices: [
         {
           id: "a",
-          label: "T\xFCm abonelikleri yenile",
-          description: "Eri\u015Fim korunur; maliyet y\xFCksek.",
+          label: "Renew all subscriptions",
+          description: "Access is preserved; the cost is high.",
           effects: {
             AC: 3,
             PM: 2,
             MS: -2
           },
-          outcome: "Ara\u015Ft\u0131rmac\u0131lar kesintisiz eri\u015Fime devam etti.",
+          outcome: "Researchers kept uninterrupted access.",
           cashDelta: -5
         },
         {
           id: "b",
-          label: "Konsorsiyum anla\u015Fmas\u0131na ge\xE7",
-          description: "Di\u011Fer \xFCniversitelerle ortak al\u0131m; kapsam biraz daral\u0131r.",
+          label: "Switch to a consortium agreement",
+          description: "Joint purchasing with other universities; coverage narrows a little.",
           effects: {
             AC: 1,
             MS: 1,
             AI: 1
           },
-          outcome: "Maliyet d\xFC\u015Ft\xFC; birka\xE7 dergiye eri\u015Fim kapand\u0131.",
+          outcome: "Costs fell; access to a few journals closed.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "A\xE7\u0131k eri\u015Fim kaynaklar\u0131na y\xF6nel",
-          description: "Abonelik iptal edilir; ara\u015Ft\u0131rmac\u0131lar alternatif arar.",
+          label: "Shift to open-access resources",
+          description: "The subscription is cancelled; researchers look for alternatives.",
           effects: {
             MS: 2,
             AC: -3,
             PM: -2
           },
-          outcome: "Ara\u015Ft\u0131rmac\u0131lar veri bulmakta zorland\u0131.",
+          outcome: "Researchers struggled to find data.",
           cashDelta: 3
         }
       ],
@@ -2003,7 +2653,7 @@ var events_default = {
     {
       id: "kk16",
       type: "karar_karti",
-      title: "Zorunlu Staj Yerleri Krizi",
+      title: "Required Internship Placement Crisis",
       board: "senato",
       category: "egitim",
       seasons: [
@@ -2017,40 +2667,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 5,
-      situation: "Yaz staj\u0131 i\xE7in \xF6\u011Frencilerin \xFC\xE7te biri h\xE2l\xE2 yer bulamad\u0131. Kariyer Merkezi firmalarla g\xF6r\xFC\u015F\xFCyor; baz\u0131 b\xF6l\xFCmler staj\u0131 proje dersiyle de\u011Fi\u015Ftirmeyi \xF6neriyor.",
+      situation: "One-third of students still have not found a summer internship. The Career Center is talking with companies; some departments propose replacing the internship with a project course.",
       choices: [
         {
           id: "a",
-          label: "Firma protokollerini geni\u015Flet",
-          description: "Yeni sekt\xF6r anla\u015Fmalar\u0131 yap\u0131l\u0131r.",
+          label: "Expand company protocols",
+          description: "New industry agreements are made.",
           effects: {
             OM: 4,
             AI: 2,
             MS: -1
           },
-          outcome: "Staj yeri a\xE7\u0131\u011F\u0131 kapand\u0131.",
+          outcome: "The internship placement gap closed.",
           cashDelta: -2
         },
         {
           id: "b",
-          label: "Kamp\xFCs i\xE7i proje staj\u0131",
-          description: "Uygulamal\u0131 projeler staj yerine say\u0131l\u0131r.",
+          label: "On-campus project internship",
+          description: "Applied projects count in place of an internship.",
           effects: {
             OM: 1,
             AC: 2,
             AK: -1
           },
-          outcome: "Projeler ba\u015Far\u0131l\u0131yd\u0131 ama sekt\xF6r deneyimi eksik kald\u0131.",
+          outcome: "The projects succeeded, but industry experience was missing.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "\xD6\u011Frenciler kendi yerini bulsun",
-          description: "Mevcut uygulama s\xFCrer.",
+          label: "Let students find their own placements",
+          description: "The current practice continues.",
           effects: {
             OM: -4
           },
-          outcome: "Staj bulamayan \xF6\u011Frenciler mezuniyetlerini ertelemek zorunda kald\u0131."
+          outcome: "Students who could not find internships had to postpone graduation."
         }
       ],
       tone: "kriz"
@@ -2058,7 +2708,7 @@ var events_default = {
     {
       id: "kk17",
       type: "karar_karti",
-      title: "Mezun Ba\u011F\u0131\u015F Kampanyas\u0131",
+      title: "Alumni Giving Campaign",
       board: "yonetim_kurulu",
       category: "butce",
       seasons: [
@@ -2076,39 +2726,39 @@ var events_default = {
       },
       cooldownTerms: 4,
       weight: 5,
-      situation: "Mezunlar derne\u011Fi, k\xFCt\xFCphaneye \xE7al\u0131\u015Fma alan\u0131 ve burs fonu i\xE7in ba\u011F\u0131\u015F kampanyas\u0131 \xF6neriyor; kar\u015F\u0131l\u0131\u011F\u0131nda k\xFCt\xFCphaneye bir mezunun ad\u0131n\u0131n verilmesini istiyor.",
+      situation: "The alumni association proposes a giving campaign for library study space and a scholarship fund; in return it wants the library named after an alumnus.",
       choices: [
         {
           id: "a",
-          label: "Kampanyay\u0131 ba\u015Flat, isim hakk\u0131n\u0131 ver",
-          description: "Ba\u011F\u0131\u015F gelir; isim tart\u0131\u015Fmas\u0131 \xE7\u0131kabilir.",
+          label: "Launch the campaign and grant naming rights",
+          description: "The gift arrives; a naming dispute may follow.",
           effects: {
             MS: 4,
             AI: 2,
             PM: -1
           },
-          outcome: "Kampanya hedefini a\u015Ft\u0131; yeni \xE7al\u0131\u015Fma salonu a\xE7\u0131ld\u0131.",
+          outcome: "The campaign beat its target; a new study hall opened.",
           cashDelta: 8
         },
         {
           id: "b",
-          label: "Ba\u011F\u0131\u015F\u0131 kabul et, isim yerine te\u015Fekk\xFCr plaketi",
-          description: "Daha m\xFCtevaz\u0131 ba\u011F\u0131\u015F, tart\u0131\u015Fma yok.",
+          label: "Accept the gift, with a thank-you plaque instead of naming",
+          description: "A more modest gift, and no controversy.",
           effects: {
             MS: 2,
             PM: 1
           },
-          outcome: "Mezunlar kampanyaya destek verdi.",
+          outcome: "Alumni supported the campaign.",
           cashDelta: 4
         },
         {
           id: "c",
-          label: "Kampanyay\u0131 ertele",
-          description: "Haz\u0131rl\u0131k i\xE7in zaman kazan\u0131l\u0131r.",
+          label: "Postpone the campaign",
+          description: "Time is gained for preparation.",
           effects: {
             MS: -1
           },
-          outcome: "Mezunlar derne\u011Fi ba\u015Fka projelere y\xF6neldi."
+          outcome: "The alumni association turned to other projects."
         }
       ],
       tone: "firsat"
@@ -2116,7 +2766,7 @@ var events_default = {
     {
       id: "kk18",
       type: "karar_karti",
-      title: "Laboratuvar G\xFCvenli\u011Fi Denetimi",
+      title: "Laboratory Safety Inspection",
       board: "yonetim_kurulu",
       category: "altyapi",
       seasons: [
@@ -2134,30 +2784,30 @@ var events_default = {
       },
       cooldownTerms: 3,
       weight: 6,
-      situation: "Kimya laboratuvar\u0131nda k\xFC\xE7\xFCk bir \xE7eker ocak ar\u0131zas\u0131 ya\u015Fand\u0131; kimse yaralanmad\u0131 ama i\u015F sa\u011Fl\u0131\u011F\u0131 ve g\xFCvenli\u011Fi denetimi eksikleri listeledi.",
+      situation: "A fume hood failed briefly in the chemistry lab; no one was hurt, but the occupational health and safety inspection listed gaps.",
       choices: [
         {
           id: "a",
-          label: "T\xFCm laboratuvarlar\u0131 yenile ve e\u011Fitim ver",
-          description: "Kapsaml\u0131 g\xFCvenlik yat\u0131r\u0131m\u0131.",
+          label: "Upgrade every laboratory and provide training",
+          description: "A comprehensive safety investment.",
           effects: {
             AK: 3,
             PM: 3,
             OM: 1,
             MS: -3
           },
-          outcome: "Denetim '\xF6rnek uygulama' notu verdi.",
+          outcome: "The inspection rated it an exemplary practice.",
           cashDelta: -6
         },
         {
           id: "b",
-          label: "Sadece ar\u0131zal\u0131 laboratuvar\u0131 onar",
-          description: "H\u0131zl\u0131 ve ucuz.",
+          label: "Repair only the faulty laboratory",
+          description: "Fast and inexpensive.",
           effects: {
             PM: 1,
             MS: -1
           },
-          outcome: "Ar\u0131za giderildi; di\u011Fer laboratuvarlar s\u0131ras\u0131n\u0131 bekliyor.",
+          outcome: "The fault was fixed; the other laboratories are still waiting their turn.",
           cashDelta: -2,
           delayed: [
             {
@@ -2165,20 +2815,20 @@ var events_default = {
               effects: {
                 PM: -2
               },
-              note: "Ba\u015Fka bir laboratuvarda benzer ar\u0131za \xE7\u0131kt\u0131."
+              note: "A similar fault appeared in another laboratory."
             }
           ]
         },
         {
           id: "c",
-          label: "Laboratuvar kullan\u0131m\u0131n\u0131 k\u0131s\u0131tla",
-          description: "Risk azal\u0131r; uygulama dersleri aksar.",
+          label: "Restrict laboratory use",
+          description: "Risk falls; lab and studio classes are disrupted.",
           effects: {
             OM: -2,
             AC: -2,
             PM: 1
           },
-          outcome: "Uygulama dersleri seyreldi."
+          outcome: "Lab and studio classes thinned out."
         }
       ],
       tone: "kriz"
@@ -2186,7 +2836,7 @@ var events_default = {
     {
       id: "kk19",
       type: "karar_karti",
-      title: "Uluslararas\u0131 \xD6\u011Frenci Ba\u015Fvuru Dalgas\u0131",
+      title: "Wave of International Student Applications",
       board: "yonetim_kurulu",
       category: "uluslararasi",
       seasons: [
@@ -2199,40 +2849,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 3,
       weight: 5,
-      situation: "Uluslararas\u0131 \xF6\u011Frenci ba\u015Fvurular\u0131 ge\xE7en y\u0131la g\xF6re y\xFCzde 40 artt\u0131. Yurt kapasitesi ve T\xFCrk\xE7e haz\u0131rl\u0131k s\u0131n\u0131flar\u0131 s\u0131n\u0131rl\u0131.",
+      situation: "International student applications rose 40 percent from last year. Dormitory capacity and Turkish preparatory classes are limited.",
       choices: [
         {
           id: "a",
-          label: "Kontenjan\u0131 art\u0131r, haz\u0131rl\u0131k s\u0131n\u0131f\u0131 a\xE7",
-          description: "Yeni haz\u0131rl\u0131k \u015Fubesi ve yurt d\xFCzenlemesi.",
+          label: "Raise the quota and open a preparatory class",
+          description: "A new preparatory section and dormitory arrangements.",
           effects: {
             AI: 4,
             MS: 3,
             OM: -2
           },
-          outcome: "Uluslararas\u0131 \xF6\u011Frenci oran\u0131 y\xFCkseldi; haz\u0131rl\u0131k s\u0131n\u0131flar\u0131 doldu.",
+          outcome: "The international student share rose; preparatory classes filled.",
           cashDelta: 2
         },
         {
           id: "b",
-          label: "Kontenjan\u0131 sabit tut",
-          description: "Mevcut kapasite korunur.",
+          label: "Keep the quota unchanged",
+          description: "Current capacity is preserved.",
           effects: {
             OM: 1,
             AI: -1
           },
-          outcome: "Ba\u015Fvuranlar\u0131n bir k\u0131sm\u0131 ba\u015Fka \xFCniversitelere y\xF6neldi."
+          outcome: "Some applicants turned to other universities."
         },
         {
           id: "c",
-          label: "\xC7evrim i\xE7i T\xFCrk\xE7e haz\u0131rl\u0131k program\u0131",
-          description: "Esnek ve d\xFC\u015F\xFCk maliyetli; uyum s\xFCreci zorla\u015Fabilir.",
+          label: "Online Turkish preparatory program",
+          description: "Flexible and low-cost; the adjustment process may become harder.",
           effects: {
             AI: 2,
             MS: 1,
             AK: -1
           },
-          outcome: "Program ilgi g\xF6rd\xFC; y\xFCz y\xFCze uyum etkinlikleri azald\u0131.",
+          outcome: "The program drew interest; in-person orientation events declined.",
           cashDelta: -1
         }
       ],
@@ -2241,7 +2891,7 @@ var events_default = {
     {
       id: "kk20",
       type: "karar_karti",
-      title: "G\xFCz A\xE7\u0131l\u0131\u015F T\xF6reni ve Oryantasyon",
+      title: "Fall Opening Ceremony and Orientation",
       board: "senato",
       category: "kampus_yasami",
       seasons: [
@@ -2255,40 +2905,40 @@ var events_default = {
       trigger: {},
       cooldownTerms: 2,
       weight: 5,
-      situation: "Yeni akademik y\u0131l ba\u015Fl\u0131yor. A\xE7\u0131l\u0131\u015F t\xF6reni i\xE7in konu\u015Fmac\u0131, oryantasyon program\u0131 ve kamp\xFCs kar\u015F\u0131lama stantlar\u0131 planlan\u0131yor.",
+      situation: "The new academic year is starting. A speaker for the opening ceremony, an orientation program, and campus welcome booths are being planned.",
       choices: [
         {
           id: "a",
-          label: "B\xFCy\xFCk a\xE7\u0131l\u0131\u015F ve \xFC\xE7 g\xFCnl\xFCk oryantasyon",
-          description: "Tan\u0131nm\u0131\u015F mezun konu\u015Fmac\u0131, kamp\xFCs turlar\u0131 ve topluluk tan\u0131t\u0131mlar\u0131.",
+          label: "Large opening and three-day orientation",
+          description: "A well-known alumni speaker, campus tours, and club introductions.",
           effects: {
             OM: 4,
             AI: 2,
             MS: -1
           },
-          outcome: "Yeni \xF6\u011Frenciler kamp\xFCse h\u0131zl\u0131 uyum sa\u011Flad\u0131.",
+          outcome: "New students settled into campus quickly.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "B\xF6l\xFCm bazl\u0131 sade oryantasyon",
-          description: "Her b\xF6l\xFCm kendi tan\u0131t\u0131m\u0131n\u0131 yapar.",
+          label: "Simple department-level orientation",
+          description: "Each department runs its own introduction.",
           effects: {
             OM: 2,
             PM: -1
           },
-          outcome: "Samimi ama da\u011F\u0131n\u0131k bir ba\u015Flang\u0131\xE7 oldu.",
+          outcome: "It was a warm but scattered start.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "T\xF6reni \xE7evrim i\xE7i yap",
-          description: "Maliyet d\xFC\u015Fer; heyecan azal\u0131r.",
+          label: "Hold the ceremony online",
+          description: "Cost falls; excitement fades.",
           effects: {
             MS: 1,
             OM: -2
           },
-          outcome: "Kat\u0131l\u0131m d\xFC\u015F\xFCk kald\u0131.",
+          outcome: "Attendance stayed low.",
           cashDelta: 1
         }
       ],
@@ -2299,7 +2949,7 @@ var events_default = {
     {
       id: "sg01",
       type: "senato_gundemi",
-      title: "Yapay Zek\xE2 ve Akademik D\xFCr\xFCstl\xFCk Y\xF6nergesi",
+      title: "Artificial Intelligence and Academic Integrity Directive",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2310,9 +2960,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "\xDCretken yapay zek\xE2 ara\xE7lar\u0131yla yaz\u0131lm\u0131\u015F \xF6devler art\u0131nca bir y\xF6nerge tasla\u011F\u0131 senatoya geldi: kaynak g\xF6stererek kullan\u0131m serbest, s\u0131navlarda yasak, ihlalde disiplin s\xFCreci.",
+      situation: "As assignments written with generative AI tools increased, a draft directive reached the senate: use with citation is allowed, use in exams is banned, and violations go to discipline.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 1,
@@ -2323,8 +2973,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2332,24 +2982,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Y\xF6nerge y\xFCr\xFCrl\xFC\u011Fe girdi; ders izlencelerine yapay zek\xE2 kullan\u0131m beyan\u0131 eklendi.",
-        ret: "Taslak reddedildi; b\xF6l\xFCmler kendi kurallar\u0131n\u0131 uygulamaya devam etti, \xF6\u011Frenciler tutars\u0131zl\u0131ktan yak\u0131nd\u0131.",
-        erteleme: "Konu komisyona havale edildi; bir sonraki senatoda yeniden g\xF6r\xFC\u015F\xFClecek."
+        kabul: "The directive took effect; an AI-use statement was added to course syllabi.",
+        ret: "The draft was rejected; departments kept applying their own rules, and students complained about the inconsistency.",
+        erteleme: "The matter was referred to committee; it will be discussed again at the next senate."
       },
       outcomeEffects: {
         kabul: {
@@ -2370,7 +3020,7 @@ var events_default = {
     {
       id: "sg02",
       type: "senato_gundemi",
-      title: "Yeni Fak\xFClte A\xE7\u0131l\u0131\u015F\u0131: Sa\u011Fl\u0131k Bilimleri Fak\xFCltesi",
+      title: "New Faculty Opening: Faculty of Health Sciences",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2382,9 +3032,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Sa\u011Fl\u0131k bilimleri alan\u0131nda yeni bir fak\xFClte kurulmas\u0131 \xF6neriliyor. Kadro, bina ve uygulama hastanesi i\u015F birli\u011Fi gerekiyor.",
+      situation: "A new faculty in health sciences is proposed. It will need posts, a building, and a partnership with a teaching hospital.",
       threshold: "ucte_iki",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin \xFC\xE7te ikisi",
+      thresholdRule: "Two-thirds of weighted support",
       stakeholders: {
         yonetim: 2,
         fenMuh: 0,
@@ -2395,8 +3045,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2404,24 +3054,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Fak\xFClte kurulu\u015F dosyas\u0131 Y\xD6K'e g\xF6nderilmek \xFCzere kabul edildi.",
-        ret: "\xD6neri reddedildi; mevcut y\xFCksekokul yap\u0131s\u0131yla devam karar\u0131 al\u0131nd\u0131.",
-        erteleme: "Fizibilite raporu istenerek karar ertelendi."
+        kabul: "The faculty founding file was approved for submission to Y\xD6K (Council of Higher Education).",
+        ret: "The proposal was rejected; it was decided to continue with the current school structure.",
+        erteleme: "The decision was postponed pending a feasibility report."
       },
       outcomeEffects: {
         kabul: {
@@ -2446,7 +3096,7 @@ var events_default = {
     {
       id: "sg03",
       type: "senato_gundemi",
-      title: "Zorunlu Yabanc\u0131 Dil Haz\u0131rl\u0131k ve M\xFCfredat Reformu",
+      title: "Required Foreign-Language Prep and Curriculum Reform",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2457,9 +3107,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Baz\u0131 programlarda zorunlu haz\u0131rl\u0131k s\u0131n\u0131f\u0131 kald\u0131r\u0131l\u0131p mesleki dil derslerinin m\xFCfredata yay\u0131lmas\u0131 \xF6neriliyor.",
+      situation: "Some programs propose dropping the required preparatory year and spreading professional language courses across the curriculum.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 0,
         fenMuh: 1,
@@ -2470,8 +3120,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2479,24 +3129,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Reform kabul edildi; yeni m\xFCfredat gelecek g\xFCz uygulanacak.",
-        ret: "Zorunlu haz\u0131rl\u0131k korundu.",
-        erteleme: "Pilot uygulama i\xE7in bir y\u0131l beklenecek."
+        kabul: "The reform passed; the new curriculum will apply next fall.",
+        ret: "The required preparatory year was kept.",
+        erteleme: "A year will be spent waiting for a pilot."
       },
       outcomeEffects: {
         kabul: {
@@ -2517,7 +3167,7 @@ var events_default = {
     {
       id: "sg04",
       type: "senato_gundemi",
-      title: "Hibrit Ders Politikas\u0131",
+      title: "Hybrid Course Policy",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2528,9 +3178,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Teorik derslerin y\xFCzde 30'una kadar\u0131n\u0131n \xE7evrim i\xE7i yap\u0131labilmesi \xF6neriliyor. Derslik s\u0131k\u0131\u015F\u0131kl\u0131\u011F\u0131 azalacak ama devam ve etkile\u015Fim tart\u0131\u015F\u0131l\u0131yor.",
+      situation: "A proposal would allow up to 30 percent of lecture courses to be taught online. Classroom crowding would ease, but attendance and interaction are being debated.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 1,
@@ -2541,8 +3191,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2550,24 +3200,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Hibrit ders politikas\u0131 kabul edildi; \xE7evrim i\xE7i ders kay\u0131t altyap\u0131s\u0131 g\xFC\xE7lendirildi.",
-        ret: "T\xFCm dersler y\xFCz y\xFCze kalmaya devam etti.",
-        erteleme: "Bir d\xF6nemlik pilot i\xE7in karar sonraya b\u0131rak\u0131ld\u0131."
+        kabul: "The hybrid course policy passed; online lecture-recording infrastructure was strengthened.",
+        ret: "All courses remained fully in person.",
+        erteleme: "The decision was deferred for a one-term pilot."
       },
       outcomeEffects: {
         kabul: {
@@ -2588,7 +3238,7 @@ var events_default = {
     {
       id: "sg05",
       type: "senato_gundemi",
-      title: "Ye\u015Fil ve Yaya Kamp\xFCs D\xF6n\xFC\u015F\xFCm\xFC",
+      title: "Green and Pedestrian Campus Transformation",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2600,9 +3250,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Kamp\xFCs merkezindeki otoparklar\u0131n ta\u015F\u0131narak yaya yollar\u0131, bisiklet \u015Feritleri ve g\xFCne\u015F panelleri kurulmas\u0131 \xF6neriliyor.",
+      situation: "A proposal would move parking out of the campus center and add pedestrian paths, bike lanes, and solar panels.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 1,
@@ -2613,8 +3263,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2622,24 +3272,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "D\xF6n\xFC\u015F\xFCm plan\u0131 kabul edildi; ilk etap yaz d\xF6neminde ba\u015Flayacak.",
-        ret: "Plan reddedildi; otopark d\xFCzeni korundu.",
-        erteleme: "Ula\u015F\u0131m anketi yap\u0131lmas\u0131na karar verildi."
+        kabul: "The transformation plan passed; the first phase will start in the summer term.",
+        ret: "The plan was rejected; the parking layout was kept.",
+        erteleme: "It was decided to run a transport survey."
       },
       outcomeEffects: {
         kabul: {
@@ -2664,7 +3314,7 @@ var events_default = {
     {
       id: "sg06",
       type: "senato_gundemi",
-      title: "\xD6l\xE7me-De\u011Ferlendirme ve B\xFCt\xFCnleme Hakk\u0131",
+      title: "Assessment and the Right to a Makeup Exam",
       board: "senato",
       category: "senato",
       seasons: [
@@ -2676,9 +3326,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Ba\u011F\u0131l de\u011Ferlendirme s\u0131n\u0131rlar\u0131 ve b\xFCt\xFCnleme s\u0131nav\u0131 hakk\u0131 yeniden d\xFCzenlenmek isteniyor.",
+      situation: "There is a proposal to revise the curve thresholds and the right to a makeup exam.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 0,
         fenMuh: -1,
@@ -2689,8 +3339,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -2698,24 +3348,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "B\xFCt\xFCnleme hakk\u0131 geni\u015Fletildi; de\u011Ferlendirme ilkeleri standartla\u015Ft\u0131.",
-        ret: "Mevcut sistem korundu.",
-        erteleme: "\xD6\u011Frenci g\xF6r\xFC\u015Fleri toplanarak yeniden g\xFCndeme al\u0131nacak."
+        kabul: "The makeup-exam right was expanded; assessment principles were standardized.",
+        ret: "The current system was kept.",
+        erteleme: "Student views will be collected and the item brought back."
       },
       outcomeEffects: {
         kabul: {
@@ -2737,7 +3387,7 @@ var events_default = {
       id: "ro_rektor",
       type: "rol_olayi",
       role: "rektor",
-      title: "Bakanl\u0131ktan S\xFCrpriz Ziyaret",
+      title: "Surprise Visit from the Ministry",
       seasons: [
         "guz",
         "bahar"
@@ -2752,105 +3402,105 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Rekt\xF6r \xD6zel Kalemi",
-          text: "Hocam, yar\u0131n \xF6\u011Fleden sonra \xFCst d\xFCzey bir heyet kamp\xFCs\xFC ziyaret edecek. Program hen\xFCz belli de\u011Fil; heyete neyi g\xF6stermek istersiniz?",
+          speaker: "Rector's Private Office",
+          text: "Rector, a senior delegation will visit campus tomorrow afternoon. The program is not set yet; what would you like to show them?",
           choices: [
             {
               id: "n1_s1",
-              label: "Ara\u015Ft\u0131rma laboratuvarlar\u0131n\u0131 g\xF6ster",
+              label: "Show the research laboratories",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "\xD6\u011Frenci meydan\u0131 ve topluluklar\u0131 g\xF6ster",
+              label: "Show the student square and the clubs",
               next: "n2b"
             },
             {
               id: "n1_s3",
-              label: "Stratejik plan sunumu yap",
+              label: "Give a strategic plan presentation",
               next: "n2c"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Profes\xF6r (Laboratuvar Sorumlusu)",
-          text: "Hocam, laboratuvar haz\u0131r ama cihaz\u0131n biri bak\u0131mda. Yine de gururla g\xF6sterebiliriz; \xF6\u011Frenciler posterlerini haz\u0131rlad\u0131.",
+          speaker: "Professor (Laboratory Supervisor)",
+          text: "Rector, the lab is ready, but one instrument is under repair. We can still show it with pride; the students have prepared their posters.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Poster sunumunu \xF6ne \xE7\u0131kar",
+              label: "Put the poster session first",
               next: null,
               effects: {
                 AC: 3,
                 AI: 3
               },
-              outcome: "Heyet \xF6\u011Frenci posterlerinden etkilendi; ara\u015Ft\u0131rma i\u015F birli\u011Fi daveti geldi."
+              outcome: "The delegation was impressed by the student posters; a research collaboration invitation arrived."
             },
             {
               id: "n2a_s2",
-              label: "Bak\u0131mdaki cihaz i\xE7in ek b\xFCt\xE7e talep et",
+              label: "Request extra budget for the device under repair",
               next: null,
               effects: {
                 MS: 2,
                 AI: 1
               },
               cashDelta: 6,
-              outcome: "Bak\u0131m \xF6dene\u011Fi h\u0131zland\u0131r\u0131ld\u0131."
+              outcome: "The maintenance allocation was expedited."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "SKS Daire Ba\u015Fkan\u0131",
-          text: "Meydan haz\u0131r hocam, topluluklar stant a\xE7mak i\xE7in can at\u0131yor. Yaln\u0131z ses sistemi biraz eski.",
+          speaker: "Director of Student Life",
+          text: "The square is ready, Director. The clubs are eager to open booths. Only the sound system is a bit old.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Topluluklara sahne ver",
+              label: "Give the clubs the stage",
               next: null,
               effects: {
                 OM: 4,
                 AI: 2
               },
               cashDelta: -2,
-              outcome: "Heyet kamp\xFCs ya\u015Fam\u0131n\u0131 canl\u0131 buldu."
+              outcome: "The delegation found campus life lively."
             },
             {
               id: "n2b_s2",
-              label: "K\u0131sa bir kar\u015F\u0131lama ile yetin",
+              label: "Settle for a brief welcome",
               next: null,
               effects: {
                 OM: 1
               },
-              outcome: "Ziyaret sorunsuz ama s\u0131radan ge\xE7ti."
+              outcome: "The visit went smoothly but felt ordinary."
             }
           ]
         },
         n2c: {
           id: "n2c",
-          speaker: "Genel Sekreter",
-          text: "Sunum haz\u0131r hocam, ama son iki d\xF6nemin g\xF6stergelerinde \xF6\u011Frenci memnuniyeti d\xFC\u015F\xFC\u015Fte. Grafi\u011Fi oldu\u011Fu gibi mi b\u0131rakal\u0131m?",
+          speaker: "Secretary General",
+          text: "The presentation is ready, Rector, but student satisfaction has been falling in the last two terms' indicators. Should we leave the chart as it is?",
           choices: [
             {
               id: "n2c_s1",
-              label: "Verileri \u015Feffaf sun, iyile\u015Ftirme plan\u0131n\u0131 anlat",
+              label: "Present the data transparently and explain the improvement plan",
               next: null,
               effects: {
                 AK: 3,
                 AI: 2
               },
-              outcome: "\u015Eeffafl\u0131k takdir edildi; iyile\u015Ftirme plan\u0131 destek g\xF6rd\xFC."
+              outcome: "The transparency was appreciated; the improvement plan won support."
             },
             {
               id: "n2c_s2",
-              label: "Grafi\u011Fi sunumdan \xE7\u0131kar",
+              label: "Remove the chart from the presentation",
               next: null,
               effects: {
                 AI: -2,
                 AK: -2
               },
-              outcome: "Heyet eksik veriyi fark etti; sorular sertle\u015Fti."
+              outcome: "The delegation noticed the missing data; the questions grew sharper."
             }
           ]
         }
@@ -2860,7 +3510,7 @@ var events_default = {
       id: "ro_dekan",
       type: "rol_olayi",
       role: "dekan",
-      title: "Fak\xFClte Kurulunda Ders Program\u0131 Krizi",
+      title: "Timetable Crisis in the Faculty Board",
       seasons: [
         "guz"
       ],
@@ -2874,71 +3524,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Fak\xFClte Sekreteri",
-          text: "Say\u0131n Dekan\u0131m, \xFC\xE7 b\xF6l\xFCm ayn\u0131 amfiyi sal\u0131 sabah\u0131 i\xE7in istemi\u015F. B\xF6l\xFCm ba\u015Fkanlar\u0131 kap\u0131da bekliyor.",
+          speaker: "Faculty Secretary",
+          text: "Dean, three departments have requested the same amphitheater for Tuesday morning. The chairs are waiting at the door.",
           choices: [
             {
               id: "n1_s1",
-              label: "B\xF6l\xFCm ba\u015Fkanlar\u0131n\u0131 birlikte dinle",
+              label: "Hear the department chairs together",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Program\u0131 derslik kapasitesine g\xF6re kendin yap",
+              label: "Build the timetable yourself around classroom capacity",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "B\xF6l\xFCm Ba\u015Fkan\u0131",
-          text: "Hocam, bizim \xFC\xE7\xFCnc\xFC s\u0131n\u0131flar laboratuvardan \xE7\u0131k\u0131p hemen bu derse giriyor; saat de\u011Fi\u015Firse zincir bozulur.",
+          speaker: "Department Chair",
+          text: "Professor, our third-years leave the lab and come straight into this class; if the hour changes, the chain breaks.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ortak bir uzla\u015Fma \xF6ner",
+              label: "Propose a shared compromise",
               next: null,
               effects: {
                 PM: 3,
                 OM: 1
               },
-              outcome: "B\xF6l\xFCmler uzla\u015Ft\u0131; biri dersi \xF6\u011Fleden sonraya ald\u0131."
+              outcome: "The departments compromised; one moved the class to the afternoon."
             },
             {
               id: "n2a_s2",
-              label: "K\u0131demli b\xF6l\xFCme \xF6ncelik ver",
+              label: "Give priority to the senior department",
               next: null,
               effects: {
                 PM: -2,
                 OM: -1
               },
-              outcome: "Karar h\u0131zl\u0131 \xE7\u0131kt\u0131 ama di\u011Fer b\xF6l\xFCm k\u0131r\u0131ld\u0131."
+              outcome: "The decision came quickly, but the other department was hurt."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Frenci Temsilcisi",
-          text: "Hocam, yeni programda iki dersimiz \xFCst \xFCste \xE7ak\u0131\u015F\u0131yor, haberimiz olmadan de\u011Fi\u015Fmi\u015F.",
+          speaker: "Student Representative",
+          text: "Professor, two of our courses now clash back to back; the schedule changed without our knowing.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Program\u0131 \xF6\u011Frencilerle g\xF6zden ge\xE7ir",
+              label: "Review the schedule with students",
               next: null,
               effects: {
                 OM: 3,
                 PM: 1
               },
-              outcome: "\xC7ak\u0131\u015Fmalar giderildi."
+              outcome: "The clashes were resolved."
             },
             {
               id: "n2b_s2",
-              label: "Program kesinle\u015Fti de",
+              label: "Say the schedule is final",
               next: null,
               effects: {
                 OM: -3
               },
-              outcome: "\xC7ak\u0131\u015Fma d\xF6nem boyunca s\xFCrd\xFC."
+              outcome: "The clash lasted the whole term."
             }
           ]
         }
@@ -2948,7 +3598,7 @@ var events_default = {
       id: "ro_bolum",
       type: "rol_olayi",
       role: "bolum",
-      title: "Ders De\u011Ferlendirme Anketi Sonu\xE7lar\u0131",
+      title: "Course Evaluation Survey Results",
       seasons: [
         "guz",
         "bahar"
@@ -2963,73 +3613,73 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "B\xF6l\xFCm Sekreteri",
-          text: "Hocam, d\xF6nem sonu ders de\u011Ferlendirme anketleri geldi. Bir dersin puan\u0131 \xE7ok d\xFC\u015F\xFCk; hocas\u0131 da sonu\xE7lar\u0131 g\xF6rmek istiyor.",
+          speaker: "Department Secretary",
+          text: "Professor, the end-of-term course evaluation surveys have arrived. One course scored very low, and the instructor wants to see the results.",
           choices: [
             {
               id: "n1_s1",
-              label: "Hocayla ba\u015F ba\u015Fa konu\u015F",
+              label: "Speak with the instructor privately",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Sonu\xE7lar\u0131 b\xF6l\xFCm kurulunda payla\u015F",
+              label: "Share the results in the department board",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "\xD6\u011Fretim \xDCyesi",
-          text: "\xD6\u011Frenciler dersi zor bulmu\u015F. Ben standard\u0131 d\xFC\u015F\xFCrmem ama belki anlat\u0131m y\xF6ntemini de\u011Fi\u015Ftirebilirim.",
+          speaker: "Faculty Member",
+          text: "Students found the course hard. I will not lower the standard, but I might change how I teach it.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ment\xF6rl\xFCk ve ders tasar\u0131m deste\u011Fi \xF6ner",
+              label: "Offer mentoring and course-design support",
               next: null,
               effects: {
                 AK: 3,
                 PM: 2
               },
               cashDelta: -1,
-              outcome: "Hoca yeni y\xF6ntemler denedi; sonraki d\xF6nem puanlar y\xFCkseldi."
+              outcome: "The instructor tried new methods; scores rose the following term."
             },
             {
               id: "n2a_s2",
-              label: "Dersi ba\u015Fka hocaya ver",
+              label: "Give the course to another instructor",
               next: null,
               effects: {
                 PM: -3,
                 AK: 1
               },
-              outcome: "Ders de\u011Fi\u015Fti ama hoca motivasyonunu kaybetti."
+              outcome: "The course changed hands, but the instructor lost motivation."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Fretim \xDCyesi",
-          text: "Sonu\xE7lar\u0131 herkesin \xF6n\xFCnde konu\u015Fmak do\u011Fru mu? Bu bir yarg\u0131lama gibi olur.",
+          speaker: "Faculty Member",
+          text: "Is it right to discuss the results in front of everyone? It would feel like a trial.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Sonu\xE7lar\u0131 anonim \xF6zet olarak sun",
+              label: "Present the results as an anonymous summary",
               next: null,
               effects: {
                 AK: 2,
                 PM: 1
               },
-              outcome: "B\xF6l\xFCm genel iyile\u015Ftirme kararlar\u0131 ald\u0131."
+              outcome: "The department adopted general improvement measures."
             },
             {
               id: "n2b_s2",
-              label: "\u0130simleri a\xE7\u0131k\xE7a payla\u015F",
+              label: "Share the names openly",
               next: null,
               effects: {
                 PM: -4,
                 AK: 1
               },
-              outcome: "Toplant\u0131 gergin bitti."
+              outcome: "The meeting ended in tension."
             }
           ]
         }
@@ -3039,7 +3689,7 @@ var events_default = {
       id: "ro_profesor",
       type: "rol_olayi",
       role: "profesor",
-      title: "Doktora \xD6\u011Frencisinin Makale \u0130kilemi",
+      title: "A Doctoral Student's Paper Dilemma",
       seasons: [
         "guz",
         "bahar"
@@ -3054,67 +3704,67 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Doktora \xD6\u011Frencisi",
-          text: "Hocam, makalemiz ikinci kez 'min\xF6r revizyon' ald\u0131. Ama bir dergi bize h\u0131zl\u0131 yay\u0131n i\xE7in \xFCcretli se\xE7enek \xF6nerdi; biraz \u015F\xFCpheli g\xF6r\xFCn\xFCyor.",
+          speaker: "Doctoral Student",
+          text: "Professor, our paper received a second minor revision. But a journal offered us a paid fast-track option; it looks a little suspicious.",
           choices: [
             {
               id: "n1_s1",
-              label: "Revizyonu birlikte yap\u0131p ayn\u0131 dergiye d\xF6n",
+              label: "Do the revision together and return to the same journal",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "H\u0131zl\u0131 yay\u0131n se\xE7ene\u011Fini ara\u015Ft\u0131r",
+              label: "Look into the fast-track publication option",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Doktora \xD6\u011Frencisi",
-          text: "Hakemlerin istedi\u011Fi ek analiz iki hafta s\xFCrer hocam, ama yap\u0131labilir.",
+          speaker: "Doctoral Student",
+          text: "The extra analysis the reviewers want will take two weeks, Professor, but it can be done.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ek analizi birlikte planla",
+              label: "Plan the extra analysis together",
               next: null,
               effects: {
                 AC: 4,
                 PM: 1
               },
-              outcome: "Makale kabul edildi; \xF6\u011Frenci ilk yay\u0131n\u0131n\u0131n sevincini ya\u015Fad\u0131."
+              outcome: "The paper was accepted; the student celebrated a first publication."
             },
             {
               id: "n2a_s2",
-              label: "Revizyonu \xF6\u011Frenciye b\u0131rak",
+              label: "Leave the revision to the student",
               next: null,
               effects: {
                 AC: 1,
                 PM: -1
               },
-              outcome: "Revizyon gecikti; s\xFCre\xE7 uzad\u0131."
+              outcome: "The revision was delayed; the process dragged on."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Doktora \xD6\u011Frencisi",
-          text: "Derginin edit\xF6r kurulunu bulamad\u0131m hocam, ama kabul s\xF6z\xFC veriyorlar.",
+          speaker: "Doctoral Student",
+          text: "I could not find the journal's editorial board, Professor, but they are promising acceptance.",
           choices: [
             {
               id: "n2b_s1",
-              label: "\u015E\xFCpheli dergilerden uzak dur, ba\u015Fka nitelikli dergi dene",
+              label: "Stay away from questionable journals and try another reputable one",
               next: null,
               effects: {
                 AC: 2,
                 AI: 2,
                 AK: 1
               },
-              outcome: "Makale nitelikli ba\u015Fka bir dergiye g\xF6nderildi."
+              outcome: "The paper was sent to another reputable journal."
             },
             {
               id: "n2b_s2",
-              label: "H\u0131zl\u0131 yay\u0131n\u0131 kabul et",
+              label: "Accept the fast-track publication",
               next: null,
               effects: {
                 AC: 1,
@@ -3122,7 +3772,7 @@ var events_default = {
                 AK: -2
               },
               cashDelta: -2,
-              outcome: "Yay\u0131n \xE7\u0131kt\u0131 ama b\xF6l\xFCmde 'bu dergi g\xFCvenilir mi' tart\u0131\u015Fmas\u0131 ba\u015Flad\u0131."
+              outcome: 'The paper appeared, but a debate began in the department: "Is this journal reliable?"'
             }
           ]
         }
@@ -3132,7 +3782,7 @@ var events_default = {
       id: "ro_genelsekreter",
       type: "rol_olayi",
       role: "genelsekreter",
-      title: "EBYS'de Kaybolan Evrak",
+      title: "Missing Files in the Records System",
       seasons: [
         "guz",
         "bahar",
@@ -3148,70 +3798,70 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Yaz\u0131 \u0130\u015Fleri \u015Eefi",
-          text: "Genel Sekreterim, senatoya gidecek \xFC\xE7 dosya elektronik belge sisteminde 'beklemede' g\xF6r\xFCn\xFCyor, ama kimse kimde oldu\u011Funu bilmiyor. Toplant\u0131 yar\u0131n.",
+          speaker: "Records Office Chief",
+          text: "Secretary General, three files headed for the senate show as pending in the electronic records system, but no one knows who has them. The meeting is tomorrow.",
           choices: [
             {
               id: "n1_s1",
-              label: "Dosyalar\u0131n izini s\xFCr",
+              label: "Trace the files",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Birimleri telefonla tek tek ara",
+              label: "Call each unit one by one",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Bilgi \u0130\u015Flem Uzman\u0131",
-          text: "Efendim, dosyalar bir paraf ad\u0131m\u0131nda tak\u0131lm\u0131\u015F; paraf yetkisi izinde olan bir personelde.",
+          speaker: "IT Specialist",
+          text: "Director, the files are stuck at an initialing step; the initialing authority sits with a staff member who is on leave.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Vek\xE2let tan\u0131mlay\u0131p s\xFCreci a\xE7",
+              label: "Assign a deputy and unblock the process",
               next: null,
               effects: {
                 PM: 2,
                 AK: 1
               },
-              outcome: "Dosyalar zaman\u0131nda senatoya ula\u015Ft\u0131."
+              outcome: "The files reached the senate on time."
             },
             {
               id: "n2a_s2",
-              label: "\u0130zin d\xF6n\xFC\u015F\xFCn\xFC bekle",
+              label: "Wait for the leave to end",
               next: null,
               effects: {
                 PM: -1,
                 AK: -2
               },
-              outcome: "G\xFCndem bir sonraki toplant\u0131ya kald\u0131."
+              outcome: "The agenda item slipped to the next meeting."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Dekan Sekreteri",
-          text: "Biz dosyay\u0131 ge\xE7en hafta g\xF6nderdik efendim, \xE7\u0131kt\u0131s\u0131 da bizde var.",
+          speaker: "Dean's Secretary",
+          text: "We sent the file last week, Director. We also have the printout.",
           choices: [
             {
               id: "n2b_s1",
-              label: "\xC7\u0131kt\u0131 \xFCzerinden s\xFCreci ilerlet",
+              label: "Move the process forward with the printout",
               next: null,
               effects: {
                 PM: 1
               },
-              outcome: "Toplant\u0131 planland\u0131\u011F\u0131 gibi yap\u0131ld\u0131."
+              outcome: "The meeting went ahead as planned."
             },
             {
               id: "n2b_s2",
-              label: "S\xFCreci yeniden ba\u015Flat",
+              label: "Restart the process",
               next: null,
               effects: {
                 PM: -2
               },
-              outcome: "Herkes ayn\u0131 evrak\u0131 ikinci kez haz\u0131rlad\u0131."
+              outcome: "Everyone prepared the same paperwork a second time."
             }
           ]
         }
@@ -3221,7 +3871,7 @@ var events_default = {
       id: "ro_oidb",
       type: "rol_olayi",
       role: "oidb",
-      title: "Ders Kay\u0131t Haftas\u0131nda Sistem Yo\u011Funlu\u011Fu",
+      title: "System Congestion in Course Registration Week",
       seasons: [
         "guz",
         "bahar"
@@ -3236,55 +3886,55 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "\xD6\u011Frenci \u0130\u015Fleri Memuru",
-          text: "Ba\u015Fkan\u0131m, ders kay\u0131t sistemi ilk saatte yo\u011Funluktan yava\u015Flad\u0131; kap\u0131da 40 \xF6\u011Frenci s\u0131ra bekliyor, baz\u0131lar\u0131 'dersler doluyor' diye endi\u015Feli.",
+          speaker: "Student Affairs Officer",
+          text: "Director, the registration system slowed under load in the first hour; 40 students are waiting at the door, and some are worried that classes are filling.",
           choices: [
             {
               id: "n1_s1",
-              label: "Kay\u0131tlar\u0131 s\u0131n\u0131f d\xFCzeyine g\xF6re saatlere b\xF6l",
+              label: "Split registration into time slots by class year",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Ek kontenjan a\xE7\u0131p sistemi rahatlat",
+              label: "Open extra seats and ease the system",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "\xD6\u011Frenci",
-          text: "Ba\u015Fkan\u0131m, benim saatim ak\u015Fam; ama o saate kadar istedi\u011Fim se\xE7meli dolar m\u0131?",
+          speaker: "Student",
+          text: "Director, my slot is in the evening; will the elective I want fill up before then?",
           choices: [
             {
               id: "n2a_s1",
-              label: "Pop\xFCler se\xE7melilere yedek kontenjan ay\u0131r",
+              label: "Reserve extra seats in popular electives",
               next: null,
               effects: {
                 OM: 3,
                 AK: 1
               },
-              outcome: "Kay\u0131tlar d\xFCzenli tamamland\u0131."
+              outcome: "Registration finished in an orderly way."
             },
             {
               id: "n2a_s2",
-              label: "Saat plan\u0131n\u0131 de\u011Fi\u015Ftirme",
+              label: "Do not change the time plan",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "Ak\u015Fam kay\u0131t olanlar baz\u0131 se\xE7melileri ka\xE7\u0131rd\u0131."
+              outcome: "Students registering in the evening missed some electives."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "B\xF6l\xFCm Ba\u015Fkan\u0131",
-          text: "Ek kontenjan a\xE7arsan\u0131z s\u0131n\u0131f mevcudu 80'i ge\xE7er, uygulama imk\xE2ns\u0131z olur.",
+          speaker: "Department Chair",
+          text: "If you open extra seats, class size will exceed 80 and practical work becomes impossible.",
           choices: [
             {
               id: "n2b_s1",
-              label: "\u0130kinci \u015Fube a\xE7",
+              label: "Open a second section",
               next: null,
               effects: {
                 OM: 2,
@@ -3292,17 +3942,17 @@ var events_default = {
                 MS: -1
               },
               cashDelta: -2,
-              outcome: "Yeni \u015Fube a\xE7\u0131ld\u0131; ders y\xFCk\xFC biraz artt\u0131."
+              outcome: "A new section opened; teaching load rose slightly."
             },
             {
               id: "n2b_s2",
-              label: "Kontenjan\u0131 koru",
+              label: "Keep the quota",
               next: null,
               effects: {
                 OM: -2,
                 AK: 1
               },
-              outcome: "Baz\u0131 \xF6\u011Frenciler se\xE7meli dersini de\u011Fi\u015Ftirdi."
+              outcome: "Some students changed their elective."
             }
           ]
         }
@@ -3312,7 +3962,7 @@ var events_default = {
       id: "ro_sks",
       type: "rol_olayi",
       role: "sks",
-      title: "Topluluklar Aras\u0131 Stand Kavgas\u0131",
+      title: "Club Booth Dispute",
       seasons: [
         "bahar"
       ],
@@ -3326,70 +3976,70 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Topluluk Dan\u0131\u015Fman\u0131",
-          text: "Ba\u015Fkan\u0131m, iki topluluk \u015Fenlik alan\u0131nda ayn\u0131 k\xF6\u015Fe stand\u0131 i\xE7in anla\u015Fam\u0131yor; biri 'biz ge\xE7en y\u0131l da buradayd\u0131k' diyor.",
+          speaker: "Club Advisor",
+          text: 'Director, two clubs cannot agree on the same corner booth at the festival grounds; one says, "We were here last year too."',
           choices: [
             {
               id: "n1_s1",
-              label: "Topluluk ba\u015Fkanlar\u0131n\u0131 bir araya getir",
+              label: "Bring the club presidents together",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Kura \xE7ek",
+              label: "Draw lots",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "\xD6\u011Frenci Toplulu\u011Fu Ba\u015Fkan\u0131",
-          text: "Biz ge\xE7en y\u0131l \xE7ok emek verdik, yerimizi kaybetmek istemiyoruz.",
+          speaker: "Student Club President",
+          text: "We put in a lot of work last year, and we do not want to lose our spot.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ortak etkinlik alan\u0131 \xF6ner",
+              label: "Propose a shared activity area",
               next: null,
               effects: {
                 OM: 3,
                 PM: 1
               },
               cashDelta: -1,
-              outcome: "\u0130ki topluluk ortak bir at\xF6lye d\xFCzenledi."
+              outcome: "The two clubs ran a joint workshop."
             },
             {
               id: "n2a_s2",
-              label: "Ge\xE7en y\u0131lkine \xF6ncelik ver",
+              label: "Give priority to last year's club",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "Di\u011Fer topluluk karar\u0131 adil bulmad\u0131."
+              outcome: "The other club found the decision unfair."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Frenci Toplulu\u011Fu Ba\u015Fkan\u0131",
-          text: "Kura m\u0131? Peki, ama kazanan k\xF6\u015Fe de\u011Filse sahneye yak\u0131n ba\u015Fka yer isteriz.",
+          speaker: "Student Club President",
+          text: "A lottery? Fine, but if we do not win the corner, we want another spot near the stage.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Kuray\u0131 kabul ettir, sahne program\u0131nda dengele",
+              label: "Get the lottery accepted and balance it in the stage program",
               next: null,
               effects: {
                 OM: 2
               },
-              outcome: "Kura \xE7ekildi; sahne s\u0131ras\u0131 ile denge sa\u011Fland\u0131."
+              outcome: "Lots were drawn; balance was restored through stage order."
             },
             {
               id: "n2b_s2",
-              label: "Tart\u0131\u015Fmay\u0131 ertele",
+              label: "Postpone the dispute",
               next: null,
               effects: {
                 OM: -2
               },
-              outcome: "\u015Eenlik g\xFCn\xFC stand tart\u0131\u015Fmas\u0131 yeniden alevlendi."
+              outcome: "The booth dispute flared again on festival day."
             }
           ]
         }
@@ -3399,7 +4049,7 @@ var events_default = {
       id: "ro_yapi",
       type: "rol_olayi",
       role: "yapi",
-      title: "K\xFCt\xFCphane \xC7at\u0131s\u0131nda Su S\u0131z\u0131nt\u0131s\u0131",
+      title: "Leak in the Library Roof",
       seasons: [
         "guz"
       ],
@@ -3413,29 +4063,29 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Bak\u0131m Onar\u0131m Teknisyeni",
-          text: "M\xFCd\xFCr\xFCm, k\xFCt\xFCphane \xE7at\u0131s\u0131ndan su s\u0131z\u0131yor; s\xFCreli yay\u0131nlar b\xF6l\xFCm\xFCne daml\u0131yor. S\u0131nav d\xF6nemi yakla\u015F\u0131yor.",
+          speaker: "Maintenance Technician",
+          text: "Director, water is leaking from the library roof and dripping into the periodicals section. Exam season is approaching.",
           choices: [
             {
               id: "n1_s1",
-              label: "B\xF6l\xFCm\xFC hemen kapat\u0131p onar",
+              label: "Close the section and repair it now",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Ge\xE7ici branda ile idare et",
+              label: "Make do with a temporary tarp",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "K\xFCt\xFCphane Daire Ba\u015Fkan\u0131",
-          text: "B\xF6l\xFCm kapan\u0131rsa \xF6\u011Frenciler nereye \xE7al\u0131\u015Facak? S\u0131nav haftas\u0131 k\xFCt\xFCphane dolup ta\u015F\u0131yor.",
+          speaker: "Library Director",
+          text: "If the section closes, where will students study? The library is packed during exam week.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ge\xE7ici \xE7al\u0131\u015Fma alan\u0131 olarak amfiyi a\xE7",
+              label: "Open the amphitheater as temporary study space",
               next: null,
               effects: {
                 OM: 1,
@@ -3443,46 +4093,46 @@ var events_default = {
                 AK: 1
               },
               cashDelta: -4,
-              outcome: "Onar\u0131m tamamland\u0131; \xF6\u011Frenciler amfide \xE7al\u0131\u015Ft\u0131."
+              outcome: "The repair was finished; students studied in the amphitheater."
             },
             {
               id: "n2a_s2",
-              label: "Sadece b\xF6l\xFCm\xFC kapat",
+              label: "Close only that section",
               next: null,
               effects: {
                 OM: -2,
                 MS: -1
               },
               cashDelta: -3,
-              outcome: "Onar\u0131m bitti ama s\u0131nav haftas\u0131nda yer s\u0131k\u0131nt\u0131s\u0131 oldu."
+              outcome: "The repair finished, but space was tight during exam week."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Bak\u0131m Onar\u0131m Teknisyeni",
-          text: "Branda bir s\xFCre tutar ama ilk b\xFCy\xFCk ya\u011Fmurda yine akar.",
+          speaker: "Maintenance Technician",
+          text: "The tarp will hold for a while, but it will leak again in the first heavy rain.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Yaz tatilinde kal\u0131c\u0131 onar\u0131m planla",
+              label: "Plan a lasting repair for the summer break",
               next: null,
               effects: {
                 MS: 1,
                 OM: -1
               },
               cashDelta: -1,
-              outcome: "S\u0131z\u0131nt\u0131 ge\xE7ici olarak durdu."
+              outcome: "The leak stopped temporarily."
             },
             {
               id: "n2b_s2",
-              label: "Brandayla b\u0131rak",
+              label: "Leave the tarp in place",
               next: null,
               effects: {
                 OM: -3,
                 AK: -1
               },
-              outcome: "Ya\u011Fmurda s\u0131z\u0131nt\u0131 geri d\xF6nd\xFC; kitaplar zarar g\xF6rd\xFC."
+              outcome: "The leak returned in the rain; books were damaged."
             }
           ]
         }
@@ -3491,7 +4141,7 @@ var events_default = {
     {
       id: "buyuk_guz_acilisi",
       type: "buyuk_olay",
-      title: "G\xFCz A\xE7\u0131l\u0131\u015F\u0131",
+      title: "Fall Opening",
       season: "guz",
       kind: "kutlama",
       category: "kutlama",
@@ -3499,7 +4149,7 @@ var events_default = {
         season: "guz",
         phase: "donem_basi"
       },
-      description: "Yeni akademik y\u0131l a\xE7\u0131l\u0131\u015F t\xF6reni: rekt\xF6rl\xFCk \xF6n\xFCnde bayraklar, meydanda yeni \xF6\u011Frenciler ve topluluk tan\u0131t\u0131m stantlar\u0131.",
+      description: "Opening ceremony for the new academic year: flags in front of the rectorate, new students in the square, and club information booths.",
       effects: {
         OM: 3,
         AI: 1
@@ -3531,7 +4181,7 @@ var events_default = {
     {
       id: "buyuk_bahar_senligi",
       type: "buyuk_olay",
-      title: "Bahar \u015Eenli\u011Fi",
+      title: "Spring Festival",
       season: "bahar",
       kind: "kutlama",
       category: "kutlama",
@@ -3540,7 +4190,7 @@ var events_default = {
         phase: "donem_sonu_oncesi",
         requiresSynergy: "senlikAmfisi"
       },
-      description: "Amfi ve meydanda sahne kurulur, topluluk g\xF6sterileri ve ak\u015Fam konseri kamp\xFCs\xFC doldurur.",
+      description: "A stage is set up in the amphitheater and the square; club performances and an evening concert fill the campus.",
       effects: {
         OM: 5,
         AI: 2
@@ -3574,7 +4224,7 @@ var events_default = {
     {
       id: "buyuk_mezuniyet",
       type: "buyuk_olay",
-      title: "Mezuniyet T\xF6reni",
+      title: "Graduation Ceremony",
       season: "bahar",
       kind: "kutlama",
       category: "kutlama",
@@ -3582,7 +4232,7 @@ var events_default = {
         season: "bahar",
         phase: "donem_sonu"
       },
-      description: "Meydanda mezuniyet t\xF6reni: c\xFCbbeler, aileler ve finalde hep birlikte havaya at\u0131lan kepler.",
+      description: "Graduation in the square: gowns, families, and caps thrown together at the end.",
       effects: {
         OM: 4,
         AI: 3
@@ -3615,7 +4265,7 @@ var events_default = {
     {
       id: "buyuk_yokak_denetimi",
       type: "buyuk_olay",
-      title: "Y\xD6KAK Akreditasyon Denetimi",
+      title: "Y\xD6KAK Accreditation Review",
       season: "bahar",
       kind: "denetim",
       category: "denetim",
@@ -3625,7 +4275,7 @@ var events_default = {
         },
         minLevel: 2
       },
-      description: "De\u011Ferlendirme tak\u0131m\u0131 kamp\xFCse gelir; toplant\u0131 salonlar\u0131, derslik ziyaretleri ve panolarda kalite afi\u015Fleri.",
+      description: "The review team arrives on campus: meeting rooms, classroom visits, and quality posters on the boards.",
       effects: {
         AK: 2
       },
@@ -3655,7 +4305,7 @@ var events_default = {
     {
       id: "buyuk_proje_kazanimi",
       type: "buyuk_olay",
-      title: "B\xFCy\xFCk T\xDCB\u0130TAK / AB Projesi Kazan\u0131m\u0131",
+      title: "Major T\xDCB\u0130TAK / EU Grant Award",
       season: "her_donem",
       kind: "firsat",
       category: "firsat",
@@ -3663,7 +4313,7 @@ var events_default = {
         afterEvent: "kk03",
         chance: 0.6
       },
-      description: "B\xFCy\xFCk bir proje deste\u011Fi a\xE7\u0131kland\u0131; ara\u015Ft\u0131rma enstit\xFCs\xFCnde kutlama, laboratuvarlara yeni cihazlar gelir.",
+      description: "A major grant was announced; there is a celebration at the research institute, and new equipment arrives in the labs.",
       effects: {
         AC: 6,
         AI: 4,
@@ -3693,7 +4343,7 @@ var events_default = {
     {
       id: "buyuk_butce_kesintisi",
       type: "buyuk_olay",
-      title: "B\xFCt\xE7e Kesintisi",
+      title: "Budget Cut",
       season: "guz",
       kind: "kriz",
       category: "kriz",
@@ -3701,7 +4351,7 @@ var events_default = {
         cashBelow: 15,
         chance: 0.5
       },
-      description: "\xD6denek k\u0131s\u0131nt\u0131s\u0131 kamp\xFCse yans\u0131r: baz\u0131 binalar\u0131n \u0131\u015F\u0131klar\u0131 erken s\xF6ner, in\u015Faat sahalar\u0131 bekler.",
+      description: "The appropriation cut shows on campus: lights go out early in some buildings, and construction sites wait.",
       effects: {
         MS: -4,
         PM: -2,
@@ -3732,7 +4382,7 @@ var events_default = {
     {
       id: "buyuk_kar_tatili",
       type: "buyuk_olay",
-      title: "Kar Tatili / Hava Olay\u0131",
+      title: "Snow Day / Weather Event",
       season: "guz",
       kind: "hava",
       category: "hava",
@@ -3740,7 +4390,7 @@ var events_default = {
         season: "guz",
         chance: 0.25
       },
-      description: "Gece ya\u011Fan kar kamp\xFCs\xFC beyaza boyar; dersler \xE7evrim i\xE7ine al\u0131n\u0131r, \xF6\u011Frenciler meydanda kardan adam yapar.",
+      description: "Overnight snow paints the campus white; classes move online, and students build a snowman in the square.",
       effects: {
         OM: 2,
         PM: -1
@@ -3769,7 +4419,7 @@ var events_default = {
     {
       id: "buyuk_topluluk_festivali",
       type: "buyuk_olay",
-      title: "\xD6\u011Frenci Toplulu\u011Fu Festivali",
+      title: "Student Club Festival",
       season: "bahar",
       kind: "etkinlik",
       category: "etkinlik",
@@ -3779,7 +4429,7 @@ var events_default = {
           OM: 45
         }
       },
-      description: "Topluluklar meydanda festival d\xFCzenler: m\xFCzik, dans g\xF6sterileri, oyun turnuvas\u0131 ve el yap\u0131m\u0131 stantlar.",
+      description: "Clubs hold a festival in the square: music, dance performances, a game tournament, and handmade stalls.",
       effects: {
         OM: 4,
         PM: 1
@@ -3811,7 +4461,7 @@ var events_default = {
     {
       id: "kk21",
       type: "karar_karti",
-      title: "Kamp\xFCs\xFCn Sessiz Sakinleri: Kedi Evi Tart\u0131\u015Fmas\u0131",
+      title: "Campus's Quiet Residents: The Cat-House Debate",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "etkinlik",
@@ -3826,46 +4476,46 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Kamp\xFCsteki yakla\u015F\u0131k k\u0131rk kedi i\xE7in \xF6\u011Frenciler karton kutulardan bar\u0131nak yapm\u0131\u015F. Veterinerlik kul\xFCb\xFC k\u0131s\u0131rla\u015Ft\u0131rma kampanyas\u0131 istiyor; baz\u0131 personel 'kediler yemekhaneye giriyor' diye \u015Fik\xE2yet\xE7i. Sosyal medyada #Kamp\xFCs\xFCnKedileri etiketi g\xFCndemde.",
+      situation: "Students have built cardboard-box shelters for about forty campus cats. The veterinary club wants a neutering campaign; some staff complain that cats enter the dining hall. The hashtag #CampusCats is trending on social media.",
       choices: [
         {
           id: "a",
-          label: "Kedi evleri ve k\u0131s\u0131rla\u015Ft\u0131rma program\u0131",
-          description: "Belediye veterinerli\u011Fiyle protokol yap\u0131l\u0131r; d\xFCzenli beslenme noktalar\u0131 kurulur.",
+          label: "Cat shelters and a neutering program",
+          description: "A protocol is signed with municipal veterinary services; regular feeding points are set up.",
           effects: {
             OM: 3,
             PM: 1,
             AI: 1
           },
-          outcome: "Kamp\xFCs 'hayvan dostu \xFCniversite' olarak an\u0131lmaya ba\u015Flad\u0131.",
+          outcome: "The campus began to be known as an animal-friendly university.",
           cashDelta: -2
         },
         {
           id: "b",
-          label: "Beslemeyi \xF6\u011Frenci kul\xFCb\xFCne b\u0131rak",
-          description: "Maliyet yok; kul\xFCp g\xF6n\xFCll\xFCleri kendi imk\xE2nlar\u0131yla devam eder.",
+          label: "Leave feeding to the student club",
+          description: "No cost; club volunteers continue with their own means.",
           effects: {
             OM: 1,
             PM: -1
           },
-          outcome: "G\xF6n\xFCll\xFCler devam etti ama k\u0131\u015F\u0131n iki bar\u0131nak ya\u011Fmurda da\u011F\u0131ld\u0131."
+          outcome: "Volunteers kept going, but two shelters collapsed in winter rain."
         },
         {
           id: "c",
-          label: "Bar\u0131naklar\u0131 kald\u0131r, kedileri bar\u0131na\u011Fa g\xF6nder",
-          description: "\u015Eik\xE2yetler biter; \xF6\u011Frenci tepkisi b\xFCy\xFCk olur.",
+          label: "Remove the shelters and send the cats to an animal shelter",
+          description: "Complaints end; student backlash will be large.",
           effects: {
             OM: -4,
             PM: 2
           },
-          outcome: "Bar\u0131naklar kald\u0131r\u0131ld\u0131; \xF6\u011Frenciler imza kampanyas\u0131 ba\u015Flatt\u0131.",
+          outcome: "The shelters were removed; students launched a petition.",
           delayed: [
             {
               afterTerms: 1,
               effects: {
                 AI: -2
               },
-              note: "Yerel bas\u0131nda 'kedileri kovdular' haberi \xE7\u0131kt\u0131."
+              note: "Local press ran a story that the cats had been driven out."
             }
           ]
         }
@@ -3874,7 +4524,7 @@ var events_default = {
     {
       id: "kk22",
       type: "karar_karti",
-      title: "Kamp\xFCs Maskotu Oylamas\u0131",
+      title: "Campus Mascot Vote",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "etkinlik",
@@ -3888,45 +4538,45 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 4,
-      situation: "\xD6\u011Frenci konseyi \xFCniversiteye bir maskot se\xE7mek istiyor. \xDC\xE7 aday finale kald\u0131: mart\u0131 'Mart\u0131 Bey', zeytin a\u011Fac\u0131 'Zeytin Dede' ve bir robot 'Robo-Asistan'. Oylama kamp\xFCs uygulamas\u0131nda rekor kat\u0131l\u0131mla s\xFCr\xFCyor; bir grup 'mart\u0131 simit \xE7alar' diye itiraz ediyor.",
+      situation: 'The student council wants to choose a university mascot. Three finalists remain: a seagull, "Mr. Seagull"; an olive tree, "Grandpa Olive"; and a robot, "Robo-Assistant." Voting on the campus app is drawing record turnout; one group objects that a seagull steals snacks.',
       choices: [
         {
           id: "a",
-          label: "Oylamay\u0131 tan\u0131, kazanan\u0131 sahneye \xE7\u0131kar",
-          description: "\u015Eenlikte maskot kost\xFCm\xFCyle tan\u0131t\u0131m yap\u0131l\u0131r.",
+          label: "Recognize the vote and put the winner on stage",
+          description: "The mascot is introduced in costume at the festival.",
           effects: {
             OM: 4,
             AI: 1
           },
-          outcome: "Kazanan maskot \u015Fenlikte sahneye \xE7\u0131kt\u0131; kost\xFCm k\u0131sa s\xFCrede \xF6\u011Frencilerin foto\u011Fraf noktas\u0131 oldu.",
+          outcome: "The winning mascot took the festival stage; the costume quickly became a student photo spot.",
           cashDelta: -1.5
         },
         {
           id: "b",
-          label: "\xDC\xE7\xFCn\xFC de kullan: maskot ekibi",
-          description: "Herkes memnun; ama \xFC\xE7 kost\xFCm ve \xFC\xE7 ayr\u0131 lisans i\u015Fi demek.",
+          label: "Use all three: a mascot team",
+          description: "Everyone is happy; but it means three costumes and three separate licenses.",
           effects: {
             OM: 3,
             MS: -1
           },
-          outcome: "\xDC\xE7 maskotlu 'kamp\xFCs ekibi' kuruldu; b\xFCt\xE7e biraz zorland\u0131.",
+          outcome: "A three-mascot campus team was formed; the budget was stretched a little.",
           cashDelta: -3
         },
         {
           id: "c",
-          label: "Maskot konusunu ertele",
-          description: "\xD6ncelik de\u011Fil; konsey hayal k\u0131r\u0131kl\u0131\u011F\u0131na u\u011Frar.",
+          label: "Postpone the mascot decision",
+          description: "It is not a priority; the council will be disappointed.",
           effects: {
             OM: -2
           },
-          outcome: "Konsey sonucu beklerken oylama unutuldu; 'y\xF6netim mart\u0131dan korktu' esprisi yay\u0131ld\u0131."
+          outcome: 'While the council waited for a result, the vote was forgotten; a joke spread that "the administration feared the seagull."'
         }
       ]
     },
     {
       id: "kk23",
       type: "karar_karti",
-      title: "D\xF6ner Sermaye ve Dan\u0131\u015Fmanl\u0131k Geliri",
+      title: "Revolving-Fund and Consulting Income",
       board: "yonetim_kurulu",
       category: "butce",
       tone: "yonetim",
@@ -3942,48 +4592,48 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "\u015Eehirdeki iki kurum \xFCniversiteden \xFCcretli dan\u0131\u015Fmanl\u0131k ve laboratuvar analizi istiyor. D\xF6ner sermaye geliri b\xF6l\xFCm b\xFCt\xE7elerine katk\u0131 sa\u011Flayabilir; ancak hocalar\u0131n ders y\xFCk\xFC zaten y\xFCksek ve '\xFCniversite \u015Firkete mi d\xF6n\xFC\u015F\xFCyor?' ele\u015Ftirisi var.",
+      situation: "Two institutions in the city want paid consulting and lab analysis from the university. Revolving-fund income could support department budgets, but faculty teaching loads are already high, and there is criticism that the university is turning into a company.",
       choices: [
         {
           id: "a",
-          label: "Dan\u0131\u015Fmanl\u0131klar\u0131 kabul et, gelirin yar\u0131s\u0131 b\xF6l\xFCmlere",
-          description: "Gelir artar; proje y\xFCr\xFCten hocalar\u0131n y\xFCk\xFC artar.",
+          label: "Accept the consulting work, with half the income going to departments",
+          description: "Income rises; faculty running projects take on more load.",
           effects: {
             MS: 3,
             AC: 2,
             PM: -2
           },
-          outcome: "\u0130lk s\xF6zle\u015Fmeler imzaland\u0131; d\xF6ner sermaye hesab\u0131na gelir girdi.",
+          outcome: "The first contracts were signed; income entered the revolving-fund account.",
           cashDelta: 6
         },
         {
           id: "b",
-          label: "Yaln\u0131zca ara\u015Ft\u0131rma altyap\u0131s\u0131n\u0131 g\xFC\xE7lendiren i\u015Fleri al",
-          description: "Se\xE7ici davran\u0131l\u0131r; gelir daha az ama ara\u015Ft\u0131rma \xE7\u0131kt\u0131s\u0131 korunur.",
+          label: "Take only work that strengthens research infrastructure",
+          description: "The approach is selective; income is lower, but research output is protected.",
           effects: {
             MS: 1,
             AC: 3,
             PM: 1
           },
-          outcome: "Yaln\u0131zca ortak yay\u0131n \xFCretecek i\u015Fler al\u0131nd\u0131.",
+          outcome: "Only work expected to produce joint publications was accepted.",
           cashDelta: 2
         },
         {
           id: "c",
-          label: "Dan\u0131\u015Fmanl\u0131\u011F\u0131 reddet, ders y\xFCk\xFCn\xFC koru",
-          description: "Hocalar rahatlar; ek gelir f\u0131rsat\u0131 ka\xE7ar.",
+          label: "Decline consulting and protect teaching load",
+          description: "Faculty get relief; the extra-income opportunity is lost.",
           effects: {
             PM: 2,
             MS: -1
           },
-          outcome: "Talepler geri \xE7evrildi; kurumlar ba\u015Fka \xFCniversiteyle anla\u015Ft\u0131."
+          outcome: "The requests were turned down; the institutions signed with another university."
         }
       ]
     },
     {
       id: "kk24",
       type: "karar_karti",
-      title: "Ders Kitaplar\u0131 Yerine A\xE7\u0131k Ders Malzemesi",
+      title: "Open Course Materials Instead of Textbooks",
       board: "senato",
       category: "egitim",
       tone: "firsat",
@@ -3999,18 +4649,18 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "\xD6\u011Frenciler ders kitaplar\u0131n\u0131n pahal\u0131la\u015Ft\u0131\u011F\u0131ndan \u015Fik\xE2yet\xE7i. K\xFCt\xFCphane, hocalar\u0131n kendi a\xE7\u0131k ders notlar\u0131n\u0131 haz\u0131rlay\u0131p Creative Commons lisans\u0131yla payla\u015Fmas\u0131n\u0131 \xF6neriyor. Baz\u0131 hocalar 'haz\u0131rlamak i\xE7in zaman yok' diyor.",
+      situation: "Students complain that textbooks have become expensive. The library proposes that faculty prepare their own open lecture notes and share them under a Creative Commons license. Some faculty say there is no time to prepare them.",
       choices: [
         {
           id: "a",
-          label: "A\xE7\u0131k ders malzemesi te\u015Fviki ver",
-          description: "Not haz\u0131rlayan hocalara k\xFC\xE7\xFCk te\u015Fvik ve tasar\u0131m deste\u011Fi.",
+          label: "Offer an incentive for open course materials",
+          description: "A small incentive and design support for faculty who prepare notes.",
           effects: {
             AK: 3,
             OM: 3,
             PM: -1
           },
-          outcome: "\u0130lk d\xF6nem on iki ders a\xE7\u0131k notlar\u0131n\u0131 yay\u0131nlad\u0131.",
+          outcome: "In the first term, twelve courses published open notes.",
           cashDelta: -3,
           delayed: [
             {
@@ -4019,36 +4669,36 @@ var events_default = {
                 AI: 2,
                 OM: 2
               },
-              note: "A\xE7\u0131k notlar ba\u015Fka \xFCniversitelerden de indirildi; g\xF6r\xFCn\xFCrl\xFCk artt\u0131."
+              note: "The open notes were downloaded from other universities as well; visibility rose."
             }
           ]
         },
         {
           id: "b",
-          label: "K\xFCt\xFCphaneye ek ders kitab\u0131 kopyas\u0131 al",
-          description: "H\u0131zl\u0131 \xE7\xF6z\xFCm; maliyet her y\u0131l tekrarlar.",
+          label: "Buy extra textbook copies for the library",
+          description: "A quick fix; the cost repeats every year.",
           effects: {
             OM: 2
           },
-          outcome: "Rezerv raf\u0131na yeni kopyalar eklendi; kuyruk k\u0131sald\u0131.",
+          outcome: "New copies were added to the reserve shelf; the queue shortened.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "\xD6\u011Frenciler kendi aras\u0131n",
-          description: "M\xFCdahale yok; memnuniyetsizlik s\xFCrer.",
+          label: "Let students find copies themselves",
+          description: "No intervention; dissatisfaction continues.",
           effects: {
             OM: -2,
             AK: -1
           },
-          outcome: "\u015Eik\xE2yetler \xF6\u011Frenci temsilcileri arac\u0131l\u0131\u011F\u0131yla senatoya ta\u015F\u0131nd\u0131."
+          outcome: "Complaints were taken to the senate through student representatives."
         }
       ]
     },
     {
       id: "kk25",
       type: "karar_karti",
-      title: "Deprem ve Afet Toplanma Plan\u0131",
+      title: "Earthquake and Disaster Assembly Plan",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "denetim",
@@ -4064,28 +4714,28 @@ var events_default = {
       trigger: {},
       cooldownTerms: 5,
       weight: 6,
-      situation: "\u0130l AFAD m\xFCd\xFCrl\xFC\u011F\xFC \xFCniversitelerden g\xFCncel afet toplanma plan\u0131 ve tahliye tatbikat\u0131 istedi. Yap\u0131 \u0130\u015Fleri baz\u0131 eski binalar\u0131n tabelalar\u0131n\u0131n eksik oldu\u011Funu, toplanma alan\u0131n\u0131n ise otopark olarak kullan\u0131ld\u0131\u011F\u0131n\u0131 bildirdi.",
+      situation: "The provincial disaster agency asked universities for an up-to-date disaster assembly plan and an evacuation drill. Facilities reported that some older buildings lack signs and that the assembly area is being used as a parking lot.",
       choices: [
         {
           id: "a",
-          label: "Plan\u0131 yenile ve tam \xF6l\xE7ekli tatbikat yap",
-          description: "Tabelalar, y\xF6nlendirme ve t\xFCm kamp\xFCs\xFCn kat\u0131ld\u0131\u011F\u0131 tatbikat.",
+          label: "Update the plan and run a full-scale drill",
+          description: "Signs, wayfinding, and a drill involving the whole campus.",
           effects: {
             AK: 3,
             PM: 2,
             OM: 1
           },
-          outcome: "Tatbikat 11 dakikada tamamland\u0131; eksikler raporland\u0131 ve giderildi.",
+          outcome: "The drill finished in 11 minutes; gaps were reported and fixed.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "Yaln\u0131zca belgeleri g\xFCncelle",
-          description: "Plan k\xE2\u011F\u0131t \xFCzerinde haz\u0131r olur; sahada denenmez.",
+          label: "Update only the documents",
+          description: "The plan is ready on paper; it is not tested on the ground.",
           effects: {
             AK: 1
           },
-          outcome: "Dosya AFAD'a g\xF6nderildi; sahadaki eksikler yerinde kald\u0131.",
+          outcome: "The file was sent to the disaster agency; the on-site gaps remained.",
           cashDelta: -0.5,
           delayed: [
             {
@@ -4093,27 +4743,27 @@ var events_default = {
               effects: {
                 AK: -2
               },
-              note: "Sonraki denetimde toplanma alan\u0131 yine otopark olarak kullan\u0131l\u0131yordu."
+              note: "At the next inspection, the assembly area was still being used as a parking lot."
             }
           ]
         },
         {
           id: "c",
-          label: "Gelecek y\u0131la b\u0131rak",
-          description: "B\xFCt\xE7e korunur; risk ve denetim sorunu b\xFCy\xFCr.",
+          label: "Leave it until next year",
+          description: "The budget is protected; risk and inspection problems grow.",
           effects: {
             MS: 1,
             AK: -3,
             PM: -1
           },
-          outcome: "Plan ertelendi; personel 'bir \u015Fey olursa ne yapaca\u011F\u0131z?' diye sordu."
+          outcome: 'The plan was postponed; staff asked, "What will we do if something happens?"'
         }
       ]
     },
     {
       id: "kk26",
       type: "karar_karti",
-      title: "Yurt Ba\u015Fvurular\u0131nda Rekor Art\u0131\u015F",
+      title: "Record Rise in Dormitory Applications",
       board: "yonetim_kurulu",
       category: "ogrenci_hizmetleri",
       tone: "kriz",
@@ -4129,45 +4779,45 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 6,
-      situation: "Yurt ba\u015Fvurular\u0131 kontenjan\u0131n iki kat\u0131na \xE7\u0131kt\u0131. \u015Eehirdeki kira fiyatlar\u0131 artt\u0131\u011F\u0131 i\xE7in \xF6\u011Frenciler kamp\xFCs yurdunu tercih ediyor. Yurt m\xFCd\xFCrl\xFC\u011F\xFC \xFC\xE7 ki\u015Filik odalara d\xF6rd\xFCnc\xFC yatak eklemeyi \xF6neriyor; \xF6\u011Frenci konseyi buna kar\u015F\u0131.",
+      situation: "Dormitory applications have doubled the quota. Students prefer campus housing because rents in the city have risen. The dormitory office proposes adding a fourth bed to triple rooms; the student council opposes it.",
       choices: [
         {
           id: "a",
-          label: "\xD6zel yurtlarla indirimli anla\u015Fma yap",
-          description: "Kontenjan d\u0131\u015Far\u0131dan tamamlan\u0131r; \xFCniversite fark\u0131n bir k\u0131sm\u0131n\u0131 \xF6der.",
+          label: "Sign discounted agreements with private dormitories",
+          description: "Places are filled off campus; the university covers part of the difference.",
           effects: {
             OM: 3,
             MS: -2
           },
-          outcome: "Anla\u015Fmal\u0131 yurtlarda 200 ki\u015Filik indirimli kontenjan a\xE7\u0131ld\u0131.",
+          outcome: "200 discounted places opened in partner dormitories.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Odalara d\xF6rd\xFCnc\xFC yatak ekle",
-          description: "Kapasite artar ama ya\u015Fam kalitesi d\xFC\u015Fer.",
+          label: "Add a fourth bed to the rooms",
+          description: "Capacity rises, but living quality falls.",
           effects: {
             OM: -3,
             MS: 1
           },
-          outcome: "Odalar kalabal\u0131kla\u015Ft\u0131; yurt \u015Fik\xE2yetleri artt\u0131."
+          outcome: "Rooms became crowded; dormitory complaints rose."
         },
         {
           id: "c",
-          label: "Ba\u015Far\u0131 ve gelir durumuna g\xF6re \xF6nceliklendir",
-          description: "Yer de\u011Fi\u015Fmez; yerle\u015Femeyenler tepki g\xF6sterir.",
+          label: "Prioritize by academic standing and financial need",
+          description: "The number of places stays the same; those left out protest.",
           effects: {
             OM: -1,
             AI: 1
           },
-          outcome: "\u015Eeffaf bir puanlama ile yerle\u015Ftirme yap\u0131ld\u0131; yerle\u015Femeyenler i\xE7in kiral\u0131k ev ilan panosu a\xE7\u0131ld\u0131."
+          outcome: "Placement used a transparent scoring system; a rental-housing board was opened for those who did not get a place."
         }
       ]
     },
     {
       id: "kk27",
       type: "karar_karti",
-      title: "Yemekhanede Vegan ve Vejetaryen Men\xFC Talebi",
+      title: "Request for Vegan and Vegetarian Dining Options",
       board: "yonetim_kurulu",
       category: "ogrenci_hizmetleri",
       tone: "etkinlik",
@@ -4181,44 +4831,44 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 4,
-      situation: "Bir grup \xF6\u011Frenci yemekhanede her g\xFCn en az bir vegan se\xE7enek olmas\u0131n\u0131 istiyor; 1.800 imza toplad\u0131lar. Y\xFCklenici firma 'ayr\u0131 \xFCretim hatt\u0131 gerekir, maliyet artar' diyor. Diyetisyen ise bakliyat a\u011F\u0131rl\u0131kl\u0131 men\xFCn\xFCn herkese iyi gelece\u011Fini s\xF6yl\xFCyor.",
+      situation: "A group of students wants at least one vegan option in the dining hall every day; they collected 1,800 signatures. The contractor says a separate production line is needed and costs will rise. The dietitian says a pulse-heavy menu would benefit everyone.",
       choices: [
         {
           id: "a",
-          label: "Her g\xFCn bir vegan se\xE7enek",
-          description: "Y\xFCkleniciyle ek protokol yap\u0131l\u0131r.",
+          label: "A vegan option every day",
+          description: "An additional protocol is signed with the contractor.",
           effects: {
             OM: 3,
             PM: 1
           },
-          outcome: "Vegan se\xE7enek men\xFCye girdi; ilk hafta tahmin edilenden \xE7ok talep g\xF6rd\xFC.",
+          outcome: "A vegan option joined the menu; demand in the first week exceeded expectations.",
           cashDelta: -2
         },
         {
           id: "b",
-          label: "Haftada iki g\xFCn alternatif men\xFC",
-          description: "Uzla\u015Fma; talep k\u0131smen kar\u015F\u0131lan\u0131r.",
+          label: "An alternative menu two days a week",
+          description: "A compromise; demand is partly met.",
           effects: {
             OM: 1
           },
-          outcome: "Sal\u0131 ve per\u015Fembe g\xFCnleri alternatif men\xFC ba\u015Flad\u0131."
+          outcome: "The alternative menu began on Tuesdays and Thursdays."
         },
         {
           id: "c",
-          label: "Talebi reddet",
-          description: "Maliyet korunur; imza kampanyas\u0131 b\xFCy\xFCr.",
+          label: "Reject the request",
+          description: "Costs are contained; the petition campaign grows.",
           effects: {
             OM: -2,
             MS: 1
           },
-          outcome: "Talep reddedildi; \xF6\u011Frenciler kamp\xFCs giri\u015Finde kendi yemek stand\u0131n\u0131 kurdu."
+          outcome: "The request was rejected; students set up their own food stall at the campus gate."
         }
       ]
     },
     {
       id: "kk28",
       type: "karar_karti",
-      title: "Kamp\xFCs Radyosu Kurulsun mu?",
+      title: "Should a Campus Radio Be Launched?",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "etkinlik",
@@ -4233,44 +4883,44 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 4,
-      situation: "\u0130leti\u015Fim toplulu\u011Fu, eski g\xFCvenlik kul\xFCbesini st\xFCdyoya \xE7evirip internet \xFCzerinden yay\u0131n yapan bir kamp\xFCs radyosu kurmak istiyor. \u0130lk program \xF6nerileri: 'Hocan\u0131n Kap\u0131s\u0131 Kapal\u0131' (dan\u0131\u015Fma saatleri) ve 'Yemekhane G\xFCndemi'. Dekanl\u0131k 'i\xE7erik denetimi kimde olacak?' diye soruyor.",
+      situation: `The communications club wants to turn the old security booth into a studio and launch an internet campus radio. Early show ideas include "Office Hours Closed" (advising hours) and "Dining Hall Agenda." The dean's office is asking who will oversee content.`,
       choices: [
         {
           id: "a",
-          label: "St\xFCdyoyu kur, yay\u0131n kurulunu \xF6\u011Frenciler y\xF6netsin",
-          description: "K\xFC\xE7\xFCk bir ekipman b\xFCt\xE7esi ve \xF6\u011Frenci yay\u0131n kurulu.",
+          label: "Build the studio and let students run the editorial board",
+          description: "A small equipment budget and a student editorial board.",
           effects: {
             OM: 4,
             AI: 2
           },
-          outcome: "Kamp\xFCs radyosu ilk yay\u0131n\u0131n\u0131 a\xE7\u0131l\u0131\u015F ziliyle yapt\u0131; 'Yemekhane G\xFCndemi' en \xE7ok dinlenen program oldu.",
+          outcome: 'Campus radio opened its first broadcast with the opening bell; "Dining Hall Agenda" became the most-listened show.',
           cashDelta: -2.5
         },
         {
           id: "b",
-          label: "Duyuru sistemi \xFCzerinden haftal\u0131k podcast",
-          description: "Daha ucuz; canl\u0131 yay\u0131n yok.",
+          label: "A weekly podcast through the announcement system",
+          description: "Cheaper; no live broadcast.",
           effects: {
             OM: 2
           },
-          outcome: "Haftal\u0131k podcast ba\u015Flad\u0131; dinleyici az ama d\xFCzenli.",
+          outcome: "The weekly podcast began; the audience is small but regular.",
           cashDelta: -0.5
         },
         {
           id: "c",
-          label: "\u015Eimdilik izin verme",
-          description: "Talep kapan\u0131r; topluluk ba\u015Fka \xFCniversitenin radyosuna konuk olur.",
+          label: "Do not grant permission yet",
+          description: "The request is closed; the club appears as a guest on another university's radio.",
           effects: {
             OM: -2
           },
-          outcome: "Topluluk kom\u015Fu \xFCniversitenin radyosunda program yapmaya ba\u015Flad\u0131."
+          outcome: "The club began producing a show on the neighboring university's radio."
         }
       ]
     },
     {
       id: "kk29",
       type: "karar_karti",
-      title: "Fahri Doktora ve Onursal Unvan Teklifi",
+      title: "Honorary Doctorate and Honorary Title Proposal",
       board: "senato",
       category: "yonetim",
       tone: "yonetim",
@@ -4285,47 +4935,47 @@ var events_default = {
       trigger: {},
       cooldownTerms: 5,
       weight: 5,
-      situation: "\u015Eehrin tan\u0131nm\u0131\u015F bir sanayicisi ve Nobel adayl\u0131\u011F\u0131yla an\u0131lan bir bilim insan\u0131 i\xE7in fahri doktora \xF6nerileri geldi. Sanayici \xFCniversiteye laboratuvar ba\u011F\u0131\u015F\u0131 s\xF6z\xFC veriyor; baz\u0131 senato \xFCyeleri 'ba\u011F\u0131\u015F kar\u015F\u0131l\u0131\u011F\u0131 unvan' g\xF6r\xFCnt\xFCs\xFCnden rahats\u0131z.",
+      situation: "Honorary doctorate nominations have arrived for a well-known local industrialist and a scientist mentioned as a Nobel candidate. The industrialist is promising a lab gift to the university; some senate members are uneasy about the look of a title in exchange for a gift.",
       choices: [
         {
           id: "a",
-          label: "Yaln\u0131zca bilim insan\u0131na ver",
-          description: "Akademik \xF6l\xE7\xFCt \xF6ne \xE7\u0131kar; ba\u011F\u0131\u015F beklentisi riske girer.",
+          label: "Award it only to the scientist",
+          description: "Academic criteria come first; the expected gift is put at risk.",
           effects: {
             AI: 3,
             AK: 2,
             MS: -1
           },
-          outcome: "Fahri doktora bilim insan\u0131na verildi; t\xF6ren akademik \xE7evrelerde olumlu kar\u015F\u0131land\u0131."
+          outcome: "The honorary doctorate went to the scientist; the ceremony was well received in academic circles."
         },
         {
           id: "b",
-          label: "\u0130kisine de ver, \xF6l\xE7\xFCtleri a\xE7\u0131kla",
-          description: "\u0130ki t\xF6ren; ba\u011F\u0131\u015F gelir, tart\u0131\u015Fma da.",
+          label: "Award both, and publish the criteria",
+          description: "Two ceremonies; the gift arrives, and so does the debate.",
           effects: {
             AI: 1,
             MS: 3,
             PM: -1
           },
-          outcome: "\u0130ki unvan da verildi; laboratuvar ba\u011F\u0131\u015F\u0131 geldi ama kamp\xFCste tart\u0131\u015Fma s\xFCrd\xFC.",
+          outcome: "Both titles were awarded; the lab gift arrived, but debate on campus continued.",
           cashDelta: 7
         },
         {
           id: "c",
-          label: "Bu y\u0131l fahri doktora verme",
-          description: "Tart\u0131\u015Fma biter; ba\u011F\u0131\u015F f\u0131rsat\u0131 ka\xE7ar.",
+          label: "Do not award honorary doctorates this year",
+          description: "The controversy ends; the gift opportunity is lost.",
           effects: {
             PM: 1,
             AI: -1
           },
-          outcome: "\xD6neriler gelecek y\u0131la b\u0131rak\u0131ld\u0131."
+          outcome: "The nominations were left until next year."
         }
       ]
     },
     {
       id: "kk30",
       type: "karar_karti",
-      title: "Siber G\xFCvenlik Olay\u0131: Oltalama E-postalar\u0131",
+      title: "Cybersecurity Incident: Phishing Emails",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "kriz",
@@ -4342,29 +4992,29 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 6,
-      situation: "'Burs \xF6demeniz i\xE7in \u015Fifrenizi g\xFCncelleyin' ba\u015Fl\u0131kl\u0131 e-postalar t\xFCm \xF6\u011Frencilere ula\u015Ft\u0131. Bilgi \u0130\u015Flem, 60 kadar hesab\u0131n ele ge\xE7irildi\u011Fini ve baz\u0131 not giri\u015Flerinin de\u011Fi\u015Ftirilmi\u015F olabilece\u011Fini bildirdi.",
+      situation: 'Emails titled "Update your password for your scholarship payment" reached every student. IT reported that about 60 accounts were compromised and that some grade entries may have been altered.',
       choices: [
         {
           id: "a",
-          label: "Sistemleri ge\xE7ici kapat, t\xFCm \u015Fifreleri s\u0131f\u0131rla",
-          description: "G\xFCvenli ama kay\u0131t ve s\u0131nav i\u015Fleri birka\xE7 g\xFCn aksar.",
+          label: "Temporarily shut systems down and reset every password",
+          description: "Secure, but registration and exam work slip for a few days.",
           effects: {
             AK: 2,
             OM: -2,
             PM: -1
           },
-          outcome: "Sistemler iki g\xFCn kapal\u0131 kald\u0131; t\xFCm hesaplar g\xFCvenli \u015Fekilde yenilendi.",
+          outcome: "Systems stayed down for two days; every account was securely renewed.",
           cashDelta: -2
         },
         {
           id: "b",
-          label: "Yaln\u0131zca etkilenen hesaplar\u0131 kilitle ve e\u011Fitim ver",
-          description: "Daha az aksama; risk tamamen kapanmayabilir.",
+          label: "Lock only the affected accounts and provide training",
+          description: "Less disruption; the risk may not be fully closed.",
           effects: {
             OM: 1,
             AK: -1
           },
-          outcome: "Etkilenen hesaplar kilitlendi; fark\u0131ndal\u0131k e\u011Fitimi yap\u0131ld\u0131.",
+          outcome: "Affected accounts were locked; awareness training was held.",
           delayed: [
             {
               afterTerms: 1,
@@ -4372,19 +5022,19 @@ var events_default = {
                 AK: -2,
                 AI: -1
               },
-              note: "Yeni bir oltalama dalgas\u0131 geldi; bu kez personel hesaplar\u0131 hedef al\u0131nd\u0131."
+              note: "A new phishing wave arrived; this time staff accounts were targeted."
             }
           ]
         },
         {
           id: "c",
-          label: "D\u0131\u015F g\xFCvenlik firmas\u0131ndan destek al",
-          description: "H\u0131zl\u0131 ve uzman \xE7\xF6z\xFCm; maliyeti y\xFCksek.",
+          label: "Bring in an outside security firm",
+          description: "A fast expert fix; the cost is high.",
           effects: {
             AK: 3,
             AI: 1
           },
-          outcome: "Firma 24 saatte a\xE7\u0131klar\u0131 kapatt\u0131 ve kay\u0131tlar\u0131 do\u011Frulad\u0131.",
+          outcome: "The firm closed the gaps in 24 hours and verified the records.",
           cashDelta: -6
         }
       ]
@@ -4392,7 +5042,7 @@ var events_default = {
     {
       id: "kk31",
       type: "karar_karti",
-      title: "Misafir Ara\u015Ft\u0131rmac\u0131 Program\u0131",
+      title: "Visiting Researcher Program",
       board: "yonetim_kurulu",
       category: "uluslararasi",
       tone: "firsat",
@@ -4408,47 +5058,47 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Yurt d\u0131\u015F\u0131ndaki \xFC\xE7 ara\u015Ft\u0131rmac\u0131 bir d\xF6nem i\xE7in kamp\xFCste \xE7al\u0131\u015Fmak istiyor. Biri alan\u0131nda \xE7ok tan\u0131nm\u0131\u015F; ama lojman yok ve ders verme beklentisi konusunda belirsizlik var.",
+      situation: "Three researchers from abroad want to work on campus for a term. One is very well known in the field, but there is no faculty housing, and teaching expectations are unclear.",
       choices: [
         {
           id: "a",
-          label: "Konaklama deste\u011Fi ve seminer dizisi",
-          description: "Misafirler haftal\u0131k a\xE7\u0131k seminer verir.",
+          label: "Housing support and a seminar series",
+          description: "The visitors give a weekly open seminar.",
           effects: {
             AC: 4,
             AI: 3,
             PM: 1
           },
-          outcome: "Seminer dizisi dolu salonlarda yap\u0131ld\u0131; ortak makale planlar\u0131 ba\u015Flad\u0131.",
+          outcome: "The seminar series filled the rooms; plans for joint papers began.",
           cashDelta: -5
         },
         {
           id: "b",
-          label: "Yaln\u0131zca \xE7al\u0131\u015Fma alan\u0131 sa\u011Fla",
-          description: "D\xFC\u015F\xFCk maliyet; etkile\u015Fim s\u0131n\u0131rl\u0131.",
+          label: "Provide workspace only",
+          description: "Low cost; limited interaction.",
           effects: {
             AC: 2
           },
-          outcome: "Misafirler laboratuvarlarda \xE7al\u0131\u015Ft\u0131; kamp\xFCs onlar\u0131 pek tan\u0131mad\u0131.",
+          outcome: "The visitors worked in the labs; campus barely got to know them.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Daveti gelecek y\u0131la ertele",
-          description: "B\xFCt\xE7e korunur; ara\u015Ft\u0131rmac\u0131lar ba\u015Fka daveti kabul eder.",
+          label: "Postpone the invitation until next year",
+          description: "The budget is protected; the researchers accept another invitation.",
           effects: {
             MS: 1,
             AC: -2,
             AI: -1
           },
-          outcome: "\u0130ki ara\u015Ft\u0131rmac\u0131 ba\u015Fka bir \xFCniversitenin davetini kabul etti."
+          outcome: "Two researchers accepted another university's invitation."
         }
       ]
     },
     {
       id: "kk32",
       type: "karar_karti",
-      title: "Engelsiz Kamp\xFCs \xD6d\xFCl\xFC Ba\u015Fvurusu",
+      title: "Accessible Campus Award Application",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "denetim",
@@ -4463,18 +5113,18 @@ var events_default = {
       trigger: {},
       cooldownTerms: 5,
       weight: 5,
-      situation: "Y\xD6K Engelsiz \xDCniversite \xF6d\xFClleri i\xE7in ba\u015Fvuru a\xE7\u0131ld\u0131. Eri\u015Filebilirlik komisyonu rampalar\u0131n \xE7o\u011Funun uygun oldu\u011Funu, ancak iki binada asans\xF6r bulunmad\u0131\u011F\u0131n\u0131 ve k\xFCt\xFCphane giri\u015Findeki kap\u0131n\u0131n a\u011F\u0131r oldu\u011Funu bildirdi.",
+      situation: "Applications opened for the Y\xD6K (Council of Higher Education) Accessible University awards. The accessibility committee reported that most ramps are suitable, but two buildings have no elevator and the library entrance door is heavy.",
       choices: [
         {
           id: "a",
-          label: "Eksikleri gider ve ba\u015Fvur",
-          description: "\u0130ki asans\xF6r ve otomatik kap\u0131 yat\u0131r\u0131m\u0131 yap\u0131l\u0131r.",
+          label: "Fix the gaps and apply",
+          description: "Two elevators and an automatic door are installed.",
           effects: {
             OM: 3,
             AK: 3,
             AI: 2
           },
-          outcome: "Eksikler giderildi; ba\u015Fvuru g\xFC\xE7l\xFC bir dosyayla yap\u0131ld\u0131.",
+          outcome: "The gaps were closed; the application went in with a strong file.",
           cashDelta: -8,
           delayed: [
             {
@@ -4483,36 +5133,36 @@ var events_default = {
                 AI: 3,
                 OM: 2
               },
-              note: "\xDCniversite Engelsiz Kamp\xFCs kategorisinde \xF6d\xFCle de\u011Fer g\xF6r\xFCld\xFC."
+              note: "The university was judged worthy of an award in the Accessible Campus category."
             }
           ]
         },
         {
           id: "b",
-          label: "K\xFC\xE7\xFCk d\xFCzenlemelerle ba\u015Fvur",
-          description: "Y\xF6nlendirme ve ta\u015F\u0131nabilir rampa; asans\xF6r yok.",
+          label: "Apply with minor adjustments",
+          description: "Wayfinding and a portable ramp; no elevator.",
           effects: {
             OM: 1,
             AK: 1
           },
-          outcome: "Ba\u015Fvuru yap\u0131ld\u0131; de\u011Ferlendirmede asans\xF6r eksikli\u011Fi belirtildi.",
+          outcome: "The application was filed; the review noted the missing elevators.",
           cashDelta: -1.5
         },
         {
           id: "c",
-          label: "Bu y\u0131l ba\u015Fvurma",
-          description: "Kaynak ba\u015Fka i\u015Flere kal\u0131r; engelsiz \xF6\u011Frenciler hayal k\u0131r\u0131kl\u0131\u011F\u0131 ya\u015Far.",
+          label: "Do not apply this year",
+          description: "Resources stay available for other work; students with disabilities are disappointed.",
           effects: {
             OM: -2
           },
-          outcome: "Ba\u015Fvuru yap\u0131lmad\u0131; engelsiz \xF6\u011Frenci birimi durumu raporlad\u0131."
+          outcome: "No application was made; the disability student unit reported the situation."
         }
       ]
     },
     {
       id: "kk33",
       type: "karar_karti",
-      title: "K\u0131smi Zamanl\u0131 \xD6\u011Frenci \xC7al\u0131\u015Fma Program\u0131",
+      title: "Part-Time Student Work Program",
       board: "yonetim_kurulu",
       category: "personel",
       tone: "etkinlik",
@@ -4528,45 +5178,45 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "K\xFCt\xFCphane, laboratuvarlar ve \xF6\u011Frenci i\u015Fleri k\u0131smi zamanl\u0131 \xE7al\u0131\u015Facak \xF6\u011Frenci istiyor. Program hem \xF6\u011Frencilere gelir hem birimlere destek sa\u011Flar; ancak sendika temsilcisi 'kadrolu i\u015Flerin \xF6\u011Frencilere yapt\u0131r\u0131lmas\u0131' endi\u015Fesini dile getirdi.",
+      situation: "The library, laboratories, and student affairs want students for part-time work. The program would give students income and support units, but the union representative raised concern about permanent jobs being handed to students.",
       choices: [
         {
           id: "a",
-          label: "Program\u0131 ba\u015Flat, g\xF6revleri a\xE7\u0131k\xE7a tan\u0131mla",
-          description: "\xD6\u011Frenciler destek i\u015Flerinde \xE7al\u0131\u015F\u0131r; kadrolu i\u015Fler korunur.",
+          label: "Launch the program and define duties clearly",
+          description: "Students work in support roles; permanent posts are protected.",
           effects: {
             OM: 3,
             PM: 1
           },
-          outcome: "40 \xF6\u011Frenci k\xFCt\xFCphane ve laboratuvarlarda k\u0131smi zamanl\u0131 \xE7al\u0131\u015Fmaya ba\u015Flad\u0131.",
+          outcome: "40 students began part-time work in the library and laboratories.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "Yaln\u0131zca k\xFCt\xFCphanede k\xFC\xE7\xFCk bir pilot",
-          description: "S\u0131n\u0131rl\u0131 ba\u015Flang\u0131\xE7; sonu\xE7lar izlenir.",
+          label: "A small pilot in the library only",
+          description: "A limited start; results will be watched.",
           effects: {
             OM: 1
           },
-          outcome: "K\xFCt\xFCphanede 10 \xF6\u011Frencilik pilot ba\u015Flad\u0131.",
+          outcome: "A 10-student pilot began in the library.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Program\u0131 a\xE7ma",
-          description: "Sendika rahatlar; \xF6\u011Frenciler ek gelir f\u0131rsat\u0131n\u0131 ka\xE7\u0131r\u0131r.",
+          label: "Do not open the program",
+          description: "The union is reassured; students miss the extra-income opportunity.",
           effects: {
             PM: 1,
             OM: -2
           },
-          outcome: "Program a\xE7\u0131lmad\u0131; \xF6\u011Frenci konseyi konuyu yeniden g\xFCndeme getirece\u011Fini a\xE7\u0131klad\u0131."
+          outcome: "The program was not opened; the student council said it would raise the issue again."
         }
       ]
     },
     {
       id: "kk34",
       type: "karar_karti",
-      title: "Kamp\xFCste Arkeolojik Kal\u0131nt\u0131 Bulundu",
+      title: "Archaeological Remains Found on Campus",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "etkinlik",
@@ -4582,18 +5232,18 @@ var events_default = {
       trigger: {},
       cooldownTerms: 6,
       weight: 4,
-      situation: "Yeni derslik blo\u011Funun temel kaz\u0131s\u0131nda ta\u015F duvar kal\u0131nt\u0131lar\u0131 \xE7\u0131kt\u0131. M\xFCze m\xFCd\xFCrl\xFC\u011F\xFC inceleme ba\u015Flatt\u0131; in\u015Faat en az iki ay duracak. Tarih b\xF6l\xFCm\xFC \xE7ok heyecanl\u0131, y\xFCklenici ise gecikme tazminat\u0131 konu\u015Fuyor. \xD6\u011Frenciler alana 'Kamp\xFCs Antik Kenti' ad\u0131n\u0131 verdi bile.",
+      situation: 'Stone wall remains appeared in the foundation trench of the new classroom block. The museum directorate has opened a review; construction will stop for at least two months. The history department is excited, while the contractor is talking about delay compensation. Students have already named the site "Campus Ancient City."',
       choices: [
         {
           id: "a",
-          label: "Kaz\u0131y\u0131 destekle, alan\u0131 a\xE7\u0131k hava sergisine \xE7evir",
-          description: "\u0130n\u015Faat ba\u015Fka parsele ta\u015F\u0131n\u0131r; kal\u0131nt\u0131lar korunur.",
+          label: "Support the excavation and turn the site into an open-air exhibit",
+          description: "Construction moves to another plot; the remains are protected.",
           effects: {
             AI: 4,
             AC: 2,
             OM: 2
           },
-          outcome: "Kal\u0131nt\u0131lar koruma alt\u0131na al\u0131nd\u0131; tarih b\xF6l\xFCm\xFC alan derslerini burada yapmaya ba\u015Flad\u0131.",
+          outcome: "The remains were placed under protection; the history department began holding field classes here.",
           cashDelta: -5,
           delayed: [
             {
@@ -4601,38 +5251,38 @@ var events_default = {
               effects: {
                 AI: 2
               },
-              note: "A\xE7\u0131k hava sergisi \u015Fehir turlar\u0131na eklendi."
+              note: "The open-air exhibit was added to city tours."
             }
           ]
         },
         {
           id: "b",
-          label: "M\xFCze incelemesini h\u0131zland\u0131rmak i\xE7in destek iste",
-          description: "\u0130n\u015Faat k\u0131sa s\xFCrede devam eder; sergi f\u0131rsat\u0131 ka\xE7ar.",
+          label: "Ask for support to speed up the museum review",
+          description: "Construction resumes quickly; the exhibit opportunity is lost.",
           effects: {
             MS: -1,
             AI: 1
           },
-          outcome: "\u0130nceleme h\u0131zland\u0131; in\u015Faat bir ay gecikmeyle s\xFCrd\xFC.",
+          outcome: "The review sped up; construction continued with a one-month delay.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "Kal\u0131nt\u0131y\u0131 kapat\u0131p in\u015Faata devam etmeye \xE7al\u0131\u015F",
-          description: "Hukuki risk b\xFCy\xFCk; kamuoyu tepkisi olas\u0131.",
+          label: "Try to cover the remains and continue construction",
+          description: "Legal risk is high; public backlash is likely.",
           effects: {
             AI: -4,
             AK: -2,
             MS: 1
           },
-          outcome: "Giri\u015Fim m\xFCze m\xFCd\xFCrl\xFC\u011F\xFCnce durduruldu; \xFCniversite uyar\u0131 ald\u0131."
+          outcome: "The museum directorate stopped the attempt; the university received a warning."
         }
       ]
     },
     {
       id: "kk35",
       type: "karar_karti",
-      title: "Mezun \u0130stihdam Anketi Sonu\xE7lar\u0131",
+      title: "Graduate Employment Survey Results",
       board: "yonetim_kurulu",
       category: "egitim",
       tone: "denetim",
@@ -4648,18 +5298,18 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Kariyer merkezi mezunlar\u0131n y\xFCzde 38'inin ilk y\u0131l i\xE7inde kendi alan\u0131nda i\u015F bulamad\u0131\u011F\u0131n\u0131 a\xE7\u0131klad\u0131. Program akreditasyonlar\u0131nda bu veri sorulacak. B\xF6l\xFCmler 'm\xFCfredata sekt\xF6r dersleri ekleyelim' diyor; baz\u0131 hocalar '\xFCniversite meslek kursu de\u011Fil' g\xF6r\xFC\u015F\xFCnde.",
+      situation: "The career center announced that 38 percent of graduates did not find work in their field within the first year. This figure will be asked about in program accreditations. Departments want industry courses added to the curriculum; some faculty say a university is not a vocational course.",
       choices: [
         {
           id: "a",
-          label: "M\xFCfredata sekt\xF6r projesi ve kariyer dersi ekle",
-          description: "Son s\u0131n\u0131f \xF6\u011Frencileri firma projelerinde \xE7al\u0131\u015F\u0131r.",
+          label: "Add an industry project and a career course to the curriculum",
+          description: "Final-year students work on company projects.",
           effects: {
             AK: 3,
             OM: 2,
             PM: -1
           },
-          outcome: "Sekt\xF6r projesi dersi pilot olarak iki b\xF6l\xFCmde ba\u015Flad\u0131.",
+          outcome: "The industry-project course began as a pilot in two departments.",
           cashDelta: -2,
           delayed: [
             {
@@ -4668,36 +5318,36 @@ var events_default = {
                 AK: 2,
                 AI: 2
               },
-              note: "Pilot b\xF6l\xFCmlerin mezun istihdam oran\u0131 y\xFCkseldi."
+              note: "Graduate employment rose in the pilot departments."
             }
           ]
         },
         {
           id: "b",
-          label: "Mezun mentorluk a\u011F\u0131 kur",
-          description: "Mezunlar \xF6\u011Frencilere mentorluk yapar; maliyeti d\xFC\u015F\xFCk.",
+          label: "Build an alumni mentoring network",
+          description: "Alumni mentor students; the cost is low.",
           effects: {
             OM: 2,
             AI: 1
           },
-          outcome: "120 mezun mentorluk a\u011F\u0131na kat\u0131ld\u0131.",
+          outcome: "120 alumni joined the mentoring network.",
           cashDelta: -0.5
         },
         {
           id: "c",
-          label: "Sonu\xE7lar\u0131 yay\u0131nlama, i\xE7 de\u011Ferlendirme yap",
-          description: "Kamuoyu bask\u0131s\u0131 olmaz; \u015Feffafl\u0131k ele\u015Ftirisi gelebilir.",
+          label: "Do not publish the results; review them internally",
+          description: "There is no public pressure; a transparency critique may follow.",
           effects: {
             AK: -2
           },
-          outcome: "Sonu\xE7lar yay\u0131nlanmad\u0131; akreditasyon ziyaretinde veri eksikli\u011Fi soruldu."
+          outcome: "The results were not published; missing data was raised during the accreditation visit."
         }
       ]
     },
     {
       id: "kk36",
       type: "karar_karti",
-      title: "Yaz Okulu A\xE7\u0131lmas\u0131 Talebi",
+      title: "Request to Open Summer School",
       board: "senato",
       category: "egitim",
       tone: "yonetim",
@@ -4713,48 +5363,48 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Alttan dersi olan \xF6\u011Frenciler yaz okulu istiyor. Yaz okulu gelir getirebilir; ancak hocalar\u0131n \xE7o\u011Fu yaz\u0131n ara\u015Ft\u0131rma ve kongre planlam\u0131\u015F durumda. Kom\u015Fu \xFCniversite yaz okulu a\xE7aca\u011F\u0131n\u0131 duyurdu ve bizim \xF6\u011Frenciler oraya ba\u015Fvurabilir.",
+      situation: "Students with failed courses want summer school. Summer school can bring income, but most faculty have planned research and conferences for the summer. A neighboring university announced it will open summer school, and our students may apply there.",
       choices: [
         {
           id: "a",
-          label: "Yaz okulu a\xE7, ders verenlere ek ders \xFCcreti",
-          description: "Gelir ve \xF6\u011Frenci memnuniyeti; hocalara ek \xF6deme.",
+          label: "Open summer school and pay extra teaching fees",
+          description: "Income and student satisfaction; extra pay for faculty.",
           effects: {
             OM: 3,
             MS: 2,
             PM: -1
           },
-          outcome: "Yaz okulu 18 dersle a\xE7\u0131ld\u0131; kontenjanlar\u0131n \xE7o\u011Fu doldu.",
+          outcome: "Summer school opened with 18 courses; most seats filled.",
           cashDelta: 4
         },
         {
           id: "b",
-          label: "Yaln\u0131zca \xE7evrim i\xE7i yaz dersleri",
-          description: "Daha az y\xFCk; uygulamal\u0131 dersler kapsam d\u0131\u015F\u0131 kal\u0131r.",
+          label: "Online summer courses only",
+          description: "Less load; practical courses stay out of scope.",
           effects: {
             OM: 1,
             MS: 1
           },
-          outcome: "\xC7evrim i\xE7i yaz dersleri a\xE7\u0131ld\u0131; laboratuvar dersleri beklemeye al\u0131nd\u0131.",
+          outcome: "Online summer courses opened; lab courses were put on hold.",
           cashDelta: 2
         },
         {
           id: "c",
-          label: "Yaz okulu a\xE7ma",
-          description: "Hocalar dinlenir; \xF6\u011Frenciler ba\u015Fka \xFCniversitenin yaz okuluna gider.",
+          label: "Do not open summer school",
+          description: "Faculty rest; students go to another university's summer school.",
           effects: {
             PM: 2,
             OM: -3,
             MS: -1
           },
-          outcome: "\xD6\u011Frenciler kom\u015Fu \xFCniversitenin yaz okuluna ba\u015Fvurdu."
+          outcome: "Students applied to the neighboring university's summer school."
         }
       ]
     },
     {
       id: "kk37",
       type: "karar_karti",
-      title: "Kamp\xFCs \u0130\xE7i Giri\u015Fimcilik Yar\u0131\u015Fmas\u0131 ve \xD6n Kulu\xE7ka",
+      title: "Campus Entrepreneurship Contest and Pre-Incubator",
       board: "yonetim_kurulu",
       category: "arastirma",
       tone: "firsat",
@@ -4769,46 +5419,46 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Teknokent, \xF6\u011Frenci ve mezunlar i\xE7in \xF6d\xFCll\xFC bir giri\u015Fimcilik yar\u0131\u015Fmas\u0131 ve alt\u0131 ayl\u0131k \xF6n kulu\xE7ka program\u0131 \xF6neriyor. 70'ten fazla tak\u0131m ba\u015Fvurdu; j\xFCri i\xE7in sekt\xF6r temsilcileri gerekiyor.",
+      situation: "The technology park proposes a prize entrepreneurship contest and a six-month pre-incubator for students and alumni. More than 70 teams applied; industry representatives are needed for the jury.",
       choices: [
         {
           id: "a",
-          label: "Yar\u0131\u015Fmay\u0131 ve \xF6n kulu\xE7kay\u0131 birlikte destekle",
-          description: "\xD6d\xFCl havuzu ve mentorluk sa\u011Flan\u0131r.",
+          label: "Support both the competition and the pre-incubator",
+          description: "A prize pool and mentoring are provided.",
           effects: {
             AC: 3,
             AI: 3,
             OM: 3
           },
-          outcome: "Final gecesi amfide yap\u0131ld\u0131; \xFC\xE7 tak\u0131m \xF6n kulu\xE7kaya kabul edildi.",
+          outcome: "Finals night was held in the amphitheater; three teams entered the pre-incubator.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Yaln\u0131zca yar\u0131\u015Fmay\u0131 yap",
-          description: "Daha ucuz; kulu\xE7ka deste\u011Fi yok.",
+          label: "Hold only the competition",
+          description: "Cheaper; no incubator support.",
           effects: {
             OM: 2,
             AI: 1
           },
-          outcome: "Yar\u0131\u015Fma yap\u0131ld\u0131; kazanan tak\u0131m destek bulamay\u0131nca projesini ask\u0131ya ald\u0131.",
+          outcome: "The contest was held; the winning team shelved its project when it could not find support.",
           cashDelta: -1.5
         },
         {
           id: "c",
-          label: "Teknokent kendi yaps\u0131n",
-          description: "\xDCniversite ad\u0131 ge\xE7er ama sahiplenme zay\u0131f kal\u0131r.",
+          label: "Let the technology park run it",
+          description: "The university's name appears, but ownership stays weak.",
           effects: {
             AI: -1
           },
-          outcome: "Yar\u0131\u015Fma teknokent taraf\u0131ndan yap\u0131ld\u0131; \xFCniversitenin katk\u0131s\u0131 g\xF6r\xFCnmedi."
+          outcome: "The technology park ran the contest; the university's contribution was not visible."
         }
       ]
     },
     {
       id: "kk38",
       type: "karar_karti",
-      title: "Servis G\xFCzerg\xE2h\u0131 ve Ula\u015F\u0131m Zamm\u0131",
+      title: "Shuttle Route and Fare Increase",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "kriz",
@@ -4822,48 +5472,48 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Servis firmas\u0131 yak\u0131t maliyetlerini gerek\xE7e g\xF6stererek s\xF6zle\u015Fmenin yeniden fiyatlanmas\u0131n\u0131 istedi. Ayn\u0131 hafta belediye otob\xFCs seferleri azalt\u0131ld\u0131. \xD6\u011Frenciler sabah derslerine ge\xE7 kal\u0131yor; personel servisinin kald\u0131r\u0131lmas\u0131 g\xFCndeme geldi.",
+      situation: "The shuttle company asked to reprice the contract, citing fuel costs. The same week, city bus runs were reduced. Students are arriving late to morning classes; cancelling the staff shuttle has come up.",
       choices: [
         {
           id: "a",
-          label: "Yeni fiyat\u0131 kabul et, seferleri koru",
-          description: "Ula\u015F\u0131m aksamamas\u0131 i\xE7in maliyet \xFCstlenilir.",
+          label: "Accept the new price and keep the runs",
+          description: "The cost is absorbed so transport is not disrupted.",
           effects: {
             OM: 2,
             PM: 2,
             MS: -3
           },
-          outcome: "Seferler korundu; sabah gecikmeleri azald\u0131.",
+          outcome: "The runs were kept; morning delays decreased.",
           cashDelta: -6
         },
         {
           id: "b",
-          label: "Personel servisini kald\u0131r, \xF6\u011Frenci seferlerini koru",
-          description: "Tasarruf; personel tepkisi.",
+          label: "Cancel the staff shuttle and keep student runs",
+          description: "Savings; staff pushback.",
           effects: {
             MS: 1,
             PM: -3,
             OM: 1
           },
-          outcome: "Personel servisi kald\u0131r\u0131ld\u0131; personel aras\u0131nda ortak ara\xE7 gruplar\u0131 kuruldu.",
+          outcome: "The staff shuttle was cancelled; staff formed carpool groups.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "Belediyeyle ek sefer i\xE7in g\xF6r\xFC\u015F",
-          description: "Uzun vadeli \xE7\xF6z\xFCm; sonu\xE7 hemen gelmez.",
+          label: "Talk with the city about extra runs",
+          description: "A long-term fix; results will not come immediately.",
           effects: {
             OM: -1,
             AI: 1
           },
-          outcome: "Belediye g\xF6r\xFC\u015Fmeleri ba\u015Flad\u0131; ilk haftalar gecikmeler s\xFCrd\xFC.",
+          outcome: "Talks with the city began; delays continued in the first weeks.",
           delayed: [
             {
               afterTerms: 1,
               effects: {
                 OM: 3
               },
-              note: "Belediye sabah saatlerine iki ek sefer koydu."
+              note: "The city added two extra morning runs."
             }
           ]
         }
@@ -4872,7 +5522,7 @@ var events_default = {
     {
       id: "kk39",
       type: "karar_karti",
-      title: "Bilim \u0130leti\u015Fimi: Kamp\xFCste \xC7ocuk \xDCniversitesi",
+      title: "Science Outreach: Children's University on Campus",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "kutlama",
@@ -4887,47 +5537,47 @@ var events_default = {
       trigger: {},
       cooldownTerms: 5,
       weight: 4,
-      situation: "Yaz tatilinde 8\u201314 ya\u015F \xE7ocuklar i\xE7in bir haftal\u0131k '\xC7ocuk \xDCniversitesi' d\xFCzenlenmesi \xF6neriliyor. B\xF6l\xFCmler at\xF6lye a\xE7abilir; veliler \u015Fehirde b\xF6yle bir etkinlik olmad\u0131\u011F\u0131n\u0131 s\xF6yl\xFCyor. G\xFCvenlik ve sigorta konular\u0131 planlanmal\u0131.",
+      situation: "A one-week Children's University for ages 8\u201314 is proposed for the summer break. Departments can open workshops; parents say the city has no such event. Security and insurance need to be planned.",
       choices: [
         {
           id: "a",
-          label: "\xC7ocuk \xDCniversitesi'ni d\xFCzenle",
-          description: "At\xF6lyeler, planetaryum benzeri g\xF6steriler ve sertifika t\xF6reni.",
+          label: "Hold Children's University",
+          description: "Workshops, planetarium-style shows, and a certificate ceremony.",
           effects: {
             AI: 3,
             OM: 2,
             PM: 1
           },
-          outcome: "300 \xE7ocuk kamp\xFCste bilim at\xF6lyelerine kat\u0131ld\u0131; kapan\u0131\u015Fta minik kep t\xF6reni yap\u0131ld\u0131.",
+          outcome: "300 children joined science workshops on campus; a mini-cap ceremony closed the week.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "Belediye ile ortakla\u015Fa d\xFCzenle",
-          description: "Maliyet payla\u015F\u0131l\u0131r; program belediyeyle birlikte belirlenir.",
+          label: "Organize it jointly with the municipality",
+          description: "Costs are shared; the program is set together with the municipality.",
           effects: {
             AI: 2,
             OM: 1
           },
-          outcome: "Ortak program d\xFCzenlendi; kat\u0131l\u0131m y\xFCksek, \xFCniversitenin g\xF6r\xFCn\xFCrl\xFC\u011F\xFC orta d\xFCzeyde kald\u0131.",
+          outcome: "A joint program was held; turnout was high, and the university's visibility stayed moderate.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Bu yaz d\xFCzenleme",
-          description: "Yaz d\xF6nemi sakin ge\xE7er; f\u0131rsat ka\xE7ar.",
+          label: "Do not hold it this summer",
+          description: "The summer term stays quiet; the opportunity is lost.",
           effects: {
             PM: 1,
             AI: -1
           },
-          outcome: "Etkinlik yap\u0131lmad\u0131; veliler sosyal medyada gelecek yaz i\xE7in talep b\u0131rakt\u0131."
+          outcome: "The event was not held; parents left requests on social media for next summer."
         }
       ]
     },
     {
       id: "kk40",
       type: "karar_karti",
-      title: "Dersliklerde \u0130klimlendirme Ar\u0131zas\u0131 ve S\u0131cak Hava",
+      title: "Classroom Cooling Failure and Hot Weather",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "kriz",
@@ -4941,37 +5591,37 @@ var events_default = {
       trigger: {},
       cooldownTerms: 4,
       weight: 5,
-      situation: "Haziran s\u0131caklar\u0131 erken geldi; g\xFCney cepheli dersliklerde s\u0131cakl\u0131k 34 dereceyi buldu. \u0130klimlendirme sisteminin iki kompres\xF6r\xFC ar\u0131zal\u0131. Yaz okulu ve b\xFCt\xFCnleme s\u0131navlar\u0131 yakla\u015F\u0131rken \xF6\u011Frenciler s\u0131navlar\u0131n ertelenmesini istiyor.",
+      situation: "June heat arrived early; south-facing classrooms reached 34 degrees. Two compressors in the cooling system have failed. With summer school and makeup exams approaching, students want the exams postponed.",
       choices: [
         {
           id: "a",
-          label: "Kompres\xF6rleri hemen de\u011Fi\u015Ftir",
-          description: "H\u0131zl\u0131 onar\u0131m; maliyet y\xFCksek.",
+          label: "Replace the compressors immediately",
+          description: "Fast repair; high cost.",
           effects: {
             OM: 3,
             AK: 1
           },
-          outcome: "Onar\u0131m \xFC\xE7 g\xFCnde bitti; s\u0131navlar normal dersliklerde yap\u0131ld\u0131.",
+          outcome: "The repair finished in three days; exams were held in regular classrooms.",
           cashDelta: -5
         },
         {
           id: "b",
-          label: "S\u0131navlar\u0131 sabah erken saatlere ve b\xFCy\xFCk amfiye ta\u015F\u0131",
-          description: "Ge\xE7ici \xE7\xF6z\xFCm; program karma\u015Fas\u0131.",
+          label: "Move exams to early morning and the large amphitheater",
+          description: "A temporary fix; schedule confusion.",
           effects: {
             OM: -1,
             PM: -1
           },
-          outcome: "S\u0131navlar sabah 08.00'e al\u0131nd\u0131; \xF6\u011Frenciler erken saatten yak\u0131nd\u0131."
+          outcome: "Exams were moved to 08:00; students complained about the early hour."
         },
         {
           id: "c",
-          label: "Ta\u015F\u0131nabilir vantilat\xF6r ve g\xF6lgelik kullan",
-          description: "Ucuz; konfor s\u0131n\u0131rl\u0131.",
+          label: "Use portable fans and shade",
+          description: "Inexpensive; comfort is limited.",
           effects: {
             OM: 1
           },
-          outcome: "Dersliklere vantilat\xF6r yerle\u015Ftirildi; s\u0131cakl\u0131k biraz d\xFC\u015Ft\xFC.",
+          outcome: "Fans were placed in classrooms; the temperature dropped a little.",
           cashDelta: -1,
           delayed: [
             {
@@ -4979,7 +5629,7 @@ var events_default = {
               effects: {
                 OM: -2
               },
-              note: "Kompres\xF6rler tamamen durdu; bir s\u0131nav ertelenmek zorunda kald\u0131."
+              note: "The compressors failed completely; one exam had to be postponed."
             }
           ]
         }
@@ -4988,7 +5638,7 @@ var events_default = {
     {
       id: "kk41",
       type: "karar_karti",
-      title: "\u015Eenlik Sonras\u0131 Hesap: Sahne Faturas\u0131",
+      title: "After the Festival: The Stage Invoice",
       board: "yonetim_kurulu",
       category: "kampus_yasami",
       tone: "yonetim",
@@ -5006,48 +5656,48 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 6,
-      situation: "Bahar \u015Fenli\u011Finde \xFCnl\xFC sanat\xE7\u0131 sahne ald\u0131ysa menajer ek \xFCcret talep ediyor; yerel grup se\xE7ildiyse \xF6\u011Frenciler 'gelecek y\u0131l daha b\xFCy\xFCk sahne' i\xE7in imza topluyor. SKS, \u015Fenlik b\xFCt\xE7esinin nas\u0131l kapand\u0131\u011F\u0131n\u0131 y\xF6netim kuruluna sunmak zorunda.",
+      situation: "If a famous artist played the spring festival, the manager is asking for an extra fee; if a local band was chosen, students are collecting signatures for a bigger stage next year. Student Life must report to the board how the festival budget closed.",
       choices: [
         {
           id: "a",
-          label: "Ek \xFCcreti \xF6de ve \u015Fenli\u011Fi gelenek h\xE2line getir",
-          description: "B\xFCt\xE7e zorlan\u0131r; \u015Fenlik markas\u0131 g\xFC\xE7lenir.",
+          label: "Pay the extra fee and make the festival a tradition",
+          description: "The budget is strained; the festival brand grows stronger.",
           effects: {
             OM: 3,
             AI: 2,
             MS: -2
           },
-          outcome: "Fatura kapand\u0131; gelecek y\u0131l\u0131n \u015Fenli\u011Fi i\xE7in sponsor g\xF6r\xFC\u015Fmeleri ba\u015Flad\u0131.",
+          outcome: "The invoice was settled; sponsor talks began for next year's festival.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "\xD6\u011Frenci konseyiyle ortak b\xFCt\xE7e komisyonu kur",
-          description: "\u015Eeffaf planlama; gelecek y\u0131l daha \xF6ng\xF6r\xFClebilir.",
+          label: "Form a joint budget committee with the student council",
+          description: "Transparent planning; next year becomes more predictable.",
           effects: {
             OM: 2,
             PM: 1
           },
-          outcome: "Komisyon kuruldu; \u015Fenlik harcamalar\u0131 d\xF6nem ba\u015F\u0131nda planlanacak.",
+          outcome: "The committee was formed; festival spending will be planned at the start of term.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Ek talepleri reddet",
-          description: "Maliyet yok; menajer ve \xF6\u011Frenciler tepkili.",
+          label: "Reject the extra claims",
+          description: "No extra cost; the manager and students are upset.",
           effects: {
             MS: 1,
             OM: -2,
             AI: -1
           },
-          outcome: "Ek talepler reddedildi; menajerlik firmas\u0131 gelecek y\u0131l i\xE7in teklif vermeyece\u011Fini bildirdi."
+          outcome: "The extra claims were rejected; the management firm said it would not bid next year."
         }
       ]
     },
     {
       id: "kk42",
       type: "karar_karti",
-      title: "Kesinti Sonras\u0131: Ertelenen Bak\u0131mlar\u0131n Faturas\u0131",
+      title: "After the Cut: The Bill for Deferred Maintenance",
       board: "yonetim_kurulu",
       category: "butce",
       tone: "kriz",
@@ -5065,48 +5715,48 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 6,
-      situation: "\xD6denek krizinde bak\u0131m i\u015Fleri ertelenmi\u015Fti. \u015Eimdi iki binan\u0131n \u0131s\u0131tma sistemi ar\u0131zal\u0131, \xE7at\u0131 onar\u0131m\u0131 bekliyor ve tedarik\xE7iler \xF6demelerin gecikti\u011Fini s\xF6yl\xFCyor. Strateji Geli\u015Ftirme 'acil onar\u0131m listesi' haz\u0131rlad\u0131.",
+      situation: "Maintenance was deferred during the appropriation crisis. Now heating is down in two buildings, a roof repair is waiting, and suppliers say payments are late. Strategy Development has prepared an urgent repair list.",
       choices: [
         {
           id: "a",
-          label: "Acil onar\u0131mlar\u0131 hemen yap",
-          description: "Ar\u0131zalar giderilir; kasa zorlan\u0131r.",
+          label: "Carry out urgent repairs immediately",
+          description: "The faults are fixed; cash is strained.",
           effects: {
             PM: 2,
             OM: 2,
             MS: -2
           },
-          outcome: "Is\u0131tma ve \xE7at\u0131 onar\u0131mlar\u0131 tamamland\u0131.",
+          outcome: "Heating and roof repairs were completed.",
           cashDelta: -6
         },
         {
           id: "b",
-          label: "Tedarik\xE7ilerle taksitli \xF6deme plan\u0131 yap",
-          description: "Nakit ak\u0131\u015F\u0131 korunur; baz\u0131 i\u015Fler yava\u015F ilerler.",
+          label: "Agree an installment plan with suppliers",
+          description: "Cash flow is protected; some jobs move slowly.",
           effects: {
             MS: 1,
             PM: -1
           },
-          outcome: "Tedarik\xE7ilerle taksit plan\u0131 yap\u0131ld\u0131; onar\u0131mlar iki d\xF6neme yay\u0131ld\u0131.",
+          outcome: "An installment plan was agreed with suppliers; repairs were spread over two terms.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "Onar\u0131mlar\u0131 bir d\xF6nem daha ertele",
-          description: "Kasa korunur; ar\u0131zalar b\xFCy\xFCr.",
+          label: "Postpone the repairs for another term",
+          description: "Cash is protected; the faults grow worse.",
           effects: {
             MS: 1,
             PM: -2,
             OM: -2
           },
-          outcome: "Onar\u0131mlar ertelendi; k\u0131\u015F\u0131n iki derslik \u0131s\u0131t\u0131lamad\u0131.",
+          outcome: "Repairs were postponed; two classrooms could not be heated in winter.",
           delayed: [
             {
               afterTerms: 1,
               effects: {
                 AK: -2
               },
-              note: "Derslik ko\u015Fullar\u0131 \xF6\u011Frenci anketlerinde en d\xFC\u015F\xFCk puan\u0131 ald\u0131."
+              note: "Classroom conditions received the lowest score in student surveys."
             }
           ]
         }
@@ -5115,7 +5765,7 @@ var events_default = {
     {
       id: "kk43",
       type: "karar_karti",
-      title: "Yemekhane Krizinden Sonra: Y\xFCklenici S\xF6zle\u015Fmesi",
+      title: "After the Dining Crisis: The Contractor Agreement",
       board: "yonetim_kurulu",
       category: "ogrenci_hizmetleri",
       tone: "yonetim",
@@ -5132,48 +5782,48 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 5,
-      situation: "Yemekhane krizi yat\u0131\u015Ft\u0131 ama y\xFCklenici s\xF6zle\u015Fmesi d\xF6nem sonunda bitiyor. \xD6\u011Frenci konseyi tad\u0131m komisyonunda yer istiyor; mali i\u015Fler ise en d\xFC\u015F\xFCk teklifi savunan yeni firmalarla g\xF6r\xFC\u015F\xFCyor.",
+      situation: "The dining-hall crisis has calmed, but the contractor agreement ends at term's end. The student council wants a seat on a tasting committee; finance is talking with new firms that back the lowest bid.",
       choices: [
         {
           id: "a",
-          label: "\xD6\u011Frenci tad\u0131m komisyonuyla yeni ihale",
-          description: "Kalite \xF6l\xE7\xFCtleri ihaleye yaz\u0131l\u0131r.",
+          label: "A new tender with a student tasting committee",
+          description: "Quality criteria are written into the tender.",
           effects: {
             OM: 3,
             AK: 1
           },
-          outcome: "Yeni s\xF6zle\u015Fme kalite \xF6l\xE7\xFCtleriyle imzaland\u0131; tad\u0131m komisyonu ayl\u0131k denetim yapacak.",
+          outcome: "The new contract was signed with quality criteria; the tasting committee will inspect monthly.",
           cashDelta: -2
         },
         {
           id: "b",
-          label: "Mevcut y\xFCkleniciyle iyile\u015Ftirme \u015Fart\u0131yla uzat",
-          description: "Ge\xE7i\u015F sorunsuz; ayn\u0131 sorunlar geri d\xF6nebilir.",
+          label: "Extend with the current contractor on condition of improvements",
+          description: "The handover is smooth; the same problems may return.",
           effects: {
             OM: -1,
             MS: 1
           },
-          outcome: "S\xF6zle\u015Fme uzat\u0131ld\u0131; ilk haftalarda iyile\u015Fme g\xF6r\xFCld\xFC.",
+          outcome: "The contract was extended; improvement appeared in the first weeks.",
           delayed: [
             {
               afterTerms: 2,
               effects: {
                 OM: -2
               },
-              note: "Benzer \u015Fik\xE2yetler yeniden ba\u015Flad\u0131."
+              note: "Similar complaints started again."
             }
           ]
         },
         {
           id: "c",
-          label: "Yemekhaneyi \xFCniversite kendi i\u015Fletsin",
-          description: "Kontrol artar; personel ve i\u015Fletme y\xFCk\xFC b\xFCy\xFCr.",
+          label: "Have the university run the dining hall itself",
+          description: "Control increases; staffing and operating load grow.",
           effects: {
             OM: 2,
             PM: -2,
             MS: -1
           },
-          outcome: "Yemekhane \xFCniversite i\u015Fletmesine ge\xE7ti; ilk ay men\xFC \xE7e\u015Fitlendi ama personel yoruldu.",
+          outcome: "The dining hall moved to university operation; the menu diversified in the first month, but staff were worn out.",
           cashDelta: -4
         }
       ]
@@ -5181,7 +5831,7 @@ var events_default = {
     {
       id: "kk44",
       type: "karar_karti",
-      title: "Kesintiden Sonra: Jenerat\xF6r ve Yedek Hat Teklifi",
+      title: "After the Outage: Generator and Backup-Line Proposal",
       board: "yonetim_kurulu",
       category: "altyapi",
       tone: "firsat",
@@ -5197,39 +5847,39 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 5,
-      situation: "Trafo ar\u0131zas\u0131ndan sonra Yap\u0131 \u0130\u015Fleri jenerat\xF6r ve yedek internet hatt\u0131 i\xE7in teklif toplad\u0131. Bilgi \u0130\u015Flem 'bir daha s\u0131nav haftas\u0131nda sistem kapanmas\u0131n' diyor; mali i\u015Fler yat\u0131r\u0131m\u0131n geri d\xF6n\xFC\u015F\xFCn\xFC soruyor.",
+      situation: "After the transformer failure, Facilities collected bids for a generator and a backup internet line. IT says systems should not go down again in exam week; finance is asking about the return on the investment.",
       choices: [
         {
           id: "a",
-          label: "Jenerat\xF6r ve yedek internet hatt\u0131 kur",
-          description: "Kesintilere kar\u015F\u0131 kal\u0131c\u0131 \xF6nlem.",
+          label: "Install a generator and a backup internet line",
+          description: "A lasting safeguard against outages.",
           effects: {
             AK: 3,
             PM: 2,
             OM: 1
           },
-          outcome: "Jenerat\xF6r ve yedek hat devreye al\u0131nd\u0131; sonraki k\u0131sa kesinti fark edilmedi bile.",
+          outcome: "The generator and backup line went live; the next short outage was barely noticed.",
           cashDelta: -7
         },
         {
           id: "b",
-          label: "Yaln\u0131zca yedek internet hatt\u0131",
-          description: "Daha ucuz; elektrik kesintisi riski kal\u0131r.",
+          label: "Backup internet line only",
+          description: "Cheaper; the power-outage risk remains.",
           effects: {
             AK: 1
           },
-          outcome: "Yedek hat kuruldu; elektrik kesintisinde sistem yine etkilenebilir.",
+          outcome: "The backup line was installed; systems may still be affected in a power cut.",
           cashDelta: -2
         },
         {
           id: "c",
-          label: "Yat\u0131r\u0131m yapma",
-          description: "B\xFCt\xE7e korunur; risk s\xFCrer.",
+          label: "Do not invest",
+          description: "The budget is protected; the risk remains.",
           effects: {
             MS: 1,
             AK: -1
           },
-          outcome: "Teklifler rafa kald\u0131r\u0131ld\u0131.",
+          outcome: "The bids were shelved.",
           delayed: [
             {
               afterTerms: 2,
@@ -5237,7 +5887,7 @@ var events_default = {
                 OM: -2,
                 AK: -1
               },
-              note: "Yeni bir kesinti kay\u0131t haftas\u0131na denk geldi."
+              note: "A new outage landed in registration week."
             }
           ]
         }
@@ -5246,7 +5896,7 @@ var events_default = {
     {
       id: "kk45",
       type: "karar_karti",
-      title: "Kontenjan Art\u0131\u015F\u0131n\u0131n \u0130kinci Y\u0131l\u0131: Derslik S\u0131k\u0131\u015F\u0131kl\u0131\u011F\u0131",
+      title: "Year Two of the Quota Increase: Classroom Crowding",
       board: "senato",
       category: "egitim",
       tone: "kriz",
@@ -5263,48 +5913,48 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 6,
-      situation: "Ge\xE7en y\u0131l art\u0131r\u0131lan kontenjanlar yeni kay\u0131tlarla s\u0131n\u0131flara yans\u0131d\u0131. Baz\u0131 derslerde 120 \xF6\u011Frenci 80 ki\u015Filik salonda oturuyor; b\xF6l\xFCm ba\u015Fkanlar\u0131 \u015Fube a\xE7mak i\xE7in ek ders g\xF6revlendirmesi istiyor.",
+      situation: "Last year's quota increases have shown up in classrooms with new enrollment. In some courses 120 students sit in an 80-seat room; department chairs want extra teaching assignments to open sections.",
       choices: [
         {
           id: "a",
-          label: "Ek \u015Fube a\xE7 ve g\xF6revlendirme yap",
-          description: "S\u0131k\u0131\u015F\u0131kl\u0131k azal\u0131r; ders y\xFCk\xFC ve maliyet artar.",
+          label: "Open an extra section and assign teaching",
+          description: "Crowding eases; teaching load and cost rise.",
           effects: {
             AK: 3,
             PM: -1,
             OM: 2
           },
-          outcome: "Kalabal\u0131k dersler iki \u015Fubeye ayr\u0131ld\u0131.",
+          outcome: "Crowded courses were split into two sections.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Dersleri hibrit yap, bir k\u0131sm\u0131 \xE7evrim i\xE7i",
-          description: "Maliyet d\xFC\u015F\xFCk; etkile\u015Fim azal\u0131r.",
+          label: "Make courses hybrid, with some sessions online",
+          description: "Cost is low; interaction declines.",
           effects: {
             AK: -1,
             OM: -1,
             MS: 1
           },
-          outcome: "Baz\u0131 dersler hibrit yap\u0131ld\u0131; \xF6\u011Frenciler uygulamal\u0131 saatlerin azald\u0131\u011F\u0131n\u0131 s\xF6yledi."
+          outcome: "Some courses went hybrid; students said practical hours had decreased."
         },
         {
           id: "c",
-          label: "Gelecek y\u0131l kontenjan\u0131 geri d\xFC\u015F\xFCr",
-          description: "Uzun vadeli \xE7\xF6z\xFCm; bu y\u0131l\u0131n s\u0131k\u0131\u015F\u0131kl\u0131\u011F\u0131 s\xFCrer.",
+          label: "Lower the quota again next year",
+          description: "A long-term fix; this year's crowding continues.",
           effects: {
             AK: 1,
             OM: -2,
             AI: 1
           },
-          outcome: "Gelecek y\u0131l i\xE7in kontenjan azaltma \xF6nerisi senatoya sunuldu."
+          outcome: "A proposal to cut next year's quota was submitted to the senate."
         }
       ]
     },
     {
       id: "kk46",
       type: "karar_karti",
-      title: "Y\xD6KAK \u0130zleme Ziyareti: Verilen S\xF6zler",
+      title: "Y\xD6KAK Follow-up Visit: Promises Made",
       board: "yonetim_kurulu",
       category: "akreditasyon",
       tone: "denetim",
@@ -5321,46 +5971,46 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 6,
-      situation: "Y\xD6KAK izleme tak\u0131m\u0131, \xF6nceki denetimde verilen iyile\u015Ftirme s\xF6zlerinin ne kadar\u0131n\u0131n tutuldu\u011Funu soruyor. Kalite komisyonu baz\u0131 maddelerin tamamland\u0131\u011F\u0131n\u0131, baz\u0131lar\u0131n\u0131n ise yaln\u0131zca plan a\u015Famas\u0131nda oldu\u011Funu raporlad\u0131.",
+      situation: "The Y\xD6KAK (Turkish Higher Education Quality Council) follow-up team is asking how many of the improvement promises from the previous review were kept. The quality commission reported that some items are complete and others are still only at the planning stage.",
       choices: [
         {
           id: "a",
-          label: "Eksik maddeleri ziyaret \xF6ncesi tamamla",
-          description: "Yo\u011Fun \xE7al\u0131\u015Fma; g\xFC\xE7l\xFC izleme raporu.",
+          label: "Complete the missing items before the visit",
+          description: "Intensive work; a strong follow-up report.",
           effects: {
             AK: 4,
             AI: 2,
             PM: -2
           },
-          outcome: "Eksik maddeler tamamland\u0131; izleme raporu olumlu geldi.",
+          outcome: "The missing items were completed; the follow-up report was positive.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "Ger\xE7ek\xE7i bir takvim sun",
-          description: "D\xFCr\xFCst rapor; baz\u0131 maddeler i\xE7in ek s\xFCre istenir.",
+          label: "Present a realistic timeline",
+          description: "An honest report; extra time is requested for some items.",
           effects: {
             AK: 1,
             PM: 1
           },
-          outcome: "Takvim sunuldu; tak\u0131m ek s\xFCre verdi ama ilerleme kan\u0131t\u0131 istedi."
+          outcome: "A timeline was presented; the team granted extra time but asked for evidence of progress."
         },
         {
           id: "c",
-          label: "Tamamland\u0131 raporlar\u0131n\u0131 \xF6ne \xE7\u0131kar",
-          description: "K\u0131sa vadede iyi g\xF6r\xFCn\xFCr; eksikler fark edilirse g\xFCven kayb\u0131.",
+          label: "Lead with the completed-item reports",
+          description: "It looks good in the short term; trust is lost if the gaps are noticed.",
           effects: {
             AK: -3,
             AI: -2
           },
-          outcome: "Eksikler izleme s\u0131ras\u0131nda ortaya \xE7\u0131kt\u0131; ko\u015Fullu izleme karar\u0131 verildi."
+          outcome: "The gaps surfaced during follow-up; a conditional monitoring decision was issued."
         }
       ]
     },
     {
       id: "kk47",
       type: "karar_karti",
-      title: "Akreditasyon Sonras\u0131 Ko\u015Fullu Rapor",
+      title: "Conditional Report After Accreditation",
       board: "senato",
       category: "akreditasyon",
       tone: "denetim",
@@ -5378,54 +6028,54 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 5,
-      situation: "Program akreditasyonu ko\u015Fullu geldi: \xF6l\xE7me-de\u011Ferlendirme kan\u0131tlar\u0131 ve mezun izleme sistemi eksik bulundu. Dekanl\u0131k iki y\u0131l i\xE7inde yeniden de\u011Ferlendirme yap\u0131laca\u011F\u0131n\u0131 bildirdi.",
+      situation: "Program accreditation came back conditional: assessment evidence and the graduate tracking system were found lacking. The dean's office said a re-evaluation will take place within two years.",
       choices: [
         {
           id: "a",
-          label: "Program iyile\u015Ftirme ekibi kur ve kan\u0131t sistemi kur",
-          description: "\xD6l\xE7me kan\u0131tlar\u0131 dijital ortamda toplan\u0131r.",
+          label: "Form a program improvement team and set up an evidence system",
+          description: "Assessment evidence is collected digitally.",
           effects: {
             AK: 4,
             PM: -1
           },
-          outcome: "\u0130yile\u015Ftirme ekibi kuruldu; ders dosyalar\u0131 standart \u015Fablona ge\xE7ti.",
+          outcome: "An improvement team was formed; course files moved to a standard template.",
           cashDelta: -3
         },
         {
           id: "b",
-          label: "Yaln\u0131zca eksik belgeleri tamamla",
-          description: "Asgari \xE7\xF6z\xFCm; sistem de\u011Fi\u015Fmez.",
+          label: "Complete only the missing documents",
+          description: "A minimum fix; the system stays the same.",
           effects: {
             AK: 1
           },
-          outcome: "Belgeler tamamland\u0131; sistematik izleme kurulmad\u0131.",
+          outcome: "The documents were completed; systematic monitoring was not set up.",
           delayed: [
             {
               afterTerms: 2,
               effects: {
                 AK: -2
               },
-              note: "Yeniden de\u011Ferlendirmede ayn\u0131 eksikler tekrar soruldu."
+              note: "The same gaps were asked about again at re-evaluation."
             }
           ]
         },
         {
           id: "c",
-          label: "Akreditasyonu b\u0131rak",
-          description: "Y\xFCk kalkar; program\u0131n g\xF6r\xFCn\xFCrl\xFC\u011F\xFC azal\u0131r.",
+          label: "Drop accreditation",
+          description: "The burden lifts; the program's visibility declines.",
           effects: {
             AK: -3,
             AI: -2,
             PM: 1
           },
-          outcome: "Program akreditasyon s\xFCrecinden \xE7ekildi."
+          outcome: "The program withdrew from the accreditation process."
         }
       ]
     },
     {
       id: "kk48",
       type: "karar_karti",
-      title: "Proje Sonras\u0131: Yeni Doktora \xD6\u011Frencileri ve Laboratuvar Yeri",
+      title: "After the Grant: New Doctoral Students and Lab Space",
       board: "yonetim_kurulu",
       category: "arastirma",
       tone: "firsat",
@@ -5442,39 +6092,39 @@ var events_default = {
       },
       cooldownTerms: 5,
       weight: 5,
-      situation: "Kazan\u0131lan b\xFCy\xFCk projeyle d\xF6rt yeni doktora \xF6\u011Frencisi ve iki doktora sonras\u0131 ara\u015Ft\u0131rmac\u0131 geliyor. Laboratuvar dolu; proje ekibi eski seminer odas\u0131n\u0131n laboratuvara \xE7evrilmesini istiyor. Seminer odas\u0131n\u0131 kullanan b\xF6l\xFCm ise itiraz ediyor.",
+      situation: "With the major grant, four new doctoral students and two postdoctoral researchers are arriving. The lab is full; the project team wants the old seminar room converted into a lab. The department that uses the seminar room objects.",
       choices: [
         {
           id: "a",
-          label: "Seminer odas\u0131n\u0131 laboratuvara \xE7evir",
-          description: "Proje ekibi yerle\u015Fir; b\xF6l\xFCm ba\u015Fka salon arar.",
+          label: "Convert the seminar room into a laboratory",
+          description: "The project team moves in; the department looks for another room.",
           effects: {
             AC: 4,
             PM: -1
           },
-          outcome: "Oda laboratuvara d\xF6n\xFC\u015Ft\xFCr\xFCld\xFC; yeni ara\u015Ft\u0131rmac\u0131lar \xE7al\u0131\u015Fmaya ba\u015Flad\u0131.",
+          outcome: "The room was converted into a lab; the new researchers began work.",
           cashDelta: -4
         },
         {
           id: "b",
-          label: "Ortak kullan\u0131m takvimi yap",
-          description: "Kimse yerinden olmaz; planlama y\xFCk\xFC artar.",
+          label: "Create a shared-use schedule",
+          description: "No one is displaced; planning load increases.",
           effects: {
             AC: 2,
             PM: 1
           },
-          outcome: "Ortak kullan\u0131m takvimi haz\u0131rland\u0131; s\u0131k\u0131\u015F\u0131kl\u0131k k\u0131smen azald\u0131.",
+          outcome: "A shared-use schedule was prepared; crowding eased somewhat.",
           cashDelta: -1
         },
         {
           id: "c",
-          label: "Ekibi ge\xE7ici olarak teknokente yerle\u015Ftir",
-          description: "Kamp\xFCs i\xE7i denge korunur; ekip da\u011F\u0131n\u0131k \xE7al\u0131\u015F\u0131r.",
+          label: "Temporarily place the team at the technology park",
+          description: "On-campus balance is kept; the team works in a scattered way.",
           effects: {
             AC: 1,
             MS: -1
           },
-          outcome: "Ekip teknokente yerle\u015Fti; ortak toplant\u0131lar seyrekle\u015Fti.",
+          outcome: "The team moved to the technology park; joint meetings became less frequent.",
           cashDelta: -2
         }
       ]
@@ -5482,7 +6132,7 @@ var events_default = {
     {
       id: "sg07",
       type: "senato_gundemi",
-      title: "Ders Devam Zorunlulu\u011Fu Oranlar\u0131",
+      title: "Course Attendance Requirement Rates",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5493,9 +6143,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Baz\u0131 fak\xFClteler teorik derslerde devam zorunlulu\u011Funun y\xFCzde 70'ten y\xFCzde 80'e \xE7\u0131kar\u0131lmas\u0131n\u0131, \xF6\u011Frenci konseyi ise \xE7al\u0131\u015Fan \xF6\u011Frenciler i\xE7in esneklik istiyor.",
+      situation: "Some faculties want the attendance requirement in lecture courses raised from 70 to 80 percent, while the student council wants flexibility for working students.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 0,
         fenMuh: 1,
@@ -5506,8 +6156,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5515,24 +6165,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Devam zorunlulu\u011Fu art\u0131r\u0131ld\u0131; \xE7al\u0131\u015Fan \xF6\u011Frenciler i\xE7in mazeret listesi geni\u015Fletildi.",
-        ret: "Mevcut oranlar korundu; fak\xFClteler kendi uygulamalar\u0131n\u0131 s\xFCrd\xFCrd\xFC.",
-        erteleme: "Konu e\u011Fitim komisyonuna g\xF6nderildi."
+        kabul: "The attendance requirement was raised; the excused-absence list for working students was expanded.",
+        ret: "Current rates were kept; faculties continued their own practices.",
+        erteleme: "The matter was sent to the education commission."
       },
       outcomeEffects: {
         kabul: {
@@ -5552,7 +6202,7 @@ var events_default = {
     {
       id: "sg08",
       type: "senato_gundemi",
-      title: "Akademik Y\xFCkseltme ve Atama \xD6l\xE7\xFCtleri",
+      title: "Academic Promotion and Appointment Criteria",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5564,9 +6214,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Do\xE7entlik ve profes\xF6rl\xFCk ba\u015Fvurular\u0131nda yay\u0131n puan\u0131na ek olarak ders kalitesi, toplumsal katk\u0131 ve proje y\xFCr\xFCt\xFCc\xFCl\xFC\u011F\xFCn\xFCn de de\u011Ferlendirilmesi \xF6neriliyor. K\u0131demli hocalar\u0131n bir k\u0131sm\u0131 \xF6l\xE7\xFCtlerin s\u0131kla\u015Fmas\u0131na kar\u015F\u0131.",
+      situation: "A proposal would assess teaching quality, community contribution, and project leadership in associate-professor and professor applications, in addition to publication points. Some senior faculty oppose tighter criteria.",
       threshold: "ucte_iki",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin \xFC\xE7te ikisi",
+      thresholdRule: "Two-thirds of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: -1,
@@ -5577,8 +6227,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5586,24 +6236,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Yeni \xF6l\xE7\xFCtler kabul edildi; atama dosyalar\u0131na ders de\u011Ferlendirme sonu\xE7lar\u0131 eklendi.",
-        ret: "\xD6neri \xFC\xE7te iki \xE7o\u011Funlu\u011Fa ula\u015Famad\u0131; mevcut \xF6l\xE7\xFCtler s\xFCrd\xFC.",
-        erteleme: "\xD6l\xE7\xFCtler yeniden d\xFCzenlenmek \xFCzere komisyona havale edildi."
+        kabul: "The new criteria passed; course-evaluation results were added to appointment files.",
+        ret: "The proposal missed a two-thirds majority; the current criteria remained.",
+        erteleme: "The criteria were sent to committee to be rewritten."
       },
       outcomeEffects: {
         kabul: {
@@ -5624,7 +6274,7 @@ var events_default = {
     {
       id: "sg09",
       type: "senato_gundemi",
-      title: "Mikro-Yeterlilik ve Sertifika Programlar\u0131",
+      title: "Micro-credentials and Certificate Programs",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5635,9 +6285,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Sekt\xF6r\xFCn istedi\u011Fi k\u0131sa s\xFCreli sertifika programlar\u0131n\u0131n (veri analizi, siber g\xFCvenlik, proje y\xF6netimi) AKTS'ye say\u0131lmas\u0131 ve ya\u015Fam boyu \xF6\u011Frenme merkezi kurulmas\u0131 \xF6neriliyor.",
+      situation: "A proposal would count short certificate programs requested by industry (data analysis, cybersecurity, project management) toward ECTS and establish a lifelong learning center.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 1,
@@ -5648,8 +6298,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5657,24 +6307,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Sertifika programlar\u0131 a\xE7\u0131ld\u0131; \xF6\u011Frenciler bunlar\u0131 se\xE7meli ders olarak sayd\u0131rabildi.",
-        ret: "\xD6neri reddedildi; sertifikalar yaln\u0131zca s\xFCrekli e\u011Fitim merkezi \xFCzerinden \xFCcretli kald\u0131.",
-        erteleme: "Programlar\u0131n AKTS kar\u015F\u0131l\u0131\u011F\u0131 i\xE7in \xE7al\u0131\u015Fma grubu kuruldu."
+        kabul: "Certificate programs opened; students were able to count them as electives.",
+        ret: "The proposal was rejected; certificates remained paid offerings only through the continuing education center.",
+        erteleme: "A working group was formed on ECTS equivalents for the programs."
       },
       outcomeEffects: {
         kabul: {
@@ -5695,7 +6345,7 @@ var events_default = {
     {
       id: "sg10",
       type: "senato_gundemi",
-      title: "\xD6\u011Frenci Temsilcisinin Senatoda Oy Hakk\u0131",
+      title: "Student Representative's Vote in the Senate",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5707,9 +6357,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "\xD6\u011Frenci konseyi, \xF6\u011Frenci temsilcisinin senatoda \xF6\u011Frencileri ilgilendiren maddelerde oy kullanabilmesini istiyor. \u015Eu an temsilci yaln\u0131zca g\xF6r\xFC\u015F bildiriyor.",
+      situation: "The student council wants the student representative to vote in the senate on items that affect students. At present the representative only gives an opinion.",
       threshold: "ucte_iki",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin \xFC\xE7te ikisi",
+      thresholdRule: "Two-thirds of weighted support",
       stakeholders: {
         yonetim: -1,
         fenMuh: 0,
@@ -5720,8 +6370,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5729,24 +6379,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "\xD6\u011Frenci temsilcisi ilgili maddelerde oy hakk\u0131 kazand\u0131; kat\u0131l\u0131m artt\u0131.",
-        ret: "Oy hakk\u0131 \xF6nerisi reddedildi; temsilci g\xF6r\xFC\u015F bildirmeye devam etti.",
-        erteleme: "Konu y\xF6netmelik de\u011Fi\u015Fikli\u011Fi gerekti\u011Fi i\xE7in ertelendi."
+        kabul: "The student representative gained a vote on relevant items; participation rose.",
+        ret: "The voting-rights proposal was rejected; the representative continued to give opinions.",
+        erteleme: "The matter was postponed because a regulation change is required."
       },
       outcomeEffects: {
         kabul: {
@@ -5765,7 +6415,7 @@ var events_default = {
     {
       id: "sg11",
       type: "senato_gundemi",
-      title: "Ortak Zorunlu Dersler ve Servis Dersleri Havuzu",
+      title: "Common Required Courses and Service-Course Pool",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5776,9 +6426,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Farkl\u0131 fak\xFCltelerde ayn\u0131 i\xE7erikle a\xE7\u0131lan ortak zorunlu derslerin tek havuzda birle\u015Ftirilmesi \xF6neriliyor. B\xF6l\xFCmler kendi ders i\xE7eriklerini korumak istiyor; \xF6\u011Frenci i\u015Fleri kay\u0131t y\xFCk\xFCn\xFCn azalaca\u011F\u0131n\u0131 s\xF6yl\xFCyor.",
+      situation: "A proposal would merge common required courses taught with the same content in different faculties into a single pool. Departments want to keep their own course content; student affairs says registration load would fall.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: -1,
@@ -5789,8 +6439,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5798,24 +6448,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Ortak ders havuzu kuruldu; derslik ve \xF6\u011Fretim eleman\u0131 planlamas\u0131 kolayla\u015Ft\u0131.",
-        ret: "B\xF6l\xFCmler kendi derslerini korudu; planlama y\xFCk\xFC s\xFCrd\xFC.",
-        erteleme: "Pilot uygulama i\xE7in iki fak\xFClte se\xE7ilmesi kararla\u015Ft\u0131r\u0131ld\u0131."
+        kabul: "A common course pool was created; classroom and instructor planning became easier.",
+        ret: "Departments kept their own courses; planning load continued.",
+        erteleme: "It was decided to choose two faculties for a pilot."
       },
       outcomeEffects: {
         kabul: {
@@ -5833,7 +6483,7 @@ var events_default = {
     {
       id: "sg12",
       type: "senato_gundemi",
-      title: "Ara\u015Ft\u0131rma Eti\u011Fi ve Benzerlik Raporu Politikas\u0131",
+      title: "Research Ethics and Similarity-Report Policy",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5844,9 +6494,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "Lisans\xFCst\xFC tezlerde benzerlik raporu s\u0131n\u0131r\u0131 ve yapay zek\xE2 ile \xFCretilmi\u015F metinlerin beyan\u0131 i\xE7in ortak bir politika \xF6neriliyor. Enstit\xFC, farkl\u0131 dan\u0131\u015Fmanlar\u0131n farkl\u0131 s\u0131n\u0131rlar uygulad\u0131\u011F\u0131n\u0131 bildirdi.",
+      situation: "A common policy is proposed for similarity-report limits in graduate theses and for disclosure of AI-generated text. The institute reported that different advisors apply different thresholds.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 1,
@@ -5857,8 +6507,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5866,24 +6516,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "Ortak benzerlik s\u0131n\u0131r\u0131 ve yapay zek\xE2 beyan formu y\xFCr\xFCrl\xFC\u011Fe girdi.",
-        ret: "Politika reddedildi; enstit\xFCler kendi kurallar\u0131n\u0131 uygulamaya devam etti.",
-        erteleme: "Etik kuruldan g\xF6r\xFC\u015F istenmesine karar verildi."
+        kabul: "A common similarity threshold and an AI disclosure form took effect.",
+        ret: "The policy was rejected; institutes continued applying their own rules.",
+        erteleme: "It was decided to seek an opinion from the ethics board."
       },
       outcomeEffects: {
         kabul: {
@@ -5903,7 +6553,7 @@ var events_default = {
     {
       id: "sg13",
       type: "senato_gundemi",
-      title: "Toplumsal Katk\u0131 Dersi ve G\xF6n\xFCll\xFCl\xFCk Kredisi",
+      title: "Community Engagement Course and Volunteer Credit",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5915,9 +6565,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "\xD6\u011Frencilerin sivil toplum kurulu\u015Flar\u0131nda yapaca\u011F\u0131 g\xF6n\xFCll\xFC \xE7al\u0131\u015Fmalar\u0131n se\xE7meli ders kredisi say\u0131lmas\u0131 \xF6neriliyor. Baz\u0131 \xFCyeler g\xF6n\xFCll\xFCl\xFC\u011F\xFCn denetlenmesinin zor oldu\u011Funu d\xFC\u015F\xFCn\xFCyor.",
+      situation: "A proposal would count students' volunteer work with civil-society organizations as elective credit. Some members think volunteering is hard to monitor.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 0,
         fenMuh: -1,
@@ -5928,8 +6578,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -5937,24 +6587,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "G\xF6n\xFCll\xFCl\xFCk \xE7al\u0131\u015Fmalar\u0131 se\xE7meli kredi olarak say\u0131lmaya ba\u015Flad\u0131; \u015Fehirdeki kurumlarla i\u015F birlikleri artt\u0131.",
-        ret: "\xD6neri reddedildi; g\xF6n\xFCll\xFCl\xFCk topluluk etkinli\u011Fi olarak kald\u0131.",
-        erteleme: "Pilot olarak bir fak\xFCltede denenmesi \xF6nerildi."
+        kabul: "Volunteer work began counting as elective credit; partnerships with city institutions increased.",
+        ret: "The proposal was rejected; volunteering remained a club activity.",
+        erteleme: "A pilot in one faculty was proposed."
       },
       outcomeEffects: {
         kabul: {
@@ -5972,7 +6622,7 @@ var events_default = {
     {
       id: "sg14",
       type: "senato_gundemi",
-      title: "A\xE7\u0131k Eri\u015Fim Tez ve Yay\u0131n Politikas\u0131",
+      title: "Open-Access Thesis and Publication Policy",
       board: "senato",
       category: "senato",
       seasons: [
@@ -5984,9 +6634,9 @@ var events_default = {
         "dekan",
         "genelsekreter"
       ],
-      situation: "\xDCniversitede \xFCretilen tezlerin ve yay\u0131nlar\u0131n kurumsal a\xE7\u0131k ar\u015Fivde payla\u015F\u0131lmas\u0131 \xF6neriliyor. K\xFCt\xFCphane g\xF6r\xFCn\xFCrl\xFC\u011F\xFCn artaca\u011F\u0131n\u0131 s\xF6yl\xFCyor; baz\u0131 ara\u015Ft\u0131rmac\u0131lar ambargo s\xFCresi istiyor.",
+      situation: "A proposal would share theses and publications produced at the university in an institutional open archive. The library says visibility will rise; some researchers want an embargo period.",
       threshold: "basit_cogunluk",
-      thresholdRule: "A\u011F\u0131rl\u0131kl\u0131 deste\u011Fin yar\u0131s\u0131ndan fazlas\u0131",
+      thresholdRule: "More than half of weighted support",
       stakeholders: {
         yonetim: 1,
         fenMuh: 0,
@@ -5997,8 +6647,8 @@ var events_default = {
       lobbyOptions: [
         {
           id: "ikna",
-          label: "Kulis yap ve ikna et",
-          description: "Karars\u0131z bloklarla g\xF6r\xFC\u015F\xFCl\xFCr; bir sonraki oylamada destek artar.",
+          label: "Lobby and persuade",
+          description: "Undecided blocs are consulted; support rises in the next vote.",
           cost: {
             cash: -2
           },
@@ -6006,24 +6656,24 @@ var events_default = {
         },
         {
           id: "taviz",
-          label: "Taviz vererek uzla\u015F",
-          description: "Metin yumu\u015Fat\u0131l\u0131r; kar\u015F\u0131 bloklar yumu\u015Far, etkinin bir k\u0131sm\u0131 azal\u0131r.",
+          label: "Compromise with concessions",
+          description: "The text is softened; opposing blocs ease, and part of the effect is reduced.",
           cost: {},
           supportShift: 1,
           effectScale: 0.7
         },
         {
           id: "oldugu_gibi",
-          label: "Metni oldu\u011Fu gibi oyla",
-          description: "Ek destek aranmaz.",
+          label: "Vote on the text as written",
+          description: "No extra support is sought.",
           cost: {},
           supportShift: 0
         }
       ],
       outcomes: {
-        kabul: "A\xE7\u0131k ar\u015Fiv politikas\u0131 kabul edildi; tezler bir y\u0131ll\u0131k ambargo sonras\u0131 payla\u015F\u0131lacak.",
-        ret: "Politika reddedildi; tezler yaln\u0131zca k\xFCt\xFCphane i\xE7inden eri\u015Filebilir kald\u0131.",
-        erteleme: "Ambargo s\xFCreleri i\xE7in k\xFCt\xFCphaneden rapor istendi."
+        kabul: "The open-archive policy passed; theses will be shared after a one-year embargo.",
+        ret: "The policy was rejected; theses remained accessible only inside the library.",
+        erteleme: "A report on embargo periods was requested from the library."
       },
       outcomeEffects: {
         kabul: {
@@ -6044,7 +6694,7 @@ var events_default = {
       id: "ro_rektor_2",
       type: "rol_olayi",
       role: "rektor",
-      title: "S\u0131ralama Kurulu\u015Fundan Anket Daveti",
+      title: "Survey Invitation from a Ranking Agency",
       category: "rol",
       seasons: [
         "guz",
@@ -6058,95 +6708,95 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Rekt\xF6r Dan\u0131\u015Fman\u0131",
-          text: "Hocam, uluslararas\u0131 bir s\u0131ralama kurulu\u015Fu bizi 'geli\u015Fmekte olan \xFCniversiteler' listesine almak i\xE7in veri istiyor. Veri haz\u0131rl\u0131\u011F\u0131 iki ay s\xFCrer; baz\u0131 g\xF6stergelerimiz zay\u0131f.",
+          speaker: "Rector's Advisor",
+          text: "Rector, an international ranking agency wants data to include us on its emerging-universities list. Data prep will take two months, and some of our indicators are weak.",
           choices: [
             {
               id: "n1_s1",
-              label: "Verileri haz\u0131rlay\u0131p ba\u015Fvural\u0131m",
+              label: "Let's prepare the data and apply",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Bu y\u0131l ba\u015Fvurmayal\u0131m",
+              label: "Let's not apply this year",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Strateji Geli\u015Ftirme Daire Ba\u015Fkan\u0131",
-          text: "Verileri toplad\u0131k. Uluslararas\u0131 \xF6\u011Frenci oran\u0131 d\xFC\u015F\xFCk; bu g\xF6sterge i\xE7in k\u0131sa vadede bir \u015Fey yapabilir miyiz?",
+          speaker: "Director of Strategy Development",
+          text: "We have collected the data. The international student share is low; can we do anything on this indicator in the short term?",
           choices: [
             {
               id: "n2a_s1",
-              label: "Uluslararas\u0131 tan\u0131t\u0131m kampanyas\u0131 ba\u015Flat",
+              label: "Launch an international promotion campaign",
               next: "n3",
               cashDelta: -3
             },
             {
               id: "n2a_s2",
-              label: "G\xF6stergeleri oldu\u011Fu gibi g\xF6nder",
+              label: "Send the indicators as they are",
               next: null,
               effects: {
                 AI: 1
               },
-              outcome: "Ba\u015Fvuru g\xF6nderildi; sonu\xE7 gelecek y\u0131l a\xE7\u0131klanacak."
+              outcome: "The application was submitted; the result will be announced next year."
             }
           ]
         },
         n3: {
           id: "n3",
-          speaker: "D\u0131\u015F \u0130li\u015Fkiler Koordinat\xF6r\xFC",
-          text: "Kampanya i\xE7in \xFC\xE7 \xFClkede e\u011Fitim fuar\u0131na kat\u0131lmam\u0131z gerekiyor. B\xFCt\xE7e haz\u0131rsa ekip haz\u0131r.",
+          speaker: "International Relations Coordinator",
+          text: "For the campaign we need to attend education fairs in three countries. If the budget is ready, the team is ready.",
           choices: [
             {
               id: "n3_s1",
-              label: "Fuarlara kat\u0131l",
+              label: "Attend the fairs",
               next: null,
               effects: {
                 AI: 3,
                 AC: 1
               },
               cashDelta: -3,
-              outcome: "\xDCniversite listede yer ald\u0131; uluslararas\u0131 ba\u015Fvurular artt\u0131."
+              outcome: "The university made the list; international applications rose."
             },
             {
               id: "n3_s2",
-              label: "Yaln\u0131zca \xE7evrim i\xE7i tan\u0131t\u0131m yap",
+              label: "Run online promotion only",
               next: null,
               effects: {
                 AI: 1
               },
               cashDelta: -1,
-              outcome: "\xC7evrim i\xE7i tan\u0131t\u0131m yap\u0131ld\u0131; etki s\u0131n\u0131rl\u0131 kald\u0131."
+              outcome: "Online promotion was done; the impact stayed limited."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Rekt\xF6r Dan\u0131\u015Fman\u0131",
-          text: "Anlad\u0131m hocam. Yaln\u0131z kom\u015Fu \xFCniversite bu y\u0131l listeye girerse g\xF6r\xFCn\xFCrl\xFCk fark\u0131 a\xE7\u0131l\u0131r.",
+          speaker: "Rector's Advisor",
+          text: "Understood, Rector. Still, if the neighboring university makes the list this year, the visibility gap will widen.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Karar\u0131 koru",
+              label: "Stand by the decision",
               next: null,
               effects: {
                 PM: 1,
                 AI: -1
               },
-              outcome: "Ba\u015Fvuru yap\u0131lmad\u0131; ekip veri altyap\u0131s\u0131n\u0131 gelecek y\u0131l i\xE7in haz\u0131rlamaya ba\u015Flad\u0131."
+              outcome: "No application was made; the team began preparing the data infrastructure for next year."
             },
             {
               id: "n2b_s2",
-              label: "Fikrini de\u011Fi\u015Ftir, ba\u015Fvur",
+              label: "Change your mind and apply",
               next: null,
               effects: {
                 AI: 2
               },
               cashDelta: -2,
-              outcome: "Ge\xE7 de olsa ba\u015Fvuru yap\u0131ld\u0131."
+              outcome: "The application was submitted, albeit late."
             }
           ]
         }
@@ -6156,7 +6806,7 @@ var events_default = {
       id: "ro_rektor_3",
       type: "rol_olayi",
       role: "rektor",
-      title: "\u015Eehir Protokol\xFCnden Ortak Proje Daveti",
+      title: "Joint Project Invitation from City Officials",
       category: "rol",
       seasons: [
         "guz",
@@ -6171,29 +6821,29 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "\xD6zel Kalem",
-          text: "Say\u0131n Rekt\xF6r\xFCm, valilik \u015Fehirdeki gen\xE7 i\u015Fsizli\u011Fi i\xE7in \xFCniversiteyle ortak bir meslek edindirme projesi \xF6neriyor. A\xE7\u0131l\u0131\u015Fta konu\u015Fma yapman\u0131z bekleniyor.",
+          speaker: "Private Office",
+          text: "Rector, the governor's office is proposing a joint vocational training project with the university to address youth unemployment in the city. You are expected to speak at the opening.",
           choices: [
             {
               id: "n1_s1",
-              label: "Projeye ortak ol",
+              label: "Join the project",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Yaln\u0131zca dan\u0131\u015Fmanl\u0131k verelim",
+              label: "Let's provide consulting only",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "S\xFCrekli E\u011Fitim Merkezi M\xFCd\xFCr\xFC",
-          text: "Program i\xE7in at\xF6lye ve e\u011Fitici gerekiyor. Hafta sonu derslikleri kullanabiliriz ama temizlik ve g\xFCvenlik ekibi laz\u0131m.",
+          speaker: "Continuing Education Center Director",
+          text: "The program needs workshops and instructors. We can use classrooms on weekends, but we need cleaning and security staff.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Hafta sonu program\u0131n\u0131 ba\u015Flat",
+              label: "Start the weekend program",
               next: null,
               effects: {
                 AI: 3,
@@ -6201,44 +6851,44 @@ var events_default = {
                 PM: -1
               },
               cashDelta: -2,
-              outcome: "Proje ba\u015Flad\u0131; 150 gen\xE7 sertifika program\u0131na kat\u0131ld\u0131."
+              outcome: "The project began; 150 young people joined the certificate program."
             },
             {
               id: "n2a_s2",
-              label: "Program\u0131 ak\u015Fam saatlerine al",
+              label: "Move the program to evening hours",
               next: null,
               effects: {
                 AI: 2,
                 PM: 1
               },
               cashDelta: -1,
-              outcome: "Ak\u015Fam program\u0131 a\xE7\u0131ld\u0131; kat\u0131l\u0131m orta d\xFCzeyde kald\u0131."
+              outcome: "An evening program opened; participation stayed moderate."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6zel Kalem",
-          text: "Valilik dan\u0131\u015Fmanl\u0131\u011F\u0131 memnuniyetle kabul etti ama a\xE7\u0131l\u0131\u015Fta \xFCniversitenin ad\u0131 k\xFC\xE7\xFCk yaz\u0131ld\u0131.",
+          speaker: "Private Office",
+          text: "The governor's office gladly accepted the consulting, but the university's name was printed small at the opening.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Sorun etme",
+              label: "Let it go",
               next: null,
               effects: {
                 AI: 0,
                 PM: 1
               },
-              outcome: "Dan\u0131\u015Fmanl\u0131k verildi; g\xF6r\xFCn\xFCrl\xFCk s\u0131n\u0131rl\u0131 kald\u0131."
+              outcome: "Consulting was provided; visibility stayed limited."
             },
             {
               id: "n2b_s2",
-              label: "G\xF6r\xFCn\xFCrl\xFCk i\xE7in protokol\xFC g\xFCncelle",
+              label: "Update the protocol for visibility",
               next: null,
               effects: {
                 AI: 1
               },
-              outcome: "Protokol g\xFCncellendi; sonraki duyurularda \xFCniversite ad\u0131 yer ald\u0131."
+              outcome: "The protocol was updated; later announcements included the university's name."
             }
           ]
         }
@@ -6248,7 +6898,7 @@ var events_default = {
       id: "ro_dekan_2",
       type: "rol_olayi",
       role: "dekan",
-      title: "Fak\xFCltede Akreditasyon Haz\u0131rl\u0131k Toplant\u0131s\u0131",
+      title: "Accreditation Prep Meeting in the Faculty",
       category: "rol",
       seasons: [
         "bahar"
@@ -6261,72 +6911,72 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Fak\xFClte Sekreteri",
-          text: "Say\u0131n Dekan\u0131m, program akreditasyonu i\xE7in \xF6z de\u011Ferlendirme raporlar\u0131 \xFC\xE7 b\xF6l\xFCmden h\xE2l\xE2 gelmedi. B\xF6l\xFCm ba\u015Fkanlar\u0131 '\u015Fablon \xE7ok uzun' diyor.",
+          speaker: "Faculty Secretary",
+          text: "Dean, self-evaluation reports for program accreditation still have not arrived from three departments. The chairs say the template is too long.",
           choices: [
             {
               id: "n1_s1",
-              label: "B\xF6l\xFCm ba\u015Fkanlar\u0131yla tek tek g\xF6r\xFC\u015F",
+              label: "Meet the department chairs one by one",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "\u015Eablonu k\u0131saltal\u0131m",
+              label: "Let's shorten the template",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "B\xF6l\xFCm Ba\u015Fkan\u0131",
-          text: "Hakl\u0131s\u0131n\u0131z dekan\u0131m, ama \xF6\u011Fretim \xFCyeleri ders ve s\u0131nav yo\u011Funlu\u011Funda. Bir hafta ek s\xFCre ve bir raport\xF6r yard\u0131m\u0131 alabilir miyiz?",
+          speaker: "Department Chair",
+          text: "You are right, Dean, but faculty are in the thick of teaching and exams. Could we have one extra week and help from a rapporteur?",
           choices: [
             {
               id: "n2a_s1",
-              label: "Ek s\xFCre ve raport\xF6r ver",
+              label: "Grant extra time and a rapporteur",
               next: null,
               effects: {
                 AK: 3,
                 PM: 1
               },
               cashDelta: -1,
-              outcome: "Raporlar zaman\u0131nda tamamland\u0131."
+              outcome: "The reports were completed on time."
             },
             {
               id: "n2a_s2",
-              label: "S\xFCreyi uzatma",
+              label: "Do not extend the deadline",
               next: null,
               effects: {
                 AK: -1,
                 PM: -2
               },
-              outcome: "Raporlar eksik teslim edildi; b\xF6l\xFCm ba\u015Fkanlar\u0131 bask\u0131dan yak\u0131nd\u0131."
+              outcome: "Reports were submitted incomplete; department chairs complained of pressure."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Kalite Komisyonu \xDCyesi",
-          text: "\u015Eablonu k\u0131salt\u0131rsak baz\u0131 zorunlu kan\u0131tlar d\u0131\u015Far\u0131da kalabilir. De\u011Ferlendirici bunlar\u0131 ayr\u0131ca isteyebilir.",
+          speaker: "Quality Commission Member",
+          text: "If we shorten the template, some required evidence may be left out. The reviewer may ask for it separately.",
           choices: [
             {
               id: "n2b_s1",
-              label: "K\u0131salt ama ekleri zorunlu tut",
+              label: "Shorten it, but keep the appendices required",
               next: null,
               effects: {
                 AK: 2
               },
-              outcome: "K\u0131salt\u0131lm\u0131\u015F \u015Fablon ekleriyle birlikte i\u015Fe yarad\u0131."
+              outcome: "The shortened template worked once the appendices were included."
             },
             {
               id: "n2b_s2",
-              label: "Tamamen k\u0131salt",
+              label: "Shorten it completely",
               next: null,
               effects: {
                 AK: -2,
                 PM: 1
               },
-              outcome: "Raporlar h\u0131zl\u0131 geldi ama kan\u0131t eksikleri de\u011Ferlendirmede soruldu."
+              outcome: "Reports arrived quickly, but missing evidence was raised in the review."
             }
           ]
         }
@@ -6336,7 +6986,7 @@ var events_default = {
       id: "ro_dekan_3",
       type: "rol_olayi",
       role: "dekan",
-      title: "Emekli Olacak Hocan\u0131n Veda Dersi",
+      title: "Farewell Lecture of a Retiring Professor",
       category: "rol",
       seasons: [
         "bahar",
@@ -6350,29 +7000,29 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Fak\xFClte Sekreteri",
-          text: "Say\u0131n Dekan\u0131m, 32 y\u0131ld\u0131r fak\xFCltede olan hocam\u0131z emekli oluyor. \xD6\u011Frenciler veda dersi ve k\xFC\xE7\xFCk bir t\xF6ren istiyor; hoca 'abartmay\u0131n' diyor.",
+          speaker: "Faculty Secretary",
+          text: 'Dean, a professor who has been in the faculty for 32 years is retiring. Students want a farewell lecture and a small ceremony; the professor says, "Do not make a fuss."',
           choices: [
             {
               id: "n1_s1",
-              label: "Veda dersi ve t\xF6ren d\xFCzenle",
+              label: "Hold a farewell lecture and ceremony",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Hocan\u0131n iste\u011Fine uy, sade bir u\u011Furlama yap",
+              label: "Respect the professor's wish and hold a simple send-off",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Emekli Olacak \xD6\u011Fretim \xDCyesi",
-          text: "Madem \xF6\u011Frenciler istiyor, son dersimi amfide vereyim. Ama konu\u015Fmalar uzun olmas\u0131n l\xFCtfen.",
+          speaker: "Retiring Faculty Member",
+          text: "If the students want it, I will give my last lecture in the amphitheater. But please keep the speeches short.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Amfide veda dersi ve mezun bulu\u015Fmas\u0131",
+              label: "Farewell lecture in the amphitheater and alumni gathering",
               next: null,
               effects: {
                 PM: 3,
@@ -6380,42 +7030,42 @@ var events_default = {
                 AI: 1
               },
               cashDelta: -1,
-              outcome: "Amfi doldu; eski mezunlar da geldi, hoca duygusal bir veda dersi verdi."
+              outcome: "The amphitheater filled; former graduates came too, and the professor gave an emotional farewell lecture."
             },
             {
               id: "n2a_s2",
-              label: "Yaln\u0131zca fak\xFClte kurulunda plaket",
+              label: "A plaque only at the faculty board",
               next: null,
               effects: {
                 PM: 1
               },
-              outcome: "Plaket takdim edildi; \xF6\u011Frenciler t\xF6rene kat\u0131lamad\u0131."
+              outcome: "The plaque was presented; students could not attend the ceremony."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Frenci Temsilcisi",
-          text: "Hocam\u0131z istemese de biz bir an\u0131 defteri haz\u0131rlad\u0131k. Onu iletebilir miyiz?",
+          speaker: "Student Representative",
+          text: "Even if our professor did not want it, we prepared a memory book. May we pass it on?",
           choices: [
             {
               id: "n2b_s1",
-              label: "An\u0131 defterini fak\xFClte ad\u0131na ilet",
+              label: "Deliver the memory book on behalf of the faculty",
               next: null,
               effects: {
                 PM: 2,
                 OM: 1
               },
-              outcome: "An\u0131 defteri hocaya iletildi; sade ama i\xE7ten bir u\u011Furlama oldu."
+              outcome: "The memory book was delivered to the professor; the send-off was simple but heartfelt."
             },
             {
               id: "n2b_s2",
-              label: "\xD6\u011Frenciler kendileri versin",
+              label: "Let the students present it themselves",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "\xD6\u011Frenciler defteri kendileri verdi; fak\xFClte y\xF6netimi t\xF6rende g\xF6r\xFCnmedi."
+              outcome: "Students handed over the book themselves; faculty leadership did not appear at the send-off."
             }
           ]
         }
@@ -6425,7 +7075,7 @@ var events_default = {
       id: "ro_bolum_2",
       type: "rol_olayi",
       role: "bolum",
-      title: "Se\xE7meli Derslerin A\xE7\u0131lmamas\u0131",
+      title: "Elective Courses Failing to Open",
       category: "rol",
       seasons: [
         "guz",
@@ -6439,72 +7089,72 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "B\xF6l\xFCm Sekreteri",
-          text: "Hocam, bu d\xF6nem a\xE7\u0131lan se\xE7meli derslerin yar\u0131s\u0131 yeterli \xF6\u011Frenci say\u0131s\u0131na ula\u015Fmad\u0131. \xD6\u011Frenciler 'hep ayn\u0131 dersler a\xE7\u0131l\u0131yor' diye dilek\xE7e verdi.",
+          speaker: "Department Secretary",
+          text: "Professor, half of this term's electives did not reach the minimum enrollment. Students petitioned that the same courses always open.",
           choices: [
             {
               id: "n1_s1",
-              label: "\xD6\u011Frencilerle se\xE7meli ders toplant\u0131s\u0131 yap",
+              label: "Hold an elective-course meeting with students",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Az \xF6\u011Frencili dersleri kapat",
+              label: "Close the low-enrollment courses",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "\xD6\u011Frenci Temsilcisi",
-          text: "Biz yeni dersler istiyoruz: veri g\xF6rselle\u015Ftirme ve oyun tasar\u0131m\u0131. Hocalar\u0131m\u0131zdan bu dersleri verebilecek olanlar var.",
+          speaker: "Student Representative",
+          text: "We want new courses: data visualization and game design. Some of our faculty can teach them.",
           choices: [
             {
               id: "n2a_s1",
-              label: "\u0130ki yeni se\xE7meli ders a\xE7",
+              label: "Open two new elective courses",
               next: null,
               effects: {
                 OM: 3,
                 AK: 2,
                 PM: -1
               },
-              outcome: "Yeni se\xE7meliler a\xE7\u0131ld\u0131 ve ilk haftada doldu."
+              outcome: "The new electives opened and filled in the first week."
             },
             {
               id: "n2a_s2",
-              label: "Mevcut dersleri ba\u015Fka saatlere koy",
+              label: "Move the current courses to other times",
               next: null,
               effects: {
                 OM: 1
               },
-              outcome: "Saat \xE7ak\u0131\u015Fmalar\u0131 giderildi; dersler biraz daha doldu."
+              outcome: "Time clashes were resolved; courses filled a little more."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Fretim \xDCyesi",
-          text: "Benim dersim kapan\u0131rsa uzmanl\u0131k alan\u0131m programda hi\xE7 g\xF6r\xFCnmeyecek. En az\u0131ndan iki y\u0131lda bir a\xE7\u0131labilir mi?",
+          speaker: "Faculty Member",
+          text: "If my course closes, my specialty will not appear in the program at all. Could it open at least every other year?",
           choices: [
             {
               id: "n2b_s1",
-              label: "D\xF6n\xFC\u015F\xFCml\xFC a\xE7ma plan\u0131 yap",
+              label: "Plan to offer it on rotation",
               next: null,
               effects: {
                 PM: 1,
                 AK: 1
               },
-              outcome: "Az talep g\xF6ren dersler i\xE7in d\xF6n\xFC\u015F\xFCml\xFC a\xE7ma plan\u0131 yap\u0131ld\u0131."
+              outcome: "A rotation plan was made for low-demand courses."
             },
             {
               id: "n2b_s2",
-              label: "Dersi kapat",
+              label: "Close the course",
               next: null,
               effects: {
                 PM: -2,
                 OM: -1
               },
-              outcome: "Ders kapand\u0131; hocas\u0131 karar\u0131 motivasyon k\u0131r\u0131c\u0131 buldu."
+              outcome: "The course closed; the instructor found the decision demotivating."
             }
           ]
         }
@@ -6514,7 +7164,7 @@ var events_default = {
       id: "ro_bolum_3",
       type: "rol_olayi",
       role: "bolum",
-      title: "Bitirme Projesi J\xFCrisinde Anla\u015Fmazl\u0131k",
+      title: "Disagreement on a Capstone Jury",
       category: "rol",
       seasons: [
         "bahar"
@@ -6527,71 +7177,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Bitirme Projesi Koordinat\xF6r\xFC",
-          text: "Hocam, bir bitirme projesi j\xFCrisinde iki \xFCye not konusunda anla\u015Famad\u0131. \xD6\u011Frenci 'eme\u011Fim g\xF6rmezden gelindi' diye itiraz etti.",
+          speaker: "Capstone Project Coordinator",
+          text: 'Professor, two members of a capstone jury could not agree on the grade. The student appealed, saying, "My work was ignored."',
           choices: [
             {
               id: "n1_s1",
-              label: "\xDC\xE7\xFCnc\xFC bir j\xFCri \xFCyesi ekle",
+              label: "Add a third jury member",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "\xD6\u011Frenciden yeniden sunum iste",
+              label: "Ask the student to present again",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "J\xFCri \xDCyesi",
-          text: "\xDC\xE7\xFCnc\xFC \xFCye gelirse benim de\u011Ferlendirmem sorgulanm\u0131\u015F gibi olur. \xD6l\xE7\xFCtleri birlikte yeniden mi konu\u015Fsak?",
+          speaker: "Jury Member",
+          text: "If a third member comes in, it will look as if my assessment is being questioned. Should we talk through the criteria again together?",
           choices: [
             {
               id: "n2a_s1",
-              label: "De\u011Ferlendirme \xF6l\xE7\xFCtlerini birlikte g\xF6zden ge\xE7ir",
+              label: "Review the assessment criteria together",
               next: null,
               effects: {
                 AK: 2,
                 PM: 1
               },
-              outcome: "Ortak rubrik haz\u0131rland\u0131; not gerek\xE7eli olarak a\xE7\u0131kland\u0131."
+              outcome: "A shared rubric was prepared; the grade was explained with reasons."
             },
             {
               id: "n2a_s2",
-              label: "\xDC\xE7\xFCnc\xFC \xFCyeyi yine de ekle",
+              label: "Add the third member anyway",
               next: null,
               effects: {
                 AK: 1,
                 PM: -1
               },
-              outcome: "\xDC\xE7\xFCnc\xFC \xFCyenin de\u011Ferlendirmesiyle not netle\u015Fti; j\xFCri \xFCyesi k\u0131rg\u0131n kald\u0131."
+              outcome: "The third member's assessment settled the grade; the jury member remained offended."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Bitirme Projesi \xD6\u011Frencisi",
-          text: "Projemi yeniden sunabilirim ama mezuniyet belgeleri i\xE7in s\xFCre k\u0131sa. Sunum \xF6n\xFCm\xFCzdeki hafta olabilir mi?",
+          speaker: "Capstone Project Student",
+          text: "I can present my project again, but the timeline for graduation papers is tight. Could the presentation be next week?",
           choices: [
             {
               id: "n2b_s1",
-              label: "Yeniden sunumu \xF6ne al",
+              label: "Move the resubmission forward",
               next: null,
               effects: {
                 OM: 2,
                 AK: 1
               },
-              outcome: "\xD6\u011Frenci projesini yeniden sundu ve mezuniyet s\xFCrecine yeti\u015Fti."
+              outcome: "The student presented the project again and made the graduation timeline."
             },
             {
               id: "n2b_s2",
-              label: "\u0130tiraz\u0131 reddet",
+              label: "Reject the appeal",
               next: null,
               effects: {
                 OM: -2
               },
-              outcome: "\u0130tiraz reddedildi; \xF6\u011Frenci durumu \xF6\u011Frenci i\u015Flerine ta\u015F\u0131d\u0131."
+              outcome: "The appeal was rejected; the student took the matter to student affairs."
             }
           ]
         }
@@ -6601,7 +7251,7 @@ var events_default = {
       id: "ro_profesor_2",
       type: "rol_olayi",
       role: "profesor",
-      title: "Hakemlik Davetleri Y\u0131\u011F\u0131ld\u0131",
+      title: "Peer-Review Invitations Pile Up",
       category: "rol",
       seasons: [
         "guz",
@@ -6616,103 +7266,103 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Ara\u015Ft\u0131rma G\xF6revlisi",
-          text: "Hocam, bu hafta be\u015F dergiden hakemlik daveti geldi. \u0130kisi \xE7ok ilgili alan\u0131n\u0131zda; ama proje raporunun teslim tarihi de yakla\u015F\u0131yor.",
+          speaker: "Research Assistant",
+          text: "Professor, five journals sent review invitations this week. Two are closely in your field, but the project report deadline is also approaching.",
           choices: [
             {
               id: "n1_s1",
-              label: "\u0130lgili iki daveti kabul et",
+              label: "Accept the two relevant invitations",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Hepsini reddet",
+              label: "Decline all of them",
               next: "n2b"
             },
             {
               id: "n1_s3",
-              label: "Birini ara\u015Ft\u0131rma g\xF6revlisine birlikte de\u011Ferlendirme olarak \xF6ner",
+              label: "Offer one as a joint review with the research assistant",
               next: "n2c"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Dergi Edit\xF6r\xFC",
-          text: "Te\u015Fekk\xFCrler. De\u011Ferlendirme s\xFCresi \xFC\xE7 hafta; uzatma gerekirse haber verin.",
+          speaker: "Journal Editor",
+          text: "Thank you. The review window is three weeks; let us know if you need an extension.",
           choices: [
             {
               id: "n2a_s1",
-              label: "S\xFCresinde tamamla",
+              label: "Finish on time",
               next: null,
               effects: {
                 AI: 2,
                 AC: 1,
                 PM: -1
               },
-              outcome: "Hakemlikler zaman\u0131nda tamamland\u0131; edit\xF6r tekrar davet edece\u011Fini yazd\u0131."
+              outcome: "The reviews were finished on time; the editor wrote that another invitation would follow."
             },
             {
               id: "n2a_s2",
-              label: "S\xFCre uzat\u0131m\u0131 iste",
+              label: "Request an extension",
               next: null,
               effects: {
                 AI: 1
               },
-              outcome: "Uzat\u0131m al\u0131nd\u0131; rapor da yeti\u015Fti."
+              outcome: "The extension was granted; the report also made the deadline."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Ara\u015Ft\u0131rma G\xF6revlisi",
-          text: "Edit\xF6rlerden biri 'alan\u0131n\u0131zda hakem bulmak zor' diye yeniden yazd\u0131. Yine de reddedelim mi?",
+          speaker: "Research Assistant",
+          text: "One editor wrote again that reviewers in your field are hard to find. Should we still decline?",
           choices: [
             {
               id: "n2b_s1",
-              label: "Reddi koru, proje raporuna odaklan",
+              label: "Keep the refusal and focus on the project report",
               next: null,
               effects: {
                 AC: 2,
                 AI: -1
               },
-              outcome: "Proje raporu erken teslim edildi."
+              outcome: "The project report was submitted early."
             },
             {
               id: "n2b_s2",
-              label: "Bir daveti kabul et",
+              label: "Accept one invitation",
               next: null,
               effects: {
                 AI: 1,
                 AC: 1
               },
-              outcome: "Tek hakemlik kabul edildi; i\u015F y\xFCk\xFC dengelendi."
+              outcome: "One review was accepted; the workload was balanced."
             }
           ]
         },
         n2c: {
           id: "n2c",
-          speaker: "Ara\u015Ft\u0131rma G\xF6revlisi",
-          text: "Birlikte de\u011Ferlendirirsek benim i\xE7in \xE7ok \xF6\u011Fretici olur. Ama dergi buna izin veriyor mu?",
+          speaker: "Research Assistant",
+          text: "If we review it together, it would be very instructive for me. But does the journal allow that?",
           choices: [
             {
               id: "n2c_s1",
-              label: "Edit\xF6rden izin iste",
+              label: "Ask the editor for permission",
               next: null,
               effects: {
                 AC: 2,
                 PM: 1
               },
-              outcome: "Edit\xF6r ortak de\u011Ferlendirmeye izin verdi; ara\u015Ft\u0131rma g\xF6revlisi ilk hakemlik deneyimini kazand\u0131."
+              outcome: "The editor allowed a joint review; the research assistant gained a first peer-review experience."
             },
             {
               id: "n2c_s2",
-              label: "Daveti geri \xE7evir",
+              label: "Turn down the invitation",
               next: null,
               effects: {
                 AC: 1
               },
-              outcome: "Davet geri \xE7evrildi; proje raporuna zaman kald\u0131."
+              outcome: "The invitation was declined; time remained for the project report."
             }
           ]
         }
@@ -6722,7 +7372,7 @@ var events_default = {
       id: "ro_profesor_3",
       type: "rol_olayi",
       role: "profesor",
-      title: "Lisans \xD6\u011Frencisinden Ara\u015Ft\u0131rma Grubuna Kat\u0131lma \u0130ste\u011Fi",
+      title: "An Undergraduate Asks to Join a Research Group",
       category: "rol",
       seasons: [
         "guz",
@@ -6736,71 +7386,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "\u0130kinci S\u0131n\u0131f \xD6\u011Frencisi",
-          text: "Hocam, dersinizi \xE7ok sevdim. Ara\u015Ft\u0131rma grubunuza kat\u0131lmak ve T\xDCB\u0130TAK 2209'a ba\u015Fvurmak istiyorum. Ama hi\xE7 ara\u015Ft\u0131rma deneyimim yok.",
+          speaker: "Second-Year Student",
+          text: "Professor, I loved your course. I want to join your research group and apply to T\xDCB\u0130TAK 2209. But I have no research experience.",
           choices: [
             {
               id: "n1_s1",
-              label: "K\xFC\xE7\xFCk bir okuma g\xF6reviyle dene",
+              label: "Try a small reading assignment first",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "\xD6nce \xFC\xE7\xFCnc\xFC s\u0131n\u0131f\u0131 beklemesini \xF6ner",
+              label: "Suggest waiting until third year",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "\u0130kinci S\u0131n\u0131f \xD6\u011Frencisi",
-          text: "Okumalar\u0131 bitirdim ve kendi soru \xF6nerimi yazd\u0131m. Biraz acemi ama \xE7ok heyecanl\u0131y\u0131m.",
+          speaker: "Second-Year Student",
+          text: "I finished the readings and wrote my own proposed question. I am a bit green, but very excited.",
           choices: [
             {
               id: "n2a_s1",
-              label: "2209 ba\u015Fvurusunu birlikte haz\u0131rla",
+              label: "Prepare the 2209 application together",
               next: null,
               effects: {
                 AC: 3,
                 OM: 2
               },
-              outcome: "Ba\u015Fvuru birlikte haz\u0131rland\u0131; \xF6\u011Frenci gruba d\xFCzenli kat\u0131lmaya ba\u015Flad\u0131."
+              outcome: "The application was prepared together; the student began attending the group regularly."
             },
             {
               id: "n2a_s2",
-              label: "Grubun veri giri\u015F i\u015Flerinde g\xF6revlendir",
+              label: "Assign the student to the group's data-entry work",
               next: null,
               effects: {
                 AC: 1,
                 OM: -1
               },
-              outcome: "\xD6\u011Frenci veri giri\u015Finde \xE7al\u0131\u015Ft\u0131; ara\u015Ft\u0131rma sorusunu geli\u015Ftiremedi."
+              outcome: "The student worked on data entry and could not develop a research question."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\u0130kinci S\u0131n\u0131f \xD6\u011Frencisi",
-          text: "Anl\u0131yorum hocam. O zamana kadar alabilece\u011Fim bir y\xF6ntem dersi var m\u0131?",
+          speaker: "Second-Year Student",
+          text: "I understand, Professor. Is there a methods course I can take until then?",
           choices: [
             {
               id: "n2b_s1",
-              label: "Y\xF6ntem dersi ve okuma listesi \xF6ner",
+              label: "Recommend a methods course and a reading list",
               next: null,
               effects: {
                 OM: 1,
                 AK: 1
               },
-              outcome: "\xD6\u011Frenci y\xF6ntem dersini ald\u0131 ve ertesi y\u0131l gruba kat\u0131ld\u0131."
+              outcome: "The student took the methods course and joined the group the next year."
             },
             {
               id: "n2b_s2",
-              label: "K\u0131sa bir yan\u0131tla ge\xE7",
+              label: "Reply briefly and move on",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "\xD6\u011Frenci ba\u015Fka bir hocan\u0131n grubuna y\xF6neldi."
+              outcome: "The student turned to another professor's group."
             }
           ]
         }
@@ -6810,7 +7460,7 @@ var events_default = {
       id: "ro_genelsekreter_2",
       type: "rol_olayi",
       role: "genelsekreter",
-      title: "Sat\u0131n Alma \u0130halesinde \u0130tiraz",
+      title: "Challenge in a Procurement Tender",
       category: "rol",
       seasons: [
         "guz",
@@ -6825,71 +7475,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "\u0130dari ve Mali \u0130\u015Fler \u015Eube M\xFCd\xFCr\xFC",
-          text: "Genel Sekreterim, laboratuvar cihaz\u0131 ihalesinde ikinci firma '\u015Fartname belirli bir markay\u0131 tarif ediyor' diye itiraz etti. Teslim tarihi yakla\u015F\u0131yor.",
+          speaker: "Administrative and Financial Affairs Manager",
+          text: "Secretary General, the runner-up in the lab-equipment tender objected that the specifications describe a particular brand. The delivery date is approaching.",
           choices: [
             {
               id: "n1_s1",
-              label: "\u015Eartnameyi teknik ekibe yeniden incelet",
+              label: "Have the technical team review the specifications again",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "\u0130tiraz\u0131 reddedip s\xFCreci s\xFCrd\xFCr",
+              label: "Reject the challenge and continue the process",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Teknik \u015Eartname Komisyonu",
-          text: "Baz\u0131 maddeler ger\xE7ekten tek markaya i\u015Faret ediyor. E\u015F de\u011Fer \xFCr\xFCnlere a\xE7arsak iki hafta gecikiriz ama itiraz d\xFC\u015Fer.",
+          speaker: "Technical Specifications Committee",
+          text: "Some clauses really do point to a single brand. If we open them to equivalent products, we lose two weeks, but the challenge falls away.",
           choices: [
             {
               id: "n2a_s1",
-              label: "\u015Eartnameyi e\u015F de\u011Fer \xFCr\xFCnlere a\xE7",
+              label: "Open the specifications to equivalent products",
               next: null,
               effects: {
                 AK: 1,
                 PM: 1,
                 MS: 1
               },
-              outcome: "\u015Eartname d\xFCzeltildi; ihaleye daha \xE7ok firma kat\u0131ld\u0131 ve fiyat d\xFC\u015Ft\xFC."
+              outcome: "The specifications were corrected; more firms bid and the price fell."
             },
             {
               id: "n2a_s2",
-              label: "\u015Eartnameyi koru, gerek\xE7e yaz",
+              label: "Keep the specifications and write a justification",
               next: null,
               effects: {
                 PM: -1
               },
-              outcome: "Gerek\xE7eli yan\u0131t verildi; firma itiraz\u0131n\u0131 \xFCst kuruma ta\u015F\u0131d\u0131."
+              outcome: "A reasoned reply was given; the company took the challenge to a higher body."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Hukuk M\xFC\u015Faviri",
-          text: "\u0130tiraz reddedilirse s\xFCre\xE7 h\u0131zlan\u0131r; ancak \xFCst kuruma ba\u015Fvuru h\xE2linde ihale iptal edilebilir.",
+          speaker: "Legal Counsel",
+          text: "If the challenge is rejected, the process speeds up; but if it goes to a higher body, the tender can be cancelled.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Hukuki riski kabul et",
+              label: "Accept the legal risk",
               next: null,
               effects: {
                 MS: -1,
                 PM: -1
               },
-              outcome: "\u0130hale s\xFCrd\xFC ama \xFCst kurum incelemesi nedeniyle teslim gecikti; cihaz ge\xE7 geldi ve proje \xF6l\xE7\xFCmleri ertelendi."
+              outcome: "The tender continued, but delivery slipped because of the higher-body review; the device arrived late and project measurements were postponed."
             },
             {
               id: "n2b_s2",
-              label: "\u0130haleyi durdur ve \u015Fartnameyi g\xF6zden ge\xE7ir",
+              label: "Halt the tender and review the specifications",
               next: null,
               effects: {
                 PM: 1
               },
-              outcome: "\u0130hale durduruldu; \u015Fartname yeniden yaz\u0131ld\u0131."
+              outcome: "The tender was halted; the specifications were rewritten."
             }
           ]
         }
@@ -6899,7 +7549,7 @@ var events_default = {
       id: "ro_genelsekreter_3",
       type: "rol_olayi",
       role: "genelsekreter",
-      title: "Personel Servisinde \u015Eof\xF6r Eksikli\u011Fi",
+      title: "Driver Shortage on the Staff Shuttle",
       category: "rol",
       seasons: [
         "guz",
@@ -6913,73 +7563,73 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Destek Hizmetleri \u015Eefi",
-          text: "Genel Sekreterim, iki servis \u015Fof\xF6r\xFC ayn\u0131 hafta rapor ald\u0131. Sabah personel servisi yap\u0131lam\u0131yor; personel ge\xE7 kal\u0131yor.",
+          speaker: "Support Services Chief",
+          text: "Secretary General, two shuttle drivers took sick leave in the same week. The morning staff shuttle cannot run; staff are arriving late.",
           choices: [
             {
               id: "n1_s1",
-              label: "Ge\xE7ici \u015Fof\xF6r hizmeti sat\u0131n al",
+              label: "Buy temporary driver service",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Personeli ring seferlerine y\xF6nlendir",
+              label: "Direct staff to the campus shuttle runs",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Destek Hizmetleri \u015Eefi",
-          text: "Ge\xE7ici hizmet bir hafta i\xE7in uygun fiyatl\u0131; ama uzarsa maliyeti artar.",
+          speaker: "Support Services Chief",
+          text: "The temporary service is reasonably priced for a week, but the cost rises if it runs longer.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Bir haftal\u0131k hizmet al",
+              label: "Hire the service for one week",
               next: null,
               effects: {
                 PM: 2
               },
               cashDelta: -1.5,
-              outcome: "Servisler aksamad\u0131; \u015Fof\xF6rler rapor d\xF6n\xFC\u015F\xFC g\xF6revine ba\u015Flad\u0131."
+              outcome: "Shuttles ran without disruption; the drivers returned from sick leave."
             },
             {
               id: "n2a_s2",
-              label: "Bir ayl\u0131k s\xF6zle\u015Fme yap",
+              label: "Sign a one-month contract",
               next: null,
               effects: {
                 PM: 2,
                 MS: -1
               },
               cashDelta: -3,
-              outcome: "Servis g\xFCvenceye al\u0131nd\u0131; b\xFCt\xE7eden beklenenden fazla \xE7\u0131kt\u0131."
+              outcome: "The shuttle was secured; the cost ran higher than expected."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\u0130dari Personel Temsilcisi",
-          text: "Ring seferleri fak\xFCltelere u\u011Fram\u0131yor; baz\u0131 arkada\u015Flar iki aktarma yapmak zorunda kalacak.",
+          speaker: "Administrative Staff Representative",
+          text: "The shuttle runs do not stop at the faculties; some colleagues will have to make two transfers.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Ring g\xFCzerg\xE2h\u0131n\u0131 ge\xE7ici olarak geni\u015Flet",
+              label: "Temporarily expand the shuttle route",
               next: null,
               effects: {
                 PM: 1,
                 OM: 1
               },
               cashDelta: -0.5,
-              outcome: "Ring g\xFCzerg\xE2h\u0131 geni\u015Fletildi; aksama s\u0131n\u0131rl\u0131 kald\u0131."
+              outcome: "The shuttle route was expanded; disruption stayed limited."
             },
             {
               id: "n2b_s2",
-              label: "Personel kendi \xE7\xF6z\xFCm\xFCn\xFC bulsun",
+              label: "Let staff find their own solution",
               next: null,
               effects: {
                 PM: -3
               },
-              outcome: "Personel ge\xE7 kald\u0131; idari birimlerde sabah i\u015Fleri aksad\u0131."
+              outcome: "Staff arrived late; morning work in administrative units was disrupted."
             }
           ]
         }
@@ -6989,7 +7639,7 @@ var events_default = {
       id: "ro_oidb_2",
       type: "rol_olayi",
       role: "oidb",
-      title: "Yatay Ge\xE7i\u015F Ba\u015Fvurular\u0131nda Belge Eksikleri",
+      title: "Missing Documents in Transfer Applications",
       category: "rol",
       seasons: [
         "yaz",
@@ -7003,71 +7653,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "\xD6\u011Frenci \u0130\u015Fleri \u015Eefi",
-          text: "Ba\u015Fkan\u0131m, yatay ge\xE7i\u015F ba\u015Fvurular\u0131n\u0131n \xFC\xE7te birinde transkript veya ders i\xE7eri\u011Fi eksik. Eksik belgeyle ba\u015Fvuru yapanlar 'sistem y\xFCklememe izin vermedi' diyor.",
+          speaker: "Student Affairs Chief",
+          text: "Director, one-third of transfer applications are missing a transcript or course descriptions. Applicants with incomplete files say the system would not let them upload.",
           choices: [
             {
               id: "n1_s1",
-              label: "Eksik belgeler i\xE7in ek s\xFCre tan\u0131",
+              label: "Grant extra time for missing documents",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Eksik ba\u015Fvurular\u0131 reddet",
+              label: "Reject incomplete applications",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Yatay Ge\xE7i\u015F Aday\u0131",
-          text: "Te\u015Fekk\xFCr ederim, transkriptimi di\u011Fer \xFCniversiteden \xFC\xE7 g\xFCn i\xE7inde alabilirim. S\xFCre yeterli olur mu?",
+          speaker: "Transfer Applicant",
+          text: "Thank you. I can get my transcript from the other university within three days. Will that be enough time?",
           choices: [
             {
               id: "n2a_s1",
-              label: "Be\u015F i\u015F g\xFCn\xFC ek s\xFCre ver",
+              label: "Grant five extra business days",
               next: null,
               effects: {
                 OM: 2,
                 PM: -1
               },
-              outcome: "Eksik belgeler tamamland\u0131; ba\u015Fvurular de\u011Ferlendirildi."
+              outcome: "Missing documents were completed; applications were reviewed."
             },
             {
               id: "n2a_s2",
-              label: "Belgeleri e-posta ile kabul et",
+              label: "Accept the documents by email",
               next: null,
               effects: {
                 OM: 1,
                 AK: -1
               },
-              outcome: "Belgeler e-postayla topland\u0131; dosyalama kar\u0131\u015Ft\u0131."
+              outcome: "Documents were collected by email; filing became messy."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "\xD6\u011Frenci \u0130\u015Fleri \u015Eefi",
-          text: "Reddedersek itirazlar ba\u015Flar; ama k\u0131lavuzda 'eksik belgeyle ba\u015Fvuru ge\xE7ersizdir' yaz\u0131yor.",
+          speaker: "Student Affairs Chief",
+          text: "If we reject them, appeals will start; but the handbook says an application with missing documents is invalid.",
           choices: [
             {
               id: "n2b_s1",
-              label: "K\u0131lavuza uy, reddet",
+              label: "Follow the handbook and reject",
               next: null,
               effects: {
                 OM: -2,
                 AK: 1
               },
-              outcome: "Eksik ba\u015Fvurular reddedildi; baz\u0131 adaylar itiraz etti."
+              outcome: "Incomplete applications were rejected; some applicants appealed."
             },
             {
               id: "n2b_s2",
-              label: "Bir defaya mahsus ek s\xFCre tan\u0131",
+              label: "Grant a one-time extension",
               next: null,
               effects: {
                 OM: 2
               },
-              outcome: "Bir defaya mahsus ek s\xFCre tan\u0131nd\u0131; k\u0131lavuz gelecek y\u0131l i\xE7in netle\u015Ftirildi."
+              outcome: "A one-time extension was granted; the handbook was clarified for next year."
             }
           ]
         }
@@ -7077,7 +7727,7 @@ var events_default = {
       id: "ro_oidb_3",
       type: "rol_olayi",
       role: "oidb",
-      title: "Diploma Teslim T\xF6reni \xD6ncesi \u0130sim Hatas\u0131",
+      title: "Name Error Before the Diploma Ceremony",
       category: "rol",
       seasons: [
         "bahar",
@@ -7091,71 +7741,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Diploma Birimi Sorumlusu",
-          text: "Ba\u015Fkan\u0131m, bas\u0131lan diplomalar\u0131n on ikisinde isim veya b\xF6l\xFCm ad\u0131 hatal\u0131. Mezuniyet t\xF6reni iki g\xFCn sonra.",
+          speaker: "Diploma Office Supervisor",
+          text: "Director, twelve of the printed diplomas have a wrong name or department. Graduation is in two days.",
           choices: [
             {
               id: "n1_s1",
-              label: "Matbaayla acil yeniden bask\u0131 iste",
+              label: "Ask the print shop for an urgent reprint",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "T\xF6rende ge\xE7ici belge ver, diplomay\u0131 sonra teslim et",
+              label: "Issue a temporary document at the ceremony and deliver the diploma later",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Matbaa Yetkilisi",
-          text: "Acil bask\u0131 yapabiliriz ama ek \xFCcret ve gece mesaisi gerekir.",
+          speaker: "Print Shop Representative",
+          text: "We can do a rush print, but it needs an extra fee and night overtime.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Acil bask\u0131y\u0131 onayla",
+              label: "Approve the rush reprint",
               next: null,
               effects: {
                 OM: 2,
                 AI: 1
               },
               cashDelta: -1.5,
-              outcome: "Diplomalar t\xF6ren \xF6ncesi hatas\u0131z teslim edildi."
+              outcome: "The diplomas were delivered error-free before the ceremony."
             },
             {
               id: "n2a_s2",
-              label: "Normal s\xFCrede yeniden bast\u0131r",
+              label: "Reprint on the normal schedule",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "Diplomalar t\xF6renden bir hafta sonra teslim edildi."
+              outcome: "The diplomas were delivered a week after the ceremony."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Mezun \xD6\u011Frenci",
-          text: "T\xF6rende ailemle foto\u011Fraf \xE7ektirece\u011Fim; elimde ge\xE7ici belge olmas\u0131 biraz \xFCz\xFCc\xFC olur.",
+          speaker: "Graduate",
+          text: "I will take photos with my family at the ceremony; holding a temporary document would be a little sad.",
           choices: [
             {
               id: "n2b_s1",
-              label: "T\xF6ren i\xE7in temsili diploma dosyas\u0131 haz\u0131rla",
+              label: "Prepare ceremonial diploma folders for the ceremony",
               next: null,
               effects: {
                 OM: 1
               },
               cashDelta: -0.5,
-              outcome: "Temsili dosyalar haz\u0131rland\u0131; mezunlar t\xF6reni sorunsuz ge\xE7irdi."
+              outcome: "Ceremonial folders were prepared; graduates got through the ceremony without trouble."
             },
             {
               id: "n2b_s2",
-              label: "Ge\xE7ici belgeyle devam et",
+              label: "Proceed with the temporary document",
               next: null,
               effects: {
                 OM: -2
               },
-              outcome: "Mezunlar t\xF6rende ge\xE7ici belge ald\u0131; sosyal medyada \u015Fik\xE2yetler payla\u015F\u0131ld\u0131."
+              outcome: "Graduates received temporary documents at the ceremony; complaints were posted on social media."
             }
           ]
         }
@@ -7165,7 +7815,7 @@ var events_default = {
       id: "ro_sks_2",
       type: "rol_olayi",
       role: "sks",
-      title: "Bahar \u015Eenli\u011Fi Sahnesinde Ses Sorunu",
+      title: "Sound Problem on the Spring Festival Stage",
       category: "rol",
       seasons: [
         "bahar"
@@ -7178,71 +7828,71 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "K\xFClt\xFCr Hizmetleri \u015Eefi",
-          text: "Ba\u015Fkan\u0131m, \u015Fenlik sahnesinin ses sistemi prova s\u0131ras\u0131nda c\u0131z\u0131rd\u0131yor. Kiral\u0131k firma 'yedek sistem yok' diyor; ak\u015Fam konser var.",
+          speaker: "Cultural Services Chief",
+          text: "Director, the festival stage sound system is crackling during rehearsal. The rental company says there is no backup system; the concert is tonight.",
           choices: [
             {
               id: "n1_s1",
-              label: "Ba\u015Fka bir firmadan acil yedek sistem kirala",
+              label: "Rent an emergency backup system from another company",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Mevcut sistemi teknisyenle onarmay\u0131 dene",
+              label: "Try to have a technician repair the current system",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Etkinlik Firmas\u0131 Yetkilisi",
-          text: "Yedek sistemi iki saatte kurabiliriz; acil kurulum \xFCcreti biraz y\xFCksek.",
+          speaker: "Event Company Representative",
+          text: "We can set up the backup system in two hours; the emergency setup fee is a bit high.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Yedek sistemi kirala",
+              label: "Rent the backup system",
               next: null,
               effects: {
                 OM: 3
               },
               cashDelta: -2,
-              outcome: "Konser sorunsuz ge\xE7ti; \xF6\u011Frenciler ses kalitesini \xF6vd\xFC."
+              outcome: "The concert went smoothly; students praised the sound quality."
             },
             {
               id: "n2a_s2",
-              label: "Akustik, k\xFC\xE7\xFCk bir sahne program\u0131na ge\xE7",
+              label: "Switch to a small acoustic stage program",
               next: null,
               effects: {
                 OM: 1,
                 MS: 1
               },
-              outcome: "Program akustik performanslarla s\xFCrd\xFC; samimi bir atmosfer olu\u015Ftu."
+              outcome: "The program continued with acoustic performances; a warm atmosphere formed."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Teknisyen",
-          text: "Kablo ba\u011Flant\u0131s\u0131n\u0131 de\u011Fi\u015Ftirebilirim ama garanti veremem. Konser s\u0131ras\u0131nda yine c\u0131z\u0131rdayabilir.",
+          speaker: "Technician",
+          text: "I can replace the cable connection, but I cannot guarantee it. It may crackle again during the concert.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Onar\u0131m\u0131 dene, yedek plan\u0131 haz\u0131r tut",
+              label: "Try the repair and keep a backup plan ready",
               next: null,
               effects: {
                 OM: 1
               },
               cashDelta: -0.5,
-              outcome: "Ses sistemi idare etti; k\xFC\xE7\xFCk kesintiler oldu."
+              outcome: "The sound system held up; there were small dropouts."
             },
             {
               id: "n2b_s2",
-              label: "Onar\u0131ma g\xFCven",
+              label: "Trust the repair",
               next: null,
               effects: {
                 OM: -2
               },
-              outcome: "Konser ortas\u0131nda ses kesildi; \xF6\u011Frenciler \u0131sl\u0131klarla tepki verdi."
+              outcome: "Sound cut out mid-concert; students responded with whistles."
             }
           ]
         }
@@ -7252,7 +7902,7 @@ var events_default = {
       id: "ro_sks_3",
       type: "rol_olayi",
       role: "sks",
-      title: "Psikolojik Dan\u0131\u015Fmanl\u0131kta Randevu Kuyru\u011Fu",
+      title: "Appointment Queue for Counseling",
       category: "rol",
       seasons: [
         "guz",
@@ -7266,101 +7916,101 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Psikolojik Dan\u0131\u015Fman",
-          text: "Ba\u015Fkan\u0131m, s\u0131nav d\xF6nemi yakla\u015F\u0131rken randevu bekleyen \xF6\u011Frenci say\u0131s\u0131 90'a \xE7\u0131kt\u0131. En erken randevu \xFC\xE7 hafta sonraya verilebiliyor.",
+          speaker: "Counselor",
+          text: "Director, as exam season approaches, 90 students are waiting for appointments. The earliest slot is three weeks out.",
           choices: [
             {
               id: "n1_s1",
-              label: "Grup destek oturumlar\u0131 a\xE7",
+              label: "Open group support sessions",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Yar\u0131 zamanl\u0131 dan\u0131\u015Fman g\xF6revlendir",
+              label: "Appoint a part-time counselor",
               next: "n2b"
             },
             {
               id: "n1_s3",
-              label: "\xC7evrim i\xE7i destek hatt\u0131yla y\xF6nlendir",
+              label: "Route students to an online support line",
               next: "n2c"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Psikolojik Dan\u0131\u015Fman",
-          text: "S\u0131nav kayg\u0131s\u0131 i\xE7in grup oturumlar\u0131 \xE7ok i\u015Fe yarar; ama bireysel destek gereken \xF6\u011Frenciler i\xE7in ayr\u0131 bir yol laz\u0131m.",
+          speaker: "Counselor",
+          text: "Group sessions help a great deal with exam anxiety, but students who need individual support need a separate path.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Grup oturumlar\u0131 ve acil bireysel randevu kotas\u0131",
+              label: "Group sessions and a quota of urgent individual appointments",
               next: null,
               effects: {
                 OM: 3,
                 PM: 1
               },
-              outcome: "Grup oturumlar\u0131 doldu; acil durumlar i\xE7in bireysel kota ayr\u0131ld\u0131."
+              outcome: "Group sessions filled; an individual quota was reserved for urgent cases."
             },
             {
               id: "n2a_s2",
-              label: "Yaln\u0131zca grup oturumlar\u0131",
+              label: "Group sessions only",
               next: null,
               effects: {
                 OM: 1
               },
-              outcome: "Grup oturumlar\u0131 yap\u0131ld\u0131; bireysel destek bekleyenler s\u0131rada kald\u0131."
+              outcome: "Group sessions were held; those waiting for individual support stayed in line."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "SKS Mali \u0130\u015Fler Sorumlusu",
-          text: "Yar\u0131 zamanl\u0131 dan\u0131\u015Fman i\xE7in d\xF6nemlik b\xFCt\xE7e gerekiyor.",
+          speaker: "Student Life Finance Officer",
+          text: "A term budget is needed for a part-time counselor.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Yar\u0131 zamanl\u0131 dan\u0131\u015Fman g\xF6revlendir",
+              label: "Appoint a part-time counselor",
               next: null,
               effects: {
                 OM: 3
               },
               cashDelta: -3,
-              outcome: "Bekleme s\xFCresi bir haftaya d\xFC\u015Ft\xFC."
+              outcome: "The wait dropped to one week."
             },
             {
               id: "n2b_s2",
-              label: "B\xFCt\xE7e ay\u0131rma",
+              label: "Do not allocate budget",
               next: null,
               effects: {
                 OM: -2
               },
-              outcome: "Kuyruk uzad\u0131; \xF6\u011Frenciler destek alamad\u0131klar\u0131n\u0131 s\xF6yledi."
+              outcome: "The queue grew; students said they could not get support."
             }
           ]
         },
         n2c: {
           id: "n2c",
-          speaker: "Psikolojik Dan\u0131\u015Fman",
-          text: "\xC7evrim i\xE7i hat baz\u0131 \xF6\u011Frenciler i\xE7in iyi; ama y\xFCz y\xFCze g\xF6r\xFC\u015Fmek isteyenler hayal k\u0131r\u0131kl\u0131\u011F\u0131na u\u011Frayabilir.",
+          speaker: "Counselor",
+          text: "The online line works for some students, but those who want to meet in person may be disappointed.",
           choices: [
             {
               id: "n2c_s1",
-              label: "\xC7evrim i\xE7i hatt\u0131 ek destek olarak kullan",
+              label: "Use the online line as extra support",
               next: null,
               effects: {
                 OM: 2
               },
               cashDelta: -1,
-              outcome: "\xC7evrim i\xE7i hat kuyru\u011Fu hafifletti."
+              outcome: "The online line eased the queue."
             },
             {
               id: "n2c_s2",
-              label: "Hatt\u0131 tek \xE7\xF6z\xFCm yap",
+              label: "Make the hotline the only option",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "Y\xFCz y\xFCze destek bekleyen \xF6\u011Frenciler memnun kalmad\u0131."
+              outcome: "Students waiting for in-person support were left dissatisfied."
             }
           ]
         }
@@ -7370,7 +8020,7 @@ var events_default = {
       id: "ro_yapi_2",
       type: "rol_olayi",
       role: "yapi",
-      title: "Asans\xF6rde Mahsur Kalanlar",
+      title: "Students Trapped in the Elevator",
       category: "rol",
       seasons: [
         "guz",
@@ -7385,29 +8035,29 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "Teknik \u0130\u015Fler \u015Eefi",
-          text: "M\xFCd\xFCr\xFCm, k\xFCt\xFCphane asans\xF6r\xFCnde d\xF6rt \xF6\u011Frenci mahsur kald\u0131; ekipler onlar\u0131 \xE7\u0131kard\u0131, kimse zarar g\xF6rmedi. Ama asans\xF6r y\u0131l i\xE7inde \xFC\xE7\xFCnc\xFC kez ar\u0131zaland\u0131.",
+          speaker: "Technical Services Chief",
+          text: "Director, four students were trapped in the library elevator; crews got them out, and no one was hurt. But the elevator has broken down for the third time this year.",
           choices: [
             {
               id: "n1_s1",
-              label: "Asans\xF6r\xFCn komple yenilenmesini \xF6ner",
+              label: "Recommend a full elevator replacement",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "Bak\u0131m firmas\u0131n\u0131 de\u011Fi\u015Ftir ve s\u0131k\u0131 denetle",
+              label: "Change the maintenance contractor and inspect closely",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Yap\u0131 \u0130\u015Fleri M\xFChendisi",
-          text: "Yenileme iki ay s\xFCrer ve b\xFCt\xE7esi y\xFCksek. Bu s\xFCrede k\xFCt\xFCphanenin \xFCst katlar\u0131na eri\u015Fim zorla\u015F\u0131r.",
+          speaker: "Facilities Engineer",
+          text: "Replacement takes two months and a large budget. Access to the library's upper floors will be harder during that time.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Yenilemeyi ba\u015Flat",
+              label: "Start the replacement",
               next: null,
               effects: {
                 OM: 2,
@@ -7415,43 +8065,43 @@ var events_default = {
                 AK: 1
               },
               cashDelta: -6,
-              outcome: "Asans\xF6r yenilendi; ar\u0131zalar sona erdi."
+              outcome: "The elevator was replaced; the breakdowns ended."
             },
             {
               id: "n2a_s2",
-              label: "Yenilemeyi b\xFCt\xE7e d\xF6nemine b\u0131rak",
+              label: "Leave the replacement until the next budget cycle",
               next: null,
               effects: {
                 OM: -1
               },
-              outcome: "Yenileme ertelendi; \xF6\u011Frenciler merdiven kullanmaya devam etti."
+              outcome: "The replacement was postponed; students kept using the stairs."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Bak\u0131m Firmas\u0131 Yetkilisi",
-          text: "Ar\u0131zalar eski yedek par\xE7alardan kaynaklan\u0131yor. Par\xE7a de\u011Fi\u015Fimi yap\u0131l\u0131rsa sorun azal\u0131r.",
+          speaker: "Maintenance Contractor Representative",
+          text: "The breakdowns come from old spare parts. If the parts are replaced, the problem will ease.",
           choices: [
             {
               id: "n2b_s1",
-              label: "Par\xE7a de\u011Fi\u015Fimi ve ayl\u0131k denetim",
+              label: "Replace parts and inspect monthly",
               next: null,
               effects: {
                 OM: 1
               },
               cashDelta: -2,
-              outcome: "Par\xE7alar de\u011Fi\u015Fti; ar\u0131za s\u0131kl\u0131\u011F\u0131 azald\u0131."
+              outcome: "The parts were replaced; breakdowns became less frequent."
             },
             {
               id: "n2b_s2",
-              label: "Firmay\u0131 de\u011Fi\u015Ftir",
+              label: "Change the contractor",
               next: null,
               effects: {
                 PM: -1
               },
               cashDelta: -1,
-              outcome: "Yeni firma geldi; ilk ay uyum sorunlar\u0131 ya\u015Fand\u0131."
+              outcome: "A new contractor arrived; the first month brought adjustment problems."
             }
           ]
         }
@@ -7461,7 +8111,7 @@ var events_default = {
       id: "ro_yapi_3",
       type: "rol_olayi",
       role: "yapi",
-      title: "Kamp\xFCs Ayd\u0131nlatmas\u0131nda Karanl\u0131k Y\xFCr\xFCy\xFC\u015F Yolu",
+      title: "Dark Walkway in Campus Lighting",
       category: "rol",
       seasons: [
         "guz"
@@ -7474,55 +8124,55 @@ var events_default = {
       nodes: {
         n1: {
           id: "n1",
-          speaker: "G\xFCvenlik Amiri",
-          text: "M\xFCd\xFCr\xFCm, yurtlarla k\xFCt\xFCphane aras\u0131ndaki y\xFCr\xFCy\xFC\u015F yolunda alt\u0131 ayd\u0131nlatma dire\u011Fi yanm\u0131yor. Ak\u015Fam et\xFCtten d\xF6nen \xF6\u011Frenciler yolu karanl\u0131k buluyor.",
+          speaker: "Security Chief",
+          text: "Director, six light poles on the walkway between the dormitories and the library are out. Students returning from evening study find the path dark.",
           choices: [
             {
               id: "n1_s1",
-              label: "Direkleri hemen onar",
+              label: "Repair the poles immediately",
               next: "n2a"
             },
             {
               id: "n1_s2",
-              label: "G\xFCne\u015F enerjili yeni ayd\u0131nlatmaya ge\xE7",
+              label: "Switch to new solar lighting",
               next: "n2b"
             }
           ]
         },
         n2a: {
           id: "n2a",
-          speaker: "Elektrik Teknisyeni",
-          text: "Direklerin kablolar\u0131 eskimi\u015F; onar\u0131m ge\xE7ici \xE7\xF6z\xFCm olur, k\u0131\u015F ya\u011Fmurlar\u0131nda yine ar\u0131za yapabilir.",
+          speaker: "Electrical Technician",
+          text: "The pole cables are worn; a repair would be temporary and may fail again in winter rain.",
           choices: [
             {
               id: "n2a_s1",
-              label: "Onar ve k\u0131\u015F \xF6ncesi kablolar\u0131 kontrol et",
+              label: "Repair them and check the cables before winter",
               next: null,
               effects: {
                 OM: 2
               },
               cashDelta: -1.5,
-              outcome: "Yol yeniden ayd\u0131nland\u0131; k\u0131\u015F kontrol\xFC planland\u0131."
+              outcome: "The path was lit again; a winter check was planned."
             },
             {
               id: "n2a_s2",
-              label: "Yaln\u0131zca ampulleri de\u011Fi\u015Ftir",
+              label: "Replace only the bulbs",
               next: null,
               effects: {
                 OM: 1
               },
-              outcome: "Ampuller de\u011Fi\u015Fti; iki hafta sonra \xFC\xE7 direk yeniden s\xF6nd\xFC."
+              outcome: "The bulbs were replaced; two weeks later three poles went dark again."
             }
           ]
         },
         n2b: {
           id: "n2b",
-          speaker: "Enerji Y\xF6netimi Sorumlusu",
-          text: "G\xFCne\u015F enerjili direkler ilk maliyeti y\xFCksek ama elektrik giderini d\xFC\u015F\xFCr\xFCr ve ar\u0131za riski azd\u0131r.",
+          speaker: "Energy Management Officer",
+          text: "Solar poles cost more up front, but they cut the electricity bill and have a lower failure risk.",
           choices: [
             {
               id: "n2b_s1",
-              label: "G\xFCne\u015F enerjili direklere ge\xE7",
+              label: "Switch to solar-powered poles",
               next: null,
               effects: {
                 OM: 3,
@@ -7530,17 +8180,17 @@ var events_default = {
                 MS: 1
               },
               cashDelta: -4,
-              outcome: "Y\xFCr\xFCy\xFC\u015F yolu g\xFCne\u015F enerjili direklerle ayd\u0131nlat\u0131ld\u0131."
+              outcome: "The walkway was lit with solar-powered poles."
             },
             {
               id: "n2b_s2",
-              label: "\u015Eimdilik ge\xE7ici ayd\u0131nlatma kur",
+              label: "Install temporary lighting for now",
               next: null,
               effects: {
                 OM: 1
               },
               cashDelta: -0.5,
-              outcome: "Ge\xE7ici projekt\xF6rler kuruldu; kal\u0131c\u0131 \xE7\xF6z\xFCm beklendi."
+              outcome: "Temporary floodlights were installed; a lasting fix was still awaited."
             }
           ]
         }
@@ -7549,14 +8199,14 @@ var events_default = {
     {
       id: "buyuk_deprem_tatbikati",
       type: "buyuk_olay",
-      title: "Deprem Tatbikat\u0131 ve Toplanma",
+      title: "Earthquake Drill and Assembly",
       season: "her_donem",
       kind: "denetim",
       category: "denetim",
       trigger: {
         chance: 0.2
       },
-      description: "Siren sesiyle kamp\xFCs bo\u015Fal\u0131r; \xF6\u011Frenciler ve personel belirlenen toplanma alanlar\u0131nda toplan\u0131r, AFAD ekibi \xE7ad\u0131r kurar.",
+      description: "At the siren the campus empties; students and staff gather at the designated assembly areas, and the disaster-agency team sets up a tent.",
       effects: {
         AK: 2,
         PM: 1
@@ -7587,7 +8237,7 @@ var events_default = {
     {
       id: "buyuk_bilim_senligi_teknofest",
       type: "buyuk_olay",
-      title: "Teknofest ve Bilim \u015Eenli\u011Fi Co\u015Fkusu",
+      title: "Teknofest and Science Festival Excitement",
       season: "bahar",
       kind: "kutlama",
       category: "kutlama",
@@ -7595,7 +8245,7 @@ var events_default = {
         season: "bahar",
         chance: 0.3
       },
-      description: "\xD6\u011Frenci tak\u0131mlar\u0131 yar\u0131\u015Fmadan dereceyle d\xF6ner; meydanda roket maketleri, insans\u0131z ara\xE7lar ve proje stantlar\u0131 sergilenir.",
+      description: "Student teams return from the contest with awards; rocket models, unmanned vehicles, and project booths are displayed in the square.",
       effects: {
         AI: 3,
         AC: 2,
@@ -7629,7 +8279,7 @@ var events_default = {
     {
       id: "buyuk_siddetli_yagis_su_baskini",
       type: "buyuk_olay",
-      title: "\u015Eiddetli Ya\u011F\u0131\u015F ve Su Bask\u0131n\u0131",
+      title: "Heavy Rain and Flooding",
       season: "guz",
       kind: "hava",
       category: "hava",
@@ -7637,7 +8287,7 @@ var events_default = {
         season: "guz",
         chance: 0.25
       },
-      description: "Sa\u011Fanak sonras\u0131 kamp\xFCs yollar\u0131nda su birikir; \xF6\u011Frenciler su birikintilerinin \xFCst\xFCnden atlayarak derslere yeti\u015Fir, ekipler mazgallar\u0131 a\xE7ar.",
+      description: "After a downpour, water pools on campus roads; students jump puddles to reach class, and crews clear the drains.",
       effects: {
         OM: -2,
         PM: -1
@@ -7668,7 +8318,7 @@ var events_default = {
     {
       id: "buyuk_mezunlar_bulusmasi",
       type: "buyuk_olay",
-      title: "Mezunlar Bulu\u015Fmas\u0131: Pilav G\xFCn\xFC",
+      title: "Alumni Reunion: Rice Day",
       season: "yaz",
       kind: "kutlama",
       category: "kutlama",
@@ -7676,7 +8326,7 @@ var events_default = {
         season: "yaz",
         chance: 0.35
       },
-      description: "Geleneksel pilav g\xFCn\xFCnde eski mezunlar kamp\xFCse d\xF6ner; \xE7imlerde uzun masalar, eski foto\u011Fraflar ve an\u0131 panosu kurulur.",
+      description: "On the traditional rice day, alumni return to campus; long tables, old photos, and a memory board are set out on the lawns.",
       effects: {
         AI: 2,
         OM: 2
@@ -7708,7 +8358,7 @@ var events_default = {
     {
       id: "buyuk_uluslararasi_ogrenci_festivali",
       type: "buyuk_olay",
-      title: "Uluslararas\u0131 \xD6\u011Frenci ve K\xFClt\xFCr Festivali",
+      title: "International Student and Culture Festival",
       season: "guz",
       kind: "etkinlik",
       category: "etkinlik",
@@ -7718,7 +8368,7 @@ var events_default = {
           OM: 40
         }
       },
-      description: "Uluslararas\u0131 \xF6\u011Frenciler \xFClkelerinin stantlar\u0131n\u0131 kurar; meydanda d\xFCnya mutfa\u011F\u0131, halk danslar\u0131 ve dil at\xF6lyeleri yer al\u0131r.",
+      description: "International students set up booths for their countries; world cuisine, folk dances, and language workshops fill the square.",
       effects: {
         OM: 3,
         AI: 2
@@ -7750,7 +8400,7 @@ var events_default = {
     {
       id: "buyuk_kutuphane_final_gecesi",
       type: "buyuk_olay",
-      title: "Final Haftas\u0131: Gece A\xE7\u0131k K\xFCt\xFCphane",
+      title: "Finals Week: Library Open Overnight",
       season: "guz",
       kind: "etkinlik",
       category: "etkinlik",
@@ -7761,7 +8411,7 @@ var events_default = {
         },
         chance: 0.4
       },
-      description: "Final haftas\u0131nda k\xFCt\xFCphane gece boyunca a\xE7\u0131k kal\u0131r; pencereler sabaha kadar ayd\u0131nl\u0131kt\u0131r, SKS gece yar\u0131s\u0131 \xE7orba da\u011F\u0131t\u0131r.",
+      description: "During finals week the library stays open all night; windows stay lit until morning, and Student Life serves soup at midnight.",
       effects: {
         AK: 2,
         OM: 2
@@ -7790,7 +8440,7 @@ var events_default = {
     {
       id: "buyuk_enerji_krizi",
       type: "buyuk_olay",
-      title: "Enerji Maliyeti \u015Eoku",
+      title: "Energy Cost Shock",
       season: "guz",
       kind: "kriz",
       category: "kriz",
@@ -7798,7 +8448,7 @@ var events_default = {
         chance: 0.2,
         cashBelow: 30
       },
-      description: "Enerji fiyatlar\u0131ndaki ani art\u0131\u015F kamp\xFCs giderlerini y\xFCkseltir; baz\u0131 binalarda \u0131s\u0131tma saatleri k\u0131s\u0131l\u0131r, koridor \u0131\u015F\u0131klar\u0131 sens\xF6rl\xFC h\xE2le getirilir.",
+      description: "A sudden rise in energy prices lifts campus costs; heating hours are shortened in some buildings, and corridor lights are switched to sensors.",
       effects: {
         MS: -3,
         PM: -1
@@ -7827,7 +8477,7 @@ var events_default = {
     {
       id: "buyuk_cocuk_universitesi",
       type: "buyuk_olay",
-      title: "\xC7ocuk \xDCniversitesi \u015Eenli\u011Fi",
+      title: "Children's University Festival",
       season: "yaz",
       kind: "kutlama",
       category: "kutlama",
@@ -7836,7 +8486,7 @@ var events_default = {
         afterEvent: "kk39",
         chance: 0.8
       },
-      description: "Yaz tatilinde kamp\xFCs \xE7ocuklarla dolar; bilim at\xF6lyeleri, robot g\xF6sterileri ve minik kep t\xF6reni avluda yap\u0131l\u0131r.",
+      description: "In the summer break the campus fills with children; science workshops, robot shows, and a mini-cap ceremony take place in the courtyard.",
       effects: {
         AI: 2,
         OM: 2
@@ -7872,8 +8522,8 @@ var events_default = {
 var SCENARIO_DEFS = {
   yeniKurulan: {
     id: "yeniKurulan",
-    name: "Yeni Kurulan Kamp\xFCs",
-    tagline: "Kompakt ba\u015Flang\u0131\xE7, +25 MB ekstra kasa ve h\u0131zl\u0131 b\xFCy\xFCme esnekli\u011Fi.",
+    name: "Newly Founded Campus",
+    tagline: "Compact start, +25 extra cash, and room to grow quickly.",
     emoji: "\u{1F331}",
     cashBonus: 25,
     kpiBonus: { MS: 4 },
@@ -7881,8 +8531,8 @@ var SCENARIO_DEFS = {
   },
   tarihi: {
     id: "tarihi",
-    name: "Tarih\xEE Kamp\xFCs",
-    tagline: "Cam Saat Kulesi, K\xFCt\xFCphane ve Avlu haz\u0131r; y\xFCksek \u0130tibar (+12) & Akreditasyon (+10).",
+    name: "Historic Campus",
+    tagline: "Glass clock tower, library, and courtyard ready; high Reputation (+12) and Accreditation (+10).",
     emoji: "\u{1F3DB}\uFE0F",
     cashBonus: 0,
     kpiBonus: { AI: 12, AK: 10 },
@@ -7890,8 +8540,8 @@ var SCENARIO_DEFS = {
   },
   denizKenari: {
     id: "denizKenari",
-    name: "Deniz Kenar\u0131 Kamp\xFCs",
-    tagline: "Turkuaz sahil \u015Feridi ve y\xFCksek \xD6\u011Frenci Memnuniyeti (+12) & \u0130tibar (+6); k\u0131y\u0131 s\u0131ras\u0131 do\u011Fal alan.",
+    name: "Seaside Campus",
+    tagline: "Turquoise shoreline and high Student Satisfaction (+12) and Reputation (+6); the coastal row stays natural land.",
     emoji: "\u{1F30A}",
     cashBonus: 5,
     kpiBonus: { OM: 12, AI: 6 },
@@ -7902,35 +8552,35 @@ var SCENARIO_DEFS = {
 var COMBO_DEFS = [
   {
     id: "projeHatti",
-    name: "Proje Hatt\u0131",
+    name: "Project Line",
     emoji: "\u{1F52C}",
     roles: ["profesor", "strateji"],
     minRoles: 2,
-    bonusText: "Ara\u015Ft\u0131rma \xD71,25 \xB7 +15 KP"
+    bonusText: "Research \xD71.25 \xB7 +15 KP"
   },
   {
     id: "akreditasyonHatti",
-    name: "Akreditasyon Hatt\u0131",
+    name: "Accreditation Line",
     emoji: "\u{1F3C5}",
     roles: ["dekan", "bolum", "oidb"],
     minRoles: 2,
-    bonusText: "Akreditasyon \xD71,30 (3 rolde tam) \xB7 +15 KP"
+    bonusText: "Accreditation \xD71.30 (full with 3 roles) \xB7 +15 KP"
   },
   {
     id: "kampusYasamiHatti",
-    name: "Kamp\xFCs Ya\u015Fam\u0131 Hatt\u0131",
+    name: "Campus Life Line",
     emoji: "\u{1F389}",
     roles: ["sks", "ogrenci", "yapi"],
     minRoles: 2,
-    bonusText: "Memnuniyet & \u0130tibar \xD71,25 \xB7 +15 KP"
+    bonusText: "Satisfaction & Reputation \xD71.25 \xB7 +15 KP"
   },
   {
     id: "hizliYatirimHatti",
-    name: "H\u0131zl\u0131 Yat\u0131r\u0131m Hatt\u0131",
+    name: "Fast Investment Line",
     emoji: "\u26A1",
     roles: ["rektor", "genelsekreter", "yapi"],
     minRoles: 2,
-    bonusText: "Sonraki in\u015Faat -%8 \xB7 PM +2 \xB7 +15 KP"
+    bonusText: "Next construction \u22128% \xB7 PM +2 \xB7 +15 KP"
   }
 ];
 function requiredKpForLevel(level) {
@@ -7949,16 +8599,16 @@ function getLevelEffectMultiplier(level) {
   return 1 + Math.min(0.36, Math.max(0, level - 1) * 0.04);
 }
 var ROLE_BADGE_POOL = {
-  rektor: ["Vizyoner Lider", "Kriz Y\xF6netmeni", "K\xFCresel Rekt\xF6r"],
-  dekan: ["Fak\xFClte Mimar\u0131", "Y\xD6KAK Mimar\u0131", "Akademik \xC7\u0131nar"],
-  bolum: ["Dengeli Programc\u0131", "B\xF6l\xFCm Lideri", "M\xFCfredat Ustas\u0131"],
-  profesor: ["BAP \xD6nc\xFCs\xFC", "T\xDCB\u0130TAK M\u0131knat\u0131s\u0131", "Bilim \xD6d\xFCll\xFC"],
-  ogrenci: ["\xD6\u011Frenci Sesi", "Kamp\xFCs Dostu", "Gen\xE7lik \xD6nderi"],
-  genelsekreter: ["S\xFCre\xE7 Ustas\u0131", "Kurul Koordinat\xF6r\xFC", "Kurumsal Haf\u0131za"],
-  oidb: ["Doluluk Stratejisti", "Uluslararas\u0131 El\xE7i", "Kay\u0131t Mimar\u0131"],
-  sks: ["Kamp\xFCs Dostu", "\u015Eenlik Ruhu", "Ya\u015Fam Mimar\u0131"],
-  strateji: ["B\xFCt\xE7e Bek\xE7isi", "Kriz Y\xF6netmeni", "Mali Stratejist"],
-  yapi: ["Ye\u015Fil Kamp\xFCs", "Sinerji Planlay\u0131c\u0131", "Kamp\xFCs Mimar\u0131"]
+  rektor: ["Campus Steward", "Crisis Manager", "Global Rector"],
+  dekan: ["Faculty Architect", "Quality Architect", "Academic Grove"],
+  bolum: ["Balanced Planner", "Department Lead", "Curriculum Craft"],
+  profesor: ["Research Pioneer", "Grant Magnet", "Science Laureate"],
+  ogrenci: ["Student Voice", "Campus Friend", "Youth Lead"],
+  genelsekreter: ["Process Craft", "Board Coordinator", "Institutional Memory"],
+  oidb: ["Occupancy Strategist", "International Envoy", "Records Architect"],
+  sks: ["Campus Friend", "Festival Spirit", "Life Architect"],
+  strateji: ["Budget Guardian", "Crisis Manager", "Fiscal Strategist"],
+  yapi: ["Green Campus", "Synergy Planner", "Campus Architect"]
 };
 function getUnlockedBadges(roleId, level) {
   const pool = ROLE_BADGE_POOL[roleId];
@@ -8122,11 +8772,11 @@ function lotIdAtCell(x, z) {
 }
 var REKTORLUK_LOT = 0;
 var AGES = [
-  { level: 1, name: "Kurulu\u015F \xC7a\u011F\u0131", newLots: [0, 9, 3, 5], newTypes: ["derslik", "kafe", "avlu"], upgrades: ["2 rol slotu"] },
-  { level: 2, name: "Geli\u015Fim \xC7a\u011F\u0131", newLots: [1, 10, 4], newTypes: ["kutuphane", "laboratuvar", "kule"], upgrades: ["3. rol slotu", "\u0130dari bina kart\u0131"] },
-  { level: 3, name: "Yerle\u015Fke \xC7a\u011F\u0131", newLots: [6, 8], newTypes: ["yurt"], upgrades: ["4. rol slotu", "Etki \xE7arpan\u0131 artar"] },
-  { level: 4, name: "Ara\u015Ft\u0131rma \xC7a\u011F\u0131", newLots: [2, 7], newTypes: ["spor"], upgrades: ["5. rol slotu"] },
-  { level: 5, name: "Prestij \xC7a\u011F\u0131", newLots: [11], newTypes: ["amfi"], upgrades: ["T\xFCm ada a\xE7\u0131k", "En y\xFCksek etki \xE7arpan\u0131"] }
+  { level: 1, name: "Founding Age", newLots: [0, 9, 3, 5], newTypes: ["derslik", "kafe", "avlu"], upgrades: ["2 role slots"] },
+  { level: 2, name: "Growth Age", newLots: [1, 10, 4], newTypes: ["kutuphane", "laboratuvar", "kule"], upgrades: ["3rd role slot", "Admin building card"] },
+  { level: 3, name: "Campus Age", newLots: [6, 8], newTypes: ["yurt"], upgrades: ["4th role slot", "Effect multiplier increases"] },
+  { level: 4, name: "Research Age", newLots: [2, 7], newTypes: ["spor"], upgrades: ["5th role slot"] },
+  { level: 5, name: "Prestige Age", newLots: [11], newTypes: ["amfi"], upgrades: ["Entire island open", "Highest effect multiplier"] }
 ];
 var AGE_REQUIREMENTS = [
   { to: 2, students: 1300, prestige: 42, buildings: 4, avgKpi: 42 },
@@ -8153,30 +8803,36 @@ function unlockAgeOfType(t) {
   return 1;
 }
 var TYPE_TR = {
-  derslik: "Derslik",
-  laboratuvar: "Laboratuvar",
-  kutuphane: "K\xFCt\xFCphane",
-  yurt: "Yurt",
-  kafe: "Kafe / Yemekhane",
-  kule: "\u0130dari Bina",
-  avlu: "Avlu / Meydan",
-  amfi: "Amfi",
-  spor: "Spor / Sosyal Tesis"
+  derslik: "Classroom",
+  laboratuvar: "Laboratory",
+  kutuphane: "Library",
+  yurt: "Dormitory",
+  kafe: "Cafe / Dining Hall",
+  kule: "Admin Building",
+  avlu: "Courtyard / Plaza",
+  amfi: "Amphitheater",
+  spor: "Sports / Social Center"
 };
 function ageName(level) {
-  return AGES.find((a) => a.level === level)?.name ?? "Kurulu\u015F \xC7a\u011F\u0131";
+  return AGES.find((a) => a.level === level)?.name ?? "Founding Age";
 }
 
 // src/sim/Competition.ts
 var SPRINT_MAX_TERMS = 10;
+var YEARS4_MAX_TERMS = 8;
+function maxTermsForMode(mode) {
+  if (mode === "sprint") return SPRINT_MAX_TERMS;
+  if (mode === "years4") return YEARS4_MAX_TERMS;
+  return null;
+}
 var GHOST_STORAGE_KEY = "hu_ghost_best_v1";
 var AI_RIVALS = [
   {
     id: "rakip_anadolu_teknik",
-    name: "Anadolu Teknik ve Ara\u015Ft\u0131rma \xDCniversitesi",
-    shortName: "ATA\xDC",
+    name: "Anatolian Technical and Research University",
+    shortName: "ATRU",
     profile: "devlet",
-    personality: "Ara\u015Ft\u0131rma Kalesi",
+    personality: "Research Fortress",
     focusKpis: ["AC", "AI"],
     startingTp: 560,
     growthCurve: {
@@ -8191,10 +8847,10 @@ var AI_RIVALS = [
   },
   {
     id: "rakip_nova_girisim",
-    name: "Nova Giri\u015Fim \xDCniversitesi",
-    shortName: "NG\xDC",
+    name: "Nova Venture University",
+    shortName: "NVU",
     profile: "vakif",
-    personality: "H\u0131zl\u0131 Giri\u015Fimci",
+    personality: "Fast Entrepreneur",
     focusKpis: ["MS", "AC"],
     startingTp: 470,
     growthCurve: {
@@ -8209,10 +8865,10 @@ var AI_RIVALS = [
   },
   {
     id: "rakip_ege_kiyi",
-    name: "Ege K\u0131y\u0131 \xDCniversitesi",
-    shortName: "EK\xDC",
+    name: "Aegean Coast University",
+    shortName: "ACU",
     profile: "devlet",
-    personality: "\xD6\u011Frenci Dostu",
+    personality: "Student Friendly",
     focusKpis: ["OM", "PM"],
     startingTp: 500,
     growthCurve: {
@@ -8227,10 +8883,10 @@ var AI_RIVALS = [
   },
   {
     id: "rakip_sifa_yasam",
-    name: "\u015Eifa Ya\u015Fam Bilimleri \xDCniversitesi",
-    shortName: "\u015EYB\xDC",
+    name: "Vita Life Sciences University",
+    shortName: "VLSU",
     profile: "vakif",
-    personality: "Sa\u011Fl\u0131k & Ya\u015Fam",
+    personality: "Health & Life",
     focusKpis: ["AK", "AC"],
     startingTp: 520,
     growthCurve: {
@@ -8245,10 +8901,10 @@ var AI_RIVALS = [
   },
   {
     id: "rakip_toros_bolge",
-    name: "Toros B\xF6lge Kalk\u0131nma \xDCniversitesi",
-    shortName: "TBK\xDC",
+    name: "Taurus Regional Development University",
+    shortName: "TRDU",
     profile: "devlet",
-    personality: "B\xF6lgesel & K\xFCresel",
+    personality: "Regional & Global",
     focusKpis: ["AI", "MS"],
     startingTp: 450,
     growthCurve: {
@@ -8263,9 +8919,9 @@ var AI_RIVALS = [
   }
 ];
 var SPRINT_PRESETS = [
-  { id: "dengeli", title: "Dengeli Kamp\xFCs", seedCode: "DENGELI-2026", seed: hashStringToSeed("DENGELI-2026"), scenario: "tarihi", profile: "devlet" },
-  { id: "arastirma", title: "Ara\u015Ft\u0131rma At\u0131l\u0131m\u0131", seedCode: "ARGE-2026", seed: hashStringToSeed("ARGE-2026"), scenario: "yeniKurulan", profile: "devlet" },
-  { id: "ogrenci", title: "\xD6\u011Frenci Dostu K\u0131y\u0131", seedCode: "KIYI-2026", seed: hashStringToSeed("KIYI-2026"), scenario: "denizKenari", profile: "vakif" }
+  { id: "dengeli", title: "Balanced Campus", seedCode: "DENGELI-2026", seed: hashStringToSeed("DENGELI-2026"), scenario: "tarihi", profile: "devlet" },
+  { id: "arastirma", title: "Research Push", seedCode: "ARGE-2026", seed: hashStringToSeed("ARGE-2026"), scenario: "yeniKurulan", profile: "devlet" },
+  { id: "ogrenci", title: "Student-Friendly Coast", seedCode: "KIYI-2026", seed: hashStringToSeed("KIYI-2026"), scenario: "denizKenari", profile: "vakif" }
 ];
 function seasonAtTick(tick) {
   const order = ["guz", "bahar", "yaz"];
@@ -8286,11 +8942,21 @@ function computeRivalTpAtTick(rival, seed, tick) {
   return Math.round(tp);
 }
 function computeSprintMedal(tp) {
-  if (tp >= 1320) return { tier: "platinum", label: "Platin Senato", emoji: "\u{1F48E}" };
-  if (tp >= 1160) return { tier: "gold", label: "Alt\u0131n Kamp\xFCs", emoji: "\u{1F947}" };
-  if (tp >= 960) return { tier: "silver", label: "G\xFCm\xFC\u015F Fak\xFClte", emoji: "\u{1F948}" };
-  if (tp >= 760) return { tier: "bronze", label: "Bronz Kamp\xFCs", emoji: "\u{1F949}" };
-  return { tier: "none", label: "Kat\u0131l\u0131m", emoji: "\u{1F393}" };
+  if (tp >= 1320) return { tier: "platinum", label: "Platinum Senate", emoji: "\u{1F48E}" };
+  if (tp >= 1160) return { tier: "gold", label: "Gold Campus", emoji: "\u{1F947}" };
+  if (tp >= 960) return { tier: "silver", label: "Silver Faculty", emoji: "\u{1F948}" };
+  if (tp >= 760) return { tier: "bronze", label: "Bronze Campus", emoji: "\u{1F949}" };
+  return { tier: "none", label: "Participation", emoji: "\u{1F393}" };
+}
+function computeYears4Medal(tp) {
+  if (tp >= 1050) return { tier: "platinum", label: "Platinum Senate", emoji: "\u{1F48E}" };
+  if (tp >= 900) return { tier: "gold", label: "Gold Campus", emoji: "\u{1F947}" };
+  if (tp >= 720) return { tier: "silver", label: "Silver Faculty", emoji: "\u{1F948}" };
+  if (tp >= 520) return { tier: "bronze", label: "Bronze Campus", emoji: "\u{1F949}" };
+  return { tier: "none", label: "Participation", emoji: "\u{1F393}" };
+}
+function computeModeMedal(tp, mode) {
+  return mode === "years4" ? computeYears4Medal(tp) : computeSprintMedal(tp);
 }
 function getFallbackGhostKpis(tick) {
   const progress = Math.min(1, Math.max(0, (tick - 1) / 9));
@@ -8354,8 +9020,8 @@ function encodeChallengeHash(payload) {
     seed: payload.seed >>> 0 || 1,
     scenario: Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, payload.scenario) ? payload.scenario : "tarihi",
     profile: payload.profile === "vakif" ? "vakif" : "devlet",
-    challengerName: sanitizeLabel(payload.challengerName, "Kadir", 40),
-    challengerUni: sanitizeLabel(payload.challengerUni, "Ege Bilim \xDCniversitesi", 50),
+    challengerName: sanitizeLabel(payload.challengerName, "Player", 40),
+    challengerUni: sanitizeLabel(payload.challengerUni, "Aegean Science University", 50),
     targetTp: Number.isFinite(payload.targetTp) ? Math.max(0, Math.min(5e3, Math.round(payload.targetTp))) : 800,
     mode: "sprint",
     ...payload.gv === 2 ? { gv: 2 } : {}
@@ -8388,8 +9054,8 @@ function decodeChallengeHash(b64url) {
       seed: rawSeed,
       scenario,
       profile,
-      challengerName: sanitizeLabel(o.challengerName, "Rakip", 40),
-      challengerUni: sanitizeLabel(o.challengerUni, "Rakip \xDCniversite", 50),
+      challengerName: sanitizeLabel(o.challengerName, "Rival", 40),
+      challengerUni: sanitizeLabel(o.challengerUni, "Rival University", 50),
       targetTp,
       mode: "sprint",
       ...o.gv === 2 ? { gv: 2 } : {}
@@ -8399,445 +9065,23 @@ function decodeChallengeHash(b64url) {
   }
 }
 
-// src/sim/SwipeDeck.ts
-var approve = (label, effects, buildId) => ({ label, stamp: "\u2713 " + label.toLocaleUpperCase("tr-TR"), effects, buildId });
-var decline = (label, effects) => ({ label, stamp: "\u2715 " + label.toLocaleUpperCase("tr-TR"), effects });
-var SWIPE_DECK = [
-  // ---------------- Kampüs İnşa Teklifleri ----------------
-  {
-    id: "b_kutuphane",
-    category: "insa",
-    emoji: "\u{1F4DA}",
-    speaker: "K\xFCt\xFCphane Daire Ba\u015Fkan\u0131",
-    title: "Yeni Merkez K\xFCt\xFCphane",
-    prompt: "\xD6\u011Frenciler sessiz \xE7al\u0131\u015Fma alan\u0131 ve 7/24 a\xE7\u0131k bir merkez k\xFCt\xFCphane istiyor. \u0130n\u015Fa edelim mi?",
-    left: decline("\u015Eimdilik ertele", { satisfaction: -3 }),
-    right: approve("K\xFCt\xFCphaneyi kur", { academic: 6, satisfaction: 3 }, "kutuphane")
-  },
-  {
-    id: "b_kafe",
-    category: "insa",
-    emoji: "\u2615",
-    speaker: "\xD6\u011Frenci Konseyi",
-    title: "Kamp\xFCs Kafesi",
-    prompt: "Ders aralar\u0131nda oturulacak uygun fiyatl\u0131 bir kafe / yemekhane a\xE7\u0131ls\u0131n m\u0131?",
-    left: decline("Gerek yok", { satisfaction: -2 }),
-    right: approve("Kafeyi a\xE7", { satisfaction: 6, budget: 1 }, "kafe")
-  },
-  {
-    id: "b_lab",
-    category: "insa",
-    emoji: "\u{1F9EA}",
-    speaker: "Ara\u015Ft\u0131rma Dekanl\u0131\u011F\u0131",
-    title: "Ara\u015Ft\u0131rma Laboratuvar\u0131",
-    prompt: "Yeni projeler i\xE7in modern bir ara\u015Ft\u0131rma laboratuvar\u0131 kurma teklifi geldi.",
-    left: decline("Beklet", { research: -2 }),
-    right: approve("Laboratuvar\u0131 kur", { academic: 4, reputation: 4 }, "laboratuvar")
-  },
-  {
-    id: "b_yurt",
-    category: "insa",
-    emoji: "\u{1F6CF}\uFE0F",
-    speaker: "Sa\u011Fl\u0131k, K\xFClt\xFCr ve Spor",
-    title: "\xD6\u011Frenci Yurdu",
-    prompt: "\u015Eehir d\u0131\u015F\u0131ndan gelen \xF6\u011Frenciler i\xE7in kamp\xFCs i\xE7i yurt talebi art\u0131yor.",
-    left: decline("\xD6zel yurtlara b\u0131rak", { satisfaction: -3, reputation: -1 }),
-    right: approve("Yurdu in\u015Fa et", { satisfaction: 7 }, "yurt")
-  },
-  {
-    id: "b_derslik",
-    category: "insa",
-    emoji: "\u{1F3EB}",
-    speaker: "\xD6\u011Frenci \u0130\u015Fleri",
-    title: "Yeni Derslik Blo\u011Fu",
-    prompt: "Artan kontenjan nedeniyle derslikler dolup ta\u015F\u0131yor. Yeni blok yap\u0131ls\u0131n m\u0131?",
-    left: decline("S\u0131k\u0131\u015F\u0131k devam", { academic: -3, satisfaction: -2 }),
-    right: approve("Derslik blo\u011Fu yap", { academic: 5 }, "derslik")
-  },
-  {
-    id: "b_spor",
-    category: "insa",
-    emoji: "\u26BD",
-    speaker: "Spor Kul\xFCpleri Birli\u011Fi",
-    title: "Spor ve Sosyal Tesis",
-    prompt: "Kul\xFCpler kapal\u0131 spor salonu ve sosyal tesis i\xE7in imza toplad\u0131.",
-    left: decline("Reddet", { satisfaction: -4 }),
-    right: approve("Tesisi kur", { satisfaction: 6, reputation: 2 }, "spor")
-  },
-  {
-    id: "b_amfi",
-    category: "insa",
-    emoji: "\u{1F3AD}",
-    speaker: "K\xFClt\xFCr Sanat Kul\xFCb\xFC",
-    title: "A\xE7\u0131k Hava Amfisi",
-    prompt: "Konser, s\xF6yle\u015Fi ve mezuniyetler i\xE7in bir amfi yap\u0131lmas\u0131 \xF6neriliyor.",
-    left: decline("Salon kirala", { budget: -2, satisfaction: 1 }),
-    right: approve("Amfiyi yap", { satisfaction: 4, reputation: 3 }, "amfi")
-  },
-  {
-    id: "b_avlu",
-    category: "insa",
-    emoji: "\u{1F333}",
-    speaker: "Peyzaj Ekibi",
-    title: "Kamp\xFCs Avlusu ve Meydan",
-    prompt: "Binalar aras\u0131na ye\u015Fil bir avlu / bulu\u015Fma meydan\u0131 kazand\u0131ral\u0131m m\u0131?",
-    left: decline("Otopark yap", { budget: 2, satisfaction: -2 }),
-    right: approve("Avluyu d\xFCzenle", { satisfaction: 5 }, "avlu")
-  },
-  {
-    id: "b_kule",
-    category: "insa",
-    emoji: "\u{1F570}\uFE0F",
-    speaker: "Genel Sekreterlik",
-    title: "Saat Kulesi ve \u0130dari Bina",
-    prompt: "Kamp\xFCs\xFCn simgesi olacak saat kulesi ve idari bina i\xE7in proje haz\u0131r.",
-    left: decline("Vazge\xE7", {}),
-    right: approve("Rekt\xF6rl\xFC\u011F\xFC g\xFC\xE7lendir", { reputation: 6, academic: 1 }, "kule")
-  },
-  // ---------------- Akademik & Araştırma ----------------
-  {
-    id: "a_tubitak",
-    category: "akademik",
-    emoji: "\u{1F52C}",
-    speaker: "Profes\xF6rler Kurulu",
-    title: "T\xDCB\u0130TAK Proje \xC7a\u011Fr\u0131s\u0131",
-    prompt: "B\xFCy\xFCk bir T\xDCB\u0130TAK \xE7a\u011Fr\u0131s\u0131na ba\u015Fvurmak i\xE7in e\u015F finansman gerekiyor.",
-    left: decline("Bu y\u0131l ba\u015Fvurma", { research: -2 }),
-    right: approve("E\u015F finansman ay\u0131r", { budget: -6, research: 7, reputation: 3 })
-  },
-  {
-    id: "a_degisim",
-    category: "akademik",
-    emoji: "\u{1F30D}",
-    speaker: "Uluslararas\u0131 \u0130li\u015Fkiler",
-    title: "Uluslararas\u0131 De\u011Fi\u015Fim",
-    prompt: "Avrupa'daki \xFC\xE7 \xFCniversiteyle Erasmus benzeri de\u011Fi\u015Fim anla\u015Fmas\u0131 teklif edildi.",
-    left: decline("Ertele", { reputation: -2 }),
-    right: approve("Anla\u015Fmay\u0131 imzala", { budget: -4, reputation: 5, satisfaction: 3 })
-  },
-  {
-    id: "a_yz",
-    category: "akademik",
-    emoji: "\u{1F916}",
-    speaker: "Bilgisayar B\xF6l\xFCm\xFC",
-    title: "Yapay Zek\xE2 Laboratuvar\u0131",
-    prompt: "\xD6\u011Frenciler ve akademisyenler i\xE7in GPU'lu bir yapay zek\xE2 laboratuvar\u0131 isteniyor.",
-    left: decline("Bulut kredisi al", { budget: -3, research: 2 }),
-    right: approve("Lab\u0131 kur", { academic: 3, research: 5 }, "laboratuvar")
-  },
-  {
-    id: "a_acikders",
-    category: "akademik",
-    emoji: "\u{1F9D1}\u200D\u{1F3EB}",
-    speaker: "Uzaktan E\u011Fitim Merkezi",
-    title: "A\xE7\u0131k Ders Ar\u015Fivi",
-    prompt: "Ders kay\u0131tlar\u0131n\u0131 herkese a\xE7\u0131k bir ar\u015Fivde yay\u0131nlayal\u0131m m\u0131?",
-    left: decline("Kapal\u0131 tut", { reputation: -1 }),
-    right: approve("Ar\u015Fivi a\xE7", { budget: -2, reputation: 4, academic: 2 })
-  },
-  {
-    id: "a_doktora",
-    category: "akademik",
-    emoji: "\u{1F393}",
-    speaker: "Lisans\xFCst\xFC Enstit\xFC",
-    title: "Doktora Burs Program\u0131",
-    prompt: "Nitelikli doktora \xF6\u011Frencisi \xE7ekmek i\xE7in burs program\u0131 ba\u015Flat\u0131ls\u0131n m\u0131?",
-    left: decline("B\xFCt\xE7eyi koru", { research: -1 }),
-    right: approve("Burslar\u0131 ba\u015Flat", { budget: -7, research: 6, reputation: 2 })
-  },
-  {
-    id: "a_yayin",
-    category: "akademik",
-    emoji: "\u{1F4F0}",
-    speaker: "Yay\u0131n Komisyonu",
-    title: "Yay\u0131n Te\u015Fviki",
-    prompt: "Uluslararas\u0131 indeksli yay\u0131n yapan akademisyenlere te\u015Fvik verilsin mi?",
-    left: decline("Verme", { reputation: -2 }),
-    right: approve("Te\u015Fvik ver", { budget: -4, reputation: 5, research: 2 })
-  },
-  // ---------------- Öğrenci Yaşamı & Kulüpler ----------------
-  {
-    id: "o_senlik",
-    category: "ogrenci",
-    emoji: "\u{1F389}",
-    speaker: "\xD6\u011Frenci Konseyi",
-    title: "Bahar \u015Eenli\u011Fi",
-    prompt: "Bu y\u0131l kamp\xFCste b\xFCy\xFCk bir bahar \u015Fenli\u011Fi d\xFCzenlemek istiyoruz!",
-    left: decline("B\xFCt\xE7e yok", { satisfaction: -5 }),
-    right: approve("\u015Eenli\u011Fi destekle", { budget: -5, satisfaction: 8, reputation: 1 })
-  },
-  {
-    id: "o_724",
-    category: "ogrenci",
-    emoji: "\u{1F319}",
-    speaker: "K\xFCt\xFCphane Personeli",
-    title: "7/24 A\xE7\u0131k K\xFCt\xFCphane",
-    prompt: "S\u0131nav d\xF6neminde k\xFCt\xFCphane gece boyunca a\xE7\u0131k kals\u0131n m\u0131? Ek personel gerekir.",
-    left: decline("Normal saatler", { satisfaction: -2 }),
-    right: approve("Gece a\xE7\u0131k tut", { budget: -3, satisfaction: 4, academic: 3 })
-  },
-  {
-    id: "o_ring",
-    category: "ogrenci",
-    emoji: "\u{1F68C}",
-    speaker: "Kamp\xFCs Ula\u015F\u0131m Birimi",
-    title: "Ring Otob\xFCsleri",
-    prompt: "Yurtlar ve fak\xFClteler aras\u0131nda \xFCcretsiz ring seferleri ba\u015Flat\u0131ls\u0131n m\u0131?",
-    left: decline("Gerek yok", { satisfaction: -3 }),
-    right: approve("Ringleri ba\u015Flat", { budget: -4, satisfaction: 5 })
-  },
-  {
-    id: "o_menu",
-    category: "ogrenci",
-    emoji: "\u{1F37D}\uFE0F",
-    speaker: "Yemekhane Komisyonu",
-    title: "Yemekhane Men\xFCs\xFC",
-    prompt: "\xD6\u011Frenciler yemekhane men\xFCs\xFCn\xFCn iyile\u015Ftirilmesini ve fiyatlar\u0131n sabitlenmesini istiyor.",
-    left: decline("Fiyat\u0131 art\u0131r", { budget: 4, satisfaction: -5 }),
-    right: approve("Men\xFCy\xFC iyile\u015Ftir", { budget: -4, satisfaction: 6 })
-  },
-  {
-    id: "o_robotik",
-    category: "ogrenci",
-    emoji: "\u{1F579}\uFE0F",
-    speaker: "Robotik ve E-Spor Kul\xFCb\xFC",
-    title: "Robotik & E-Spor Kul\xFCb\xFC",
-    prompt: "Yar\u0131\u015Fmalara kat\u0131lmak i\xE7in kul\xFCbe ekipman ve sponsorluk deste\u011Fi isteniyor.",
-    left: decline("Destekleme", { satisfaction: -2, reputation: -1 }),
-    right: approve("Destekle", { budget: -3, satisfaction: 4, reputation: 3 })
-  },
-  {
-    id: "o_psikoloji",
-    category: "ogrenci",
-    emoji: "\u{1F9E0}",
-    speaker: "Psikolojik Dan\u0131\u015Fmanl\u0131k",
-    title: "Dan\u0131\u015Fmanl\u0131k Merkezi",
-    prompt: "\xD6\u011Frencilere \xFCcretsiz psikolojik dan\u0131\u015Fmanl\u0131k i\xE7in ek kadro talep ediliyor.",
-    left: decline("Mevcut kadro yeter", { satisfaction: -3 }),
-    right: approve("Kadro ekle", { budget: -3, satisfaction: 5 })
-  },
-  // ---------------- Bütçe, Senato & Krizler ----------------
-  {
-    id: "k_sponsor",
-    category: "butce",
-    emoji: "\u{1F91D}",
-    speaker: "Strateji Daire Ba\u015Fkan\u0131",
-    title: "Sponsorluk Anla\u015Fmas\u0131",
-    prompt: "Bir teknoloji \u015Firketi kamp\xFCse sponsor olmak istiyor; kar\u015F\u0131l\u0131\u011F\u0131nda bina isim hakk\u0131 talep ediyor.",
-    left: decline("Ba\u011F\u0131ms\u0131z kal", { reputation: 2 }),
-    right: approve("Sponsorlu\u011Fu kabul et", { budget: 14, reputation: -2 })
-  },
-  {
-    id: "k_burs",
-    category: "butce",
-    emoji: "\u{1F393}",
-    speaker: "Senato",
-    title: "Burs ve \xDCcret Dengesi",
-    prompt: "Senato, burs say\u0131s\u0131n\u0131 art\u0131rmak i\xE7in b\xFCt\xE7eden pay ayr\u0131lmas\u0131n\u0131 g\xF6r\xFC\u015F\xFCyor.",
-    left: decline("Burslar\u0131 sabit tut", { satisfaction: -2, budget: 2 }),
-    right: approve("Burslar\u0131 art\u0131r", { budget: -6, satisfaction: 5, reputation: 2 })
-  },
-  {
-    id: "k_enerji",
-    category: "butce",
-    emoji: "\u{1F4A1}",
-    speaker: "Yap\u0131 \u0130\u015Fleri",
-    title: "Enerji Tasarrufu",
-    prompt: "LED ayd\u0131nlatma ve g\xFCne\u015F panellerine yat\u0131r\u0131m yaparak enerji giderlerini d\xFC\u015F\xFCrelim mi?",
-    left: decline("Sonraya b\u0131rak", { budget: -2 }),
-    right: approve("Yat\u0131r\u0131m yap", { budget: -5, reputation: 3 })
-  },
-  {
-    id: "k_yagmur",
-    category: "butce",
-    emoji: "\u{1F327}\uFE0F",
-    speaker: "Yap\u0131 \u0130\u015Fleri",
-    title: "Ya\u011Fmur Altyap\u0131s\u0131",
-    prompt: "Yo\u011Fun ya\u011F\u0131\u015Flarda kamp\xFCs yollar\u0131 su alt\u0131nda kal\u0131yor. Drenaj yenilensin mi?",
-    left: decline("Riski al", { satisfaction: -3, academic: -1 }),
-    right: approve("Drenaj\u0131 yenile", { budget: -5, satisfaction: 3 })
-  },
-  {
-    id: "k_yok",
-    category: "butce",
-    emoji: "\u{1F4CB}",
-    speaker: "Akreditasyon Kurulu",
-    title: "Y\xD6K Akreditasyon Ziyareti",
-    prompt: "Akreditasyon heyeti gelecek ay kamp\xFCste olacak. Haz\u0131rl\u0131k i\xE7in ek kaynak ay\u0131ral\u0131m m\u0131?",
-    left: decline("Mevcut h\xE2liyle gir", { academic: -4 }),
-    right: approve("Haz\u0131rl\u0131\u011Fa yat\u0131r\u0131m yap", { budget: -5, academic: 7 })
-  },
-  {
-    id: "k_personel",
-    category: "butce",
-    emoji: "\u{1F469}\u200D\u{1F3EB}",
-    speaker: "Personel Daire Ba\u015Fkanl\u0131\u011F\u0131",
-    title: "Akademik Kadro Talebi",
-    prompt: "B\xF6l\xFCmler ders y\xFCk\xFC i\xE7in yeni \xF6\u011Fretim \xFCyesi kadrosu istiyor.",
-    left: decline("Kadroyu dondur", { academic: -3 }),
-    right: approve("Kadro a\xE7", { budget: -6, academic: 4, reputation: 2 })
-  },
-  {
-    id: "k_mezun",
-    category: "butce",
-    emoji: "\u{1F397}\uFE0F",
-    speaker: "Mezunlar Derne\u011Fi",
-    title: "Mezun Ba\u011F\u0131\u015F Kampanyas\u0131",
-    prompt: "Mezunlar derne\u011Fi kamp\xFCs i\xE7in ba\u011F\u0131\u015F kampanyas\u0131 ba\u015Flatmay\u0131 \xF6neriyor.",
-    left: decline("Gerek yok", {}),
-    right: approve("Kampanyay\u0131 ba\u015Flat", { budget: 9, reputation: 1 })
-  },
-  // ---------------- Çeşitlilik destesi ----------------
-  {
-    id: "s_kedi",
-    category: "ogrenci",
-    emoji: "\u{1F408}",
-    speaker: "Veterinerlik Kul\xFCb\xFC",
-    title: "Kamp\xFCs Kedileri",
-    prompt: "Kamp\xFCs kedileri i\xE7in bar\u0131nak ve k\u0131s\u0131rla\u015Ft\u0131rma program\u0131 ba\u015Flat\u0131ls\u0131n m\u0131?",
-    left: decline("Kul\xFCbe b\u0131rak", { satisfaction: 1 }),
-    right: approve("Program\u0131 ba\u015Flat", { budget: -2, satisfaction: 3, reputation: 1 })
-  },
-  {
-    id: "s_maskot",
-    category: "ogrenci",
-    emoji: "\u{1F54A}\uFE0F",
-    speaker: "\xD6\u011Frenci Konseyi",
-    title: "Kamp\xFCs Maskotu",
-    prompt: "Mart\u0131, zeytin a\u011Fac\u0131 ve robot aras\u0131ndan maskot se\xE7imi i\xE7in oylama yap\u0131l\u0131yor. Sonucu tan\u0131yal\u0131m m\u0131?",
-    left: decline("Ertele", { satisfaction: -2 }),
-    right: approve("Maskotu sahneye \xE7\u0131kar", { budget: -1.5, satisfaction: 4, reputation: 1 })
-  },
-  {
-    id: "s_radyo",
-    category: "ogrenci",
-    emoji: "\u{1F4FB}",
-    speaker: "\u0130leti\u015Fim Toplulu\u011Fu",
-    title: "Kamp\xFCs Radyosu",
-    prompt: "Eski g\xFCvenlik kul\xFCbesi radyo st\xFCdyosuna \xE7evrilsin mi?",
-    left: decline("\u0130zin verme", { satisfaction: -2 }),
-    right: approve("St\xFCdyoyu kur", { budget: -2.5, satisfaction: 4, reputation: 2 })
-  },
-  {
-    id: "s_siber",
-    category: "butce",
-    emoji: "\u{1F6E1}\uFE0F",
-    speaker: "Bilgi \u0130\u015Flem",
-    title: "Oltalama Sald\u0131r\u0131s\u0131",
-    prompt: "Sahte burs e-postalar\u0131yla onlarca hesap ele ge\xE7irildi. D\u0131\u015F g\xFCvenlik deste\u011Fi alal\u0131m m\u0131?",
-    left: decline("\u0130\xE7eriden \xE7\xF6z", { academic: -1 }),
-    right: approve("Uzman deste\u011Fi al", { budget: -6, academic: 3, reputation: 1 })
-  },
-  {
-    id: "s_afet",
-    category: "butce",
-    emoji: "\u{1F6A8}",
-    speaker: "Yap\u0131 \u0130\u015Fleri",
-    title: "Afet Tatbikat\u0131",
-    prompt: "AFAD g\xFCncel toplanma plan\u0131 ve tatbikat istiyor. Tam \xF6l\xE7ekli tatbikat yapal\u0131m m\u0131?",
-    left: decline("Sadece belgeleri g\xFCncelle", { academic: 1 }),
-    right: approve("Tatbikat yap", { budget: -3, academic: 3, satisfaction: 1 })
-  },
-  {
-    id: "s_arkeoloji",
-    category: "insa",
-    emoji: "\u{1F3FA}",
-    speaker: "Tarih B\xF6l\xFCm\xFC",
-    title: "Kaz\u0131da Kal\u0131nt\u0131",
-    prompt: "Temel kaz\u0131s\u0131nda antik ta\u015F duvarlar \xE7\u0131kt\u0131. Alan\u0131 a\xE7\u0131k hava sergisine \xE7evirelim mi?",
-    left: decline("\u0130n\u015Faat\u0131 s\xFCrd\xFCr", { reputation: -2 }),
-    right: approve("A\xE7\u0131k hava sergisi", { budget: -5, reputation: 4, research: 2 })
-  },
-  {
-    id: "s_vegan",
-    category: "ogrenci",
-    emoji: "\u{1F957}",
-    speaker: "Yemekhane Komisyonu",
-    title: "Vegan Men\xFC",
-    prompt: "\xD6\u011Frenciler her g\xFCn bir vegan se\xE7enek istiyor. Ekleyelim mi?",
-    left: decline("Gerek yok", { satisfaction: -2, budget: 1 }),
-    right: approve("Vegan se\xE7enek ekle", { budget: -2, satisfaction: 3 })
-  },
-  {
-    id: "s_cocuk",
-    category: "akademik",
-    emoji: "\u{1F9D2}",
-    speaker: "S\xFCrekli E\u011Fitim Merkezi",
-    title: "\xC7ocuk \xDCniversitesi",
-    prompt: "Yaz tatilinde \xE7ocuklar i\xE7in bilim at\xF6lyeleri d\xFCzenleyelim mi?",
-    left: decline("Bu yaz olmaz", { reputation: -1 }),
-    right: approve("D\xFCzenle", { budget: -3, reputation: 3, satisfaction: 2 })
-  },
-  {
-    id: "s_acikders",
-    category: "akademik",
-    emoji: "\u{1F4D6}",
-    speaker: "K\xFCt\xFCphane",
-    title: "A\xE7\u0131k Ders Notlar\u0131",
-    prompt: "Pahal\u0131 ders kitaplar\u0131 yerine hocalar\u0131n a\xE7\u0131k ders notlar\u0131 te\u015Fvik edilsin mi?",
-    left: decline("Ek kitap kopyas\u0131 al", { budget: -2, satisfaction: 2 }),
-    right: approve("A\xE7\u0131k notlar\u0131 te\u015Fvik et", { budget: -3, academic: 3, satisfaction: 3 })
-  },
-  {
-    id: "s_doner",
-    category: "butce",
-    emoji: "\u{1F9FE}",
-    speaker: "D\xF6ner Sermaye",
-    title: "Dan\u0131\u015Fmanl\u0131k Geliri",
-    prompt: "\u015Eehirdeki kurumlar \xFCcretli dan\u0131\u015Fmanl\u0131k istiyor. Kabul edelim mi?",
-    left: decline("Ders y\xFCk\xFCn\xFC koru", { reputation: 0 }),
-    right: approve("Dan\u0131\u015Fmanl\u0131\u011F\u0131 kabul et", { budget: 6, research: 2 })
-  },
-  {
-    id: "s_engelsiz",
-    category: "insa",
-    emoji: "\u267F",
-    speaker: "Eri\u015Filebilirlik Komisyonu",
-    title: "Engelsiz Kamp\xFCs",
-    prompt: "\u0130ki binaya asans\xF6r ve otomatik kap\u0131 yap\u0131ls\u0131n m\u0131?",
-    left: decline("K\xFC\xE7\xFCk d\xFCzenleme", { budget: -1.5, satisfaction: 1 }),
-    right: approve("Eksikleri gider", { budget: -8, satisfaction: 3, academic: 3, reputation: 2 })
-  },
-  {
-    id: "s_pilav",
-    category: "ogrenci",
-    emoji: "\u{1F35A}",
-    speaker: "Mezunlar Derne\u011Fi",
-    title: "Mezunlar Pilav G\xFCn\xFC",
-    prompt: "Geleneksel mezunlar bulu\u015Fmas\u0131 kamp\xFCste yap\u0131ls\u0131n m\u0131?",
-    left: decline("Bu y\u0131l yapma", { reputation: -1 }),
-    right: approve("Pilav g\xFCn\xFC d\xFCzenle", { budget: -1.5, reputation: 2, satisfaction: 2 })
-  },
-  // ---------------- Rescue ----------------
-  {
-    id: "r_acil",
-    category: "butce",
-    emoji: "\u{1F6DF}",
-    speaker: "Mali \u0130\u015Fler",
-    title: "Acil B\xFCt\xE7e Deste\u011Fi",
-    prompt: "Kasa kritik seviyede! Mezun ba\u011F\u0131\u015F\xE7\u0131lar\u0131 acil destek i\xE7in haz\u0131r bekliyor.",
-    left: decline("Kemeri s\u0131k", { budget: 4, satisfaction: -3 }),
-    right: approve("Acil deste\u011Fi al", { budget: 22, reputation: -2 }),
-    rescue: true
-  }
-];
-
 // src/sim/SimulationEngine.ts
 var GRID_MIN = -8;
 var GRID_MAX = 7;
 var ROLE_META = {
-  rektor: { accent: "#2c5f8a", cameraTier: 1, shortLabel: "Rekt\xF6r", emoji: "\u{1F393}" },
-  dekan: { accent: "#7b4b94", cameraTier: 2, shortLabel: "Dekan", emoji: "\u{1F3DB}\uFE0F" },
-  bolum: { accent: "#4a7c59", cameraTier: 2, shortLabel: "B\xF6l\xFCm B\u015Fk.", emoji: "\u{1F4DA}" },
-  profesor: { accent: "#b85d3b", cameraTier: 3, shortLabel: "Profes\xF6r", emoji: "\u{1F52C}" },
-  ogrenci: { accent: "#d97706", cameraTier: 3, shortLabel: "\xD6\u011Frenci", emoji: "\u{1F392}" },
-  genelsekreter: { accent: "#3b526b", cameraTier: 2, shortLabel: "Genel Sek.", emoji: "\u{1F4CB}" },
-  oidb: { accent: "#0f766e", cameraTier: 2, shortLabel: "\xD6\u0130DB", emoji: "\u{1F5C2}\uFE0F" },
-  sks: { accent: "#c2415c", cameraTier: 2, shortLabel: "SKS", emoji: "\u2615" },
-  strateji: { accent: "#4d6b3c", cameraTier: 2, shortLabel: "Strateji", emoji: "\u{1F4CA}" },
-  yapi: { accent: "#8c5a2b", cameraTier: 2, shortLabel: "Yap\u0131 \u0130\u015Fleri", emoji: "\u{1F3D7}\uFE0F" }
+  rektor: { accent: "#2c5f8a", cameraTier: 1, shortLabel: "Rector", emoji: "\u{1F393}" },
+  dekan: { accent: "#7b4b94", cameraTier: 2, shortLabel: "Dean", emoji: "\u{1F3DB}\uFE0F" },
+  bolum: { accent: "#4a7c59", cameraTier: 2, shortLabel: "Dept. Head", emoji: "\u{1F4DA}" },
+  profesor: { accent: "#b85d3b", cameraTier: 3, shortLabel: "Professor", emoji: "\u{1F52C}" },
+  ogrenci: { accent: "#d97706", cameraTier: 3, shortLabel: "Student", emoji: "\u{1F392}" },
+  genelsekreter: { accent: "#3b526b", cameraTier: 2, shortLabel: "Secretary", emoji: "\u{1F4CB}" },
+  oidb: { accent: "#0f766e", cameraTier: 2, shortLabel: "Student Affairs", emoji: "\u{1F5C2}\uFE0F" },
+  sks: { accent: "#c2415c", cameraTier: 2, shortLabel: "Student Life", emoji: "\u2615" },
+  strateji: { accent: "#4d6b3c", cameraTier: 2, shortLabel: "Strategy", emoji: "\u{1F4CA}" },
+  yapi: { accent: "#8c5a2b", cameraTier: 2, shortLabel: "Facilities", emoji: "\u{1F3D7}\uFE0F" }
 };
 var STORAGE_KEY = "hayalindeki_universite_save_v1";
+var STORAGE_BACKUP_KEY = "hayalindeki_universite_save_v1_backup";
 var CHALLENGE_STORAGE_KEY = "hayalindeki_universite_challenge_v1";
 var ALL_EVENTS = events_default.events;
 var MAX_HASH_LEN = 4096;
@@ -8866,7 +9110,7 @@ function clamp(v, min, max) {
 }
 var SimulationEngine = class _SimulationEngine {
   state;
-  playerName = "Kadir";
+  playerName = CAMPUS_PLAYER_PLACEHOLDER;
   universityName;
   scenario = "tarihi";
   activeRoleSlots = ["rektor", "dekan"];
@@ -8881,6 +9125,8 @@ var SimulationEngine = class _SimulationEngine {
   uidCounter = 1;
   mode = "free";
   sprintFinished = false;
+  /** 3 = v3 starting budget. Missing on old replays and challenge links, which keep the previous cash. */
+  ecoVersion = 3;
   pendingSprintFinish = null;
   activeChallenge = null;
   sessionOrigin = "own";
@@ -8934,6 +9180,7 @@ var SimulationEngine = class _SimulationEngine {
   pendingSwipeCardId = null;
   swipeShownThisTerm = /* @__PURE__ */ new Set();
   swipeLastCategories = [];
+  swipeLastRole = null;
   undoStack = [];
   redoStack = [];
   /** Polish wave: Command-pattern log of placements in the current term (non-sprint) for exact-refund quick Undo. */
@@ -8956,7 +9203,7 @@ var SimulationEngine = class _SimulationEngine {
   weather = "acik";
   onWeatherChange;
   constructor() {
-    this.universityName = "Ege Bilim \xDCniversitesi";
+    this.universityName = pickForeignUniversityName();
     this.characterProgress = this.createEmptyCharacterProgress();
     this.assignedCharacters = this.createDefaultAssignedCharacters();
     this.state = this.createInitialState("devlet");
@@ -8994,17 +9241,17 @@ var SimulationEngine = class _SimulationEngine {
   }
   /** Swaps the named RPG candidate for a role. Strictly preserves apSpentByRole so AP never resets! */
   assignCharacter(roleId, charId) {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
     if (!VALID_ROLE_IDS.has(roleId) || !VALID_CHARACTER_IDS.has(charId)) {
-      return { ok: false, message: "Ge\xE7ersiz karakter veya rol." };
+      return { ok: false, message: "Invalid character or role." };
     }
     const char = getCharacterById(charId);
     if (!char || char.roleId !== roleId) {
-      return { ok: false, message: "Bu aday bu role atanamaz." };
+      return { ok: false, message: "This candidate cannot be assigned to this role." };
     }
     this.assignedCharacters[roleId] = char.id;
     this.recordAction({ term: this.state.tick, type: "assignChar", role: roleId, charId: char.id });
-    const msg = `\u{1F464} ${ROLE_CONFIGS.find((r) => r.id === roleId)?.name ?? "Yeni aday"} aday\u0131 g\xF6reve atand\u0131.`;
+    const msg = `\u{1F464} ${ROLE_CONFIGS.find((r) => r.id === roleId)?.name ?? "New candidate"} candidate assigned.`;
     this.addLog(msg);
     this.onToast?.(msg, "info");
     this.saveToLocalStorage();
@@ -9055,11 +9302,11 @@ var SimulationEngine = class _SimulationEngine {
     return res;
   }
   toggleRoleInSquadInner(roleId) {
-    if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Ge\xE7ersiz rol." };
+    if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Invalid role." };
     const idx = this.activeRoleSlots.indexOf(roleId);
     if (idx !== -1) {
       if (this.activeRoleSlots.length <= 1) {
-        return { ok: false, message: "Kadroda en az 1 aktif rol bulunmal\u0131d\u0131r." };
+        return { ok: false, message: "The squad must keep at least 1 active role." };
       }
       this.activeRoleSlots.splice(idx, 1);
       delete this.roleAP[roleId];
@@ -9068,7 +9315,7 @@ var SimulationEngine = class _SimulationEngine {
       }
       this.saveToLocalStorage();
       this.onStateChange?.();
-      return { ok: true, message: `${ROLE_META[roleId].shortLabel} aktif kadrodan \xE7\u0131kar\u0131ld\u0131 (otonom moda ge\xE7ti).` };
+      return { ok: true, message: `${ROLE_META[roleId].shortLabel} left the active squad (switched to autonomous mode).` };
     }
     const maxSlots = this.getMaxSlots();
     const remainingAp = Math.max(0, 2 - (this.apSpentByRole[roleId] ?? 0));
@@ -9082,27 +9329,30 @@ var SimulationEngine = class _SimulationEngine {
       this.state.activeRole = roleId;
       this.saveToLocalStorage();
       this.onStateChange?.();
-      return { ok: true, message: `${ROLE_META[roleId].shortLabel}, ${ROLE_META[removed].shortLabel} yerine kadroya al\u0131nd\u0131 (Kalan AP: ${remainingAp}/2).` };
+      return { ok: true, message: `${ROLE_META[roleId].shortLabel} joined the squad in place of ${ROLE_META[removed].shortLabel} (AP left: ${remainingAp}/2).` };
     }
     this.activeRoleSlots.push(roleId);
     this.roleAP[roleId] = remainingAp;
     this.state.activeRole = roleId;
     this.saveToLocalStorage();
     this.onStateChange?.();
-    return { ok: true, message: `${ROLE_META[roleId].shortLabel} aktif kadroya al\u0131nd\u0131 (${this.activeRoleSlots.length}/${maxSlots}, AP: ${remainingAp}/2).` };
+    return { ok: true, message: `${ROLE_META[roleId].shortLabel} joined the active squad (${this.activeRoleSlots.length}/${maxSlots}, AP: ${remainingAp}/2).` };
   }
   getSeason(tick = this.state.tick) {
     const order = ["guz", "bahar", "yaz"];
     return order[(tick - 1) % 3];
   }
   getSeasonLabel(season = this.getSeason()) {
-    return season === "guz" ? "G\xFCz" : season === "bahar" ? "Bahar" : "Yaz";
+    return season === "guz" ? "Fall" : season === "bahar" ? "Spring" : "Summer";
   }
   getRoleConfig(roleId = this.state.activeRole) {
     return ROLE_CONFIGS.find((r) => r.id === roleId) ?? ROLE_CONFIGS[0];
   }
   createInitialState(profile) {
     const p = TERM_BALANCE.profiles[profile];
+    const pop = STARTING_POPULATION[profile];
+    const v3Start = this.ecoVersion >= 3;
+    const faculty = v3Start ? pop.v3Faculty : pop.startFaculty;
     return {
       version: 1,
       profile,
@@ -9110,10 +9360,10 @@ var SimulationEngine = class _SimulationEngine {
       year: 1,
       level: 1,
       activeRole: "rektor",
-      quota: p.startQuota,
-      enrolled: Math.round(p.startQuota * 0.94),
-      faculty: p.startFaculty,
-      adminStaff: Math.round(p.startFaculty * 0.55),
+      quota: pop.startQuota,
+      enrolled: v3Start ? pop.v3Enrolled : Math.round(pop.startQuota * pop.enrolledRatio),
+      faculty,
+      adminStaff: Math.round(faculty * pop.adminRatio),
       cash: p.startCash,
       treasury: p.startTreasury,
       rdShare: p.rdShare,
@@ -9130,16 +9380,17 @@ var SimulationEngine = class _SimulationEngine {
       lastRescueTick: -10,
       hiringFreezeUntilTick: 0,
       roleProgress: {},
-      log: [{ tick: 1, text: "Yeni akademik y\u0131l ba\u015Flad\u0131. Kamp\xFCs\xFCn\xFCz \xF6\u011Frencilerini bekliyor!" }]
+      log: [{ tick: 1, text: "A new academic year has begun. Your campus is waiting for its students!" }]
     };
   }
   startNewCampus(opts) {
     this.growthLegacy = Boolean(opts.legacyGrowth);
     this.legacyStarterForReplay = Boolean(opts.legacyGrowth);
+    this.ecoVersion = opts.legacyEco ? 2 : 3;
     this.persistEnabled = true;
-    this.playerName = safeStr(opts.playerName, "Kadir", 40);
+    this.playerName = safeStr(opts.playerName, CAMPUS_PLAYER_PLACEHOLDER, 40);
     this.scenario = Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, opts.scenario) ? opts.scenario : "tarihi";
-    this.mode = opts.mode === "sprint" ? "sprint" : "free";
+    this.mode = opts.mode === "sprint" ? "sprint" : opts.mode === "years4" ? "years4" : "free";
     this.seed = typeof opts.seed === "number" && Number.isFinite(opts.seed) && opts.seed > 0 ? opts.seed >>> 0 : getDailySprintSeed();
     this.rng = new SeededRng(this.seed);
     this.uidCounter = 1;
@@ -9147,13 +9398,16 @@ var SimulationEngine = class _SimulationEngine {
     this.activeChallenge = opts.challenge ?? null;
     this.sessionOrigin = opts.sessionOrigin ?? (this.activeChallenge ? "challenge" : "own");
     if (this.sessionOrigin !== "shared") this.eventRulesVersion = EVENT_RULES_V2;
-    this.resetWithProfile(opts.profile, opts.universityName ? safeStr(opts.universityName, "Ege Bilim \xDCniversitesi", 60) : void 0);
+    this.resetWithProfile(opts.profile, opts.universityName ? safeStr(opts.universityName, pickForeignUniversityName(), 64) : void 0);
   }
   resetWithProfile(profile, customName) {
-    this.universityName = customName ?? (profile === "devlet" ? "Ege Bilim \xDCniversitesi" : "Anadolu Vak\u0131f \xDCniversitesi");
+    this.universityName = customName ?? pickForeignUniversityName();
     this.state = this.createInitialState(profile);
     const sc = SCENARIO_DEFS[this.scenario];
     this.state.cash = Math.round((this.state.cash + sc.cashBonus) * 10) / 10;
+    if (this.ecoVersion >= 3) {
+      this.state.cash = Math.round((this.state.cash + (profile === "vakif" ? 35 : 50)) * 10) / 10;
+    }
     for (const [k, v] of Object.entries(sc.kpiBonus)) {
       const key = k;
       this.state.kpis[key] = Math.round(clamp(this.state.kpis[key] + (v ?? 0), 0, 100));
@@ -9217,6 +9471,7 @@ var SimulationEngine = class _SimulationEngine {
     this.swipeLastCategories = [];
     this.swipeRecent = [];
     this.swipeLastCategory = null;
+    this.swipeLastRole = null;
     this.swipeCount = 0;
   }
   campusVarietyView() {
@@ -9300,7 +9555,7 @@ var SimulationEngine = class _SimulationEngine {
     );
     for (const ev of picked) this.applyBigCampusEvent(ev);
   }
-  /** Budget guard floors (MB): buildings never push cash below 0; paid role actions may use a small -10 MB overdraft. */
+  /** Budget guard floors (MB): buildings never push cash below 0; paid role actions may use a small -10 overdraft. */
   static BUILD_CASH_FLOOR = 0;
   static ACTION_CASH_FLOOR = -10;
   emergencyRescueCooldownUntil = 0;
@@ -9325,8 +9580,8 @@ var SimulationEngine = class _SimulationEngine {
     return 0;
   }
   insufficientBudgetMessage(cost) {
-    const f = (n) => (Math.round(n * 10) / 10).toLocaleString("tr-TR");
-    return "Yetersiz b\xFCt\xE7e! Gerekli: " + f(cost) + " MB, Kasa: " + f(this.state.cash) + " MB \u2014 D\xF6nem ilerletip gelir topla veya b\xFCt\xE7e aksiyonu kullan.";
+    const f = (n) => (Math.round(n * 10) / 10).toLocaleString("en-US");
+    return "Insufficient budget! Needed: " + f(cost) + ", Cash: " + f(this.state.cash) + " \u2014 Advance the term to collect income or use a budget action.";
   }
   /**
    * Growth rules (gv 2): a new campus starts with exactly one building, the Rektörlük, on AIDA lot 0.
@@ -9458,10 +9713,10 @@ var SimulationEngine = class _SimulationEngine {
     const cells = this.getOccupiedCells(x, z, type, rotation);
     for (const [cx, cz] of cells) {
       if (cx < GRID_MIN || cx > GRID_MAX || cz < GRID_MIN || cz > GRID_MAX) {
-        return { ok: false, reason: "Ada s\u0131n\u0131rlar\u0131 d\u0131\u015F\u0131nda" };
+        return { ok: false, reason: "Outside island bounds" };
       }
       if (SCENARIO_DEFS[this.scenario].coastalRowBlocked && cz >= GRID_MAX) {
-        return { ok: false, reason: "Sahil \u015Feridine bina in\u015Fa edilemez" };
+        return { ok: false, reason: "Buildings cannot be placed on the shoreline" };
       }
     }
     const occupied = /* @__PURE__ */ new Set();
@@ -9472,18 +9727,18 @@ var SimulationEngine = class _SimulationEngine {
     }
     for (const [cx, cz] of cells) {
       if (occupied.has(`${cx},${cz}`)) {
-        return { ok: false, reason: "Bu alan dolu" };
+        return { ok: false, reason: "This space is occupied" };
       }
     }
     if (!this.growthLegacy) {
       if (!this.isBuildingTypeUnlocked(type)) {
-        return { ok: false, reason: `\u{1F512} ${TYPE_TR[type]} Kademe ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}) ile a\xE7\u0131l\u0131r.` };
+        return { ok: false, reason: `\u{1F512} ${TYPE_TR[type]} unlocks at Age ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}).` };
       }
       const unlocked = this.getUnlockedLots();
       for (const [cx, cz] of cells) {
         const lot = lotIdAtCell(cx, cz);
         if (lot === null || !unlocked.has(lot)) {
-          return { ok: false, reason: lot === null ? "Ada s\u0131n\u0131rlar\u0131 d\u0131\u015F\u0131nda" : `\u{1F512} Bu arazi hen\xFCz a\xE7\u0131lmad\u0131 (Kademe ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
+          return { ok: false, reason: lot === null ? "Outside island bounds" : `\u{1F512} This land is not open yet (Age ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
         }
       }
     }
@@ -9513,7 +9768,7 @@ var SimulationEngine = class _SimulationEngine {
   }
   lockedLotMessage(lotId) {
     const ua = unlockAgeOfLot(lotId);
-    return "\u{1F512} Bu arazi hen\xFCz a\xE7\u0131lmad\u0131. Kademe " + ua + " (" + ageName(ua) + ") ile a\xE7\u0131l\u0131r.";
+    return "\u{1F512} This land is not open yet. It unlocks at Age " + ua + " (" + ageName(ua) + ").";
   }
   isBuildingTypeUnlocked(type) {
     if (this.growthLegacy) return true;
@@ -9536,10 +9791,10 @@ var SimulationEngine = class _SimulationEngine {
     const req = AGE_REQUIREMENTS.find((r) => r.to === this.age + 1);
     const avg = (this.state.kpis.AI + this.state.kpis.AK + this.state.kpis.AC + this.state.kpis.OM) / 4;
     const items = [
-      { label: "\xD6\u011Frenci", have: this.state.enrolled, need: req.students },
-      { label: "Prestij (\u0130tibar)", have: this.state.kpis.AI, need: req.prestige },
-      { label: "Bina", have: this.buildings.length, need: req.buildings },
-      { label: "G\xF6sterge ort.", have: Math.round(avg), need: req.avgKpi }
+      { label: "Students", have: this.state.enrolled, need: req.students },
+      { label: "Prestige (Reputation)", have: this.state.kpis.AI, need: req.prestige },
+      { label: "Buildings", have: this.buildings.length, need: req.buildings },
+      { label: "KPI average", have: Math.round(avg), need: req.avgKpi }
     ].map((i) => ({ ...i, ok: i.have >= i.need }));
     return { current: this.age, next: req.to, name: ageName(req.to), items, ready: items.every((i) => i.ok) };
   }
@@ -9563,7 +9818,7 @@ var SimulationEngine = class _SimulationEngine {
         newTypes: [...def.newTypes],
         upgrades: [...def.upgrades]
       };
-      this.addLog(`\u{1F3DB}\uFE0F Kademe ${this.age} \xB7 ${def.name}: yeni \xE7a\u011F ba\u015Flad\u0131.`);
+      this.addLog(`\u{1F3DB}\uFE0F Age ${this.age} \xB7 ${def.name}: a new age has begun.`);
       this.pendingAgeAdvance = info;
     }
   }
@@ -9614,8 +9869,8 @@ var SimulationEngine = class _SimulationEngine {
     this.redoStack = [];
   }
   placeBuilding(type, x, z, rotation) {
-    if (this.sessionOrigin === "champion") return { ok: false, reason: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
-    if (this.bankrupt) return { ok: false, reason: "Mali Kayyum d\xF6neminde yeni bina in\u015Fa edilemez \u2014 k\u0131rm\u0131z\u0131 banttaki \u{1F6DF} Acil \xD6denek ile kasay\u0131 toparlay\u0131n." };
+    if (this.sessionOrigin === "champion") return { ok: false, reason: "Champion preview is read-only." };
+    if (this.bankrupt) return { ok: false, reason: "New buildings cannot be placed during fiscal receivership \u2014 restore cash with the \u{1F6DF} Emergency Grant on the red banner." };
     const check = this.canPlace(type, x, z, rotation);
     if (!check.ok) return { ok: false, reason: check.reason };
     this.pushUndo();
@@ -9793,13 +10048,15 @@ var SimulationEngine = class _SimulationEngine {
       recent: this.swipeRecent,
       lastCategories: this.swipeLastCategories,
       shownThisTerm: this.swipeShownThisTerm,
-      rng: this.eventRng
+      rng: this.eventRng,
+      lastRole: this.swipeLastRole
     });
     this.swipeRecent.push(card.id);
     if (this.swipeRecent.length > 24) this.swipeRecent.shift();
     this.swipeLastCategory = card.category;
     this.swipeLastCategories.push(card.category);
     if (this.swipeLastCategories.length > 4) this.swipeLastCategories.shift();
+    this.swipeLastRole = swipeCardRole(card);
     this.swipeShownThisTerm.add(card.id);
     this.pendingSwipeCardId = card.id;
     return card;
@@ -9816,13 +10073,17 @@ var SimulationEngine = class _SimulationEngine {
       const varied = pool.filter((c) => c.category !== this.swipeLastCategory);
       if (varied.length > 0) pool = varied;
     }
+    if (this.swipeLastRole && this.state.cash >= 12) {
+      const rotated = pool.filter((c) => swipeCardRole(c) !== this.swipeLastRole);
+      if (rotated.length > 0) pool = rotated;
+    }
     if (pool.length === 0) pool = this.growthDeck().filter((c) => !c.rescue);
     return pool[Math.floor(Math.random() * pool.length)];
   }
   /** Applies a swipe choice: KPI/cash deltas, optional auto-build, counters, and advances the term every 3 cards. */
   applySwipeDecision(card, dir) {
     if (this.sessionOrigin === "champion" || this.sessionOrigin === "shared" && !this.replayingSwipe) {
-      return { ok: false, summary: "\xD6nizleme kamp\xFCs\xFCnde kart oynanamaz.", built: null, termAdvanced: false };
+      return { ok: false, summary: "Cards cannot be played on a preview campus.", built: null, termAdvanced: false };
     }
     this.swipeDepth++;
     try {
@@ -9839,37 +10100,37 @@ var SimulationEngine = class _SimulationEngine {
     let buildFailed;
     if (choice.buildId && !this.isBuildingTypeUnlocked(choice.buildId)) {
       const ua = unlockAgeOfType(choice.buildId);
-      buildFailed = "\u{1F512} " + TYPE_TR[choice.buildId] + " Kademe " + ua + " (" + ageName(ua) + ") ile a\xE7\u0131l\u0131r; bina kurulmad\u0131";
+      buildFailed = "\u{1F512} " + TYPE_TR[choice.buildId] + " unlocks at Age " + ua + " (" + ageName(ua) + "); the building was not placed";
     } else if (choice.buildId) {
       const tile = this.findBestAutoBuildTile(choice.buildId);
       if (tile) {
         const res = this.placeBuilding(choice.buildId, tile.x, tile.z, tile.rotation);
         if (res.ok) {
           built = choice.buildId;
-          parts.push("\u{1F3D7}\uFE0F " + (built === "kule" ? "Rekt\xF6rl\xFCk (\u0130dari Bina)" : BUILDING_DEFS[built].name) + " kuruldu");
-          parts.push("-" + BUILDING_DEFS[built].cost + " MB");
+          parts.push("\u{1F3D7}\uFE0F " + (built === "kule" ? "Rectorate (Admin Building)" : BUILDING_DEFS[built].name) + " built");
+          parts.push("-" + BUILDING_DEFS[built].cost);
         } else {
           buildFailed = res.reason;
         }
       } else {
-        buildFailed = "Kamp\xFCste uygun bo\u015F alan yok";
+        buildFailed = "No suitable empty space on campus";
       }
       if (!built && buildFailed) parts.push("\u26A0\uFE0F " + buildFailed);
     }
     const cashDelta = e.budget ?? 0;
     if (cashDelta !== 0) {
       this.state.cash = Math.round((this.state.cash + cashDelta) * 10) / 10;
-      parts.push((cashDelta > 0 ? "+" : "") + cashDelta + " MB");
+      parts.push((cashDelta > 0 ? "+" : "") + cashDelta);
     }
     const applyKpi = (key, v, label) => {
       if (!v) return;
       this.state.kpis[key] = Math.round(clamp(this.state.kpis[key] + v, 0, 100));
       parts.push((v > 0 ? "+" : "") + v + " " + label);
     };
-    applyKpi("AK", e.academic, "Akademik");
-    applyKpi("OM", e.satisfaction, "Memnuniyet");
-    applyKpi("AI", e.reputation, "\u0130tibar");
-    applyKpi("AC", e.research, "Ara\u015Ft\u0131rma");
+    applyKpi("AK", e.academic, "Academic");
+    applyKpi("OM", e.satisfaction, "Satisfaction");
+    applyKpi("AI", e.reputation, "Reputation");
+    applyKpi("AC", e.research, "Research");
     this.swipeCount++;
     this.pendingSwipeCardId = null;
     let termAdvanced = false;
@@ -10057,14 +10318,14 @@ var SimulationEngine = class _SimulationEngine {
       this.state.supervision = true;
       this.state.kpis.MS = Math.round(clamp(this.state.kpis.MS - 15, 0, 100));
       this.state.kpis.AI = Math.round(clamp(this.state.kpis.AI - 8, 0, 100));
-      this.addLog("Mali Kayyum: \xDCniversite iflas e\u015Fi\u011Fini a\u015Ft\u0131. Yeni yat\u0131r\u0131mlar k\u0131s\u0131tland\u0131; toparlanma i\xE7in mali disiplin gerekiyor.");
-      this.onToast?.("\u26A0\uFE0F Mali Kayyum / \u0130flas: kasa derin a\xE7\u0131kta. Yat\u0131r\u0131mlar k\u0131s\u0131tland\u0131.", "warn");
-      this.onVisualEvent?.({ kind: "crisis", label: "Mali Kayyum" });
+      this.addLog("Fiscal receivership: the university crossed the bankruptcy threshold. New investments are restricted; recovery needs fiscal discipline.");
+      this.onToast?.("\u26A0\uFE0F Fiscal receivership / Bankruptcy: cash is deeply negative. Investments are restricted.", "warn");
+      this.onVisualEvent?.({ kind: "crisis", label: "Fiscal receivership" });
     } else if (this.bankrupt && this.state.cash >= 0) {
       this.bankrupt = false;
       this.deepDeficitTerms = 0;
-      this.addLog("Mali Kayyum kalkt\u0131: kasa yeniden pozitif.");
-      this.onToast?.("\u2705 Mali Kayyum kalkt\u0131: kasa yeniden pozitif.", "success");
+      this.addLog("Fiscal receivership lifted: cash is positive again.");
+      this.onToast?.("\u2705 Fiscal receivership lifted: cash is positive again.", "success");
     }
     let studentCap = 0;
     for (const b of this.buildings) studentCap += BUILDING_DEFS[b.type].studentCap;
@@ -10116,6 +10377,16 @@ var SimulationEngine = class _SimulationEngine {
         this.state.adminStaff = Math.round(this.state.faculty * 0.55);
       }
     }
+    if (this.ecoVersion >= 3 && !isSevereCrowd) {
+      const loadNow = this.state.enrolled / effectiveCap;
+      const ratioNow = this.state.enrolled / Math.max(1, this.state.faculty);
+      const overcrowded = loadNow > 1.15 || ratioNow > TERM_BALANCE.ratioCrisis;
+      if (!overcrowded) {
+        const target = Math.min(this.state.quota, effectiveCap * 1.05);
+        const gap = target - this.state.enrolled;
+        if (gap > 0) this.state.enrolled += Math.round(gap * V3_STUDENT_GROWTH);
+      }
+    }
     const due = this.delayedQueue.filter((d) => d.dueTick <= this.state.tick + 1);
     this.delayedQueue = this.delayedQueue.filter((d) => d.dueTick > this.state.tick + 1);
     for (const d of due) {
@@ -10159,20 +10430,22 @@ var SimulationEngine = class _SimulationEngine {
       this.onRankUp?.(playerEntry.rank);
     }
     if (playerEntry) this.lastPlayerRank = playerEntry.rank;
-    if (this.mode === "sprint" && !this.sprintFinished && this.state.tick > SPRINT_MAX_TERMS) {
+    const termCap = maxTermsForMode(this.mode);
+    if (termCap && !this.sprintFinished && this.state.tick > termCap) {
       this.sprintFinished = true;
-      const medal = computeSprintMedal(this.scoreBreakdown.totalScore);
+      const medal = computeModeMedal(this.scoreBreakdown.totalScore, this.mode);
       const finalRank = playerEntry?.rank ?? 1;
-      this.addLog(`\u{1F3C1} 10 D\xF6nemlik Sprint tamamland\u0131! Final: ${this.scoreBreakdown.totalScore} TP (${medal.emoji} ${medal.label}, #${finalRank}/${board.length}).`);
+      const label = this.mode === "years4" ? "4-year program" : "10-term Sprint";
+      this.addLog(`\u{1F3C1} ${label} complete. Final: ${this.scoreBreakdown.totalScore} TP (${medal.emoji} ${medal.label}, #${finalRank}/${board.length}).`);
       this.pendingSprintFinish = { medal: medal.tier, rank: finalRank };
     }
-    this.addLog(`${this.state.year}. Y\u0131l ${this.getSeasonLabel(newSeason)} d\xF6nemi ba\u015Flad\u0131 (Net: ${fin.net >= 0 ? "+" : ""}${fin.net} MB).`);
+    this.addLog(`Year ${this.state.year} ${this.getSeasonLabel(newSeason)} term began (Net: ${fin.net >= 0 ? "+" : ""}${fin.net}).`);
     if (newSeason === "bahar" && this.state.activeSynergies["senlikAmfisi"]) {
-      this.onVisualEvent?.({ kind: "festival", label: "Bahar \u015Eenli\u011Fi ba\u015Flad\u0131!" });
+      this.onVisualEvent?.({ kind: "festival", label: "Spring Festival has begun!" });
     } else if (newSeason === "yaz") {
-      this.onVisualEvent?.({ kind: "graduation", label: "Mezuniyet T\xF6reni \u2014 Kep Atma!" });
+      this.onVisualEvent?.({ kind: "graduation", label: "Graduation Ceremony \u2014 Cap Toss!" });
     } else {
-      this.onVisualEvent?.({ kind: "bell", label: "Yeni d\xF6nem ders zili \xE7ald\u0131" });
+      this.onVisualEvent?.({ kind: "bell", label: "The new-term class bell rang" });
     }
     const wRoll = this.rng.next();
     const rainChance = newSeason === "yaz" ? 0.14 : 0.34;
@@ -10192,7 +10465,8 @@ var SimulationEngine = class _SimulationEngine {
       const fin2 = this.pendingSprintFinish;
       this.pendingSprintFinish = null;
       this.recomputeDerivedMetrics();
-      this.onSprintFinish?.(this.scoreBreakdown.totalScore, fin2.medal, fin2.rank);
+      const tp = this.scoreBreakdown.totalScore;
+      queueMicrotask(() => this.onSprintFinish?.(tp, fin2.medal, fin2.rank));
     }
     this.saveToLocalStorage();
     this.onStateChange?.();
@@ -10200,12 +10474,12 @@ var SimulationEngine = class _SimulationEngine {
   getEmergencyRescueCooldown() {
     return Math.max(0, this.emergencyRescueCooldownUntil - this.state.tick);
   }
-  /** YÖK / Mütevelli emergency rescue package: +50 MB (at least back to +5 MB), clears Mali Kayyum, MS -8 / AI -5, 4-term cooldown. */
+  /** YÖK / Mütevelli emergency rescue package: +50 (at least back to +5), clears Mali Kayyum, MS -8 / AI -5, 4-term cooldown. */
   requestEmergencyRescue() {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
-    if (!this.bankrupt) return { ok: false, message: "Acil \xF6denek yaln\u0131zca Mali Kayyum d\xF6neminde kullan\u0131labilir." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
+    if (!this.bankrupt) return { ok: false, message: "The emergency grant is available only during fiscal receivership." };
     const cd = this.getEmergencyRescueCooldown();
-    if (cd > 0) return { ok: false, message: "Acil \xF6denek " + cd + " d\xF6nem sonra tekrar kullan\u0131labilir." };
+    if (cd > 0) return { ok: false, message: "The emergency grant can be used again in " + cd + " terms." };
     const before = this.state.cash;
     let after = Math.round((before + 50) * 10) / 10;
     if (after < 5) after = 5;
@@ -10219,7 +10493,7 @@ var SimulationEngine = class _SimulationEngine {
     this.state.kpis.AI = Math.round(clamp(this.state.kpis.AI - 5, 0, 100));
     this.recordAction({ term: this.state.tick, type: "emergencyBailout" });
     const granted = Math.round((after - before) * 10) / 10;
-    const msg = "\u{1F6DF} Acil \xD6denek al\u0131nd\u0131 (+" + granted.toLocaleString("tr-TR") + " MB). Mali Kayyum kalkt\u0131; MS -8, AI -5. Yeni d\xF6nem gelirleriyle toparlanmaya devam edin.";
+    const msg = "\u{1F6DF} Emergency grant received (+" + granted.toLocaleString("en-US") + "). Fiscal receivership lifted; MS -8, AI -5. Keep recovering with next term's income.";
     this.addLog(msg);
     this.recomputeDerivedMetrics();
     this.saveToLocalStorage();
@@ -10238,7 +10512,7 @@ var SimulationEngine = class _SimulationEngine {
       if (this.activeRoleSlots.length < maxSlots) {
         this.activeRoleSlots.push(roleId);
         this.roleAP[roleId] = remAp;
-        squadNotice = `\u2705 ${cfg.name} kadroya al\u0131nd\u0131.`;
+        squadNotice = `\u2705 ${cfg.name} joined the squad.`;
       } else {
         const nonRector = this.activeRoleSlots.filter((r) => r !== "rektor");
         const evict = nonRector.find((r) => this.getRoleAP(r) <= 0) ?? nonRector[0] ?? this.activeRoleSlots[0];
@@ -10249,7 +10523,7 @@ var SimulationEngine = class _SimulationEngine {
         }
         this.activeRoleSlots.push(roleId);
         this.roleAP[roleId] = remAp;
-        squadNotice = `\u{1F504} ${cfg.name} kadroya al\u0131nd\u0131.`;
+        squadNotice = `\u{1F504} ${cfg.name} joined the squad.`;
       }
     }
     if (alreadyActive && !squadNotice) return;
@@ -10261,27 +10535,27 @@ var SimulationEngine = class _SimulationEngine {
     this.onStateChange?.();
   }
   performRoleAction(actionId) {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
     const role = this.getRoleConfig();
     const action = role.actions.find((a) => a.id === actionId);
-    if (!action) return { ok: false, message: "Aksiyon bulunamad\u0131" };
+    if (!action) return { ok: false, message: "Action not found" };
     const key = `${role.id}:${action.id}`;
     const readyAt = this.roleActionCooldowns[key] ?? 0;
     if (this.state.tick < readyAt) {
-      return { ok: false, message: `Bu aksiyon ${readyAt - this.state.tick} d\xF6nem sonra tekrar haz\u0131r.` };
+      return { ok: false, message: `This action is ready again in ${readyAt - this.state.tick} terms.` };
     }
     if (!this.isRoleInSquad(role.id)) {
-      return { ok: false, message: `${role.name} aktif kadroda de\u011Fil. \xD6nce "Kadroya Al" ile slota ekleyin.` };
+      return { ok: false, message: `${role.name} is not in the active squad. Add them to a slot with "Add to Squad" first.` };
     }
     const apLeft = this.getRoleAP(role.id);
     if (apLeft <= 0) {
-      return { ok: false, message: `${role.name} bu d\xF6nem t\xFCm Eylem Puanlar\u0131n\u0131 (2/2 AP) kulland\u0131.` };
+      return { ok: false, message: `${role.name} has used all Action Points this term (2/2 AP).` };
     }
     if (this.isActionLockedByOvercrowding(role.id, action.id)) {
       const ratio = (this.state.enrolled / Math.max(1, this.state.faculty)).toFixed(1);
       return {
         ok: false,
-        message: `\u26A0\uFE0F A\u015F\u0131r\u0131 kalabal\u0131k kilidi (${ratio}:1 > 35:1)! Kontenjan/kay\u0131t art\u0131ran aksiyonlar kilitli; \xF6nce akademisyen kadrosu art\u0131r\u0131n.`
+        message: `\u26A0\uFE0F Overcrowding lock (${ratio}:1 > 35:1)! Quota and enrollment actions are locked; increase faculty first.`
       };
     }
     const actionCost = this.getRoleActionCost(role.id, action.id);
@@ -10300,7 +10574,7 @@ var SimulationEngine = class _SimulationEngine {
     this.roleActionCooldowns[key] = this.state.tick + Math.max(1, action.cooldownTerms);
     this.lastInvestmentTick = this.state.tick;
     this.termRolesActed.add(role.id);
-    let msg = `${role.name}: ${action.label} uyguland\u0131.`;
+    let msg = `${role.name}: ${action.label} applied.`;
     let positiveKpiGain = 0;
     const addCash = (d) => {
       const scaled = d > 0 ? d * totalMult : d;
@@ -10316,23 +10590,23 @@ var SimulationEngine = class _SimulationEngine {
         if (action.id === "butce") {
           addKpi("MS", 4);
           addKpi("PM", 1);
-          msg = "Y\u0131ll\u0131k b\xFCt\xE7e onayland\u0131 (MS +4, PM +1).";
+          msg = "Annual budget approved (MS +4, PM +1).";
         } else if (action.id === "kadro") {
           this.state.faculty += 6;
           this.state.adminStaff = Math.round(this.state.faculty * 0.55);
           addCash(-4);
           addKpi("AK", 3);
-          msg = "Yeni akademisyen kadrolar\u0131 tahsis edildi (+6 Akad., -4 MB, AK +3).";
+          msg = "New faculty posts allocated (+6 Faculty, -4, AK +3).";
         } else if (action.id === "oncelik") {
           addKpi("AI", 4);
           addKpi("AC", 2);
           addCash(-2);
-          msg = "Stratejik \xF6ncelik paketi ilan edildi (AI +4, AC +2, -2 MB).";
+          msg = "Strategic priority package announced (AI +4, AC +2, -2).";
         } else {
           addCash(12);
           addKpi("PM", -2);
           addKpi("OM", -1);
-          msg = "Acil kriz paketi a\xE7\u0131ld\u0131 (+12 MB, PM -2, OM -1).";
+          msg = "Emergency crisis package opened (+12, PM -2, OM -1).";
         }
         break;
       case "dekan":
@@ -10340,156 +10614,156 @@ var SimulationEngine = class _SimulationEngine {
           addCash(-3);
           addKpi("PM", 4);
           addKpi("AK", 2);
-          msg = "Fak\xFClte b\xFCt\xE7e pay\u0131 b\xF6l\xFCmlere da\u011F\u0131t\u0131ld\u0131 (-3 MB, PM +4, AK +2).";
+          msg = "Faculty budget share distributed to departments (-3, PM +4, AK +2).";
         } else if (action.id === "akred") {
           addCash(-2.5);
           addKpi("AK", 5);
           addKpi("AI", 2);
-          msg = "Program akreditasyonu ba\u015Fvurusu yap\u0131ld\u0131 (-2.5 MB, AK +5, AI +2).";
+          msg = "Program accreditation application submitted (-2.5, AK +5, AI +2).";
         } else if (action.id === "kadroTalep") {
           this.state.faculty += 3;
           this.state.adminStaff = Math.round(this.state.faculty * 0.55);
           addCash(-2);
           addKpi("AK", 2);
           addKpi("OM", 1);
-          msg = "\xD6\u011Fretim \xFCyesi talebi kar\u015F\u0131land\u0131 (+3 Akad., -2 MB, AK +2, OM +1).";
+          msg = "Teaching-staff request fulfilled (+3 Faculty, -2, AK +2, OM +1).";
         } else {
           addCash(1.5);
           addKpi("AI", 3);
           addKpi("AC", 2);
-          msg = `Dekanl\u0131k: ${action.label} (AI +3, AC +2, +1.5 MB).`;
+          msg = `Dean's office: ${action.label} (AI +3, AC +2, +1.5).`;
         }
         break;
       case "bolum":
         if (action.id === "yuk") {
           addKpi("PM", 4);
           addKpi("AK", 1);
-          msg = "Ders y\xFCk\xFC dengelendi (PM +4, AK +1).";
+          msg = "Teaching load balanced (PM +4, AK +1).";
         } else if (action.id === "kont") {
           this.state.quota += 120;
           addKpi("MS", 2);
           addKpi("OM", -1);
-          msg = "B\xF6l\xFCm kontenjan \xF6nerisi sunuldu (+120 Kontenjan, MS +2, OM -1).";
+          msg = "Department quota proposal submitted (+120 Quota, MS +2, OM -1).";
         } else {
           addKpi("AK", 3);
           addKpi("AC", 2);
           addCash(-1);
-          msg = `B\xF6l\xFCm giri\u015Fimi: ${action.label} (AK +3, AC +2, -1 MB).`;
+          msg = `Department initiative: ${action.label} (AK +3, AC +2, -1).`;
         }
         break;
       case "profesor":
         if (action.id === "bap") {
           addCash(3);
           addKpi("AC", 3);
-          msg = "BAP projesi kabul edildi (+3.0 MB, AC +3).";
+          msg = "Internal research project accepted (+3.0, AC +3).";
         } else if (action.id === "tubitak") {
           addCash(5.5);
           addKpi("AC", 5);
           addKpi("AI", 2);
           addKpi("PM", -1);
-          msg = "T\xDCB\u0130TAK / AB d\u0131\u015F fonlu proje kazan\u0131ld\u0131 (+5.5 MB, AC +5, AI +2, PM -1).";
+          msg = "National / EU externally funded project won (+5.5, AC +5, AI +2, PM -1).";
         } else {
           addKpi("AI", 4);
           addKpi("AK", 2);
-          msg = "Q1 dergide nitelikli yay\u0131n \xFCretildi (AI +4, AK +2).";
+          msg = "Quality paper published in a Q1 journal (AI +4, AK +2).";
         }
         break;
       case "ogrenci":
         if (action.id === "talep") {
           addKpi("OM", 4);
           addKpi("PM", -1);
-          msg = "\xD6\u011Frenci talep g\xFCndemi Senato'ya ta\u015F\u0131nd\u0131 (OM +4, PM -1).";
+          msg = "Student request agenda taken to the Senate (OM +4, PM -1).";
         } else if (action.id === "kulup") {
           addCash(-1.5);
           addKpi("OM", 5);
           addKpi("AI", 1);
-          msg = "Kul\xFCp ve kamp\xFCs etkinli\u011Fi d\xFCzenlendi (OM +5, AI +1, -1.5 MB).";
+          msg = "Club and campus event held (OM +5, AI +1, -1.5).";
         } else {
           addKpi("AK", 3);
           addKpi("OM", 2);
-          msg = "\xD6\u011Frenci geri bildirim anketi raporland\u0131 (AK +3, OM +2).";
+          msg = "Student feedback survey reported (AK +3, OM +2).";
         }
         break;
       case "genelsekreter":
         if (action.id === "idari") {
           addKpi("PM", 4);
           addCash(-1);
-          msg = "\u0130dari personel birimler aras\u0131 dengelendi (PM +4, -1 MB).";
+          msg = "Administrative staff rebalanced across units (PM +4, -1).";
         } else if (action.id === "gundem") {
           addKpi("AK", 2);
           addKpi("AI", 2);
-          msg = "Kurul g\xFCndemi h\u0131zla y\xFCr\xFCrl\xFC\u011Fe al\u0131nd\u0131 (AK +2, AI +2).";
+          msg = "Board agenda put into effect quickly (AK +2, AI +2).";
         } else {
           addCash(3.5);
           addKpi("MS", 3);
-          msg = "Sat\u0131n alma ve ihale s\xFCre\xE7leri optimize edildi (+3.5 MB, MS +3).";
+          msg = "Procurement and tender processes optimized (+3.5, MS +3).";
         }
         break;
       case "oidb":
         if (action.id === "doluluk") {
           this.state.enrolled += 110;
           addKpi("MS", 2);
-          msg = "Kontenjan doluluk kampanyas\u0131 tamamland\u0131 (+110 \xD6\u011Frenci, MS +2).";
+          msg = "Quota occupancy campaign completed (+110 Students, MS +2).";
         } else if (action.id === "takvim") {
           addKpi("OM", 3);
           addKpi("PM", 2);
-          msg = "Akademik takvim \xF6\u011Frenci ve akademisyen dostu d\xFCzenlendi (OM +3, PM +2).";
+          msg = "Academic calendar arranged to suit students and faculty (OM +3, PM +2).";
         } else {
           this.state.enrolled += 60;
           addKpi("AI", 3);
           addCash(2);
-          msg = "Uluslararas\u0131 \xF6\u011Frenci kayd\u0131 artt\u0131 (+60 \xD6\u011Frenci, AI +3, +2.0 MB).";
+          msg = "International student enrollment increased (+60 Students, AI +3, +2.0).";
         }
         break;
       case "sks":
         if (action.id === "yemek") {
           addCash(-2);
           addKpi("OM", 5);
-          msg = "Yemekhane ve yurt kalitesi art\u0131r\u0131ld\u0131 (-2.0 MB, OM +5).";
+          msg = "Dining hall and dorm quality improved (-2.0, OM +5).";
         } else if (action.id === "burs") {
           addCash(-3);
           addKpi("OM", 4);
           addKpi("AI", 2);
-          msg = "\u0130htiya\xE7 ve ba\u015Far\u0131 burslar\u0131 da\u011F\u0131t\u0131ld\u0131 (-3.0 MB, OM +4, AI +2).";
+          msg = "Need-based and merit scholarships distributed (-3.0, OM +4, AI +2).";
         } else {
           addCash(-2.5);
           addKpi("OM", 5);
           addKpi("PM", 2);
-          this.onVisualEvent?.({ kind: "festival", label: "SKS Kamp\xFCs \u015Eenli\u011Fi!" });
-          msg = "SKS \u015Eenlik ve spor etkinli\u011Fi d\xFCzenlendi (-2.5 MB, OM +5, PM +2).";
+          this.onVisualEvent?.({ kind: "festival", label: "Student Life Campus Festival!" });
+          msg = "Student Life festival and sports event held (-2.5, OM +5, PM +2).";
         }
         break;
       case "strateji":
         if (action.id === "rapor") {
           addKpi("MS", 4);
           addKpi("AK", 1);
-          msg = "B\xFCt\xE7e ger\xE7ekle\u015Fme raporu ve \u015Feffafl\u0131k \xF6zeti yay\u0131nland\u0131 (MS +4, AK +1).";
+          msg = "Budget execution report and transparency summary published (MS +4, AK +1).";
         } else if (action.id === "aktarim") {
           addCash(6);
           addKpi("MS", 3);
           addKpi("PM", -1);
-          msg = "\xD6denek aktar\u0131m\u0131 ve tasarruf sa\u011Fland\u0131 (+6.0 MB, MS +3, PM -1).";
+          msg = "Budget transfer and savings completed (+6.0, MS +3, PM -1).";
         } else {
           addCash(2.5);
           addKpi("MS", 3);
-          msg = "Yat\u0131r\u0131m uygunluk denetimi gereksiz giderleri \xF6nledi (+2.5 MB, MS +3).";
+          msg = "Investment eligibility review prevented unnecessary spending (+2.5, MS +3).";
         }
         break;
       case "yapi":
         if (action.id === "insaat") {
           addKpi("OM", 3);
           addCash(-1.5);
-          msg = "Kamp\xFCs altyap\u0131 iyile\u015Ftirmesi h\u0131zland\u0131r\u0131ld\u0131 (-1.5 MB, OM +3).";
+          msg = "Campus infrastructure upgrade accelerated (-1.5, OM +3).";
         } else if (action.id === "bakim") {
           addCash(-2);
           addKpi("OM", 3);
           addKpi("PM", 3);
-          msg = "Kamp\xFCs bak\u0131m-onar\u0131m program\u0131 tamamland\u0131 (-2.0 MB, OM +3, PM +3).";
+          msg = "Campus maintenance program completed (-2.0, OM +3, PM +3).";
         } else {
           addCash(4);
           addKpi("MS", 4);
           addKpi("AI", 1);
-          msg = "Enerji verimlili\u011Fi projesiyle bak\u0131m gideri d\xFC\u015Ft\xFC (+4.0 MB, MS +4, AI +1).";
+          msg = "Energy-efficiency project reduced maintenance costs (+4.0, MS +4, AI +1).";
         }
         break;
     }
@@ -10506,7 +10780,7 @@ var SimulationEngine = class _SimulationEngine {
     prog.actionCount += 1;
     this.awardCharacterKp(role.id, deltaKp);
     if (repeatFactor < 1) {
-      msg += ` (Tekrar s\xF6n\xFCmlemesi %${Math.round(repeatFactor * 100)})`;
+      msg += ` (Repeat dampening ${Math.round(repeatFactor * 100)}%)`;
     }
     this.addLog(msg);
     const triggeredCombo = this.evaluateDecisionChainCombos();
@@ -10526,7 +10800,7 @@ var SimulationEngine = class _SimulationEngine {
     prog.level = computeLevelFromKp(prog.kp);
     prog.badges = getUnlockedBadges(roleId, prog.level);
     if (prog.level > prevLvl) {
-      const lvlMsg = `\u2B06\uFE0F ${ROLE_META[roleId].shortLabel} Sv. ${prog.level} oldu!`;
+      const lvlMsg = `\u2B06\uFE0F ${ROLE_META[roleId].shortLabel} reached Lv. ${prog.level}!`;
       this.addLog(lvlMsg);
     }
   }
@@ -10566,7 +10840,7 @@ var SimulationEngine = class _SimulationEngine {
           }
         }
         this.onComboAudio?.(3);
-        const banner2 = `${combo.emoji} TAM KOMBO (3/3): ${combo.name} (${combo.bonusText})`;
+        const banner2 = `${combo.emoji} FULL COMBO (3/3): ${combo.name} (${combo.bonusText})`;
         this.addLog(banner2);
         return banner2;
       }
@@ -10575,7 +10849,7 @@ var SimulationEngine = class _SimulationEngine {
         this.awardCharacterKp(r, 15);
       }
       this.onComboAudio?.(isFull ? 3 : 2);
-      const banner = `${combo.emoji} Kombo: ${combo.name} (${combo.bonusText})`;
+      const banner = `${combo.emoji} Combo: ${combo.name} (${combo.bonusText})`;
       this.addLog(banner);
       return banner;
     }
@@ -10646,7 +10920,7 @@ var SimulationEngine = class _SimulationEngine {
     return null;
   }
   resolveDecisionChoice(card, choiceId) {
-    if (this.sessionOrigin === "champion") return "\u015Eampiyon \xF6nizlemesi salt okunurdur.";
+    if (this.sessionOrigin === "champion") return "Champion preview is read-only.";
     const choice = card.choices.find((c) => c.id === choiceId);
     if (!choice) return "";
     if (choice.cashDelta && choice.cashDelta < 0) {
@@ -10682,7 +10956,7 @@ var SimulationEngine = class _SimulationEngine {
     return choice.outcome;
   }
   resolveSenateOption(agenda, lobbyId) {
-    if (this.sessionOrigin === "champion") return { outcome: "salt_okunur", text: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { outcome: "salt_okunur", text: "Champion preview is read-only." };
     const opt = agenda.lobbyOptions.find((l) => l.id === lobbyId) ?? agenda.lobbyOptions[0];
     if (opt.cost?.cash) {
       const refusal = this.checkPaidChoice(opt.cost.cash);
@@ -10707,7 +10981,7 @@ var SimulationEngine = class _SimulationEngine {
     this.usedEventCooldowns[agenda.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(agenda) : Math.max(3, agenda.cooldownTerms));
     this.recordDecision(agenda.id, lobbyId);
     const text = agenda.outcomes[result];
-    this.addLog(`Senato (${result.toUpperCase()}): ${agenda.title} \u2014 ${text}`);
+    this.addLog(`Senate (${result === "kabul" ? "accepted" : result === "ret" ? "rejected" : "postponed"}): ${agenda.title} \u2014 ${text}`);
     this.recomputeDerivedMetrics();
     this.pickNextEvent();
     this.saveToLocalStorage();
@@ -10738,7 +11012,7 @@ var SimulationEngine = class _SimulationEngine {
       this.onStateChange?.();
       return { finished: false };
     }
-    const outcome = choice.outcome ?? "Karar\u0131n\u0131z kayda ge\xE7ti.";
+    const outcome = choice.outcome ?? "Your decision was recorded.";
     this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
     this.usedEventCooldowns[ev.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(ev) : 3);
     this.recordDecision(ev.id, choiceId);
@@ -10761,12 +11035,12 @@ var SimulationEngine = class _SimulationEngine {
   triggerCelebration(kind) {
     const status = this.getCelebrationStatus(kind);
     if (status.remainingTerms > 0) {
-      const msg = `Bu t\xF6ren ${status.remainingTerms} d\xF6nem sonra tekrar d\xFCzenlenebilir (y\u0131lda 1 kez).`;
+      const msg = `This ceremony can be held again in ${status.remainingTerms} terms (once per year).`;
       this.onToast?.(msg, "warn");
       return { ok: false, message: msg };
     }
     if (this.state.cash < status.cost) {
-      const msg = `T\xF6ren organizasyonu i\xE7in en az ${status.cost} MB b\xFCt\xE7e gerekir.`;
+      const msg = `The ceremony needs at least ${status.cost} of budget.`;
       this.onToast?.(msg, "warn");
       return { ok: false, message: msg };
     }
@@ -10777,16 +11051,16 @@ var SimulationEngine = class _SimulationEngine {
     if (kind === "graduation") {
       this.state.kpis.AI = clamp(this.state.kpis.AI + 2, 0, 100);
       this.state.kpis.OM = clamp(this.state.kpis.OM + 3, 0, 100);
-      this.onVisualEvent?.({ kind: "graduation", label: "Mezuniyet T\xF6reni \u2014 Kep Atma!" });
-      const msg = "\u{1F393} Mezuniyet T\xF6reni ba\u015Flad\u0131 (-2.0 MB, AI +2, OM +3)!";
+      this.onVisualEvent?.({ kind: "graduation", label: "Graduation Ceremony \u2014 Cap Toss!" });
+      const msg = "\u{1F393} Graduation ceremony has begun (-2.0, AI +2, OM +3)!";
       this.onToast?.(msg, "success");
       this.saveToLocalStorage();
       this.onStateChange?.();
       return { ok: true, message: msg };
     } else {
       this.state.kpis.OM = clamp(this.state.kpis.OM + 4, 0, 100);
-      this.onVisualEvent?.({ kind: "festival", label: "Bahar \u015Eenli\u011Fi!" });
-      const msg = "\u{1F389} Bahar \u015Eenli\u011Fi ba\u015Flad\u0131 (-2.5 MB, OM +4)!";
+      this.onVisualEvent?.({ kind: "festival", label: "Spring Festival!" });
+      const msg = "\u{1F389} Spring Festival has begun (-2.5, OM +4)!";
       this.onToast?.(msg, "success");
       this.saveToLocalStorage();
       this.onStateChange?.();
@@ -10802,9 +11076,9 @@ var SimulationEngine = class _SimulationEngine {
       {
         id: "player",
         name: this.universityName,
-        shortName: this.playerName,
+        shortName: this.state.profile === "vakif" ? "Foundation" : "Public",
         profile: this.state.profile,
-        personality: this.mode === "sprint" ? this.sprintFinished || this.state.tick > SPRINT_MAX_TERMS ? this.state.tick > SPRINT_MAX_TERMS ? `Sprint Bitti \xB7 D\xF6nem ${this.state.tick} (Sprint Sonras\u0131)` : `D\xF6nem ${SPRINT_MAX_TERMS}/${SPRINT_MAX_TERMS} (Bitti)` : `10 D\xF6nem Sprint \xB7 D.${this.state.tick}/${SPRINT_MAX_TERMS}` : "Oyuncu",
+        personality: this.mode === "sprint" ? this.sprintFinished || this.state.tick > SPRINT_MAX_TERMS ? this.state.tick > SPRINT_MAX_TERMS ? `Sprint finished \xB7 Term ${this.state.tick}` : `Term ${SPRINT_MAX_TERMS}/${SPRINT_MAX_TERMS} (done)` : `10-term Sprint \xB7 T${this.state.tick}/${SPRINT_MAX_TERMS}` : this.mode === "years4" ? this.sprintFinished || this.state.tick > YEARS4_MAX_TERMS ? `4 years complete \xB7 Term ${Math.min(this.state.tick, YEARS4_MAX_TERMS)}/${YEARS4_MAX_TERMS}` : `4 years \xB7 Term ${this.state.tick}/${YEARS4_MAX_TERMS}` : "Free mode",
         focusKpis: ["AI", "AK"],
         tp: this.scoreBreakdown.totalScore,
         tier: this.state.level,
@@ -10835,8 +11109,8 @@ var SimulationEngine = class _SimulationEngine {
   }
   getGhostKpisForCurrentTerm() {
     const stored = this.ghostStore[String(this.state.tick)];
-    if (stored) return { kpis: stored.kpis, sourceLabel: "En \u0130yi Ko\u015Fun" };
-    return { kpis: getFallbackGhostKpis(this.state.tick), sourceLabel: "Referans Hedef" };
+    if (stored) return { kpis: stored.kpis, sourceLabel: "Your Best Run" };
+    return { kpis: getFallbackGhostKpis(this.state.tick), sourceLabel: "Reference Target" };
   }
   encodeCurrentChallengeHash() {
     return encodeChallengeHash({
@@ -10853,10 +11127,10 @@ var SimulationEngine = class _SimulationEngine {
   }
   /** Kademe 3: Answer an Encyclopedia Quiz question with anti-exploit once-per-question KP cap. */
   answerQuizQuestion(questionId, choiceIndex) {
-    if (this.sessionOrigin === "champion") return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "\u015Eampiyon \xF6nizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Champion preview is read-only." };
     const q = ENCYCLOPEDIA_QUIZ.find((item) => item.id === questionId);
     if (!q) {
-      return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Soru bulunamad\u0131." };
+      return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Question not found." };
     }
     const correct = choiceIndex === q.correctIndex;
     const alreadyAnswered = this.quizAnsweredIds.has(q.id);
@@ -10900,7 +11174,7 @@ var SimulationEngine = class _SimulationEngine {
         newlyUnlocked.push(m);
         if (notify) {
           this.onGardenUnlock?.(m);
-          this.onToast?.(`\u{1F333} Ba\u015Far\u0131 Bah\xE7esi: "${m.name}" a\xE7\u0131ld\u0131!`, "success");
+          this.onToast?.(`\u{1F333} Achievement Garden: "${m.name}" unlocked!`, "success");
         }
       }
     }
@@ -10936,7 +11210,8 @@ var SimulationEngine = class _SimulationEngine {
       claimedTp: this.scoreBreakdown.totalScore,
       actions: this.actionLog.slice(0, 500),
       eventRules: this.eventRulesVersion,
-      ...this.growthLegacy ? {} : { gv: 2 }
+      ...this.growthLegacy ? {} : { gv: 2 },
+      ...this.ecoVersion >= 3 ? { eco: 3 } : {}
     };
   }
   /** Kademe 5: Enter read-only Champion Campus preview without overwriting primary localStorage. */
@@ -10951,7 +11226,7 @@ var SimulationEngine = class _SimulationEngine {
     this.visitingChampionName = universityName;
     const ok = this.applySavePayload(payload);
     if (ok) {
-      this.onToast?.(`\u{1F3DB}\uFE0F \u015Eampiyon Ziyareti: ${universityName} kamp\xFCs\xFC \xF6nizleniyor.`, "info");
+      this.onToast?.(`\u{1F3DB}\uFE0F Champion visit: previewing ${universityName}.`, "info");
     }
     return ok;
   }
@@ -10964,7 +11239,7 @@ var SimulationEngine = class _SimulationEngine {
       const backup = this.ownCampusBackup;
       this.ownCampusBackup = null;
       const ok = this.applySavePayload(backup);
-      if (ok) this.onToast?.("\u{1F393} Kendi kamp\xFCs\xFCne geri d\xF6nd\xFCn!", "success");
+      if (ok) this.onToast?.("\u{1F393} You are back on your own campus!", "success");
       return ok;
     }
     try {
@@ -10972,7 +11247,7 @@ var SimulationEngine = class _SimulationEngine {
       if (raw) {
         const parsed = JSON.parse(raw);
         const ok = this.applySavePayload(parsed);
-        if (ok) this.onToast?.("\u{1F393} Kendi kamp\xFCs\xFCne geri d\xF6nd\xFCn!", "success");
+        if (ok) this.onToast?.("\u{1F393} You are back on your own campus!", "success");
         return ok;
       }
     } catch {
@@ -11048,6 +11323,7 @@ var SimulationEngine = class _SimulationEngine {
       ...this.playStyleTag ? { play: this.playStyleTag } : {},
       gv: this.growthLegacy ? 1 : 2,
       ...this.growthLegacy ? {} : { age: this.age },
+      ...this.ecoVersion >= 3 ? { eco: 3 } : {},
       swipeLastCats: [...this.swipeLastCategories],
       swipeCardId: this.pendingSwipeCardId ?? void 0,
       swipeShownTerm: [...this.swipeShownThisTerm],
@@ -11092,8 +11368,9 @@ var SimulationEngine = class _SimulationEngine {
       });
     }
     const profile = data.profile === "vakif" ? "vakif" : "devlet";
-    this.universityName = safeStr(data.name, "Hayalindeki \xDCniversite", 60);
+    this.universityName = safeStr(data.name, "Dream University", 64);
     this.buildCmdStack = [];
+    this.ecoVersion = data.eco === 3 ? 3 : 2;
     this.state = this.createInitialState(profile);
     this.state.tick = Math.round(safeNum(data.tick, 1, 1, 9999));
     this.state.year = Math.floor((this.state.tick - 1) / 3) + 1;
@@ -11196,7 +11473,7 @@ var SimulationEngine = class _SimulationEngine {
     this.seed = typeof data.seed === "number" && Number.isFinite(data.seed) && data.seed > 0 ? data.seed >>> 0 : getDailySprintSeed();
     const rngState = typeof data.rngState === "number" && Number.isFinite(data.rngState) ? data.rngState >>> 0 : this.seed;
     this.rng = new SeededRng(this.seed, rngState);
-    this.mode = data.mode === "sprint" ? "sprint" : "free";
+    this.mode = data.mode === "sprint" ? "sprint" : data.mode === "years4" ? "years4" : "free";
     this.sprintFinished = Boolean(data.sprintDone);
     this.quizAnsweredIds.clear();
     if (Array.isArray(data.quizIds)) {
@@ -11306,6 +11583,8 @@ var SimulationEngine = class _SimulationEngine {
     this.swipeLastCategories = Array.isArray(data.swipeLastCats) ? data.swipeLastCats.filter((c) => c === "insa" || c === "akademik" || c === "ogrenci" || c === "butce").slice(-4) : [];
     this.swipeLastCategory = this.swipeLastCategories[this.swipeLastCategories.length - 1] ?? null;
     this.pendingSwipeCardId = typeof data.swipeCardId === "string" && isSafeKey(data.swipeCardId) ? data.swipeCardId : null;
+    const pendingCard = this.pendingSwipeCardId ? SWIPE_DECK.find((c) => c.id === this.pendingSwipeCardId) : void 0;
+    this.swipeLastRole = pendingCard ? swipeCardRole(pendingCard) : null;
     this.swipeShownThisTerm = new Set(Array.isArray(data.swipeShownTerm) ? data.swipeShownTerm.filter((id) => typeof id === "string" && isSafeKey(id)).slice(0, 24) : []);
   }
   restoreCurrentEventFromSave(data) {
@@ -11343,12 +11622,13 @@ var SimulationEngine = class _SimulationEngine {
           challenge: ch,
           // Older #c= links (no gv) were played on the old multi-building starter campus.
           legacyGrowth: ch.gv !== 2,
+          legacyEco: true,
           sessionOrigin: "challenge"
         });
-        this.onToast?.(`\u2694\uFE0F ${ch.challengerName} meydan okudu! Hedef: ${ch.targetTp} TP (10 D\xF6nem Sprint)`, "info");
+        this.onToast?.(`\u2694\uFE0F ${ch.challengerName} issued a challenge! Target: ${ch.targetTp} TP (10-term Sprint)`, "info");
         return true;
       } else {
-        this.onToast?.("\u26A0\uFE0F Ge\xE7ersiz meydan okuma ba\u011Flant\u0131s\u0131 yoksay\u0131ld\u0131.", "warn");
+        this.onToast?.("\u26A0\uFE0F Invalid challenge link ignored.", "warn");
       }
     }
     if (hash.startsWith("#s=")) {
@@ -11359,15 +11639,15 @@ var SimulationEngine = class _SimulationEngine {
           this.sessionOrigin = "shared";
           const applied = this.applySavePayload(decoded);
           if (applied) {
-            this.onToast?.("\u{1F517} Payla\u015F\u0131lan kamp\xFCs \xF6nizlemesi y\xFCklendi (kendi kayd\u0131n korunuyor).", "info");
+            this.onToast?.("\u{1F517} Shared campus preview loaded (your save is preserved).", "info");
             return true;
           }
           this.sessionOrigin = "own";
         }
-        this.onToast?.("\u26A0\uFE0F Ge\xE7ersiz veya bozuk payla\u015F\u0131m ba\u011Flant\u0131s\u0131 yoksay\u0131ld\u0131.", "warn");
+        this.onToast?.("\u26A0\uFE0F Invalid or broken share link ignored.", "warn");
       } catch {
         this.sessionOrigin = "own";
-        this.onToast?.("\u26A0\uFE0F Payla\u015F\u0131m ba\u011Flant\u0131s\u0131 g\xFCvenlik s\u0131n\u0131r\u0131n\u0131 a\u015Ft\u0131 ve yoksay\u0131ld\u0131.", "warn");
+        this.onToast?.("\u26A0\uFE0F Share link exceeded the safety limit and was ignored.", "warn");
       }
     }
     try {
@@ -11380,6 +11660,14 @@ var SimulationEngine = class _SimulationEngine {
     } catch {
     }
     return false;
+  }
+  /** Copy the current local campus aside before a new game overwrites it. */
+  backupSavedCampus() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw && raw.length <= MAX_DECOMPRESSED_BYTES) localStorage.setItem(STORAGE_BACKUP_KEY, raw);
+    } catch {
+    }
   }
   /** True when a readable local save exists (does not change the current session). */
   hasSavedCampus() {
@@ -11518,10 +11806,10 @@ function computeReplayChecksum(bundle, computedTp, computedTerm) {
 }
 function verifyReplay(bundle) {
   if (!bundle || bundle.v !== 1 || !Array.isArray(bundle.actions)) {
-    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Ge\xE7ersiz tekrar paketi." };
+    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Invalid replay bundle." };
   }
   if (bundle.actions.length > 500) {
-    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Aksiyon g\xFCnl\xFC\u011F\xFC s\u0131n\u0131r\u0131 (500) a\u015F\u0131ld\u0131." };
+    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Action log limit (500) exceeded." };
   }
   const engine = new SimulationEngine();
   let swipeMismatch = false;
@@ -11538,7 +11826,8 @@ function verifyReplay(bundle) {
     mode: bundle.mode,
     seed: bundle.seed,
     sessionOrigin: "shared",
-    legacyGrowth: !growth
+    legacyGrowth: !growth,
+    legacyEco: bundle.eco !== 3
   });
   for (const act of bundle.actions) {
     if (!act || typeof act !== "object") continue;
@@ -11620,7 +11909,7 @@ function verifyReplay(bundle) {
     computedTerm,
     buildingCount,
     checksum,
-    reason: verified ? void 0 : `Hesaplanan TP (${computedTp}) ile iddia edilen TP (${bundle.claimedTp}) uyu\u015Fmuyor.`
+    reason: verified ? void 0 : `Computed TP (${computedTp}) does not match claimed TP (${bundle.claimedTp}).`
   };
 }
 export {

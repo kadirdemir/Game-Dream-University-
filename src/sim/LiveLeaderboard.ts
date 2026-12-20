@@ -4,7 +4,6 @@ export type LiveFilter = "all" | LiveMode;
 export interface LiveScoreEntry {
   id: number;
   run_id: string;
-  player_name: string;
   university_name: string;
   score: number;
   mode: LiveMode;
@@ -57,15 +56,15 @@ async function readApiError(res: Response, fallback: string): Promise<string> {
   } catch {
     // Plain-text host errors should not leak into the UI.
   }
-  if (res.status >= 500) return "Sunucu şu an yanıt vermiyor. Biraz sonra yeniden dene.";
+  if (res.status >= 500) return "The server is not responding right now. Try again in a moment.";
   return fallback;
 }
 
 export async function issueRunSession(): Promise<{ run_id: string; issued_at: number }> {
   const res = await fetch("/api/session", { method: "POST", headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error(await readApiError(res, "Sıralama oturumu alınamadı."));
+  if (!res.ok) throw new Error(await readApiError(res, "Could not start a ranking session."));
   const data = (await res.json()) as { run_id?: unknown; issued_at?: unknown };
-  if (typeof data.run_id !== "string" || data.run_id.length < 8) throw new Error("Sıralama oturumu alınamadı.");
+  if (typeof data.run_id !== "string" || data.run_id.length < 8) throw new Error("Could not start a ranking session.");
   storeRunId(data.run_id);
   return { run_id: data.run_id, issued_at: typeof data.issued_at === "number" ? data.issued_at : Date.now() };
 }
@@ -75,7 +74,7 @@ export async function fetchLiveLeaderboard(mode: LiveFilter = "all"): Promise<{ 
     headers: { Accept: "application/json" },
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(await readApiError(res, "Canlı sıralama şu an yüklenemedi."));
+  if (!res.ok) throw new Error(await readApiError(res, "The live ranking could not be loaded right now."));
   const data = (await res.json()) as { mode?: LiveFilter; total?: number; entries?: LiveScoreEntry[] };
   return {
     mode: data.mode ?? mode,
@@ -86,7 +85,6 @@ export async function fetchLiveLeaderboard(mode: LiveFilter = "all"): Promise<{ 
 
 export async function submitLiveScore(payload: {
   run_id: string;
-  player_name: string;
   university_name: string;
   score: number;
   mode: LiveMode;
@@ -109,14 +107,14 @@ export async function submitLiveScore(payload: {
   }
   if (!res.ok) {
     const fallback = res.status >= 500
-      ? "Sunucu şu an yanıt vermiyor. Biraz sonra yeniden dene."
-      : "Skor kaydedilemedi.";
+      ? "The server is not responding right now. Try again in a moment."
+      : "The score could not be saved.";
     const err = new Error(typeof data.error === "string" && data.error.trim() ? data.error.trim() : fallback) as Error & { status?: number };
     err.status = res.status;
     throw err;
   }
   if (typeof data.id !== "number" || typeof data.rank !== "number" || typeof data.total !== "number" || !data.entry) {
-    throw new Error("Skor kaydedilemedi.");
+    throw new Error("The score could not be saved.");
   }
   return data as LiveSaveResult;
 }

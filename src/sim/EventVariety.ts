@@ -2,9 +2,10 @@
  * Event and card variety rules (selection v2).
  * Old sprint replays keep selection v1; new games use these rules.
  */
-import type { BuildingId, KpiKey, Kpis, RoleId, Season } from "../data/schema";
+import type { BuildingId, KpiKey, Kpis, Season } from "../data/schema";
 import type { BigCampusEvent, GameEvent, TriggerCondition } from "../data/events.types";
-import type { SwipeCard, SwipeCategory } from "./SwipeDeck";
+import { swipeCardRole, type SwipeCard, type SwipeCategory } from "./SwipeDeck";
+import type { RoleId } from "../data/schema";
 import type { SeededRng } from "./prng";
 
 export const EVENT_RULES_V1 = 1;
@@ -64,9 +65,9 @@ export const FOLLOW_UP_RULES: Record<string, FollowUpRule> = {
 
 export const TEXT_VARIANTS: Record<string, Record<string, string>> = {
   kk41: {
-    a: "Ünlü sanatçının menajeri sözleşmede olmayan ek ücret talep ediyor.",
-    b: "Yerel grup seçilmişti; öğrenciler gelecek yıl daha büyük bir sahne için imza topluyor.",
-    c: "Şenlik küçük ölçekli yapılmıştı; konsey 'bu yıl hiç konser yoktu' diye tepkili.",
+    a: "The famous artist's manager is asking for an extra fee that was not in the contract.",
+    b: "A local group was chosen; students are collecting signatures for a bigger stage next year.",
+    c: "The festival stayed small; the council complains that there was no concert this year.",
   },
 };
 
@@ -372,8 +373,23 @@ export interface SwipePickContext {
   lastCategories: SwipeCategory[];
   shownThisTerm: Set<string>;
   rng: SeededRng;
+  lastRole?: RoleId | null;
 }
 
+function cardsOfOtherTitle(pool: SwipeCard[], lastRole: RoleId | null | undefined): SwipeCard[] {
+  if (!lastRole || pool.length === 0) return pool;
+  return pool.filter((c) => swipeCardRole(c) !== lastRole);
+}
+
+/**
+ * Next Card Mode card.
+ * Rescue is exempt: while cash is under 12 the Strategy rescue card is drawn every time,
+ * even if the previous card was also Strategy.
+ * Otherwise the previous card's title is excluded. If that leaves no card, constraints
+ * are dropped in this order: category variety, recent-card window, cards already shown
+ * this term, and only then the same title. A repeated card is preferred over nothing,
+ * but a different card of the same title is preferred over repeating the same card.
+ */
 export function pickVariedSwipeCard(ctx: SwipePickContext): SwipeCard {
   if (ctx.cash < 12) {
     const rescue = ctx.deck.find((c) => c.rescue);
@@ -381,30 +397,37 @@ export function pickVariedSwipeCard(ctx: SwipePickContext): SwipeCard {
   }
 
   const normal = ctx.deck.filter((c) => !c.rescue);
-  let pool: SwipeCard[];
+  const window = Math.min(SWIPE_RECENT_WINDOW, Math.max(3, Math.floor(normal.length / 2)));
+  const recent = new Set(ctx.recent.slice(-window));
+  const lastTwo = ctx.lastCategories.slice(-2);
+  const stages: SwipeCard[][] = [];
+
   if (ctx.swipeCount < 2) {
-    pool = normal.filter((c) => c.category === "insa" && !ctx.recent.includes(c.id) && !ctx.shownThisTerm.has(c.id));
-    if (pool.length === 0) pool = normal.filter((c) => c.category === "insa" && !ctx.shownThisTerm.has(c.id));
+    const opening = normal.filter((c) => c.category === "insa");
+    const fresh = opening.filter((c) => !ctx.recent.includes(c.id) && !ctx.shownThisTerm.has(c.id));
+    stages.push(fresh.length > 0 ? fresh : opening.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(opening);
+    stages.push(normal.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(normal);
   } else {
-    const window = Math.min(SWIPE_RECENT_WINDOW, Math.max(3, Math.floor(normal.length / 2)));
-    const recent = new Set(ctx.recent.slice(-window));
-    pool = normal.filter((c) => !recent.has(c.id) && !ctx.shownThisTerm.has(c.id));
-    const lastTwo = ctx.lastCategories.slice(-2);
-    if (lastTwo.length > 0) {
-      const varied = pool.filter((c) => !lastTwo.includes(c.category));
-      if (varied.length > 0) pool = varied;
-    }
-    if (pool.length === 0) {
-      pool = normal.filter((c) => !ctx.shownThisTerm.has(c.id));
-    }
-    if (pool.length === 0) {
-      const oldest = [...normal].sort((a, b) => ctx.recent.lastIndexOf(a.id) - ctx.recent.lastIndexOf(b.id));
-      return oldest[0] ?? normal[0];
-    }
+    const unseen = normal.filter((c) => !recent.has(c.id) && !ctx.shownThisTerm.has(c.id));
+    const varied = lastTwo.length > 0 ? unseen.filter((c) => !lastTwo.includes(c.category)) : unseen;
+    // Keep the current first choice when it already has a card, so ordinary draws stay stable.
+    stages.push(varied.length > 0 ? varied : unseen);
+    stages.push(unseen);
+    stages.push(normal.filter((c) => !ctx.shownThisTerm.has(c.id)));
+    stages.push(normal);
   }
 
-  if (pool.length === 0) pool = normal.filter((c) => !c.rescue);
-  return pool[ctx.rng.nextInt(pool.length)] ?? normal[0];
+  for (const stage of stages) {
+    const rotated = cardsOfOtherTitle(stage, ctx.lastRole);
+    if (rotated.length > 0) return rotated[ctx.rng.nextInt(rotated.length)] ?? rotated[0];
+  }
+
+  const lastId = ctx.recent[ctx.recent.length - 1];
+  const notSameCard = normal.filter((c) => c.id !== lastId);
+  const fallback = notSameCard.length > 0 ? notSameCard : normal;
+  return fallback[ctx.rng.nextInt(fallback.length)] ?? normal[0];
 }
 
 export function rememberShow(shows: EventShowRecord[], ev: GameEvent, tick: number, cap = 48): EventShowRecord[] {

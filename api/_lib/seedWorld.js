@@ -46,7 +46,12 @@ export async function applyWorldSeed(client) {
       [MIGRATION_ID],
     );
     if (claimed.rows.length > 0) {
-      await client.query("DELETE FROM scores");
+      const existing = await client.query("SELECT COUNT(*)::int AS n FROM scores");
+      const alreadyHasScores = Number(existing.rows[0]?.n ?? 0) > 0;
+      if (alreadyHasScores) {
+        await client.query("COMMIT");
+        return false;
+      }
       for (const row of SEED_ROWS) {
         const [runId, player, university, score, mode, term, buildings, createdAt, kpi] = row;
         await client.query(

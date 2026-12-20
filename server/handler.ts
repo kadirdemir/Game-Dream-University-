@@ -110,7 +110,7 @@ async function writeNodeResponse(res: NodeLikeResponse, response: Response): Pro
 export async function serveApi(input: unknown, output?: unknown): Promise<Response | void> {
   try {
     const apiReq = await toApiRequest(input);
-    const response = (await handleApi(apiReq)) ?? jsonError(404, "Bulunamadı.");
+    const response = (await handleApi(apiReq)) ?? jsonError(404, "Not found.");
     if (isNodeResponse(output)) {
       await writeNodeResponse(output, response);
       return;
@@ -121,8 +121,8 @@ export async function serveApi(input: unknown, output?: unknown): Promise<Respon
     const message = error instanceof Error ? error.message : "unknown";
     console.error(JSON.stringify({ level: "error", scope: "serveApi", error: tooLarge ? "too_large" : message }));
     const response = tooLarge
-      ? jsonError(413, "İstek gövdesi çok büyük.")
-      : jsonError(500, "Sunucu hatası.");
+      ? jsonError(413, "Request body is too large.")
+      : jsonError(500, "Server error.");
     if (isNodeResponse(output)) {
       await writeNodeResponse(output, response);
       return;

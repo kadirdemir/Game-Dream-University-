@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Hayalindeki Üniversite — Canlı Sıralama Paneli</title>
+    <title>Dream University — Live Ranking Panel</title>
     <style>
       :root {
         color-scheme: light;
@@ -118,39 +118,38 @@
   <body>
     <main>
       <header>
-        <h1>Hayalindeki Üniversite — Canlı Sıralama Paneli</h1>
-        <p class="stamp" id="updated">Son güncelleme: —</p>
+        <h1>Dream University — Live Ranking Panel</h1>
+        <p class="stamp" id="updated">Last update: —</p>
       </header>
 
-      <section class="cards" aria-label="Özet">
-        <article class="card"><span>Toplam Kayıt</span><strong id="stat-total">—</strong></article>
-        <article class="card"><span>En Yüksek Skor (TP)</span><strong id="stat-top">—</strong></article>
-        <article class="card"><span>Kart / Tam Yönetim dağılımı</span><strong id="stat-modes">—</strong></article>
+      <section class="cards" aria-label="Summary">
+        <article class="card"><span>Total entries</span><strong id="stat-total">—</strong></article>
+        <article class="card"><span>Highest score (TP)</span><strong id="stat-top">—</strong></article>
+        <article class="card"><span>Cards / Full Management split</span><strong id="stat-modes">—</strong></article>
       </section>
 
       <section class="toolbar">
-        <div class="pills" id="mode-pills" role="tablist" aria-label="Mod filtresi"></div>
-        <input id="search" type="search" placeholder="Oyuncu veya üniversite ara" autocomplete="off" />
+        <div class="pills" id="mode-pills" role="tablist" aria-label="Mode filter"></div>
+        <input id="search" type="search" placeholder="Search university" autocomplete="off" />
         <div class="actions">
-          <button type="button" id="btn-refresh" class="primary">🔄 Yenile</button>
-          <button type="button" id="btn-auto" class="active" aria-pressed="true">⏱️ 30 sn Otomatik Yenile</button>
-          <button type="button" id="btn-csv">⬇️ CSV İndir</button>
+          <button type="button" id="btn-refresh" class="primary">🔄 Refresh</button>
+          <button type="button" id="btn-auto" class="active" aria-pressed="true">⏱️ Auto-refresh every 30s</button>
+          <button type="button" id="btn-csv">⬇️ Download CSV</button>
         </div>
       </section>
 
       <section class="table-wrap">
-        <p class="status" id="status">Sıralama yükleniyor…</p>
+        <p class="status" id="status">Loading ranking…</p>
         <table>
           <thead>
             <tr>
-              <th>Sıra</th>
-              <th>Oyuncu</th>
-              <th>Üniversite</th>
-              <th>Puan (TP)</th>
-              <th>Mod</th>
-              <th>Dönem</th>
-              <th>Bina</th>
-              <th>Tarih/Saat</th>
+              <th>Rank</th>
+              <th>University</th>
+              <th>Score (TP)</th>
+              <th>Mode</th>
+              <th>Term</th>
+              <th>Buildings</th>
+              <th>Date/Time</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
@@ -160,12 +159,12 @@
     </main>
     <script>
       const MODES = [
-        ["all", "Tümü"],
-        ["cards", "Kart"],
-        ["classic", "Klasik"],
+        ["all", "All"],
+        ["cards", "Cards"],
+        ["classic", "Classic"],
         ["sprint", "Sprint"],
       ];
-      const MODE_LABEL = { cards: "Kart", classic: "Tam Yönetim", sprint: "Sprint" };
+      const MODE_LABEL = { cards: "Cards", classic: "Full Management", sprint: "Sprint" };
       const state = {
         mode: "all",
         query: "",
@@ -184,11 +183,11 @@
       const autoBtn = document.getElementById("btn-auto");
 
       function istanbulStamp(date) {
-        return new Intl.DateTimeFormat("tr-TR", {
+        return new Intl.DateTimeFormat("en-US", {
           timeZone: "Europe/Istanbul",
           dateStyle: "short",
           timeStyle: "medium",
-        }).format(date) + " TSİ";
+        }).format(date) + " TRT";
       }
 
       function modeLabel(mode) {
@@ -196,12 +195,11 @@
       }
 
       function visibleEntries() {
-        const q = state.query.trim().toLocaleLowerCase("tr-TR");
+        const q = state.query.trim().toLocaleLowerCase("en-US");
         return state.boards[state.mode].filter((entry) => {
           if (!q) return true;
-          const player = String(entry.player_name || "").toLocaleLowerCase("tr-TR");
-          const uni = String(entry.university_name || "").toLocaleLowerCase("tr-TR");
-          return player.includes(q) || uni.includes(q);
+          const uni = String(entry.university_name || "").toLocaleLowerCase("en-US");
+          return uni.includes(q);
         });
       }
 
@@ -232,7 +230,7 @@
         setText("stat-top", top ? String(top.score) : "0");
         setText(
           "stat-modes",
-          "Kart " + state.totals.cards + " · Tam Yönetim " + state.totals.classic + " · Sprint " + state.totals.sprint,
+          "Cards " + state.totals.cards + " · Full Management " + state.totals.classic + " · Sprint " + state.totals.sprint,
         );
       }
 
@@ -248,7 +246,7 @@
         cardsEl.replaceChildren();
         if (entries.length === 0) {
           statusEl.hidden = false;
-          statusEl.textContent = state.boards[state.mode].length === 0 ? "Henüz kayıtlı skor yok." : "Aramayla eşleşen kayıt yok.";
+          statusEl.textContent = state.boards[state.mode].length === 0 ? "No scores recorded yet." : "No entries match this search.";
           return;
         }
         statusEl.hidden = true;
@@ -258,7 +256,6 @@
           const tr = document.createElement("tr");
           tr.append(
             cell(rank),
-            cell(entry.player_name),
             cell(entry.university_name),
             cell(String(entry.score)),
             cell(modeLabel(entry.mode)),
@@ -278,7 +275,7 @@
           head.append(title, score);
           const meta = document.createElement("div");
           meta.className = "meta";
-          meta.textContent = entry.player_name + " · " + modeLabel(entry.mode) + " · Dönem " + entry.term + " · " + entry.building_count + " bina";
+          meta.textContent = modeLabel(entry.mode) + " · Term " + entry.term + " · " + entry.building_count + " buildings";
           const time = document.createElement("div");
           time.className = "meta";
           time.textContent = when;
@@ -293,7 +290,7 @@
           cache: "no-store",
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Sıralama yüklenemedi.");
+        if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "The ranking could not be loaded.");
         return {
           total: Number(data.total) || 0,
           entries: Array.isArray(data.entries) ? data.entries : [],
@@ -302,7 +299,7 @@
 
       async function refresh() {
         statusEl.hidden = false;
-        statusEl.textContent = "Sıralama yükleniyor…";
+        statusEl.textContent = "Loading ranking…";
         try {
           const [all, cards, classic, sprint] = await Promise.all([
             fetchBoard("all"),
@@ -314,10 +311,10 @@
           state.totals = { all: all.total, cards: cards.total, classic: classic.total, sprint: sprint.total };
           renderSummary(all.entries);
           renderTable();
-          updatedEl.textContent = "Son güncelleme: " + istanbulStamp(new Date());
+          updatedEl.textContent = "Last update: " + istanbulStamp(new Date());
         } catch (err) {
           statusEl.hidden = false;
-          statusEl.textContent = err instanceof Error ? err.message : "Sıralama yüklenemedi.";
+          statusEl.textContent = err instanceof Error ? err.message : "The ranking could not be loaded.";
         }
       }
 
@@ -329,11 +326,10 @@
 
       function downloadCsv() {
         const entries = visibleEntries();
-        const lines = [["Sıra", "Oyuncu", "Üniversite", "Puan (TP)", "Mod", "Dönem", "Bina", "Tarih/Saat"].join(",")];
+        const lines = [["Rank", "University", "Score (TP)", "Mode", "Term", "Buildings", "Date/Time"].join(",")];
         entries.forEach((entry, index) => {
           lines.push([
             Number(entry.rank) || index + 1,
-            csvEscape(entry.player_name),
             csvEscape(entry.university_name),
             entry.score,
             csvEscape(modeLabel(entry.mode)),
@@ -346,7 +342,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "siralama-kadir.csv";
+        link.download = "dream-university-ranking.csv";
         document.body.appendChild(link);
         link.click();
         link.remove();

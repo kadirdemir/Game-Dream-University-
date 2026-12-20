@@ -76,7 +76,6 @@ function publicEntry(row, rank) {
   return {
     id: row.id,
     run_id: row.run_id,
-    player_name: row.player_name,
     university_name: row.university_name,
     score: row.score,
     mode: row.mode,
@@ -99,7 +98,7 @@ async function existingScore(res, runId) {
 
 export async function handleHealth(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
-    sendError(res, 405, "Yöntem desteklenmiyor.");
+    sendError(res, 405, "Method not allowed.");
     return;
   }
   await pingDatabase();
@@ -108,12 +107,12 @@ export async function handleHealth(req, res) {
 
 export async function handleSession(req, res) {
   if (req.method !== "POST") {
-    sendError(res, 405, "Yöntem desteklenmiyor.");
+    sendError(res, 405, "Method not allowed.");
     return;
   }
   const ipHash = hashIp(clientIp(req));
   if (await hitRateLimit(ipHash, "session-min", 60_000, 10)) {
-    sendError(res, 429, "Çok fazla istek. Lütfen biraz bekleyin.");
+    sendError(res, 429, "Too many requests. Please wait a moment.");
     return;
   }
   const runId = randomUUID();
@@ -127,19 +126,19 @@ export async function handleSession(req, res) {
 
 export async function handleLeaderboard(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
-    sendError(res, 405, "Yöntem desteklenmiyor.");
+    sendError(res, 405, "Method not allowed.");
     return;
   }
   const ipHash = hashIp(clientIp(req));
   if (await hitRateLimit(ipHash, "leaderboard-min", 60_000, 60)) {
-    sendError(res, 429, "Çok fazla istek. Lütfen biraz bekleyin.");
+    sendError(res, 429, "Too many requests. Please wait a moment.");
     return;
   }
   const url = requestUrl(req);
   const modeRaw = url.searchParams.get("mode") ?? "all";
   const mode = modeRaw === "all" || MODES.has(modeRaw) ? modeRaw : null;
   if (!mode) {
-    sendError(res, 400, "Geçersiz mod.");
+    sendError(res, 400, "Invalid mode.");
     return;
   }
   const limitRaw = Number(url.searchParams.get("limit") ?? "50");
@@ -159,27 +158,27 @@ export async function handleLeaderboard(req, res) {
 
 export async function handleScores(req, res) {
   if (req.method !== "POST") {
-    sendError(res, 405, "Yöntem desteklenmiyor.");
+    sendError(res, 405, "Method not allowed.");
     return;
   }
   const rawBody = await readBody(req);
   if (Buffer.byteLength(rawBody, "utf8") > 16 * 1024) {
-    sendError(res, 413, "İstek gövdesi çok büyük.");
+    sendError(res, 413, "Request body is too large.");
     return;
   }
   const ipHash = hashIp(clientIp(req));
   if (await hitRateLimit(ipHash, "scores-min", 60_000, 5) || await hitRateLimit(ipHash, "scores-hour", 3_600_000, 30)) {
-    sendError(res, 429, "Çok fazla skor gönderimi. Lütfen biraz bekleyin.");
+    sendError(res, 429, "Too many score submissions. Please wait a moment.");
     return;
   }
   const body = parseJsonObject(rawBody);
   if (!body) {
-    sendError(res, 400, "Geçersiz JSON.");
+    sendError(res, 400, "Invalid JSON.");
     return;
   }
   const runId = typeof body.run_id === "string" ? body.run_id.trim() : "";
   if (!/^[0-9a-f-]{36}$/i.test(runId)) {
-    sendError(res, 400, "Geçersiz oturum.");
+    sendError(res, 400, "Invalid session.");
     return;
   }
   if (await existingScore(res, runId)) return;
@@ -187,30 +186,30 @@ export async function handleScores(req, res) {
   const sessions = await sql("SELECT run_id, issued_at, consumed FROM sessions WHERE run_id = $1", [runId]);
   const session = sessions[0];
   if (!session) {
-    sendError(res, 403, "Oturum bulunamadı.");
+    sendError(res, 403, "Session not found.");
     return;
   }
   if (Number(session.consumed) === 1) {
     if (await existingScore(res, runId)) return;
-    sendError(res, 409, "Bu oturum zaten kullanıldı.");
+    sendError(res, 409, "This session has already been used.");
     return;
   }
 
   const issuedAt = Number(session.issued_at);
   if (!Number.isFinite(issuedAt) || Date.now() - issuedAt < MIN_PLAY_MS) {
-    sendError(res, 425, "Skor için oyun süresi henüz dolmadı.");
+    sendError(res, 425, "Play time is not long enough to submit a score yet.");
     return;
   }
 
-  const playerName = cleanName(body.player_name, 2, 24);
-  const universityName = cleanName(body.university_name, 2, 40);
+  const universityName = cleanName(body.university_name, 2, 64);
+  const playerName = cleanName(body.player_name, 2, 24) || (universityName ? universityName.slice(0, 24) : null);
   const mode = typeof body.mode === "string" && MODES.has(body.mode) ? body.mode : null;
   const score = asInt(body.score, 0, 50000);
   const term = asInt(body.term, 1, 200);
   const buildingCount = asInt(body.building_count, 0, 200);
   const kpi = parseKpi(body.kpi);
   if (!playerName || !universityName || !mode || score === null || term === null || buildingCount === null || !kpi) {
-    sendError(res, 400, "Skor alanları geçersiz.");
+    sendError(res, 400, "Score fields are invalid.");
     return;
   }
 
@@ -218,16 +217,17 @@ export async function handleScores(req, res) {
   let storedTerm = term;
   let storedBuildings = buildingCount;
 
-  if (mode === "sprint") {
-    const bundle = body.replayBundle;
-    if (!bundle || typeof bundle !== "object") {
-      sendError(res, 400, "Sprint skoru için tekrar paketi gerekli.");
+  const replayBundle = body.replayBundle;
+  const years4Replay = Boolean(replayBundle && typeof replayBundle === "object" && replayBundle.mode === "years4");
+  if (mode === "sprint" || years4Replay) {
+    if (!replayBundle || typeof replayBundle !== "object") {
+      sendError(res, 400, "A replay bundle is required for this score.");
       return;
     }
     const { verifyReplay } = await import("./replayVerifier.mjs");
-    const result = verifyReplay(bundle);
-    if (!result.verified || result.computedTp !== Math.round(Number(bundle.claimedTp))) {
-      sendError(res, 422, result.reason ?? "Tekrar doğrulaması başarısız.");
+    const result = verifyReplay(replayBundle);
+    if (!result.verified || result.computedTp !== Math.round(Number(replayBundle.claimedTp))) {
+      sendError(res, 422, result.reason ?? "Replay verification failed.");
       return;
     }
     storedScore = result.computedTp;

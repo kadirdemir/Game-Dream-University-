@@ -3,10 +3,21 @@ import type { ScenarioId } from "./Gamification";
 import { SCENARIO_DEFS } from "./Gamification";
 import { hashStringToSeed, SeededRng } from "./prng";
 
-export type GameMode = "free" | "sprint";
+export type GameMode = "free" | "sprint" | "years4";
 export type SprintMedal = "none" | "bronze" | "silver" | "gold" | "platinum";
 
 export const SPRINT_MAX_TERMS = 10;
+export const YEARS4_MAX_TERMS = 8;
+
+export function maxTermsForMode(mode: GameMode): number | null {
+  if (mode === "sprint") return SPRINT_MAX_TERMS;
+  if (mode === "years4") return YEARS4_MAX_TERMS;
+  return null;
+}
+
+export function isLimitedMode(mode: GameMode): boolean {
+  return mode === "sprint" || mode === "years4";
+}
 export const GHOST_STORAGE_KEY = "hu_ghost_best_v1";
 
 export interface RivalGrowthCurve {
@@ -77,10 +88,10 @@ export interface SprintPreset {
 export const AI_RIVALS: AiRivalDef[] = [
   {
     id: "rakip_anadolu_teknik",
-    name: "Anadolu Teknik ve Araştırma Üniversitesi",
-    shortName: "ATAÜ",
+    name: "Anatolian Technical and Research University",
+    shortName: "ATRU",
     profile: "devlet",
-    personality: "Araştırma Kalesi",
+    personality: "Research Fortress",
     focusKpis: ["AC", "AI"],
     startingTp: 560,
     growthCurve: {
@@ -95,10 +106,10 @@ export const AI_RIVALS: AiRivalDef[] = [
   },
   {
     id: "rakip_nova_girisim",
-    name: "Nova Girişim Üniversitesi",
-    shortName: "NGÜ",
+    name: "Nova Venture University",
+    shortName: "NVU",
     profile: "vakif",
-    personality: "Hızlı Girişimci",
+    personality: "Fast Entrepreneur",
     focusKpis: ["MS", "AC"],
     startingTp: 470,
     growthCurve: {
@@ -113,10 +124,10 @@ export const AI_RIVALS: AiRivalDef[] = [
   },
   {
     id: "rakip_ege_kiyi",
-    name: "Ege Kıyı Üniversitesi",
-    shortName: "EKÜ",
+    name: "Aegean Coast University",
+    shortName: "ACU",
     profile: "devlet",
-    personality: "Öğrenci Dostu",
+    personality: "Student Friendly",
     focusKpis: ["OM", "PM"],
     startingTp: 500,
     growthCurve: {
@@ -131,10 +142,10 @@ export const AI_RIVALS: AiRivalDef[] = [
   },
   {
     id: "rakip_sifa_yasam",
-    name: "Şifa Yaşam Bilimleri Üniversitesi",
-    shortName: "ŞYBÜ",
+    name: "Vita Life Sciences University",
+    shortName: "VLSU",
     profile: "vakif",
-    personality: "Sağlık & Yaşam",
+    personality: "Health & Life",
     focusKpis: ["AK", "AC"],
     startingTp: 520,
     growthCurve: {
@@ -149,10 +160,10 @@ export const AI_RIVALS: AiRivalDef[] = [
   },
   {
     id: "rakip_toros_bolge",
-    name: "Toros Bölge Kalkınma Üniversitesi",
-    shortName: "TBKÜ",
+    name: "Taurus Regional Development University",
+    shortName: "TRDU",
     profile: "devlet",
-    personality: "Bölgesel & Küresel",
+    personality: "Regional & Global",
     focusKpis: ["AI", "MS"],
     startingTp: 450,
     growthCurve: {
@@ -168,9 +179,9 @@ export const AI_RIVALS: AiRivalDef[] = [
 ];
 
 export const SPRINT_PRESETS: SprintPreset[] = [
-  { id: "dengeli", title: "Dengeli Kampüs", seedCode: "DENGELI-2026", seed: hashStringToSeed("DENGELI-2026"), scenario: "tarihi", profile: "devlet" },
-  { id: "arastirma", title: "Araştırma Atılımı", seedCode: "ARGE-2026", seed: hashStringToSeed("ARGE-2026"), scenario: "yeniKurulan", profile: "devlet" },
-  { id: "ogrenci", title: "Öğrenci Dostu Kıyı", seedCode: "KIYI-2026", seed: hashStringToSeed("KIYI-2026"), scenario: "denizKenari", profile: "vakif" },
+  { id: "dengeli", title: "Balanced Campus", seedCode: "DENGELI-2026", seed: hashStringToSeed("DENGELI-2026"), scenario: "tarihi", profile: "devlet" },
+  { id: "arastirma", title: "Research Push", seedCode: "ARGE-2026", seed: hashStringToSeed("ARGE-2026"), scenario: "yeniKurulan", profile: "devlet" },
+  { id: "ogrenci", title: "Student-Friendly Coast", seedCode: "KIYI-2026", seed: hashStringToSeed("KIYI-2026"), scenario: "denizKenari", profile: "vakif" },
 ];
 
 function seasonAtTick(tick: number): Season {
@@ -195,11 +206,24 @@ export function computeRivalTpAtTick(rival: AiRivalDef, seed: number, tick: numb
 }
 
 export function computeSprintMedal(tp: number): { tier: SprintMedal; label: string; emoji: string } {
-  if (tp >= 1320) return { tier: "platinum", label: "Platin Senato", emoji: "💎" };
-  if (tp >= 1160) return { tier: "gold", label: "Altın Kampüs", emoji: "🥇" };
-  if (tp >= 960) return { tier: "silver", label: "Gümüş Fakülte", emoji: "🥈" };
-  if (tp >= 760) return { tier: "bronze", label: "Bronz Kampüs", emoji: "🥉" };
-  return { tier: "none", label: "Katılım", emoji: "🎓" };
+  if (tp >= 1320) return { tier: "platinum", label: "Platinum Senate", emoji: "💎" };
+  if (tp >= 1160) return { tier: "gold", label: "Gold Campus", emoji: "🥇" };
+  if (tp >= 960) return { tier: "silver", label: "Silver Faculty", emoji: "🥈" };
+  if (tp >= 760) return { tier: "bronze", label: "Bronze Campus", emoji: "🥉" };
+  return { tier: "none", label: "Participation", emoji: "🎓" };
+}
+
+/** 8-term medals, scaled from the 10-term Sprint bands using the review's term-8 score range. */
+export function computeYears4Medal(tp: number): { tier: SprintMedal; label: string; emoji: string } {
+  if (tp >= 1050) return { tier: "platinum", label: "Platinum Senate", emoji: "💎" };
+  if (tp >= 900) return { tier: "gold", label: "Gold Campus", emoji: "🥇" };
+  if (tp >= 720) return { tier: "silver", label: "Silver Faculty", emoji: "🥈" };
+  if (tp >= 520) return { tier: "bronze", label: "Bronze Campus", emoji: "🥉" };
+  return { tier: "none", label: "Participation", emoji: "🎓" };
+}
+
+export function computeModeMedal(tp: number, mode: GameMode): { tier: SprintMedal; label: string; emoji: string } {
+  return mode === "years4" ? computeYears4Medal(tp) : computeSprintMedal(tp);
 }
 
 /** Deterministic fallback Ghost KPI benchmark when the user has no personal best for a term yet. */
@@ -272,8 +296,8 @@ export function encodeChallengeHash(payload: ChallengePayload): string {
     seed: (payload.seed >>> 0) || 1,
     scenario: Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, payload.scenario) ? payload.scenario : "tarihi",
     profile: payload.profile === "vakif" ? "vakif" : "devlet",
-    challengerName: sanitizeLabel(payload.challengerName, "Kadir", 40),
-    challengerUni: sanitizeLabel(payload.challengerUni, "Ege Bilim Üniversitesi", 50),
+    challengerName: sanitizeLabel(payload.challengerName, "Player", 40),
+    challengerUni: sanitizeLabel(payload.challengerUni, "Aegean Science University", 50),
     targetTp: Number.isFinite(payload.targetTp) ? Math.max(0, Math.min(5000, Math.round(payload.targetTp))) : 800,
     mode: "sprint",
     ...(payload.gv === 2 ? { gv: 2 as const } : {}),
@@ -313,8 +337,8 @@ export function decodeChallengeHash(b64url: string): ChallengePayload | null {
       seed: rawSeed,
       scenario,
       profile,
-      challengerName: sanitizeLabel(o.challengerName, "Rakip", 40),
-      challengerUni: sanitizeLabel(o.challengerUni, "Rakip Üniversite", 50),
+      challengerName: sanitizeLabel(o.challengerName, "Rival", 40),
+      challengerUni: sanitizeLabel(o.challengerUni, "Rival University", 50),
       targetTp,
       mode: "sprint",
       ...(o.gv === 2 ? { gv: 2 as const } : {}),

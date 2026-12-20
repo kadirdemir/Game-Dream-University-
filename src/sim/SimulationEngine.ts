@@ -6,6 +6,8 @@ import {
   BUILDING_DEFS,
   ROLE_CONFIGS,
   SYNERGY_RULES,
+  STARTING_POPULATION,
+  V3_STUDENT_GROWTH,
   TERM_BALANCE,
   type BuildingId,
   type BuildingInstance,
@@ -43,7 +45,8 @@ import {
   type EventShowRecord,
   type QueuedFollowUp,
 } from "./EventVariety";
-import type { SwipeCategory } from "./SwipeDeck";
+import { swipeCardRole, type SwipeCategory } from "./SwipeDeck";
+import { CAMPUS_PLAYER_PLACEHOLDER, pickForeignUniversityName } from "./UniversityCatalog";
 import eventsData from "../data/events.json";
 import {
   COMBO_DEFS,
@@ -76,7 +79,11 @@ import {
 import {
   AI_RIVALS,
   SPRINT_MAX_TERMS,
+  YEARS4_MAX_TERMS,
+  isLimitedMode,
+  maxTermsForMode,
   computeRivalTpAtTick,
+  computeModeMedal,
   computeSprintMedal,
   decodeChallengeHash,
   encodeChallengeHash,
@@ -174,6 +181,8 @@ export interface CampusSavePayload {
   gv?: number;
   /** Current age (kademe) under the growth rules. */
   age?: number;
+  /** 3 = v3 starting budget. Missing on older saves. */
+  eco?: 3;
 }
 
 export interface VisualEventTrigger {
@@ -182,57 +191,58 @@ export interface VisualEventTrigger {
 }
 
 export const ROLE_META: Record<RoleId, { accent: string; cameraTier: 1 | 2 | 3; shortLabel: string; emoji: string }> = {
-  rektor: { accent: "#2c5f8a", cameraTier: 1, shortLabel: "Rektör", emoji: "🎓" },
-  dekan: { accent: "#7b4b94", cameraTier: 2, shortLabel: "Dekan", emoji: "🏛️" },
-  bolum: { accent: "#4a7c59", cameraTier: 2, shortLabel: "Bölüm Bşk.", emoji: "📚" },
-  profesor: { accent: "#b85d3b", cameraTier: 3, shortLabel: "Profesör", emoji: "🔬" },
-  ogrenci: { accent: "#d97706", cameraTier: 3, shortLabel: "Öğrenci", emoji: "🎒" },
-  genelsekreter: { accent: "#3b526b", cameraTier: 2, shortLabel: "Genel Sek.", emoji: "📋" },
-  oidb: { accent: "#0f766e", cameraTier: 2, shortLabel: "ÖİDB", emoji: "🗂️" },
-  sks: { accent: "#c2415c", cameraTier: 2, shortLabel: "SKS", emoji: "☕" },
-  strateji: { accent: "#4d6b3c", cameraTier: 2, shortLabel: "Strateji", emoji: "📊" },
-  yapi: { accent: "#8c5a2b", cameraTier: 2, shortLabel: "Yapı İşleri", emoji: "🏗️" },
+  rektor: { accent: "#2c5f8a", cameraTier: 1, shortLabel: "Rector", emoji: "🎓" },
+  dekan: { accent: "#7b4b94", cameraTier: 2, shortLabel: "Dean", emoji: "🏛️" },
+  bolum: { accent: "#4a7c59", cameraTier: 2, shortLabel: "Dept. Head", emoji: "📚" },
+  profesor: { accent: "#b85d3b", cameraTier: 3, shortLabel: "Professor", emoji: "🔬" },
+  ogrenci: { accent: "#d97706", cameraTier: 3, shortLabel: "Student", emoji: "🎒" },
+  genelsekreter: { accent: "#3b526b", cameraTier: 2, shortLabel: "Secretary", emoji: "📋" },
+  oidb: { accent: "#0f766e", cameraTier: 2, shortLabel: "Student Affairs", emoji: "🗂️" },
+  sks: { accent: "#c2415c", cameraTier: 2, shortLabel: "Student Life", emoji: "☕" },
+  strateji: { accent: "#4d6b3c", cameraTier: 2, shortLabel: "Strategy", emoji: "📊" },
+  yapi: { accent: "#8c5a2b", cameraTier: 2, shortLabel: "Facilities", emoji: "🏗️" },
 };
 
 export const SYNERGY_LORE: Record<string, { title: string; comboText: string; bonusText: string; hint: string; icon: string }> = {
   saatKulesi: {
-    title: "Saat Kulesi & Rektörlük",
-    comboText: "Derslik + Kule",
-    bonusText: "Akademik İtibar +4, Akreditasyon +2, Sanayi geliri ×1,03",
-    hint: "Bir Derslik bloğunun hemen yanına bir Kule yerleştir.",
+    title: "Clock Tower & Rectorate",
+    comboText: "Classroom + Tower",
+    bonusText: "Academic Reputation +4, Accreditation +2, Industry income ×1.03",
+    hint: "Place a Tower directly beside a Classroom block.",
     icon: "🕰️",
   },
   arastirmaEnstitusu: {
-    title: "Merkezi Araştırma Enstitüsü",
-    comboText: "Laboratuvar + Avlu",
-    bonusText: "Proje geliri ×1,25, Araştırma Çıktısı +5",
-    hint: "Bir Laboratuvar bloğunu bir Avlu / Meydan ile bitişik konumlandır.",
+    title: "Central Research Institute",
+    comboText: "Laboratory + Courtyard",
+    bonusText: "Project income ×1.25, Research Output +5",
+    hint: "Place a Laboratory block adjacent to a Courtyard / Plaza.",
     icon: "🧪",
   },
   yasamMerkezi: {
-    title: "Öğrenci Yaşam Merkezi",
-    comboText: "Yurt + Kafe",
-    bonusText: "SKS geliri ×1,15, Öğrenci Memnuniyeti +4",
-    hint: "Bir Öğrenci Yurdu ile bir Kafe / Yemekhane bloğunu yan yana getir.",
+    title: "Student Life Center",
+    comboText: "Dormitory + Cafe",
+    bonusText: "Student Life income ×1.15, Student Satisfaction +4",
+    hint: "Place a Student Dormitory next to a Cafe / Dining Hall block.",
     icon: "🏮",
   },
   senlikAmfisi: {
-    title: "Bahar Şenliği & Mezuniyet Alanı",
-    comboText: "Amfi + Avlu",
-    bonusText: "Öğrenci Memnuniyeti +3, İtibar +2, Personel +1, Şenlik efektleri",
-    hint: "Bir Amfi bloğunu bir Avlu / Meydan kenarına inşa et.",
+    title: "Spring Festival & Graduation Grounds",
+    comboText: "Amphitheater + Courtyard",
+    bonusText: "Student Satisfaction +3, Reputation +2, Staff +1, festival effects",
+    hint: "Build an Amphitheater block beside a Courtyard / Plaza.",
     icon: "🎉",
   },
   calismaKompleksi: {
-    title: "Akademik Çalışma Kompleksi",
-    comboText: "Kütüphane + Derslik",
-    bonusText: "Akreditasyon +3, Araştırma +2, Öğrenci Memnuniyeti +2",
-    hint: "Kütüphane ve Derslik bloklarını birbirine komşu yap.",
+    title: "Academic Study Complex",
+    comboText: "Library + Classroom",
+    bonusText: "Accreditation +3, Research +2, Student Satisfaction +2",
+    hint: "Place Library and Classroom blocks next to each other.",
     icon: "📖",
   },
 };
 
 const STORAGE_KEY = "hayalindeki_universite_save_v1";
+const STORAGE_BACKUP_KEY = "hayalindeki_universite_save_v1_backup";
 const CHALLENGE_STORAGE_KEY = "hayalindeki_universite_challenge_v1";
 const ALL_EVENTS = (eventsData as unknown as EventsFile).events;
 const MAX_HASH_LEN = 4096;
@@ -268,7 +278,7 @@ import { SWIPE_DECK, type SwipeCard } from "./SwipeDeck";
 
 export class SimulationEngine {
   public state: GameState;
-  public playerName = "Kadir";
+  public playerName = CAMPUS_PLAYER_PLACEHOLDER;
   public universityName: string;
   public scenario: ScenarioId = "tarihi";
   public activeRoleSlots: RoleId[] = ["rektor", "dekan"];
@@ -283,6 +293,8 @@ export class SimulationEngine {
   private uidCounter = 1;
   public mode: GameMode = "free";
   public sprintFinished = false;
+  /** 3 = v3 starting budget. Missing on old replays and challenge links, which keep the previous cash. */
+  public ecoVersion: 2 | 3 = 3;
   private pendingSprintFinish: { medal: SprintMedal; rank: number } | null = null;
   public activeChallenge: ChallengePayload | null = null;
   public sessionOrigin: "own" | "shared" | "challenge" | "champion" = "own";
@@ -336,6 +348,7 @@ export class SimulationEngine {
   private pendingSwipeCardId: string | null = null;
   private swipeShownThisTerm: Set<string> = new Set();
   private swipeLastCategories: SwipeCategory[] = [];
+  private swipeLastRole: RoleId | null = null;
 
   private undoStack: { buildings: ExtendedBuilding[]; cash: number }[] = [];
   private redoStack: { buildings: ExtendedBuilding[]; cash: number }[] = [];
@@ -361,7 +374,7 @@ export class SimulationEngine {
   public onWeatherChange?: (weather: WeatherKind) => void;
 
   constructor() {
-    this.universityName = "Ege Bilim Üniversitesi";
+    this.universityName = pickForeignUniversityName();
     this.characterProgress = this.createEmptyCharacterProgress();
     this.assignedCharacters = this.createDefaultAssignedCharacters();
     this.state = this.createInitialState("devlet");
@@ -405,17 +418,17 @@ export class SimulationEngine {
 
   /** Swaps the named RPG candidate for a role. Strictly preserves apSpentByRole so AP never resets! */
   public assignCharacter(roleId: RoleId, charId: string): { ok: boolean; message: string } {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "Şampiyon önizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
     if (!VALID_ROLE_IDS.has(roleId) || !VALID_CHARACTER_IDS.has(charId)) {
-      return { ok: false, message: "Geçersiz karakter veya rol." };
+      return { ok: false, message: "Invalid character or role." };
     }
     const char = getCharacterById(charId);
     if (!char || char.roleId !== roleId) {
-      return { ok: false, message: "Bu aday bu role atanamaz." };
+      return { ok: false, message: "This candidate cannot be assigned to this role." };
     }
     this.assignedCharacters[roleId] = char.id;
     this.recordAction({ term: this.state.tick, type: "assignChar", role: roleId, charId: char.id });
-    const msg = `👤 ${ROLE_CONFIGS.find((r) => r.id === roleId)?.name ?? "Yeni aday"} adayı göreve atandı.`;
+    const msg = `👤 ${ROLE_CONFIGS.find((r) => r.id === roleId)?.name ?? "New candidate"} candidate assigned.`;
     this.addLog(msg);
     this.onToast?.(msg, "info");
     this.saveToLocalStorage();
@@ -476,11 +489,11 @@ export class SimulationEngine {
   }
 
   private toggleRoleInSquadInner(roleId: RoleId): { ok: boolean; message: string } {
-    if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Geçersiz rol." };
+    if (!VALID_ROLE_IDS.has(roleId)) return { ok: false, message: "Invalid role." };
     const idx = this.activeRoleSlots.indexOf(roleId);
     if (idx !== -1) {
       if (this.activeRoleSlots.length <= 1) {
-        return { ok: false, message: "Kadroda en az 1 aktif rol bulunmalıdır." };
+        return { ok: false, message: "The squad must keep at least 1 active role." };
       }
       this.activeRoleSlots.splice(idx, 1);
       delete this.roleAP[roleId];
@@ -489,7 +502,7 @@ export class SimulationEngine {
       }
       this.saveToLocalStorage();
       this.onStateChange?.();
-      return { ok: true, message: `${ROLE_META[roleId].shortLabel} aktif kadrodan çıkarıldı (otonom moda geçti).` };
+      return { ok: true, message: `${ROLE_META[roleId].shortLabel} left the active squad (switched to autonomous mode).` };
     }
     const maxSlots = this.getMaxSlots();
     const remainingAp = Math.max(0, 2 - (this.apSpentByRole[roleId] ?? 0));
@@ -503,14 +516,14 @@ export class SimulationEngine {
       this.state.activeRole = roleId;
       this.saveToLocalStorage();
       this.onStateChange?.();
-      return { ok: true, message: `${ROLE_META[roleId].shortLabel}, ${ROLE_META[removed].shortLabel} yerine kadroya alındı (Kalan AP: ${remainingAp}/2).` };
+      return { ok: true, message: `${ROLE_META[roleId].shortLabel} joined the squad in place of ${ROLE_META[removed].shortLabel} (AP left: ${remainingAp}/2).` };
     }
     this.activeRoleSlots.push(roleId);
     this.roleAP[roleId] = remainingAp;
     this.state.activeRole = roleId;
     this.saveToLocalStorage();
     this.onStateChange?.();
-    return { ok: true, message: `${ROLE_META[roleId].shortLabel} aktif kadroya alındı (${this.activeRoleSlots.length}/${maxSlots}, AP: ${remainingAp}/2).` };
+    return { ok: true, message: `${ROLE_META[roleId].shortLabel} joined the active squad (${this.activeRoleSlots.length}/${maxSlots}, AP: ${remainingAp}/2).` };
   }
 
   public getSeason(tick = this.state.tick): Season {
@@ -519,7 +532,7 @@ export class SimulationEngine {
   }
 
   public getSeasonLabel(season = this.getSeason()): string {
-    return season === "guz" ? "Güz" : season === "bahar" ? "Bahar" : "Yaz";
+    return season === "guz" ? "Fall" : season === "bahar" ? "Spring" : "Summer";
   }
 
   public getRoleConfig(roleId = this.state.activeRole): RoleConfig {
@@ -536,6 +549,10 @@ export class SimulationEngine {
       bursShare: number;
       startKpis: Kpis;
     };
+    const pop = STARTING_POPULATION[profile];
+    // v3 campuses open small. Old Sprint replays and old saves keep the legacy headcount.
+    const v3Start = this.ecoVersion >= 3;
+    const faculty = v3Start ? pop.v3Faculty : pop.startFaculty;
     return {
       version: 1,
       profile,
@@ -543,10 +560,10 @@ export class SimulationEngine {
       year: 1,
       level: 1,
       activeRole: "rektor",
-      quota: p.startQuota,
-      enrolled: Math.round(p.startQuota * 0.94),
-      faculty: p.startFaculty,
-      adminStaff: Math.round(p.startFaculty * 0.55),
+      quota: pop.startQuota,
+      enrolled: v3Start ? pop.v3Enrolled : Math.round(pop.startQuota * pop.enrolledRatio),
+      faculty,
+      adminStaff: Math.round(faculty * pop.adminRatio),
       cash: p.startCash,
       treasury: p.startTreasury,
       rdShare: p.rdShare,
@@ -563,7 +580,7 @@ export class SimulationEngine {
       lastRescueTick: -10,
       hiringFreezeUntilTick: 0,
       roleProgress: {},
-      log: [{ tick: 1, text: "Yeni akademik yıl başladı. Kampüsünüz öğrencilerini bekliyor!" }],
+      log: [{ tick: 1, text: "A new academic year has begun. Your campus is waiting for its students!" }],
     };
   }
 
@@ -578,13 +595,16 @@ export class SimulationEngine {
     sessionOrigin?: "own" | "shared" | "challenge" | "champion";
     /** Replay of an older Sprint bundle: use the old multi-building starter and old level rule. */
     legacyGrowth?: boolean;
+    /** Old Sprint replays and challenge links keep the previous starting budget. */
+    legacyEco?: boolean;
   }): void {
     this.growthLegacy = Boolean(opts.legacyGrowth);
     this.legacyStarterForReplay = Boolean(opts.legacyGrowth);
+    this.ecoVersion = opts.legacyEco ? 2 : 3;
     this.persistEnabled = true;
-    this.playerName = safeStr(opts.playerName, "Kadir", 40);
+    this.playerName = safeStr(opts.playerName, CAMPUS_PLAYER_PLACEHOLDER, 40);
     this.scenario = Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, opts.scenario) ? opts.scenario : "tarihi";
-    this.mode = opts.mode === "sprint" ? "sprint" : "free";
+    this.mode = opts.mode === "sprint" ? "sprint" : opts.mode === "years4" ? "years4" : "free";
     this.seed = typeof opts.seed === "number" && Number.isFinite(opts.seed) && opts.seed > 0 ? (opts.seed >>> 0) : getDailySprintSeed();
     this.rng = new SeededRng(this.seed);
     this.uidCounter = 1;
@@ -592,14 +612,18 @@ export class SimulationEngine {
     this.activeChallenge = opts.challenge ?? null;
     this.sessionOrigin = opts.sessionOrigin ?? (this.activeChallenge ? "challenge" : "own");
     if (this.sessionOrigin !== "shared") this.eventRulesVersion = EVENT_RULES_V2;
-    this.resetWithProfile(opts.profile, opts.universityName ? safeStr(opts.universityName, "Ege Bilim Üniversitesi", 60) : undefined);
+    this.resetWithProfile(opts.profile, opts.universityName ? safeStr(opts.universityName, pickForeignUniversityName(), 64) : undefined);
   }
 
   public resetWithProfile(profile: ProfileId, customName?: string): void {
-    this.universityName = customName ?? (profile === "devlet" ? "Ege Bilim Üniversitesi" : "Anadolu Vakıf Üniversitesi");
+    this.universityName = customName ?? pickForeignUniversityName();
     this.state = this.createInitialState(profile);
     const sc = SCENARIO_DEFS[this.scenario];
     this.state.cash = Math.round((this.state.cash + sc.cashBonus) * 10) / 10;
+    if (this.ecoVersion >= 3) {
+      // v3: public 100 → 150, private 85 → 120. Old Sprint replays keep the previous cash.
+      this.state.cash = Math.round((this.state.cash + (profile === "vakif" ? 35 : 50)) * 10) / 10;
+    }
     for (const [k, v] of Object.entries(sc.kpiBonus)) {
       const key = k as KpiKey;
       this.state.kpis[key] = Math.round(clamp(this.state.kpis[key] + (v ?? 0), 0, 100));
@@ -664,6 +688,7 @@ export class SimulationEngine {
     this.swipeLastCategories = [];
     this.swipeRecent = [];
     this.swipeLastCategory = null;
+    this.swipeLastRole = null;
     this.swipeCount = 0;
   }
 
@@ -754,7 +779,7 @@ export class SimulationEngine {
     for (const ev of picked) this.applyBigCampusEvent(ev);
   }
 
-  /** Budget guard floors (MB): buildings never push cash below 0; paid role actions may use a small -10 MB overdraft. */
+  /** Budget guard floors (MB): buildings never push cash below 0; paid role actions may use a small -10 overdraft. */
   public static readonly BUILD_CASH_FLOOR = 0;
   public static readonly ACTION_CASH_FLOOR = -10;
   public emergencyRescueCooldownUntil = 0;
@@ -771,16 +796,16 @@ export class SimulationEngine {
   public getRoleActionCost(roleId: RoleId, actionId: string): number {
     const fixed = SimulationEngine.ROLE_ACTION_COSTS[roleId + ":" + actionId];
     if (fixed !== undefined) return fixed;
-    // Bölüm actions: the first two branches are free, the rest cost 1 MB
+    // Bölüm actions: the first two branches are free, the rest cost 1
     if (roleId === "bolum") return actionId === "yuk" || actionId === "kont" ? 0 : 1;
-    // SKS: the third branch (şenlik) costs 2.5 MB
+    // SKS: the third branch (şenlik) costs 2.5
     if (roleId === "sks") return actionId === "yemek" || actionId === "burs" ? 0 : 2.5;
     return 0;
   }
 
   private insufficientBudgetMessage(cost: number): string {
-    const f = (n: number) => (Math.round(n * 10) / 10).toLocaleString("tr-TR");
-    return "Yetersiz bütçe! Gerekli: " + f(cost) + " MB, Kasa: " + f(this.state.cash) + " MB — Dönem ilerletip gelir topla veya bütçe aksiyonu kullan.";
+    const f = (n: number) => (Math.round(n * 10) / 10).toLocaleString("en-US");
+    return "Insufficient budget! Needed: " + f(cost) + ", Cash: " + f(this.state.cash) + " — Advance the term to collect income or use a budget action.";
   }
 
   /**
@@ -929,10 +954,10 @@ export class SimulationEngine {
     const cells = this.getOccupiedCells(x, z, type, rotation);
     for (const [cx, cz] of cells) {
       if (cx < GRID_MIN || cx > GRID_MAX || cz < GRID_MIN || cz > GRID_MAX) {
-        return { ok: false, reason: "Ada sınırları dışında" };
+        return { ok: false, reason: "Outside island bounds" };
       }
       if (SCENARIO_DEFS[this.scenario].coastalRowBlocked && cz >= GRID_MAX) {
-        return { ok: false, reason: "Sahil şeridine bina inşa edilemez" };
+        return { ok: false, reason: "Buildings cannot be placed on the shoreline" };
       }
     }
     const occupied = new Set<string>();
@@ -943,18 +968,18 @@ export class SimulationEngine {
     }
     for (const [cx, cz] of cells) {
       if (occupied.has(`${cx},${cz}`)) {
-        return { ok: false, reason: "Bu alan dolu" };
+        return { ok: false, reason: "This space is occupied" };
       }
     }
     if (!this.growthLegacy) {
       if (!this.isBuildingTypeUnlocked(type)) {
-        return { ok: false, reason: `🔒 ${TYPE_TR[type]} Kademe ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}) ile açılır.` };
+        return { ok: false, reason: `🔒 ${TYPE_TR[type]} unlocks at Age ${unlockAgeOfType(type)} (${ageName(unlockAgeOfType(type))}).` };
       }
       const unlocked = this.getUnlockedLots();
       for (const [cx, cz] of cells) {
         const lot = lotIdAtCell(cx, cz);
         if (lot === null || !unlocked.has(lot)) {
-          return { ok: false, reason: lot === null ? "Ada sınırları dışında" : `🔒 Bu arazi henüz açılmadı (Kademe ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
+          return { ok: false, reason: lot === null ? "Outside island bounds" : `🔒 This land is not open yet (Age ${unlockAgeOfLot(lot)}: ${ageName(unlockAgeOfLot(lot))}).` };
         }
       }
     }
@@ -989,7 +1014,7 @@ export class SimulationEngine {
 
   public lockedLotMessage(lotId: number): string {
     const ua = unlockAgeOfLot(lotId);
-    return "🔒 Bu arazi henüz açılmadı. Kademe " + ua + " (" + ageName(ua) + ") ile açılır.";
+    return "🔒 This land is not open yet. It unlocks at Age " + ua + " (" + ageName(ua) + ").";
   }
 
   public isBuildingTypeUnlocked(type: BuildingId): boolean {
@@ -1016,10 +1041,10 @@ export class SimulationEngine {
     const req = AGE_REQUIREMENTS.find((r) => r.to === this.age + 1)!;
     const avg = (this.state.kpis.AI + this.state.kpis.AK + this.state.kpis.AC + this.state.kpis.OM) / 4;
     const items = [
-      { label: "Öğrenci", have: this.state.enrolled, need: req.students },
-      { label: "Prestij (İtibar)", have: this.state.kpis.AI, need: req.prestige },
-      { label: "Bina", have: this.buildings.length, need: req.buildings },
-      { label: "Gösterge ort.", have: Math.round(avg), need: req.avgKpi },
+      { label: "Students", have: this.state.enrolled, need: req.students },
+      { label: "Prestige (Reputation)", have: this.state.kpis.AI, need: req.prestige },
+      { label: "Buildings", have: this.buildings.length, need: req.buildings },
+      { label: "KPI average", have: Math.round(avg), need: req.avgKpi },
     ].map((i) => ({ ...i, ok: i.have >= i.need }));
     return { current: this.age, next: req.to, name: ageName(req.to), items, ready: items.every((i) => i.ok) };
   }
@@ -1045,7 +1070,7 @@ export class SimulationEngine {
         newTypes: [...def.newTypes],
         upgrades: [...def.upgrades],
       };
-      this.addLog(`🏛️ Kademe ${this.age} · ${def.name}: yeni çağ başladı.`);
+      this.addLog(`🏛️ Age ${this.age} · ${def.name}: a new age has begun.`);
       this.pendingAgeAdvance = info;
     }
   }
@@ -1101,8 +1126,8 @@ export class SimulationEngine {
   }
 
   public placeBuilding(type: BuildingId, x: number, z: number, rotation: number): { ok: boolean; building?: ExtendedBuilding; reason?: string } {
-    if (this.sessionOrigin === "champion") return { ok: false, reason: "Şampiyon önizlemesi salt okunurdur." };
-    if (this.bankrupt) return { ok: false, reason: "Mali Kayyum döneminde yeni bina inşa edilemez — kırmızı banttaki 🛟 Acil Ödenek ile kasayı toparlayın." };
+    if (this.sessionOrigin === "champion") return { ok: false, reason: "Champion preview is read-only." };
+    if (this.bankrupt) return { ok: false, reason: "New buildings cannot be placed during fiscal receivership — restore cash with the 🛟 Emergency Grant on the red banner." };
     const check = this.canPlace(type, x, z, rotation);
     if (!check.ok) return { ok: false, reason: check.reason };
 
@@ -1296,12 +1321,14 @@ export class SimulationEngine {
           lastCategories: this.swipeLastCategories,
           shownThisTerm: this.swipeShownThisTerm,
           rng: this.eventRng,
+          lastRole: this.swipeLastRole,
         });
     this.swipeRecent.push(card.id);
     if (this.swipeRecent.length > 24) this.swipeRecent.shift();
     this.swipeLastCategory = card.category;
     this.swipeLastCategories.push(card.category);
     if (this.swipeLastCategories.length > 4) this.swipeLastCategories.shift();
+    this.swipeLastRole = swipeCardRole(card);
     this.swipeShownThisTerm.add(card.id);
     this.pendingSwipeCardId = card.id;
     return card;
@@ -1319,6 +1346,11 @@ export class SimulationEngine {
       const varied = pool.filter((c) => c.category !== this.swipeLastCategory);
       if (varied.length > 0) pool = varied;
     }
+    // Rescue cards stay available even when the previous card was also Strategy.
+    if (this.swipeLastRole && this.state.cash >= 12) {
+      const rotated = pool.filter((c) => swipeCardRole(c) !== this.swipeLastRole);
+      if (rotated.length > 0) pool = rotated;
+    }
     if (pool.length === 0) pool = this.growthDeck().filter((c) => !c.rescue);
     return pool[Math.floor(Math.random() * pool.length)];
   }
@@ -1332,7 +1364,7 @@ export class SimulationEngine {
     termAdvanced: boolean;
   } {
     if (this.sessionOrigin === "champion" || (this.sessionOrigin === "shared" && !this.replayingSwipe)) {
-      return { ok: false, summary: "Önizleme kampüsünde kart oynanamaz.", built: null, termAdvanced: false };
+      return { ok: false, summary: "Cards cannot be played on a preview campus.", built: null, termAdvanced: false };
     }
     this.swipeDepth++;
     try {
@@ -1357,20 +1389,20 @@ export class SimulationEngine {
 
     if (choice.buildId && !this.isBuildingTypeUnlocked(choice.buildId)) {
       const ua = unlockAgeOfType(choice.buildId);
-      buildFailed = "🔒 " + TYPE_TR[choice.buildId] + " Kademe " + ua + " (" + ageName(ua) + ") ile açılır; bina kurulmadı";
+      buildFailed = "🔒 " + TYPE_TR[choice.buildId] + " unlocks at Age " + ua + " (" + ageName(ua) + "); the building was not placed";
     } else if (choice.buildId) {
       const tile = this.findBestAutoBuildTile(choice.buildId);
       if (tile) {
         const res = this.placeBuilding(choice.buildId, tile.x, tile.z, tile.rotation);
         if (res.ok) {
           built = choice.buildId;
-          parts.push("🏗️ " + (built === "kule" ? "Rektörlük (İdari Bina)" : BUILDING_DEFS[built].name) + " kuruldu");
-          parts.push("-" + BUILDING_DEFS[built].cost + " MB");
+          parts.push("🏗️ " + (built === "kule" ? "Rectorate (Admin Building)" : BUILDING_DEFS[built].name) + " built");
+          parts.push("-" + BUILDING_DEFS[built].cost + "");
         } else {
           buildFailed = res.reason;
         }
       } else {
-        buildFailed = "Kampüste uygun boş alan yok";
+        buildFailed = "No suitable empty space on campus";
       }
       if (!built && buildFailed) parts.push("⚠️ " + buildFailed);
     }
@@ -1378,17 +1410,17 @@ export class SimulationEngine {
     const cashDelta = e.budget ?? 0;
     if (cashDelta !== 0) {
       this.state.cash = Math.round((this.state.cash + cashDelta) * 10) / 10;
-      parts.push((cashDelta > 0 ? "+" : "") + cashDelta + " MB");
+      parts.push((cashDelta > 0 ? "+" : "") + cashDelta + "");
     }
     const applyKpi = (key: KpiKey, v: number | undefined, label: string) => {
       if (!v) return;
       this.state.kpis[key] = Math.round(clamp(this.state.kpis[key] + v, 0, 100));
       parts.push((v > 0 ? "+" : "") + v + " " + label);
     };
-    applyKpi("AK", e.academic, "Akademik");
-    applyKpi("OM", e.satisfaction, "Memnuniyet");
-    applyKpi("AI", e.reputation, "İtibar");
-    applyKpi("AC", e.research, "Araştırma");
+    applyKpi("AK", e.academic, "Academic");
+    applyKpi("OM", e.satisfaction, "Satisfaction");
+    applyKpi("AI", e.reputation, "Reputation");
+    applyKpi("AC", e.research, "Research");
 
     this.swipeCount++;
     this.pendingSwipeCardId = null;
@@ -1614,7 +1646,7 @@ export class SimulationEngine {
     else this.state.negativeCashTerms = 0;
     this.state.supervision = this.state.negativeCashTerms >= TERM_BALANCE.crisis.supervisionTerms;
 
-    // Rapid-expansion / deep-debt bankruptcy: cash < -20 MB for 3 consecutive terms, or cash <= -45 MB
+    // Rapid-expansion / deep-debt bankruptcy: cash < -20 for 3 consecutive terms, or cash <= -45
     if (this.state.cash < -20) this.deepDeficitTerms++;
     else this.deepDeficitTerms = 0;
     if (!this.bankrupt && (this.deepDeficitTerms >= 3 || this.state.cash <= -45)) {
@@ -1622,14 +1654,14 @@ export class SimulationEngine {
       this.state.supervision = true;
       this.state.kpis.MS = Math.round(clamp(this.state.kpis.MS - 15, 0, 100));
       this.state.kpis.AI = Math.round(clamp(this.state.kpis.AI - 8, 0, 100));
-      this.addLog("Mali Kayyum: Üniversite iflas eşiğini aştı. Yeni yatırımlar kısıtlandı; toparlanma için mali disiplin gerekiyor.");
-      this.onToast?.("⚠️ Mali Kayyum / İflas: kasa derin açıkta. Yatırımlar kısıtlandı.", "warn");
-      this.onVisualEvent?.({ kind: "crisis", label: "Mali Kayyum" });
+      this.addLog("Fiscal receivership: the university crossed the bankruptcy threshold. New investments are restricted; recovery needs fiscal discipline.");
+      this.onToast?.("⚠️ Fiscal receivership / Bankruptcy: cash is deeply negative. Investments are restricted.", "warn");
+      this.onVisualEvent?.({ kind: "crisis", label: "Fiscal receivership" });
     } else if (this.bankrupt && this.state.cash >= 0) {
       this.bankrupt = false;
       this.deepDeficitTerms = 0;
-      this.addLog("Mali Kayyum kalktı: kasa yeniden pozitif.");
-      this.onToast?.("✅ Mali Kayyum kalktı: kasa yeniden pozitif.", "success");
+      this.addLog("Fiscal receivership lifted: cash is positive again.");
+      this.onToast?.("✅ Fiscal receivership lifted: cash is positive again.", "success");
     }
 
     let studentCap = 0;
@@ -1695,6 +1727,20 @@ export class SimulationEngine {
       }
     }
 
+    // v3: every term, if the campus is not overcrowded, close 25% of the gap toward
+    // min(quota, capacity × 1.05). Applied after the existing fall intake so the
+    // approved measurement still holds. Old saves (eco 2) skip this.
+    if (this.ecoVersion >= 3 && !isSevereCrowd) {
+      const loadNow = this.state.enrolled / effectiveCap;
+      const ratioNow = this.state.enrolled / Math.max(1, this.state.faculty);
+      const overcrowded = loadNow > 1.15 || ratioNow > TERM_BALANCE.ratioCrisis;
+      if (!overcrowded) {
+        const target = Math.min(this.state.quota, effectiveCap * 1.05);
+        const gap = target - this.state.enrolled;
+        if (gap > 0) this.state.enrolled += Math.round(gap * V3_STUDENT_GROWTH);
+      }
+    }
+
     // Process delayed event effects
     const due = this.delayedQueue.filter((d) => d.dueTick <= this.state.tick + 1);
     this.delayedQueue = this.delayedQueue.filter((d) => d.dueTick > this.state.tick + 1);
@@ -1750,25 +1796,27 @@ export class SimulationEngine {
     }
     if (playerEntry) this.lastPlayerRank = playerEntry.rank;
 
-    // 10-Term Sprint completion check
-    if (this.mode === "sprint" && !this.sprintFinished && this.state.tick > SPRINT_MAX_TERMS) {
+    // Limited-run completion: old 10-term Sprint links, and the new 4-year (8-term) mode.
+    const termCap = maxTermsForMode(this.mode);
+    if (termCap && !this.sprintFinished && this.state.tick > termCap) {
       this.sprintFinished = true;
-      const medal = computeSprintMedal(this.scoreBreakdown.totalScore);
+      const medal = computeModeMedal(this.scoreBreakdown.totalScore, this.mode);
       const finalRank = playerEntry?.rank ?? 1;
-      this.addLog(`🏁 10 Dönemlik Sprint tamamlandı! Final: ${this.scoreBreakdown.totalScore} TP (${medal.emoji} ${medal.label}, #${finalRank}/${board.length}).`);
+      const label = this.mode === "years4" ? "4-year program" : "10-term Sprint";
+      this.addLog(`🏁 ${label} complete. Final: ${this.scoreBreakdown.totalScore} TP (${medal.emoji} ${medal.label}, #${finalRank}/${board.length}).`);
       // Notify after the term is fully processed (big campus events of the new term can still
       // change the score), so the auto-submitted sprint score matches the replayed score.
       this.pendingSprintFinish = { medal: medal.tier, rank: finalRank };
     }
 
-    this.addLog(`${this.state.year}. Yıl ${this.getSeasonLabel(newSeason)} dönemi başladı (Net: ${fin.net >= 0 ? "+" : ""}${fin.net} MB).`);
+    this.addLog(`Year ${this.state.year} ${this.getSeasonLabel(newSeason)} term began (Net: ${fin.net >= 0 ? "+" : ""}${fin.net}).`);
 
     if (newSeason === "bahar" && this.state.activeSynergies["senlikAmfisi"]) {
-      this.onVisualEvent?.({ kind: "festival", label: "Bahar Şenliği başladı!" });
+      this.onVisualEvent?.({ kind: "festival", label: "Spring Festival has begun!" });
     } else if (newSeason === "yaz") {
-      this.onVisualEvent?.({ kind: "graduation", label: "Mezuniyet Töreni — Kep Atma!" });
+      this.onVisualEvent?.({ kind: "graduation", label: "Graduation Ceremony — Cap Toss!" });
     } else {
-      this.onVisualEvent?.({ kind: "bell", label: "Yeni dönem ders zili çaldı" });
+      this.onVisualEvent?.({ kind: "bell", label: "The new-term class bell rang" });
     }
 
     const wRoll = this.rng.next();
@@ -1789,7 +1837,10 @@ export class SimulationEngine {
       const fin = this.pendingSprintFinish;
       this.pendingSprintFinish = null;
       this.recomputeDerivedMetrics();
-      this.onSprintFinish?.(this.scoreBreakdown.totalScore, fin.medal, fin.rank);
+      // Card swipes record their replay action after advanceTerm returns. Submitting in a
+      // microtask lets that last swipe land in the replay log before the score is sent.
+      const tp = this.scoreBreakdown.totalScore;
+      queueMicrotask(() => this.onSprintFinish?.(tp, fin.medal, fin.rank));
     }
     this.saveToLocalStorage();
     this.onStateChange?.();
@@ -1799,12 +1850,12 @@ export class SimulationEngine {
     return Math.max(0, this.emergencyRescueCooldownUntil - this.state.tick);
   }
 
-  /** YÖK / Mütevelli emergency rescue package: +50 MB (at least back to +5 MB), clears Mali Kayyum, MS -8 / AI -5, 4-term cooldown. */
+  /** YÖK / Mütevelli emergency rescue package: +50 (at least back to +5), clears Mali Kayyum, MS -8 / AI -5, 4-term cooldown. */
   public requestEmergencyRescue(): { ok: boolean; message: string } {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "Şampiyon önizlemesi salt okunurdur." };
-    if (!this.bankrupt) return { ok: false, message: "Acil ödenek yalnızca Mali Kayyum döneminde kullanılabilir." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
+    if (!this.bankrupt) return { ok: false, message: "The emergency grant is available only during fiscal receivership." };
     const cd = this.getEmergencyRescueCooldown();
-    if (cd > 0) return { ok: false, message: "Acil ödenek " + cd + " dönem sonra tekrar kullanılabilir." };
+    if (cd > 0) return { ok: false, message: "The emergency grant can be used again in " + cd + " terms." };
     const before = this.state.cash;
     let after = Math.round((before + 50) * 10) / 10;
     if (after < 5) after = 5;
@@ -1818,7 +1869,7 @@ export class SimulationEngine {
     this.state.kpis.AI = Math.round(clamp(this.state.kpis.AI - 5, 0, 100));
     this.recordAction({ term: this.state.tick, type: "emergencyBailout" });
     const granted = Math.round((after - before) * 10) / 10;
-    const msg = "🛟 Acil Ödenek alındı (+" + granted.toLocaleString("tr-TR") + " MB). Mali Kayyum kalktı; MS -8, AI -5. Yeni dönem gelirleriyle toparlanmaya devam edin.";
+    const msg = "🛟 Emergency grant received (+" + granted.toLocaleString("en-US") + "). Fiscal receivership lifted; MS -8, AI -5. Keep recovering with next term's income.";
     this.addLog(msg);
     this.recomputeDerivedMetrics();
     this.saveToLocalStorage();
@@ -1838,7 +1889,7 @@ export class SimulationEngine {
       if (this.activeRoleSlots.length < maxSlots) {
         this.activeRoleSlots.push(roleId);
         this.roleAP[roleId] = remAp;
-        squadNotice = `✅ ${cfg.name} kadroya alındı.`;
+        squadNotice = `✅ ${cfg.name} joined the squad.`;
       } else {
         // Auto-swap out the least-useful non-Rector role (prefer 0 AP remaining, else oldest non-Rector)
         const nonRector = this.activeRoleSlots.filter((r) => r !== "rektor");
@@ -1853,7 +1904,7 @@ export class SimulationEngine {
         }
         this.activeRoleSlots.push(roleId);
         this.roleAP[roleId] = remAp;
-        squadNotice = `🔄 ${cfg.name} kadroya alındı.`;
+        squadNotice = `🔄 ${cfg.name} joined the squad.`;
       }
     }
     if (alreadyActive && !squadNotice) return;
@@ -1866,29 +1917,29 @@ export class SimulationEngine {
   }
 
   public performRoleAction(actionId: string): { ok: boolean; message: string } {
-    if (this.sessionOrigin === "champion") return { ok: false, message: "Şampiyon önizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { ok: false, message: "Champion preview is read-only." };
     const role = this.getRoleConfig();
     const action = role.actions.find((a) => a.id === actionId);
-    if (!action) return { ok: false, message: "Aksiyon bulunamadı" };
+    if (!action) return { ok: false, message: "Action not found" };
 
     const key = `${role.id}:${action.id}`;
     const readyAt = this.roleActionCooldowns[key] ?? 0;
     if (this.state.tick < readyAt) {
-      return { ok: false, message: `Bu aksiyon ${readyAt - this.state.tick} dönem sonra tekrar hazır.` };
+      return { ok: false, message: `This action is ready again in ${readyAt - this.state.tick} terms.` };
     }
 
     if (!this.isRoleInSquad(role.id)) {
-      return { ok: false, message: `${role.name} aktif kadroda değil. Önce "Kadroya Al" ile slota ekleyin.` };
+      return { ok: false, message: `${role.name} is not in the active squad. Add them to a slot with "Add to Squad" first.` };
     }
     const apLeft = this.getRoleAP(role.id);
     if (apLeft <= 0) {
-      return { ok: false, message: `${role.name} bu dönem tüm Eylem Puanlarını (2/2 AP) kullandı.` };
+      return { ok: false, message: `${role.name} has used all Action Points this term (2/2 AP).` };
     }
     if (this.isActionLockedByOvercrowding(role.id, action.id)) {
       const ratio = (this.state.enrolled / Math.max(1, this.state.faculty)).toFixed(1);
       return {
         ok: false,
-        message: `⚠️ Aşırı kalabalık kilidi (${ratio}:1 > 35:1)! Kontenjan/kayıt artıran aksiyonlar kilitli; önce akademisyen kadrosu artırın.`,
+        message: `⚠️ Overcrowding lock (${ratio}:1 > 35:1)! Quota and enrollment actions are locked; increase faculty first.`,
       };
     }
     const actionCost = this.getRoleActionCost(role.id, action.id);
@@ -1913,7 +1964,7 @@ export class SimulationEngine {
     this.lastInvestmentTick = this.state.tick;
     this.termRolesActed.add(role.id);
 
-    let msg = `${role.name}: ${action.label} uygulandı.`;
+    let msg = `${role.name}: ${action.label} applied.`;
     let positiveKpiGain = 0;
     const addCash = (d: number) => {
       const scaled = d > 0 ? d * totalMult : d;
@@ -1927,56 +1978,56 @@ export class SimulationEngine {
 
     switch (role.id) {
       case "rektor":
-        if (action.id === "butce") { addKpi("MS", 4); addKpi("PM", 1); msg = "Yıllık bütçe onaylandı (MS +4, PM +1)."; }
-        else if (action.id === "kadro") { this.state.faculty += 6; this.state.adminStaff = Math.round(this.state.faculty * 0.55); addCash(-4); addKpi("AK", 3); msg = "Yeni akademisyen kadroları tahsis edildi (+6 Akad., -4 MB, AK +3)."; }
-        else if (action.id === "oncelik") { addKpi("AI", 4); addKpi("AC", 2); addCash(-2); msg = "Stratejik öncelik paketi ilan edildi (AI +4, AC +2, -2 MB)."; }
-        else { addCash(12); addKpi("PM", -2); addKpi("OM", -1); msg = "Acil kriz paketi açıldı (+12 MB, PM -2, OM -1)."; }
+        if (action.id === "butce") { addKpi("MS", 4); addKpi("PM", 1); msg = "Annual budget approved (MS +4, PM +1)."; }
+        else if (action.id === "kadro") { this.state.faculty += 6; this.state.adminStaff = Math.round(this.state.faculty * 0.55); addCash(-4); addKpi("AK", 3); msg = "New faculty posts allocated (+6 Faculty, -4, AK +3)."; }
+        else if (action.id === "oncelik") { addKpi("AI", 4); addKpi("AC", 2); addCash(-2); msg = "Strategic priority package announced (AI +4, AC +2, -2)."; }
+        else { addCash(12); addKpi("PM", -2); addKpi("OM", -1); msg = "Emergency crisis package opened (+12, PM -2, OM -1)."; }
         break;
       case "dekan":
-        if (action.id === "pay") { addCash(-3); addKpi("PM", 4); addKpi("AK", 2); msg = "Fakülte bütçe payı bölümlere dağıtıldı (-3 MB, PM +4, AK +2)."; }
-        else if (action.id === "akred") { addCash(-2.5); addKpi("AK", 5); addKpi("AI", 2); msg = "Program akreditasyonu başvurusu yapıldı (-2.5 MB, AK +5, AI +2)."; }
-        else if (action.id === "kadroTalep") { this.state.faculty += 3; this.state.adminStaff = Math.round(this.state.faculty * 0.55); addCash(-2); addKpi("AK", 2); addKpi("OM", 1); msg = "Öğretim üyesi talebi karşılandı (+3 Akad., -2 MB, AK +2, OM +1)."; }
-        else { addCash(1.5); addKpi("AI", 3); addKpi("AC", 2); msg = `Dekanlık: ${action.label} (AI +3, AC +2, +1.5 MB).`; }
+        if (action.id === "pay") { addCash(-3); addKpi("PM", 4); addKpi("AK", 2); msg = "Faculty budget share distributed to departments (-3, PM +4, AK +2)."; }
+        else if (action.id === "akred") { addCash(-2.5); addKpi("AK", 5); addKpi("AI", 2); msg = "Program accreditation application submitted (-2.5, AK +5, AI +2)."; }
+        else if (action.id === "kadroTalep") { this.state.faculty += 3; this.state.adminStaff = Math.round(this.state.faculty * 0.55); addCash(-2); addKpi("AK", 2); addKpi("OM", 1); msg = "Teaching-staff request fulfilled (+3 Faculty, -2, AK +2, OM +1)."; }
+        else { addCash(1.5); addKpi("AI", 3); addKpi("AC", 2); msg = `Dean's office: ${action.label} (AI +3, AC +2, +1.5).`; }
         break;
       case "bolum":
-        if (action.id === "yuk") { addKpi("PM", 4); addKpi("AK", 1); msg = "Ders yükü dengelendi (PM +4, AK +1)."; }
-        else if (action.id === "kont") { this.state.quota += 120; addKpi("MS", 2); addKpi("OM", -1); msg = "Bölüm kontenjan önerisi sunuldu (+120 Kontenjan, MS +2, OM -1)."; }
-        else { addKpi("AK", 3); addKpi("AC", 2); addCash(-1); msg = `Bölüm girişimi: ${action.label} (AK +3, AC +2, -1 MB).`; }
+        if (action.id === "yuk") { addKpi("PM", 4); addKpi("AK", 1); msg = "Teaching load balanced (PM +4, AK +1)."; }
+        else if (action.id === "kont") { this.state.quota += 120; addKpi("MS", 2); addKpi("OM", -1); msg = "Department quota proposal submitted (+120 Quota, MS +2, OM -1)."; }
+        else { addKpi("AK", 3); addKpi("AC", 2); addCash(-1); msg = `Department initiative: ${action.label} (AK +3, AC +2, -1).`; }
         break;
       case "profesor":
-        if (action.id === "bap") { addCash(3.0); addKpi("AC", 3); msg = "BAP projesi kabul edildi (+3.0 MB, AC +3)."; }
-        else if (action.id === "tubitak") { addCash(5.5); addKpi("AC", 5); addKpi("AI", 2); addKpi("PM", -1); msg = "TÜBİTAK / AB dış fonlu proje kazanıldı (+5.5 MB, AC +5, AI +2, PM -1)."; }
-        else { addKpi("AI", 4); addKpi("AK", 2); msg = "Q1 dergide nitelikli yayın üretildi (AI +4, AK +2)."; }
+        if (action.id === "bap") { addCash(3.0); addKpi("AC", 3); msg = "Internal research project accepted (+3.0, AC +3)."; }
+        else if (action.id === "tubitak") { addCash(5.5); addKpi("AC", 5); addKpi("AI", 2); addKpi("PM", -1); msg = "National / EU externally funded project won (+5.5, AC +5, AI +2, PM -1)."; }
+        else { addKpi("AI", 4); addKpi("AK", 2); msg = "Quality paper published in a Q1 journal (AI +4, AK +2)."; }
         break;
       case "ogrenci":
-        if (action.id === "talep") { addKpi("OM", 4); addKpi("PM", -1); msg = "Öğrenci talep gündemi Senato'ya taşındı (OM +4, PM -1)."; }
-        else if (action.id === "kulup") { addCash(-1.5); addKpi("OM", 5); addKpi("AI", 1); msg = "Kulüp ve kampüs etkinliği düzenlendi (OM +5, AI +1, -1.5 MB)."; }
-        else { addKpi("AK", 3); addKpi("OM", 2); msg = "Öğrenci geri bildirim anketi raporlandı (AK +3, OM +2)."; }
+        if (action.id === "talep") { addKpi("OM", 4); addKpi("PM", -1); msg = "Student request agenda taken to the Senate (OM +4, PM -1)."; }
+        else if (action.id === "kulup") { addCash(-1.5); addKpi("OM", 5); addKpi("AI", 1); msg = "Club and campus event held (OM +5, AI +1, -1.5)."; }
+        else { addKpi("AK", 3); addKpi("OM", 2); msg = "Student feedback survey reported (AK +3, OM +2)."; }
         break;
       case "genelsekreter":
-        if (action.id === "idari") { addKpi("PM", 4); addCash(-1); msg = "İdari personel birimler arası dengelendi (PM +4, -1 MB)."; }
-        else if (action.id === "gundem") { addKpi("AK", 2); addKpi("AI", 2); msg = "Kurul gündemi hızla yürürlüğe alındı (AK +2, AI +2)."; }
-        else { addCash(3.5); addKpi("MS", 3); msg = "Satın alma ve ihale süreçleri optimize edildi (+3.5 MB, MS +3)."; }
+        if (action.id === "idari") { addKpi("PM", 4); addCash(-1); msg = "Administrative staff rebalanced across units (PM +4, -1)."; }
+        else if (action.id === "gundem") { addKpi("AK", 2); addKpi("AI", 2); msg = "Board agenda put into effect quickly (AK +2, AI +2)."; }
+        else { addCash(3.5); addKpi("MS", 3); msg = "Procurement and tender processes optimized (+3.5, MS +3)."; }
         break;
       case "oidb":
-        if (action.id === "doluluk") { this.state.enrolled += 110; addKpi("MS", 2); msg = "Kontenjan doluluk kampanyası tamamlandı (+110 Öğrenci, MS +2)."; }
-        else if (action.id === "takvim") { addKpi("OM", 3); addKpi("PM", 2); msg = "Akademik takvim öğrenci ve akademisyen dostu düzenlendi (OM +3, PM +2)."; }
-        else { this.state.enrolled += 60; addKpi("AI", 3); addCash(2.0); msg = "Uluslararası öğrenci kaydı arttı (+60 Öğrenci, AI +3, +2.0 MB)."; }
+        if (action.id === "doluluk") { this.state.enrolled += 110; addKpi("MS", 2); msg = "Quota occupancy campaign completed (+110 Students, MS +2)."; }
+        else if (action.id === "takvim") { addKpi("OM", 3); addKpi("PM", 2); msg = "Academic calendar arranged to suit students and faculty (OM +3, PM +2)."; }
+        else { this.state.enrolled += 60; addKpi("AI", 3); addCash(2.0); msg = "International student enrollment increased (+60 Students, AI +3, +2.0)."; }
         break;
       case "sks":
-        if (action.id === "yemek") { addCash(-2.0); addKpi("OM", 5); msg = "Yemekhane ve yurt kalitesi artırıldı (-2.0 MB, OM +5)."; }
-        else if (action.id === "burs") { addCash(-3.0); addKpi("OM", 4); addKpi("AI", 2); msg = "İhtiyaç ve başarı bursları dağıtıldı (-3.0 MB, OM +4, AI +2)."; }
-        else { addCash(-2.5); addKpi("OM", 5); addKpi("PM", 2); this.onVisualEvent?.({ kind: "festival", label: "SKS Kampüs Şenliği!" }); msg = "SKS Şenlik ve spor etkinliği düzenlendi (-2.5 MB, OM +5, PM +2)."; }
+        if (action.id === "yemek") { addCash(-2.0); addKpi("OM", 5); msg = "Dining hall and dorm quality improved (-2.0, OM +5)."; }
+        else if (action.id === "burs") { addCash(-3.0); addKpi("OM", 4); addKpi("AI", 2); msg = "Need-based and merit scholarships distributed (-3.0, OM +4, AI +2)."; }
+        else { addCash(-2.5); addKpi("OM", 5); addKpi("PM", 2); this.onVisualEvent?.({ kind: "festival", label: "Student Life Campus Festival!" }); msg = "Student Life festival and sports event held (-2.5, OM +5, PM +2)."; }
         break;
       case "strateji":
-        if (action.id === "rapor") { addKpi("MS", 4); addKpi("AK", 1); msg = "Bütçe gerçekleşme raporu ve şeffaflık özeti yayınlandı (MS +4, AK +1)."; }
-        else if (action.id === "aktarim") { addCash(6.0); addKpi("MS", 3); addKpi("PM", -1); msg = "Ödenek aktarımı ve tasarruf sağlandı (+6.0 MB, MS +3, PM -1)."; }
-        else { addCash(2.5); addKpi("MS", 3); msg = "Yatırım uygunluk denetimi gereksiz giderleri önledi (+2.5 MB, MS +3)."; }
+        if (action.id === "rapor") { addKpi("MS", 4); addKpi("AK", 1); msg = "Budget execution report and transparency summary published (MS +4, AK +1)."; }
+        else if (action.id === "aktarim") { addCash(6.0); addKpi("MS", 3); addKpi("PM", -1); msg = "Budget transfer and savings completed (+6.0, MS +3, PM -1)."; }
+        else { addCash(2.5); addKpi("MS", 3); msg = "Investment eligibility review prevented unnecessary spending (+2.5, MS +3)."; }
         break;
       case "yapi":
-        if (action.id === "insaat") { addKpi("OM", 3); addCash(-1.5); msg = "Kampüs altyapı iyileştirmesi hızlandırıldı (-1.5 MB, OM +3)."; }
-        else if (action.id === "bakim") { addCash(-2.0); addKpi("OM", 3); addKpi("PM", 3); msg = "Kampüs bakım-onarım programı tamamlandı (-2.0 MB, OM +3, PM +3)."; }
-        else { addCash(4.0); addKpi("MS", 4); addKpi("AI", 1); msg = "Enerji verimliliği projesiyle bakım gideri düştü (+4.0 MB, MS +4, AI +1)."; }
+        if (action.id === "insaat") { addKpi("OM", 3); addCash(-1.5); msg = "Campus infrastructure upgrade accelerated (-1.5, OM +3)."; }
+        else if (action.id === "bakim") { addCash(-2.0); addKpi("OM", 3); addKpi("PM", 3); msg = "Campus maintenance program completed (-2.0, OM +3, PM +3)."; }
+        else { addCash(4.0); addKpi("MS", 4); addKpi("AI", 1); msg = "Energy-efficiency project reduced maintenance costs (+4.0, MS +4, AI +1)."; }
         break;
     }
 
@@ -1995,7 +2046,7 @@ export class SimulationEngine {
     this.awardCharacterKp(role.id, deltaKp);
 
     if (repeatFactor < 1) {
-      msg += ` (Tekrar sönümlemesi %${Math.round(repeatFactor * 100)})`;
+      msg += ` (Repeat dampening ${Math.round(repeatFactor * 100)}%)`;
     }
     this.addLog(msg);
 
@@ -2018,7 +2069,7 @@ export class SimulationEngine {
     prog.level = computeLevelFromKp(prog.kp);
     prog.badges = getUnlockedBadges(roleId, prog.level);
     if (prog.level > prevLvl) {
-      const lvlMsg = `⬆️ ${ROLE_META[roleId].shortLabel} Sv. ${prog.level} oldu!`;
+      const lvlMsg = `⬆️ ${ROLE_META[roleId].shortLabel} reached Lv. ${prog.level}!`;
       this.addLog(lvlMsg);
     }
   }
@@ -2062,7 +2113,7 @@ export class SimulationEngine {
           }
         }
         this.onComboAudio?.(3);
-        const banner = `${combo.emoji} TAM KOMBO (3/3): ${combo.name} (${combo.bonusText})`;
+        const banner = `${combo.emoji} FULL COMBO (3/3): ${combo.name} (${combo.bonusText})`;
         this.addLog(banner);
         return banner;
       }
@@ -2072,7 +2123,7 @@ export class SimulationEngine {
         this.awardCharacterKp(r, 15);
       }
       this.onComboAudio?.(isFull ? 3 : 2);
-      const banner = `${combo.emoji} Kombo: ${combo.name} (${combo.bonusText})`;
+      const banner = `${combo.emoji} Combo: ${combo.name} (${combo.bonusText})`;
       this.addLog(banner);
       return banner;
     }
@@ -2151,7 +2202,7 @@ export class SimulationEngine {
   }
 
   public resolveDecisionChoice(card: DecisionCard, choiceId: string): string {
-    if (this.sessionOrigin === "champion") return "Şampiyon önizlemesi salt okunurdur.";
+    if (this.sessionOrigin === "champion") return "Champion preview is read-only.";
     const choice = card.choices.find((c) => c.id === choiceId);
     if (!choice) return "";
     if (choice.cashDelta && choice.cashDelta < 0) {
@@ -2185,7 +2236,7 @@ export class SimulationEngine {
   }
 
   public resolveSenateOption(agenda: SenateAgenda, lobbyId: "ikna" | "taviz" | "oldugu_gibi"): { outcome: string; text: string } {
-    if (this.sessionOrigin === "champion") return { outcome: "salt_okunur", text: "Şampiyon önizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { outcome: "salt_okunur", text: "Champion preview is read-only." };
     const opt = agenda.lobbyOptions.find((l) => l.id === lobbyId) ?? agenda.lobbyOptions[0];
     if (opt.cost?.cash) {
       const refusal = this.checkPaidChoice(opt.cost.cash);
@@ -2207,7 +2258,7 @@ export class SimulationEngine {
     this.usedEventCooldowns[agenda.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(agenda) : Math.max(3, agenda.cooldownTerms));
     this.recordDecision(agenda.id, lobbyId);
     const text = agenda.outcomes[result];
-    this.addLog(`Senato (${result.toUpperCase()}): ${agenda.title} — ${text}`);
+    this.addLog(`Senate (${result === "kabul" ? "accepted" : result === "ret" ? "rejected" : "postponed"}): ${agenda.title} — ${text}`);
     this.recomputeDerivedMetrics();
     this.pickNextEvent();
     this.saveToLocalStorage();
@@ -2237,7 +2288,7 @@ export class SimulationEngine {
       this.onStateChange?.();
       return { finished: false };
     }
-    const outcome = choice.outcome ?? "Kararınız kayda geçti.";
+    const outcome = choice.outcome ?? "Your decision was recorded.";
     this.recordAction({ term: this.state.tick, type: "dialogue", id: ev.id, node: node.id, choice: choiceId });
     this.usedEventCooldowns[ev.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(ev) : 3);
     this.recordDecision(ev.id, choiceId);
@@ -2263,12 +2314,12 @@ export class SimulationEngine {
   public triggerCelebration(kind: "graduation" | "festival"): { ok: boolean; message: string } {
     const status = this.getCelebrationStatus(kind);
     if (status.remainingTerms > 0) {
-      const msg = `Bu tören ${status.remainingTerms} dönem sonra tekrar düzenlenebilir (yılda 1 kez).`;
+      const msg = `This ceremony can be held again in ${status.remainingTerms} terms (once per year).`;
       this.onToast?.(msg, "warn");
       return { ok: false, message: msg };
     }
     if (this.state.cash < status.cost) {
-      const msg = `Tören organizasyonu için en az ${status.cost} MB bütçe gerekir.`;
+      const msg = `The ceremony needs at least ${status.cost} of budget.`;
       this.onToast?.(msg, "warn");
       return { ok: false, message: msg };
     }
@@ -2281,16 +2332,16 @@ export class SimulationEngine {
     if (kind === "graduation") {
       this.state.kpis.AI = clamp(this.state.kpis.AI + 2, 0, 100);
       this.state.kpis.OM = clamp(this.state.kpis.OM + 3, 0, 100);
-      this.onVisualEvent?.({ kind: "graduation", label: "Mezuniyet Töreni — Kep Atma!" });
-      const msg = "🎓 Mezuniyet Töreni başladı (-2.0 MB, AI +2, OM +3)!";
+      this.onVisualEvent?.({ kind: "graduation", label: "Graduation Ceremony — Cap Toss!" });
+      const msg = "🎓 Graduation ceremony has begun (-2.0, AI +2, OM +3)!";
       this.onToast?.(msg, "success");
       this.saveToLocalStorage();
       this.onStateChange?.();
       return { ok: true, message: msg };
     } else {
       this.state.kpis.OM = clamp(this.state.kpis.OM + 4, 0, 100);
-      this.onVisualEvent?.({ kind: "festival", label: "Bahar Şenliği!" });
-      const msg = "🎉 Bahar Şenliği başladı (-2.5 MB, OM +4)!";
+      this.onVisualEvent?.({ kind: "festival", label: "Spring Festival!" });
+      const msg = "🎉 Spring Festival has begun (-2.5, OM +4)!";
       this.onToast?.(msg, "success");
       this.saveToLocalStorage();
       this.onStateChange?.();
@@ -2308,11 +2359,17 @@ export class SimulationEngine {
       {
         id: "player",
         name: this.universityName,
-        shortName: this.playerName,
+        shortName: this.state.profile === "vakif" ? "Foundation" : "Public",
         profile: this.state.profile,
-        personality: this.mode === "sprint" ? (this.sprintFinished || this.state.tick > SPRINT_MAX_TERMS
-            ? (this.state.tick > SPRINT_MAX_TERMS ? `Sprint Bitti · Dönem ${this.state.tick} (Sprint Sonrası)` : `Dönem ${SPRINT_MAX_TERMS}/${SPRINT_MAX_TERMS} (Bitti)`)
-            : `10 Dönem Sprint · D.${this.state.tick}/${SPRINT_MAX_TERMS}`) : "Oyuncu",
+        personality: this.mode === "sprint"
+          ? (this.sprintFinished || this.state.tick > SPRINT_MAX_TERMS
+            ? (this.state.tick > SPRINT_MAX_TERMS ? `Sprint finished · Term ${this.state.tick}` : `Term ${SPRINT_MAX_TERMS}/${SPRINT_MAX_TERMS} (done)`)
+            : `10-term Sprint · T${this.state.tick}/${SPRINT_MAX_TERMS}`)
+          : this.mode === "years4"
+            ? (this.sprintFinished || this.state.tick > YEARS4_MAX_TERMS
+              ? `4 years complete · Term ${Math.min(this.state.tick, YEARS4_MAX_TERMS)}/${YEARS4_MAX_TERMS}`
+              : `4 years · Term ${this.state.tick}/${YEARS4_MAX_TERMS}`)
+            : "Free mode",
         focusKpis: ["AI", "AK"],
         tp: this.scoreBreakdown.totalScore,
         tier: this.state.level,
@@ -2344,8 +2401,8 @@ export class SimulationEngine {
 
   public getGhostKpisForCurrentTerm(): { kpis: Kpis; sourceLabel: string } {
     const stored = this.ghostStore[String(this.state.tick)];
-    if (stored) return { kpis: stored.kpis, sourceLabel: "En İyi Koşun" };
-    return { kpis: getFallbackGhostKpis(this.state.tick), sourceLabel: "Referans Hedef" };
+    if (stored) return { kpis: stored.kpis, sourceLabel: "Your Best Run" };
+    return { kpis: getFallbackGhostKpis(this.state.tick), sourceLabel: "Reference Target" };
   }
 
   public encodeCurrentChallengeHash(): string {
@@ -2367,10 +2424,10 @@ export class SimulationEngine {
     questionId: string,
     choiceIndex: number,
   ): { correct: boolean; kpAwarded: number; alreadyAnswered: boolean; explanation: string } {
-    if (this.sessionOrigin === "champion") return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Şampiyon önizlemesi salt okunurdur." };
+    if (this.sessionOrigin === "champion") return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Champion preview is read-only." };
     const q = ENCYCLOPEDIA_QUIZ.find((item) => item.id === questionId);
     if (!q) {
-      return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Soru bulunamadı." };
+      return { correct: false, kpAwarded: 0, alreadyAnswered: false, explanation: "Question not found." };
     }
     const correct = choiceIndex === q.correctIndex;
     const alreadyAnswered = this.quizAnsweredIds.has(q.id);
@@ -2416,7 +2473,7 @@ export class SimulationEngine {
         newlyUnlocked.push(m);
         if (notify) {
           this.onGardenUnlock?.(m);
-          this.onToast?.(`🌳 Başarı Bahçesi: "${m.name}" açıldı!`, "success");
+          this.onToast?.(`🌳 Achievement Garden: "${m.name}" unlocked!`, "success");
         }
       }
     }
@@ -2457,6 +2514,7 @@ export class SimulationEngine {
       actions: this.actionLog.slice(0, 500),
       eventRules: this.eventRulesVersion,
       ...(this.growthLegacy ? {} : { gv: 2 }),
+      ...(this.ecoVersion >= 3 ? { eco: 3 as const } : {}),
     };
   }
 
@@ -2472,7 +2530,7 @@ export class SimulationEngine {
     this.visitingChampionName = universityName;
     const ok = this.applySavePayload(payload);
     if (ok) {
-      this.onToast?.(`🏛️ Şampiyon Ziyareti: ${universityName} kampüsü önizleniyor.`, "info");
+      this.onToast?.(`🏛️ Champion visit: previewing ${universityName}.`, "info");
     }
     return ok;
   }
@@ -2486,7 +2544,7 @@ export class SimulationEngine {
       const backup = this.ownCampusBackup;
       this.ownCampusBackup = null;
       const ok = this.applySavePayload(backup);
-      if (ok) this.onToast?.("🎓 Kendi kampüsüne geri döndün!", "success");
+      if (ok) this.onToast?.("🎓 You are back on your own campus!", "success");
       return ok;
     }
     try {
@@ -2494,7 +2552,7 @@ export class SimulationEngine {
       if (raw) {
         const parsed = JSON.parse(raw) as CampusSavePayload;
         const ok = this.applySavePayload(parsed);
-        if (ok) this.onToast?.("🎓 Kendi kampüsüne geri döndün!", "success");
+        if (ok) this.onToast?.("🎓 You are back on your own campus!", "success");
         return ok;
       }
     } catch {
@@ -2575,6 +2633,7 @@ export class SimulationEngine {
       ...(this.playStyleTag ? { play: this.playStyleTag } : {}),
       gv: this.growthLegacy ? 1 : 2,
       ...(this.growthLegacy ? {} : { age: this.age }),
+      ...(this.ecoVersion >= 3 ? { eco: 3 as const } : {}),
       swipeLastCats: [...this.swipeLastCategories],
       swipeCardId: this.pendingSwipeCardId ?? undefined,
       swipeShownTerm: [...this.swipeShownThisTerm],
@@ -2624,8 +2683,9 @@ export class SimulationEngine {
     }
 
     const profile: ProfileId = data.profile === "vakif" ? "vakif" : "devlet";
-    this.universityName = safeStr(data.name, "Hayalindeki Üniversite", 60);
+    this.universityName = safeStr(data.name, "Dream University", 64);
     this.buildCmdStack = [];
+    this.ecoVersion = (data as { eco?: unknown }).eco === 3 ? 3 : 2;
     this.state = this.createInitialState(profile);
     this.state.tick = Math.round(safeNum(data.tick, 1, 1, 9999));
     this.state.year = Math.floor((this.state.tick - 1) / 3) + 1;
@@ -2744,7 +2804,7 @@ export class SimulationEngine {
     this.seed = typeof data.seed === "number" && Number.isFinite(data.seed) && data.seed > 0 ? (data.seed >>> 0) : getDailySprintSeed();
     const rngState = typeof data.rngState === "number" && Number.isFinite(data.rngState) ? (data.rngState >>> 0) : this.seed;
     this.rng = new SeededRng(this.seed, rngState);
-    this.mode = data.mode === "sprint" ? "sprint" : "free";
+    this.mode = data.mode === "sprint" ? "sprint" : data.mode === "years4" ? "years4" : "free";
     this.sprintFinished = Boolean(data.sprintDone);
     this.quizAnsweredIds.clear();
     if (Array.isArray(data.quizIds)) {
@@ -2861,6 +2921,8 @@ export class SimulationEngine {
       : [];
     this.swipeLastCategory = this.swipeLastCategories[this.swipeLastCategories.length - 1] ?? null;
     this.pendingSwipeCardId = typeof data.swipeCardId === "string" && isSafeKey(data.swipeCardId) ? data.swipeCardId : null;
+    const pendingCard = this.pendingSwipeCardId ? SWIPE_DECK.find((c) => c.id === this.pendingSwipeCardId) : undefined;
+    this.swipeLastRole = pendingCard ? swipeCardRole(pendingCard) : null;
     this.swipeShownThisTerm = new Set(Array.isArray(data.swipeShownTerm) ? data.swipeShownTerm.filter((id): id is string => typeof id === "string" && isSafeKey(id)).slice(0, 24) : []);
   }
 
@@ -2902,12 +2964,13 @@ export class SimulationEngine {
           challenge: ch,
           // Older #c= links (no gv) were played on the old multi-building starter campus.
           legacyGrowth: ch.gv !== 2,
+          legacyEco: true,
           sessionOrigin: "challenge",
         });
-        this.onToast?.(`⚔️ ${ch.challengerName} meydan okudu! Hedef: ${ch.targetTp} TP (10 Dönem Sprint)`, "info");
+        this.onToast?.(`⚔️ ${ch.challengerName} issued a challenge! Target: ${ch.targetTp} TP (10-term Sprint)`, "info");
         return true;
       } else {
-        this.onToast?.("⚠️ Geçersiz meydan okuma bağlantısı yoksayıldı.", "warn");
+        this.onToast?.("⚠️ Invalid challenge link ignored.", "warn");
       }
     }
 
@@ -2919,15 +2982,15 @@ export class SimulationEngine {
           this.sessionOrigin = "shared";
           const applied = this.applySavePayload(decoded);
           if (applied) {
-            this.onToast?.("🔗 Paylaşılan kampüs önizlemesi yüklendi (kendi kaydın korunuyor).", "info");
+            this.onToast?.("🔗 Shared campus preview loaded (your save is preserved).", "info");
             return true;
           }
           this.sessionOrigin = "own";
         }
-        this.onToast?.("⚠️ Geçersiz veya bozuk paylaşım bağlantısı yoksayıldı.", "warn");
+        this.onToast?.("⚠️ Invalid or broken share link ignored.", "warn");
       } catch {
         this.sessionOrigin = "own";
-        this.onToast?.("⚠️ Paylaşım bağlantısı güvenlik sınırını aştı ve yoksayıldı.", "warn");
+        this.onToast?.("⚠️ Share link exceeded the safety limit and was ignored.", "warn");
       }
     }
 
@@ -2942,6 +3005,16 @@ export class SimulationEngine {
       // ignore corrupted localStorage and start fresh cleanly
     }
     return false;
+  }
+
+  /** Copy the current local campus aside before a new game overwrites it. */
+  public backupSavedCampus(): void {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw && raw.length <= MAX_DECOMPRESSED_BYTES) localStorage.setItem(STORAGE_BACKUP_KEY, raw);
+    } catch {
+      // ignore quota errors
+    }
   }
 
   /** True when a readable local save exists (does not change the current session). */

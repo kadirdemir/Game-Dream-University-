@@ -37,6 +37,8 @@ export interface ReplayBundle {
   eventRules?: 1 | 2;
   /** 2 = played on a campus that started with the growth rules (one building). Missing = older bundle. */
   gv?: number;
+  /** 3 = v3 starting budget. Missing = previous cash values. */
+  eco?: 3;
 }
 
 export interface ReplayVerifyResult {
@@ -77,10 +79,10 @@ export function computeReplayChecksum(bundle: ReplayBundle, computedTp: number, 
 /** Replays a player's bounded action log on a fresh headless SimulationEngine to verify TP & integrity. */
 export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
   if (!bundle || bundle.v !== 1 || !Array.isArray(bundle.actions)) {
-    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Geçersiz tekrar paketi." };
+    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Invalid replay bundle." };
   }
   if (bundle.actions.length > 500) {
-    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Aksiyon günlüğü sınırı (500) aşıldı." };
+    return { verified: false, computedTp: 0, computedTier: 1, computedKp: 0, computedTerm: 1, buildingCount: 0, checksum: "", reason: "Action log limit (500) exceeded." };
   }
 
   const engine = new SimulationEngine();
@@ -102,6 +104,7 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
     seed: bundle.seed,
     sessionOrigin: "shared",
     legacyGrowth: !growth,
+    legacyEco: bundle.eco !== 3,
   });
 
   for (const act of bundle.actions) {
@@ -187,6 +190,6 @@ export function verifyReplay(bundle: ReplayBundle): ReplayVerifyResult {
     computedTerm,
     buildingCount,
     checksum,
-    reason: verified ? undefined : `Hesaplanan TP (${computedTp}) ile iddia edilen TP (${bundle.claimedTp}) uyuşmuyor.`,
+    reason: verified ? undefined : `Computed TP (${computedTp}) does not match claimed TP (${bundle.claimedTp}).`,
   };
 }

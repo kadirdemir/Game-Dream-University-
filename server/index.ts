@@ -74,7 +74,7 @@ const server = createServer((req, res) => {
       try {
         rawBody = req.method === "GET" || req.method === "HEAD" ? "" : await readBody(req, 16 * 1024);
       } catch {
-        send(res, new Response(JSON.stringify({ error: "İstek gövdesi çok büyük." }), {
+        send(res, new Response(JSON.stringify({ error: "Request body is too large." }), {
           status: 413,
           headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
         }));
