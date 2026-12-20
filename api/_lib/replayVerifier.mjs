@@ -3996,6 +3996,7 @@ var SWIPE_DECK = [
     speaker: "K\xFCt\xFCphane Daire Ba\u015Fkan\u0131",
     title: "Yeni Merkez K\xFCt\xFCphane",
     prompt: "\xD6\u011Frenciler sessiz \xE7al\u0131\u015Fma alan\u0131 ve 7/24 a\xE7\u0131k bir merkez k\xFCt\xFCphane istiyor. \u0130n\u015Fa edelim mi?",
+    role: "genelsekreter",
     left: decline("\u015Eimdilik ertele", { satisfaction: -3 }),
     right: approve("K\xFCt\xFCphaneyi kur", { academic: 6, satisfaction: 3 }, "kutuphane")
   },
@@ -4006,6 +4007,7 @@ var SWIPE_DECK = [
     speaker: "\xD6\u011Frenci Konseyi",
     title: "Kamp\xFCs Kafesi",
     prompt: "Ders aralar\u0131nda oturulacak uygun fiyatl\u0131 bir kafe / yemekhane a\xE7\u0131ls\u0131n m\u0131?",
+    role: "ogrenci",
     left: decline("Gerek yok", { satisfaction: -2 }),
     right: approve("Kafeyi a\xE7", { satisfaction: 6, budget: 1 }, "kafe")
   },
@@ -4016,6 +4018,7 @@ var SWIPE_DECK = [
     speaker: "Ara\u015Ft\u0131rma Dekanl\u0131\u011F\u0131",
     title: "Ara\u015Ft\u0131rma Laboratuvar\u0131",
     prompt: "Yeni projeler i\xE7in modern bir ara\u015Ft\u0131rma laboratuvar\u0131 kurma teklifi geldi.",
+    role: "dekan",
     left: decline("Beklet", { research: -2 }),
     right: approve("Laboratuvar\u0131 kur", { academic: 4, reputation: 4 }, "laboratuvar")
   },
@@ -4026,6 +4029,7 @@ var SWIPE_DECK = [
     speaker: "Sa\u011Fl\u0131k, K\xFClt\xFCr ve Spor",
     title: "\xD6\u011Frenci Yurdu",
     prompt: "\u015Eehir d\u0131\u015F\u0131ndan gelen \xF6\u011Frenciler i\xE7in kamp\xFCs i\xE7i yurt talebi art\u0131yor.",
+    role: "sks",
     left: decline("\xD6zel yurtlara b\u0131rak", { satisfaction: -3, reputation: -1 }),
     right: approve("Yurdu in\u015Fa et", { satisfaction: 7 }, "yurt")
   },
@@ -4036,6 +4040,7 @@ var SWIPE_DECK = [
     speaker: "\xD6\u011Frenci \u0130\u015Fleri",
     title: "Yeni Derslik Blo\u011Fu",
     prompt: "Artan kontenjan nedeniyle derslikler dolup ta\u015F\u0131yor. Yeni blok yap\u0131ls\u0131n m\u0131?",
+    role: "oidb",
     left: decline("S\u0131k\u0131\u015F\u0131k devam", { academic: -3, satisfaction: -2 }),
     right: approve("Derslik blo\u011Fu yap", { academic: 5 }, "derslik")
   },
@@ -4046,6 +4051,7 @@ var SWIPE_DECK = [
     speaker: "Spor Kul\xFCpleri Birli\u011Fi",
     title: "Spor ve Sosyal Tesis",
     prompt: "Kul\xFCpler kapal\u0131 spor salonu ve sosyal tesis i\xE7in imza toplad\u0131.",
+    role: "ogrenci",
     left: decline("Reddet", { satisfaction: -4 }),
     right: approve("Tesisi kur", { satisfaction: 6, reputation: 2 }, "spor")
   },
@@ -4056,6 +4062,7 @@ var SWIPE_DECK = [
     speaker: "K\xFClt\xFCr Sanat Kul\xFCb\xFC",
     title: "A\xE7\u0131k Hava Amfisi",
     prompt: "Konser, s\xF6yle\u015Fi ve mezuniyetler i\xE7in bir amfi yap\u0131lmas\u0131 \xF6neriliyor.",
+    role: "ogrenci",
     left: decline("Salon kirala", { budget: -2, satisfaction: 1 }),
     right: approve("Amfiyi yap", { satisfaction: 4, reputation: 3 }, "amfi")
   },
@@ -4066,6 +4073,7 @@ var SWIPE_DECK = [
     speaker: "Peyzaj Ekibi",
     title: "Kamp\xFCs Avlusu ve Meydan",
     prompt: "Binalar aras\u0131na ye\u015Fil bir avlu / bulu\u015Fma meydan\u0131 kazand\u0131ral\u0131m m\u0131?",
+    role: "yapi",
     left: decline("Otopark yap", { budget: 2, satisfaction: -2 }),
     right: approve("Avluyu d\xFCzenle", { satisfaction: 5 }, "avlu")
   },
@@ -4076,6 +4084,7 @@ var SWIPE_DECK = [
     speaker: "Genel Sekreterlik",
     title: "Saat Kulesi ve \u0130dari Bina",
     prompt: "Kamp\xFCs\xFCn simgesi olacak saat kulesi ve idari bina i\xE7in proje haz\u0131r.",
+    role: "genelsekreter",
     left: decline("Vazge\xE7", {}),
     right: approve("Kuleyi dik", { reputation: 6, academic: 1 }, "kule")
   },
@@ -4087,6 +4096,7 @@ var SWIPE_DECK = [
     speaker: "Profes\xF6rler Kurulu",
     title: "T\xDCB\u0130TAK Proje \xC7a\u011Fr\u0131s\u0131",
     prompt: "B\xFCy\xFCk bir T\xDCB\u0130TAK \xE7a\u011Fr\u0131s\u0131na ba\u015Fvurmak i\xE7in e\u015F finansman gerekiyor.",
+    role: "profesor",
     left: decline("Bu y\u0131l ba\u015Fvurma", { research: -2 }),
     right: approve("E\u015F finansman ay\u0131r", { budget: -6, research: 7, reputation: 3 })
   },
@@ -4097,6 +4107,7 @@ var SWIPE_DECK = [
     speaker: "Uluslararas\u0131 \u0130li\u015Fkiler",
     title: "Uluslararas\u0131 De\u011Fi\u015Fim",
     prompt: "Avrupa'daki \xFC\xE7 \xFCniversiteyle Erasmus benzeri de\u011Fi\u015Fim anla\u015Fmas\u0131 teklif edildi.",
+    role: "oidb",
     left: decline("Ertele", { reputation: -2 }),
     right: approve("Anla\u015Fmay\u0131 imzala", { budget: -4, reputation: 5, satisfaction: 3 })
   },
@@ -4107,6 +4118,7 @@ var SWIPE_DECK = [
     speaker: "Bilgisayar B\xF6l\xFCm\xFC",
     title: "Yapay Zek\xE2 Laboratuvar\u0131",
     prompt: "\xD6\u011Frenciler ve akademisyenler i\xE7in GPU'lu bir yapay zek\xE2 laboratuvar\u0131 isteniyor.",
+    role: "bolum",
     left: decline("Bulut kredisi al", { budget: -3, research: 2 }),
     right: approve("Lab\u0131 kur", { academic: 3, research: 5 }, "laboratuvar")
   },
@@ -4117,6 +4129,7 @@ var SWIPE_DECK = [
     speaker: "Uzaktan E\u011Fitim Merkezi",
     title: "A\xE7\u0131k Ders Ar\u015Fivi",
     prompt: "Ders kay\u0131tlar\u0131n\u0131 herkese a\xE7\u0131k bir ar\u015Fivde yay\u0131nlayal\u0131m m\u0131?",
+    role: "dekan",
     left: decline("Kapal\u0131 tut", { reputation: -1 }),
     right: approve("Ar\u015Fivi a\xE7", { budget: -2, reputation: 4, academic: 2 })
   },
@@ -4127,6 +4140,7 @@ var SWIPE_DECK = [
     speaker: "Lisans\xFCst\xFC Enstit\xFC",
     title: "Doktora Burs Program\u0131",
     prompt: "Nitelikli doktora \xF6\u011Frencisi \xE7ekmek i\xE7in burs program\u0131 ba\u015Flat\u0131ls\u0131n m\u0131?",
+    role: "profesor",
     left: decline("B\xFCt\xE7eyi koru", { research: -1 }),
     right: approve("Burslar\u0131 ba\u015Flat", { budget: -7, research: 6, reputation: 2 })
   },
@@ -4137,6 +4151,7 @@ var SWIPE_DECK = [
     speaker: "Yay\u0131n Komisyonu",
     title: "Yay\u0131n Te\u015Fviki",
     prompt: "Uluslararas\u0131 indeksli yay\u0131n yapan akademisyenlere te\u015Fvik verilsin mi?",
+    role: "profesor",
     left: decline("Verme", { reputation: -2 }),
     right: approve("Te\u015Fvik ver", { budget: -4, reputation: 5, research: 2 })
   },
@@ -4148,6 +4163,7 @@ var SWIPE_DECK = [
     speaker: "\xD6\u011Frenci Konseyi",
     title: "Bahar \u015Eenli\u011Fi",
     prompt: "Bu y\u0131l kamp\xFCste b\xFCy\xFCk bir bahar \u015Fenli\u011Fi d\xFCzenlemek istiyoruz!",
+    role: "ogrenci",
     left: decline("B\xFCt\xE7e yok", { satisfaction: -5 }),
     right: approve("\u015Eenli\u011Fi destekle", { budget: -5, satisfaction: 8, reputation: 1 })
   },
@@ -4158,6 +4174,7 @@ var SWIPE_DECK = [
     speaker: "K\xFCt\xFCphane Personeli",
     title: "7/24 A\xE7\u0131k K\xFCt\xFCphane",
     prompt: "S\u0131nav d\xF6neminde k\xFCt\xFCphane gece boyunca a\xE7\u0131k kals\u0131n m\u0131? Ek personel gerekir.",
+    role: "genelsekreter",
     left: decline("Normal saatler", { satisfaction: -2 }),
     right: approve("Gece a\xE7\u0131k tut", { budget: -3, satisfaction: 4, academic: 3 })
   },
@@ -4168,6 +4185,7 @@ var SWIPE_DECK = [
     speaker: "Kamp\xFCs Ula\u015F\u0131m Birimi",
     title: "Ring Otob\xFCsleri",
     prompt: "Yurtlar ve fak\xFClteler aras\u0131nda \xFCcretsiz ring seferleri ba\u015Flat\u0131ls\u0131n m\u0131?",
+    role: "genelsekreter",
     left: decline("Gerek yok", { satisfaction: -3 }),
     right: approve("Ringleri ba\u015Flat", { budget: -4, satisfaction: 5 })
   },
@@ -4178,6 +4196,7 @@ var SWIPE_DECK = [
     speaker: "Yemekhane Komisyonu",
     title: "Yemekhane Men\xFCs\xFC",
     prompt: "\xD6\u011Frenciler yemekhane men\xFCs\xFCn\xFCn iyile\u015Ftirilmesini ve fiyatlar\u0131n sabitlenmesini istiyor.",
+    role: "sks",
     left: decline("Fiyat\u0131 art\u0131r", { budget: 4, satisfaction: -5 }),
     right: approve("Men\xFCy\xFC iyile\u015Ftir", { budget: -4, satisfaction: 6 })
   },
@@ -4188,6 +4207,7 @@ var SWIPE_DECK = [
     speaker: "Robotik ve E-Spor Kul\xFCb\xFC",
     title: "Robotik & E-Spor Kul\xFCb\xFC",
     prompt: "Yar\u0131\u015Fmalara kat\u0131lmak i\xE7in kul\xFCbe ekipman ve sponsorluk deste\u011Fi isteniyor.",
+    role: "ogrenci",
     left: decline("Destekleme", { satisfaction: -2, reputation: -1 }),
     right: approve("Destekle", { budget: -3, satisfaction: 4, reputation: 3 })
   },
@@ -4198,6 +4218,7 @@ var SWIPE_DECK = [
     speaker: "Psikolojik Dan\u0131\u015Fmanl\u0131k",
     title: "Dan\u0131\u015Fmanl\u0131k Merkezi",
     prompt: "\xD6\u011Frencilere \xFCcretsiz psikolojik dan\u0131\u015Fmanl\u0131k i\xE7in ek kadro talep ediliyor.",
+    role: "sks",
     left: decline("Mevcut kadro yeter", { satisfaction: -3 }),
     right: approve("Kadro ekle", { budget: -3, satisfaction: 5 })
   },
@@ -4209,6 +4230,7 @@ var SWIPE_DECK = [
     speaker: "Strateji Daire Ba\u015Fkan\u0131",
     title: "Sponsorluk Anla\u015Fmas\u0131",
     prompt: "Bir teknoloji \u015Firketi kamp\xFCse sponsor olmak istiyor; kar\u015F\u0131l\u0131\u011F\u0131nda bina isim hakk\u0131 talep ediyor.",
+    role: "strateji",
     left: decline("Ba\u011F\u0131ms\u0131z kal", { reputation: 2 }),
     right: approve("Sponsorlu\u011Fu kabul et", { budget: 14, reputation: -2 })
   },
@@ -4219,6 +4241,7 @@ var SWIPE_DECK = [
     speaker: "Senato",
     title: "Burs ve \xDCcret Dengesi",
     prompt: "Senato, burs say\u0131s\u0131n\u0131 art\u0131rmak i\xE7in b\xFCt\xE7eden pay ayr\u0131lmas\u0131n\u0131 g\xF6r\xFC\u015F\xFCyor.",
+    role: "rektor",
     left: decline("Burslar\u0131 sabit tut", { satisfaction: -2, budget: 2 }),
     right: approve("Burslar\u0131 art\u0131r", { budget: -6, satisfaction: 5, reputation: 2 })
   },
@@ -4229,6 +4252,7 @@ var SWIPE_DECK = [
     speaker: "Yap\u0131 \u0130\u015Fleri",
     title: "Enerji Tasarrufu",
     prompt: "LED ayd\u0131nlatma ve g\xFCne\u015F panellerine yat\u0131r\u0131m yaparak enerji giderlerini d\xFC\u015F\xFCrelim mi?",
+    role: "yapi",
     left: decline("Sonraya b\u0131rak", { budget: -2 }),
     right: approve("Yat\u0131r\u0131m yap", { budget: -5, reputation: 3 })
   },
@@ -4239,6 +4263,7 @@ var SWIPE_DECK = [
     speaker: "Yap\u0131 \u0130\u015Fleri",
     title: "Ya\u011Fmur Altyap\u0131s\u0131",
     prompt: "Yo\u011Fun ya\u011F\u0131\u015Flarda kamp\xFCs yollar\u0131 su alt\u0131nda kal\u0131yor. Drenaj yenilensin mi?",
+    role: "yapi",
     left: decline("Riski al", { satisfaction: -3, academic: -1 }),
     right: approve("Drenaj\u0131 yenile", { budget: -5, satisfaction: 3 })
   },
@@ -4249,6 +4274,7 @@ var SWIPE_DECK = [
     speaker: "Akreditasyon Kurulu",
     title: "Y\xD6K Akreditasyon Ziyareti",
     prompt: "Akreditasyon heyeti gelecek ay kamp\xFCste olacak. Haz\u0131rl\u0131k i\xE7in ek kaynak ay\u0131ral\u0131m m\u0131?",
+    role: "dekan",
     left: decline("Mevcut h\xE2liyle gir", { academic: -4 }),
     right: approve("Haz\u0131rl\u0131\u011Fa yat\u0131r\u0131m yap", { budget: -5, academic: 7 })
   },
@@ -4259,6 +4285,7 @@ var SWIPE_DECK = [
     speaker: "Personel Daire Ba\u015Fkanl\u0131\u011F\u0131",
     title: "Akademik Kadro Talebi",
     prompt: "B\xF6l\xFCmler ders y\xFCk\xFC i\xE7in yeni \xF6\u011Fretim \xFCyesi kadrosu istiyor.",
+    role: "genelsekreter",
     left: decline("Kadroyu dondur", { academic: -3 }),
     right: approve("Kadro a\xE7", { budget: -6, academic: 4, reputation: 2 })
   },
@@ -4269,6 +4296,7 @@ var SWIPE_DECK = [
     speaker: "Mezunlar Derne\u011Fi",
     title: "Mezun Ba\u011F\u0131\u015F Kampanyas\u0131",
     prompt: "Mezunlar derne\u011Fi kamp\xFCs i\xE7in ba\u011F\u0131\u015F kampanyas\u0131 ba\u015Flatmay\u0131 \xF6neriyor.",
+    role: "oidb",
     left: decline("Gerek yok", {}),
     right: approve("Kampanyay\u0131 ba\u015Flat", { budget: 9, reputation: 1 })
   },
@@ -4280,6 +4308,7 @@ var SWIPE_DECK = [
     speaker: "Mali \u0130\u015Fler",
     title: "Acil B\xFCt\xE7e Deste\u011Fi",
     prompt: "Kasa kritik seviyede! Mezun ba\u011F\u0131\u015F\xE7\u0131lar\u0131 acil destek i\xE7in haz\u0131r bekliyor.",
+    role: "strateji",
     left: decline("Kemeri s\u0131k", { budget: 4, satisfaction: -3 }),
     right: approve("Acil deste\u011Fi al", { budget: 22, reputation: -2 }),
     rescue: true

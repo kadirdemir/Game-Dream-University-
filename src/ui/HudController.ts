@@ -9,7 +9,7 @@ import {
 import type { DecisionCard, RoleEvent, SenateAgenda } from "../data/events.types";
 import { GRID_MAX, GRID_MIN, GRID_SIZE, ROLE_META, SYNERGY_LORE, type SimulationEngine } from "../sim/SimulationEngine";
 import { isMobileHudViewport } from "./mobileViewport";
-import { SWIPE_CATEGORY_LABEL, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
+import { SWIPE_CATEGORY_LABEL, SWIPE_ROLE_LABEL, swipeCardRole, type SwipeCard, type SwipeChoice } from "../sim/SwipeDeck";
 import { SPRINT_MAX_TERMS, SPRINT_PRESETS, computeSprintMedal, type GameMode } from "../sim/Competition";
 import { getDailySprintSeed, hashStringToSeed } from "../sim/prng";
 import {
@@ -114,6 +114,9 @@ export class HudController {
   private swipeImpactTimer = 0;
   private swipeBusy = false;
   private swipeKeyBound = false;
+  private lastSwipePlateRole: RoleId | null = null;
+  private lastSwipePlateCardId: string | null = null;
+  private swipePlateSwapFrom: RoleId | null = null;
   private static readonly TOAST_MS = 3400;
   private hoverEl!: HTMLElement;
   private clockSpan: HTMLElement | null = null;
@@ -2382,6 +2385,41 @@ export class HudController {
     this.render();
   }
 
+  private titlePlateHtml(roleId: RoleId, extraClass = "", decorative = false): string {
+    const meta = ROLE_META[roleId];
+    const label = SWIPE_ROLE_LABEL[roleId];
+    const statusAttrs = decorative ? 'aria-hidden="true"' : 'role="status"';
+    return `<div class="swipe-title-plate${extraClass ? " " + extraClass : ""}" ${statusAttrs} style="--plate-accent:${meta.accent}">
+          <span class="swipe-title-plate-icon" aria-hidden="true">${meta.emoji}</span>
+          <span class="swipe-title-plate-text">
+            <span class="swipe-title-plate-kicker">Kararı veren unvan</span>
+            <span class="swipe-title-plate-name">${this.escapeHtml(label)}</span>
+          </span>
+        </div>`;
+  }
+
+  private playTitlePlateSwap(): void {
+    const fromRole = this.swipePlateSwapFrom;
+    this.swipePlateSwapFrom = null;
+    if (!fromRole) return;
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    const stage = this.root.querySelector<HTMLElement>("#swipe-stage");
+    const plate = this.root.querySelector<HTMLElement>(".swipe-title-plate:not(.is-leave)");
+    if (!stage || !plate) return;
+    const ghost = document.createElement("div");
+    ghost.innerHTML = this.titlePlateHtml(fromRole, "is-leave", true);
+    const ghostPlate = ghost.firstElementChild as HTMLElement | null;
+    if (!ghostPlate) return;
+    const stageRect = stage.getBoundingClientRect();
+    const plateRect = plate.getBoundingClientRect();
+    ghostPlate.style.left = `${plateRect.left - stageRect.left}px`;
+    ghostPlate.style.top = `${plateRect.top - stageRect.top}px`;
+    ghostPlate.style.width = `${plateRect.width}px`;
+    stage.appendChild(ghostPlate);
+    window.setTimeout(() => ghostPlate.remove(), 240);
+  }
+
   private kpiPreviewHtml(choice: SwipeChoice | null): { budget: string; academic: string; satisfaction: string; reputation: string } {
     const ind = (v: number | undefined) => (!choice || !v ? "" : v > 0 ? '<b class="up">▲</b>' : '<b class="down">▼</b>');
     const e = choice?.effects ?? {};
@@ -2395,6 +2433,14 @@ export class HudController {
     if (!this.swipeCard) this.swipeCard = this.sim.drawSwipeCard();
     const c = this.swipeCard;
     const untilTerm = 3 - (this.sim.swipeCount % 3);
+    const roleId = swipeCardRole(c);
+    const roleLabel = SWIPE_ROLE_LABEL[roleId];
+    const cardChanged = this.lastSwipePlateCardId !== null && this.lastSwipePlateCardId !== c.id;
+    const roleChanged = cardChanged && this.lastSwipePlateRole !== null && this.lastSwipePlateRole !== roleId;
+    this.swipePlateSwapFrom = roleChanged ? this.lastSwipePlateRole : null;
+    this.lastSwipePlateRole = roleId;
+    this.lastSwipePlateCardId = c.id;
+    const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     return `
       <header class="card-top-bar hud-interactive" role="banner" aria-label="Kart Modu göstergeleri">
         <div class="card-kpis">
@@ -2414,7 +2460,8 @@ export class HudController {
 
       <div class="swipe-stage hud-interactive" id="swipe-stage">
         ${this.swipeImpact ? `<div class="swipe-impact" role="status">${this.escapeHtml(this.swipeImpact)}</div>` : ""}
-        <article class="swipe-card" id="swipe-card" data-card-id="${this.escapeHtml(c.id)}" tabindex="0" aria-label="${this.escapeHtml(c.title)}">
+        ${this.titlePlateHtml(roleId, roleChanged && !reducedMotion ? "is-enter" : "")}
+        <article class="swipe-card" id="swipe-card" data-card-id="${this.escapeHtml(c.id)}" tabindex="0" aria-label="${this.escapeHtml(`Kararı veren unvan: ${roleLabel}. ${c.title}`)}">
           <div class="swipe-stamp left" id="swipe-stamp-left">${this.escapeHtml(c.left.stamp)}</div>
           <div class="swipe-stamp right" id="swipe-stamp-right">${this.escapeHtml(c.right.stamp)}</div>
           <div class="swipe-card-head"><span class="swipe-emoji">${c.emoji}</span><span class="swipe-speaker">${this.escapeHtml(c.speaker)}</span><span class="swipe-cat">${this.escapeHtml(SWIPE_CATEGORY_LABEL[c.category])}</span></div>
@@ -2500,6 +2547,8 @@ export class HudController {
       this.render();
     });
     if (!this.cardsActive()) return;
+
+    this.playTitlePlateSwap();
 
     this.root.querySelectorAll<HTMLButtonElement>("[data-swipe-choice]").forEach((btn) => {
       const dir = btn.dataset.swipeChoice as "left" | "right";
