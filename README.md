@@ -1,5 +1,7 @@
-# Hayalindeki Üniversite (Dream University) — v1
+# Hayalindeki Üniversite (Dream University) — v2 yerel kopya (AIDA Academic City)
 
+
+> **v2 (yerel, yayınlanmadı):** 3D kampüs, AIDA tasarım paketindeki `public/aida/Campus.glb` ve `Student.glb` ile değiştirildi (`src/scene/AidaCampus.ts`). Açılış kamerası masaüstü/yatayda önden (0,9° / 38°), dikeyde çapraz (yaklaşık −100,7° / 28°). Kampüs her zaman gündüz. Oyunun binaları 12 AIDA parselinde rozetlerle gösterilir; Tam Yönetim'de bina seçip uygun parsele tıklayarak kurulur. "Kule" yapı çubuğundan kaldırıldı, eski kayıtlardaki kuleler yüklenmeye devam eder.
 Tarayıcı üzerinden (mobil ve masaüstü) doğrudan oynanabilen, Three.js tabanlı 3D üniversite kurma ve yükseköğretim yönetimi simülasyon oyunu.
 
 **Canlı Demo:** https://hayalindeki-universite.apps.grok.bot
@@ -11,7 +13,7 @@ Tarayıcı üzerinden (mobil ve masaüstü) doğrudan oynanabilen, Three.js taba
 - **İki Oynanış Modu**
   - **Kart Modu (Varsayılan):** Senato kararları, krizler ve fırsatlar için sağa/sola kaydırarak hızlı yönetim deneyimi.
   - **Tam Yönetim:** Modern 3D kampüs inşası, bütçe ve kaynak dengesi, farklı akademik ve idari unvanlarla görev alma.
-- **3D Modern Kampüs:** Zero-external-asset (harici model/doku bağımlılığı olmadan) Three.js ile üretilmiş gündüz aydınlatmalı çağdaş üniversite binaları ve dokunmatik/fare kamera kontrolleri.
+- **3D Modern Kampüs:** v2: AIDA Academic City kampüs modeli (`public/aida/Campus.glb`) ve yürüyen öğrenciler (`Student.glb`), her zaman gündüz ve dokunmatik/fare kamera kontrolleri.
 - **Canlı Liderlik Tablosu:** Her oyunda kullanıcı adı ve üniversite adı kaydı; Postgres (veya yerelde PGlite) destekli sıralama API'si.
 - **Mobil Uyumlu Arayüz:** Telefon ve masaüstü ekranlara duyarlı kompakt HUD ve kart etkileşimleri.
 

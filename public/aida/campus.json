@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "cinematic": [
+    {
+      "file": "Coral.glb",
+      "clip": "Walk",
+      "duration": 1.0116129032258063,
+      "speed": 0.93,
+      "parts": 37
+    },
+    {
+      "file": "Teal.glb",
+      "clip": "Walk",
+      "duration": 1.0643010752688171,
+      "speed": 0.93,
+      "parts": 33
+    }
+  ],
+  "units": "source units, unscaled",
+  "up": "+Y",
+  "layout": {
+    "grid": [
+      4,
+      3
+    ],
+    "pitch": [
+      13,
+      11
+    ],
+    "order": [
+      6,
+      10,
+      4,
+      11,
+      1,
+      0,
+      9,
+      2,
+      8,
+      5,
+      3,
+      7
+    ],
+    "xPaths": [
+      -26,
+      -13,
+      0,
+      13,
+      26
+    ],
+    "zPaths": [
+      -16.5,
+      -5.5,
+      5.5,
+      16.5
+    ],
+    "seed": 1905
+  },
+  "lots": [
+    {
+      "id": 0,
+      "name": "University Hall",
+      "tr": "Rektörlük",
+      "file": "Lot_00.glb",
+      "xz": [
+        -6.5,
+        0
+      ],
+      "entryXZ": [
+        -6.5,
+        2.34
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Central Library",
+      "tr": "Merkez Kütüphane",
+      "file": "Lot_01.glb",
+      "xz": [
+        -19.5,
+        0
+      ],
+      "entryXZ": [
+        -19.5,
+        2.34
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Generative AI Center",
+      "tr": "Üretken YZ Merkezi",
+      "file": "Lot_02.glb",
+      "xz": [
+        19.5,
+        0
+      ],
+      "entryXZ": [
+        19.5,
+        2.34
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Lecture Hall",
+      "tr": "Derslik",
+      "file": "Lot_03.glb",
+      "xz": [
+        6.5,
+        11
+      ],
+      "entryXZ": [
+        6.5,
+        13.34
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Research Laboratory",
+      "tr": "Araştırma Laboratuvarı",
+      "file": "Lot_04.glb",
+      "xz": [
+        6.5,
+        -11
+      ],
+      "entryXZ": [
+        6.5,
+        -8.66
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cafeteria",
+      "tr": "Kafeterya",
+      "file": "Lot_05.glb",
+      "xz": [
+        -6.5,
+        11
+      ],
+      "entryXZ": [
+        -6.5,
+        13.34
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Student Dormitory",
+      "tr": "Öğrenci Yurdu",
+      "file": "Lot_06.glb",
+      "xz": [
+        -19.5,
+        -11
+      ],
+      "entryXZ": [
+        -19.5,
+        -8.66
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Computer Laboratory",
+      "tr": "Bilgisayar Laboratuvarı",
+      "file": "Lot_07.glb",
+      "xz": [
+        19.5,
+        11
+      ],
+      "entryXZ": [
+        19.5,
+        13.34
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Student Club",
+      "tr": "Öğrenci Kulübü",
+      "file": "Lot_08.glb",
+      "xz": [
+        -19.5,
+        11
+      ],
+      "entryXZ": [
+        -19.5,
+        13.34
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Central Park",
+      "tr": "Merkez Park",
+      "file": "Lot_09.glb",
+      "xz": [
+        6.5,
+        0
+      ],
+      "entryXZ": [
+        6.5,
+        2.34
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Faculty Office",
+      "tr": "Akademik Ofis",
+      "file": "Lot_10.glb",
+      "xz": [
+        -6.5,
+        -11
+      ],
+      "entryXZ": [
+        -6.5,
+        -8.66
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Project Center",
+      "tr": "Proje Merkezi",
+      "file": "Lot_11.glb",
+      "xz": [
+        19.5,
+        -11
+      ],
+      "entryXZ": [
+        19.5,
+        -8.66
+      ]
+    }
+  ],
+  "props": [
+    "Tree",
+    "Cypress",
+    "Blossom",
+    "Bench",
+    "Lamp",
+    "Bicycle"
+  ],
+  "materials": {
+    "cream": "#fff4da",
+    "tile": "#dc6741",
+    "stone": "#fbdeb2",
+    "jade": "#358791",
+    "wood": "#a36642",
+    "steel": "#334656",
+    "blue": "#437189",
+    "green": "#72aa50",
+    "water": "#43bdc8",
+    "sea": "#66cfd5",
+    "park": "#b1d777",
+    "tower": "#2b837f"
+  },
+  "interface": {
+    "panel": "#ffffff",
+    "line": "#e4eaf0",
+    "text": "#182b40",
+    "muted": "#61748b",
+    "sidebar": "#102338",
+    "active": "#1c4752",
+    "accent": "#74ead5",
+    "selection": "#ffb405"
+  },
+  "view": {
+    "projection": "orthographic",
+    "desktop": [
+      27,
+      57,
+      74
+    ],
+    "portrait": [
+      74,
+      78,
+      14
+    ],
+    "target": [
+      0,
+      0.2,
+      0
+    ],
+    "zoom": [
+      0.48,
+      5
+    ],
+    "sun": [
+      -28,
+      48,
+      22
+    ],
+    "shadowMap": 2048
+  },
+  "actor": {
+    "clip": "Walk",
+    "duration": 0.6981317007977318,
+    "anchor": "feet",
+    "parts": [
+      "name",
+      "x",
+      "sourceY",
+      "width",
+      "height",
+      "depth",
+      "hex",
+      "swingSign"
+    ],
+    "geometry": [
+      [
+        "Torso",
+        0,
+        0.58,
+        0.36,
+        0.44,
+        0.25,
+        "#056bae",
+        0
+      ],
+      [
+        "Head",
+        0,
+        0.91,
+        0.29,
+        0.28,
+        0.29,
+        "#e69962",
+        0
+      ],
+      [
+        "Hair",
+        0,
+        1.06,
+        0.32,
+        0.14,
+        0.34,
+        "#362736",
+        0
+      ],
+      [
+        "Leg_L",
+        -0.099,
+        0.26,
+        0.132,
+        0.39,
+        0.15,
+        "#334656",
+        1
+      ],
+      [
+        "Leg_R",
+        0.099,
+        0.26,
+        0.132,
+        0.39,
+        0.15,
+        "#334656",
+        -1
+      ],
+      [
+        "Arm_L",
+        -0.22,
+        0.56,
+        0.095,
+        0.34,
+        0.17,
+        "#fbdeb2",
+        -1
+      ],
+      [
+        "Arm_R",
+        0.22,
+        0.56,
+        0.095,
+        0.34,
+        0.17,
+        "#fbdeb2",
+        1
+      ]
+    ],
+    "shirt": [
+      "#e24632",
+      "#056bae",
+      "#ed9a0e",
+      "#6635a1",
+      "#008570",
+      "#d84586"
+    ]
+  },
+  "verification": {
+    "Coral": {
+      "meshes": 37,
+      "triangles": 4344,
+      "bounds": [
+        -0.262,
+        0.008,
+        -0.289,
+        0.262,
+        1.312,
+        0.276
+      ]
+    },
+    "Teal": {
+      "meshes": 33,
+      "triangles": 3804,
+      "bounds": [
+        -0.275,
+        0.008,
+        -0.316,
+        0.275,
+        1.382,
+        0.337
+      ]
+    },
+    "Island": {
+      "meshes": 2,
+      "triangles": 10108,
+      "bounds": [
+        -210,
+        -0.8,
+        -210,
+        210,
+        2.8,
+        210
+      ]
+    },
+    "Lot_00": {
+      "meshes": 3,
+      "triangles": 4464,
+      "bounds": [
+        -5.701,
+        0.018,
+        -4.325,
+        5.796,
+        9.19,
+        5.085
+      ]
+    },
+    "Lot_01": {
+      "meshes": 3,
+      "triangles": 2732,
+      "bounds": [
+        -5.701,
+        0.018,
+        -4.325,
+        6.013,
+        4.311,
+        5.085
+      ]
+    },
+    "Lot_02": {
+      "meshes": 3,
+      "triangles": 2296,
+      "bounds": [
+        -5.778,
+        0.018,
+        -4.325,
+        6.04,
+        5.82,
+        5.085
+      ]
+    },
+    "Lot_03": {
+      "meshes": 3,
+      "triangles": 2572,
+      "bounds": [
+        -5.844,
+        0.018,
+        -4.364,
+        6.215,
+        3.87,
+        5.085
+      ]
+    },
+    "Lot_04": {
+      "meshes": 3,
+      "triangles": 2356,
+      "bounds": [
+        -5.701,
+        0.018,
+        -4.383,
+        5.76,
+        6.323,
+        5.085
+      ]
+    },
+    "Lot_05": {
+      "meshes": 3,
+      "triangles": 2812,
+      "bounds": [
+        -5.819,
+        0.018,
+        -4.374,
+        5.851,
+        3.945,
+        5.085
+      ]
+    },
+    "Lot_06": {
+      "meshes": 3,
+      "triangles": 3324,
+      "bounds": [
+        -5.979,
+        0.018,
+        -4.325,
+        6.035,
+        7.56,
+        5.085
+      ]
+    },
+    "Lot_07": {
+      "meshes": 3,
+      "triangles": 2936,
+      "bounds": [
+        -6.028,
+        0.018,
+        -4.325,
+        5.908,
+        4.755,
+        5.085
+      ]
+    },
+    "Lot_08": {
+      "meshes": 3,
+      "triangles": 2408,
+      "bounds": [
+        -5.901,
+        0.018,
+        -4.325,
+        5.96,
+        4.84,
+        5.085
+      ]
+    },
+    "Lot_09": {
+      "meshes": 2,
+      "triangles": 3588,
+      "bounds": [
+        -6.043,
+        0.018,
+        -4.71,
+        6.077,
+        3.561,
+        5.085
+      ]
+    },
+    "Lot_10": {
+      "meshes": 3,
+      "triangles": 3152,
+      "bounds": [
+        -5.713,
+        0.018,
+        -4.325,
+        5.822,
+        6.2,
+        5.085
+      ]
+    },
+    "Lot_11": {
+      "meshes": 3,
+      "triangles": 2852,
+      "bounds": [
+        -5.701,
+        0.018,
+        -4.382,
+        5.867,
+        5.26,
+        5.085
+      ]
+    },
+    "Tree": {
+      "meshes": 1,
+      "triangles": 136,
+      "bounds": [
+        -0.877,
+        0.055,
+        -0.876,
+        1.103,
+        2.81,
+        0.947
+      ]
+    },
+    "Cypress": {
+      "meshes": 1,
+      "triangles": 100,
+      "bounds": [
+        -0.467,
+        0.055,
+        -0.467,
+        0.467,
+        3.585,
+        0.467
+      ]
+    },
+    "Blossom": {
+      "meshes": 1,
+      "triangles": 136,
+      "bounds": [
+        -0.91,
+        0.055,
+        -0.835,
+        1.103,
+        2.81,
+        0.947
+      ]
+    },
+    "Bench": {
+      "meshes": 1,
+      "triangles": 48,
+      "bounds": [
+        -0.74,
+        0.025,
+        -0.235,
+        0.74,
+        0.775,
+        0.21
+      ]
+    },
+    "Lamp": {
+      "meshes": 2,
+      "triangles": 136,
+      "bounds": [
+        -0.241,
+        0.025,
+        -0.241,
+        0.241,
+        2.385,
+        0.241
+      ]
+    },
+    "Bicycle": {
+      "meshes": 1,
+      "triangles": 328,
+      "bounds": [
+        -0.731,
+        0.057,
+        -0.06,
+        0.731,
+        0.953,
+        0.06
+      ]
+    },
+    "Student": {
+      "meshes": 7,
+      "triangles": 84,
+      "bounds": [
+        -0.267,
+        0,
+        -0.17,
+        0.267,
+        1.065,
+        0.17
+      ]
+    },
+    "Campus": {
+      "meshes": 37,
+      "triangles": 45600,
+      "bounds": [
+        -210,
+        -0.8,
+        -210,
+        210,
+        9.19,
+        210
+      ]
+    }
+  }
+}

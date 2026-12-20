@@ -169,6 +169,8 @@ export class SoundEngine {
     if (this.ctx && this.masterGain) {
       this.masterGain.gain.setTargetAtTime(mute ? 0.0001 : 0.72, this.ctx.currentTime, 0.04);
     }
+    // Weather may have changed while muted (rain gain was forced to silence); restore it.
+    if (!mute) this.setWeatherAudio(this.currentWeather);
     this.syncLeitmotif();
   }
 

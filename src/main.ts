@@ -19,6 +19,7 @@ async function bootstrap(): Promise<void> {
 
   const scene = new CampusScene(canvasHost, sim);
   const hud = new HudController(hudRoot, sim, scene, sound, sharedVisit ? !loaded : true);
+  if (sharedVisit && loaded && hash.startsWith("#s=") && sim.loadedPlayStyle) hud.applySharedPlayStyle(sim.loadedPlayStyle);
 
   window.addEventListener("hashchange", () => {
     void sim.loadFromUrlOrStorage().then((ok) => {

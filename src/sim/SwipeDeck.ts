@@ -62,7 +62,7 @@ export const SWIPE_DECK: SwipeCard[] = [
   { id: "b_avlu", category: "insa", emoji: "🌳", speaker: "Peyzaj Ekibi", title: "Kampüs Avlusu ve Meydan", prompt: "Binalar arasına yeşil bir avlu / buluşma meydanı kazandıralım mı?",
     left: decline("Otopark yap", { budget: 2, satisfaction: -2 }), right: approve("Avluyu düzenle", { satisfaction: 5 }, "avlu") },
   { id: "b_kule", category: "insa", emoji: "🕰️", speaker: "Genel Sekreterlik", title: "Saat Kulesi ve İdari Bina", prompt: "Kampüsün simgesi olacak saat kulesi ve idari bina için proje hazır.",
-    left: decline("Vazgeç", {}), right: approve("Kuleyi dik", { reputation: 6, academic: 1 }, "kule") },
+    left: decline("Vazgeç", {}), right: approve("Rektörlüğü güçlendir", { reputation: 6, academic: 1 }, "kule") },
 
   // ---------------- Akademik & Araştırma ----------------
   { id: "a_tubitak", category: "akademik", emoji: "🔬", speaker: "Profesörler Kurulu", title: "TÜBİTAK Proje Çağrısı", prompt: "Büyük bir TÜBİTAK çağrısına başvurmak için eş finansman gerekiyor.",
@@ -107,6 +107,32 @@ export const SWIPE_DECK: SwipeCard[] = [
     left: decline("Kadroyu dondur", { academic: -3 }), right: approve("Kadro aç", { budget: -6, academic: 4, reputation: 2 }) },
   { id: "k_mezun", category: "butce", emoji: "🎗️", speaker: "Mezunlar Derneği", title: "Mezun Bağış Kampanyası", prompt: "Mezunlar derneği kampüs için bağış kampanyası başlatmayı öneriyor.",
     left: decline("Gerek yok", {}), right: approve("Kampanyayı başlat", { budget: 9, reputation: 1 }) },
+
+  // ---------------- Çeşitlilik destesi ----------------
+  { id: "s_kedi", category: "ogrenci", emoji: "🐈", speaker: "Veterinerlik Kulübü", title: "Kampüs Kedileri", prompt: "Kampüs kedileri için barınak ve kısırlaştırma programı başlatılsın mı?",
+    left: decline("Kulübe bırak", { satisfaction: 1 }), right: approve("Programı başlat", { budget: -2, satisfaction: 3, reputation: 1 }) },
+  { id: "s_maskot", category: "ogrenci", emoji: "🕊️", speaker: "Öğrenci Konseyi", title: "Kampüs Maskotu", prompt: "Martı, zeytin ağacı ve robot arasından maskot seçimi için oylama yapılıyor. Sonucu tanıyalım mı?",
+    left: decline("Ertele", { satisfaction: -2 }), right: approve("Maskotu sahneye çıkar", { budget: -1.5, satisfaction: 4, reputation: 1 }) },
+  { id: "s_radyo", category: "ogrenci", emoji: "📻", speaker: "İletişim Topluluğu", title: "Kampüs Radyosu", prompt: "Eski güvenlik kulübesi radyo stüdyosuna çevrilsin mi?",
+    left: decline("İzin verme", { satisfaction: -2 }), right: approve("Stüdyoyu kur", { budget: -2.5, satisfaction: 4, reputation: 2 }) },
+  { id: "s_siber", category: "butce", emoji: "🛡️", speaker: "Bilgi İşlem", title: "Oltalama Saldırısı", prompt: "Sahte burs e-postalarıyla onlarca hesap ele geçirildi. Dış güvenlik desteği alalım mı?",
+    left: decline("İçeriden çöz", { academic: -1 }), right: approve("Uzman desteği al", { budget: -6, academic: 3, reputation: 1 }) },
+  { id: "s_afet", category: "butce", emoji: "🚨", speaker: "Yapı İşleri", title: "Afet Tatbikatı", prompt: "AFAD güncel toplanma planı ve tatbikat istiyor. Tam ölçekli tatbikat yapalım mı?",
+    left: decline("Sadece belgeleri güncelle", { academic: 1 }), right: approve("Tatbikat yap", { budget: -3, academic: 3, satisfaction: 1 }) },
+  { id: "s_arkeoloji", category: "insa", emoji: "🏺", speaker: "Tarih Bölümü", title: "Kazıda Kalıntı", prompt: "Temel kazısında antik taş duvarlar çıktı. Alanı açık hava sergisine çevirelim mi?",
+    left: decline("İnşaatı sürdür", { reputation: -2 }), right: approve("Açık hava sergisi", { budget: -5, reputation: 4, research: 2 }) },
+  { id: "s_vegan", category: "ogrenci", emoji: "🥗", speaker: "Yemekhane Komisyonu", title: "Vegan Menü", prompt: "Öğrenciler her gün bir vegan seçenek istiyor. Ekleyelim mi?",
+    left: decline("Gerek yok", { satisfaction: -2, budget: 1 }), right: approve("Vegan seçenek ekle", { budget: -2, satisfaction: 3 }) },
+  { id: "s_cocuk", category: "akademik", emoji: "🧒", speaker: "Sürekli Eğitim Merkezi", title: "Çocuk Üniversitesi", prompt: "Yaz tatilinde çocuklar için bilim atölyeleri düzenleyelim mi?",
+    left: decline("Bu yaz olmaz", { reputation: -1 }), right: approve("Düzenle", { budget: -3, reputation: 3, satisfaction: 2 }) },
+  { id: "s_acikders", category: "akademik", emoji: "📖", speaker: "Kütüphane", title: "Açık Ders Notları", prompt: "Pahalı ders kitapları yerine hocaların açık ders notları teşvik edilsin mi?",
+    left: decline("Ek kitap kopyası al", { budget: -2, satisfaction: 2 }), right: approve("Açık notları teşvik et", { budget: -3, academic: 3, satisfaction: 3 }) },
+  { id: "s_doner", category: "butce", emoji: "🧾", speaker: "Döner Sermaye", title: "Danışmanlık Geliri", prompt: "Şehirdeki kurumlar ücretli danışmanlık istiyor. Kabul edelim mi?",
+    left: decline("Ders yükünü koru", { reputation: 0 }), right: approve("Danışmanlığı kabul et", { budget: 6, research: 2 }) },
+  { id: "s_engelsiz", category: "insa", emoji: "♿", speaker: "Erişilebilirlik Komisyonu", title: "Engelsiz Kampüs", prompt: "İki binaya asansör ve otomatik kapı yapılsın mı?",
+    left: decline("Küçük düzenleme", { budget: -1.5, satisfaction: 1 }), right: approve("Eksikleri gider", { budget: -8, satisfaction: 3, academic: 3, reputation: 2 }) },
+  { id: "s_pilav", category: "ogrenci", emoji: "🍚", speaker: "Mezunlar Derneği", title: "Mezunlar Pilav Günü", prompt: "Geleneksel mezunlar buluşması kampüste yapılsın mı?",
+    left: decline("Bu yıl yapma", { reputation: -1 }), right: approve("Pilav günü düzenle", { budget: -1.5, reputation: 2, satisfaction: 2 }) },
 
   // ---------------- Rescue ----------------
   { id: "r_acil", category: "butce", emoji: "🛟", speaker: "Mali İşler", title: "Acil Bütçe Desteği", prompt: "Kasa kritik seviyede! Mezun bağışçıları acil destek için hazır bekliyor.",

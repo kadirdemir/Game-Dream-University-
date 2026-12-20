@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { AidaCampus, AIDA_LOTS, AIDA_SEA, applyAidaOpeningCamera, isPortraitViewport, assignBuildingsToLots, lotBlock, lotsForType, AidaLotMarkers, type AidaLot, type LotVisualState } from "./AidaCampus";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { BuildingId, Season } from "../data/schema";
 import { isMobileHudViewport } from "../ui/mobileViewport";
@@ -8,9 +9,6 @@ import {
   GARDEN_MILESTONES,
   SIM_ACADEMIC_TITLES,
   SIM_ADMIN_TITLES,
-  SIM_FIRST_NAMES_F,
-  SIM_FIRST_NAMES_M,
-  SIM_LAST_NAMES,
   SIM_MOOD_LINES,
   SIM_UNITS,
 } from "../sim/Kademe3Content";
@@ -185,6 +183,15 @@ class BuildingBuilder {
 export type SimRoleKind = "student" | "faculty" | "admin";
 export type CameraMode = "orbit" | "tour" | "fp" | "follow";
 
+export interface AidaLotInfo {
+  lot: AidaLot;
+  /** Game buildings shown on this lot (matches the badge on the campus). */
+  count: number;
+  typeTotal?: number;
+  sameTypeLots?: number;
+  mismatch?: number;
+}
+
 export interface SimInspectPayload {
   index: number;
   name: string;
@@ -263,7 +270,7 @@ export class CampusScene {
   private sim: SimulationEngine;
   public renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
-  private camera: THREE.PerspectiveCamera;
+  private camera: THREE.OrthographicCamera;
   private controls: OrbitControls;
 
   private sunLight: THREE.DirectionalLight;
@@ -281,6 +288,17 @@ export class CampusScene {
 
   private buildingsGroup = new THREE.Group();
   private coastalGroup = new THREE.Group();
+
+  // AIDA Academic City layer
+  private aida: AidaCampus | null = null;
+  private aidaPortrait = false;
+  private aidaOrbitAz: number | null = null;
+  private aidaSelectedLot: AidaLot | null = null;
+  public onLotSelected?: (info: AidaLotInfo | null) => void;
+  private lotMarkers: AidaLotMarkers | null = null;
+  private lotAssign = new Map<number, { uid: string; type: BuildingId; x: number; z: number; rotation: number }[]>();
+  private hoverLot: AidaLot | null = null;
+  public onAidaNotice?: (text: string, kind: "warn" | "info") => void;
   private buildingMeshes = new Map<string, { group: THREE.Group; scaleAnim: number; clockHand?: THREE.Object3D; flag?: THREE.Object3D }>();
 
   // Placement ghost
@@ -409,16 +427,19 @@ export class CampusScene {
 
     const w = host.clientWidth || window.innerWidth;
     const h = host.clientHeight || window.innerHeight;
-    this.camera = new THREE.PerspectiveCamera(40, w / h, 0.5, 220);
-    this.camera.position.set(22, 20.5, 23.5);
+    // AIDA: approved orthographic opening cameras (desktop front view, portrait diagonal view).
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+    this.aidaPortrait = isPortraitViewport(w, h);
+    applyAidaOpeningCamera(this.camera, w, h);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.isMobileDevice ? 1.5 : 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.06;
+    // AIDA style uses no tone mapping (as in the approved preview).
+    this.renderer.toneMapping = THREE.NoToneMapping;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     host.appendChild(this.renderer.domElement);
 
     this.renderer.domElement.addEventListener("webglcontextlost", (e) => {
@@ -433,11 +454,10 @@ export class CampusScene {
       ONE: THREE.TOUCH.PAN,
       TWO: THREE.TOUCH.DOLLY_ROTATE,
     };
-    this.controls.maxPolarAngle = Math.PI * 0.455;
-    this.controls.minPolarAngle = Math.PI * 0.14;
-    this.controls.minDistance = 8;
-    this.controls.maxDistance = 62;
-    this.controls.target.set(0, 0.6, 0);
+    this.controls.enableRotate = false; // approved opening angle stays fixed; zoom and pan stay available
+    this.controls.minZoom = 0.48;
+    this.controls.maxZoom = 5;
+    this.controls.target.set(0, 0.2, 0);
     this.controls.addEventListener("start", () => {
       this.camAnim.active = false;
       if (this.cameraMode === "tour") {
@@ -559,6 +579,8 @@ export class CampusScene {
     this.syncBuildings();
     this.applySeasonPalette(this.sim.getSeason());
 
+    this.installAidaCampus();
+
     this.bindEvents();
     this.animate();
   }
@@ -615,6 +637,10 @@ export class CampusScene {
   }
 
   public syncScenarioVisuals(): void {
+    if (this.aida) {
+      this.coastalGroup.visible = false;
+      return;
+    }
     this.coastalGroup.visible = this.sim.scenario === "denizKenari";
   }
 
@@ -806,6 +832,123 @@ export class CampusScene {
       }
     }
     this.buildingsSyncedOnce = true;
+    this.syncAidaLots();
+  }
+
+  /** Reflects simulation buildings on the AIDA lots (badges, rings, synergy links). */
+  /** Screen positions for the small lot labels (main lots, as in the approved preview). */
+  public getAidaLabelPoints(): { id: number; text: string; x: number; y: number; visible: boolean; portrait?: boolean }[] {
+    if (!this.aida || !this.aida.ready) return [];
+    const w = this.host.clientWidth || window.innerWidth;
+    const h = this.host.clientHeight || window.innerHeight;
+    const ids = [0, 1, 2, 9];
+    const portrait = isPortraitViewport(w, h);
+    const v = new THREE.Vector3();
+    return ids.map((id) => {
+      const lot = AIDA_LOTS.find((l) => l.id === id)!;
+      // Portrait: anchor labels on the ground in front of the lot so they sit on paths, not on roofs.
+      if (portrait) v.set(lot.xz[0], 0.1, lot.xz[1] + 4.6);
+      else v.set(lot.xz[0], 7.4, lot.xz[1]);
+      v.project(this.camera);
+      return { id, text: lot.tr, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, visible: v.z < 1 && this.cameraMode === "orbit", portrait };
+    });
+  }
+
+  public isAidaCampus(): boolean {
+    return this.aida !== null;
+  }
+
+  public syncAidaLots(): void {
+    if (!this.aida) return;
+    if (!this.lotMarkers) {
+      this.lotMarkers = new AidaLotMarkers();
+      this.aida.root.add(this.lotMarkers.group);
+    }
+    const refs = this.sim.buildings.map((b) => ({ uid: b.uid, type: b.type, x: b.x, z: b.z, rotation: b.rotation }));
+    this.lotAssign = assignBuildingsToLots(refs, (b) => this.sim.getFootprint(b.type, b.rotation));
+    const lotOfUid = new Map<string, number>();
+    for (const [id, list] of this.lotAssign) for (const b of list) lotOfUid.set(b.uid, id);
+    const state = new Map<number, LotVisualState>();
+    for (const lot of AIDA_LOTS) {
+      const list = this.lotAssign.get(lot.id) ?? [];
+      state.set(lot.id, { count: list.length, synergy: false, mismatch: list.filter((b) => b.type !== lot.gameType).length });
+    }
+    const links: [number, number][] = [];
+    for (const syn of this.sim.synergyInstances ?? []) {
+      const ids = syn.buildingUids.map((u) => lotOfUid.get(u)).filter((v): v is number => v !== undefined);
+      for (const id of ids) { const st = state.get(id); if (st) st.synergy = true; }
+      if (ids.length === 2 && ids[0] !== ids[1]) links.push([ids[0], ids[1]]);
+    }
+    this.lotMarkers.update(state, links);
+  }
+
+  public getLotAssignment(): Map<number, { uid: string; type: BuildingId; x: number; z: number; rotation: number }[]> {
+    return this.lotAssign;
+  }
+
+  /** Free engine cell for a new building of `type` on `lot`: inside the lot block first (synergy-friendly spot preferred), then anywhere. */
+  public findCellForLot(lot: AidaLot, type: BuildingId): { x: number; z: number; rotation: number } | null {
+    const k = lotBlock(lot);
+    let best: { x: number; z: number; rotation: number } | null = null;
+    let bestScore = -Infinity;
+    for (const rotation of [0, 1]) {
+      for (let x = k.x0; x <= k.x1; x++) {
+        for (let z = k.z0; z <= k.z1; z++) {
+          if (!this.sim.canPlace(type, x, z, rotation).ok) continue;
+          const syn = this.sim.previewSynergyAt(type, x, z, rotation);
+          const score = (syn ? 100 : 0) + (rotation === 0 ? 0.5 : 0) - Math.hypot(x - (k.x0 + k.x1) / 2, z - (k.z0 + k.z1) / 2) * 0.1;
+          if (score > bestScore) { bestScore = score; best = { x, z, rotation }; }
+        }
+      }
+    }
+    if (best) return best;
+    for (const rotation of [0, 1]) {
+      for (let x = -8; x <= 7; x++) for (let z = -8; z <= 7; z++) {
+        if (this.sim.canPlace(type, x, z, rotation).ok) return { x, z, rotation };
+      }
+    }
+    return null;
+  }
+
+  private aidaPreviewLotId: number | null = null;
+
+  private isAidaLotBuildable(lot: AidaLot): boolean {
+    const tool = this.selectedTool as BuildingId;
+    if (!tool || (tool as string) === "erase") return false;
+    if (lot.accepts === false || lot.gameType !== tool) return false;
+    return !!this.findCellForLot(lot, tool);
+  }
+
+  private handleAidaBuildClick(lot: AidaLot | null, erase: boolean): void {
+    if (!lot) {
+      this.onAidaNotice?.("Bir parsel seçin.", "info");
+      return;
+    }
+    if (erase) {
+      const list = this.lotAssign.get(lot.id) ?? [];
+      const b = list[list.length - 1];
+      if (!b) {
+        this.onAidaNotice?.(`${lot.tr} parselinde silinecek yapı yok.`, "warn");
+        return;
+      }
+      this.onEraseAction?.(b.x, b.z);
+      return;
+    }
+    const tool = this.selectedTool as BuildingId;
+    if (lot.accepts === false || lot.gameType !== tool) {
+      const targets = lotsForType(tool).map((l) => l.tr).join(", ");
+      this.onAidaNotice?.(targets ? `Bu parsel ${lot.tr}. Seçili bina şuraya kurulabilir: ${targets}.` : `Bu parsel ${lot.tr}; oyunda ayrı bir karşılığı yok.`, "warn");
+      this.aida?.highlightLot(lot);
+      return;
+    }
+    const cell = this.findCellForLot(lot, tool);
+    if (!cell) {
+      const probe = this.sim.canPlace(tool, lot ? 0 : 0, 0, 0);
+      this.onAidaNotice?.(probe.reason && probe.reason !== "Bu alan dolu" ? probe.reason : "Kampüste bu bina için yer kalmadı.", "warn");
+      return;
+    }
+    this.onPlaceAction?.(tool, cell.x, cell.z, cell.rotation);
+    this.aida?.highlightLot(lot);
   }
 
   /** Builds Anadolu Üniversitesi + British Red-Brick / Ivy League Collegiate buildings with merged geometries! */
@@ -1033,11 +1176,6 @@ export class CampusScene {
       const angle = Math.random() * Math.PI * 2;
       const radius = 2 + Math.random() * 11;
       const target = this.pickAgentWaypoint();
-      const isFemale = i % 2 === 0;
-      const fn = isFemale
-        ? SIM_FIRST_NAMES_F[i % SIM_FIRST_NAMES_F.length]
-        : SIM_FIRST_NAMES_M[i % SIM_FIRST_NAMES_M.length];
-      const ln = SIM_LAST_NAMES[(i * 7) % SIM_LAST_NAMES.length];
       const unit = SIM_UNITS[(i * 3) % SIM_UNITS.length];
       const roleLabel =
         kind === "faculty"
@@ -1045,7 +1183,7 @@ export class CampusScene {
           : kind === "admin"
             ? SIM_ADMIN_TITLES[i % SIM_ADMIN_TITLES.length]
             : `${(i % 4) + 1}. Sınıf Öğrencisi`;
-      const displayName = kind === "faculty" ? `${roleLabel} ${fn} ${ln}` : `${fn} ${ln}`;
+      // Title holders show their title only; no personal names.
 
       this.agents.push({
         index: i,
@@ -1058,8 +1196,8 @@ export class CampusScene {
         phase: Math.random() * Math.PI * 2,
         kind,
         scale: kind === "student" ? 0.96 + (i % 3) * 0.04 : 1.08,
-        name: displayName,
-        roleLabel: kind === "faculty" ? "Akademisyen" : kind === "admin" ? "İdari Personel" : roleLabel,
+        name: roleLabel,
+        roleLabel: kind === "faculty" ? "Akademisyen" : kind === "admin" ? "İdari Personel" : "Öğrenci",
         unit,
         socialState: i % 9 === 0 ? "chat" : "walk",
         stateTimer: 2 + (i % 6),
@@ -1203,6 +1341,7 @@ export class CampusScene {
   }
 
   public applySeasonPalette(season: Season): void {
+    if (this.aida) return; // AIDA palette stays as in the design package
     const grassMat = this.groundMesh.material as THREE.MeshStandardMaterial;
     const roundColors =
       season === "guz"
@@ -1237,6 +1376,7 @@ export class CampusScene {
   }
 
   public setSelectedTool(tool: BuildingId | "erase" | null): void {
+    this.aidaPreviewLotId = null;
     this.selectedTool = tool;
     this.touchPreviewCell = null;
     this.gridHelper.visible = tool !== null;
@@ -1268,6 +1408,8 @@ export class CampusScene {
   }
 
   public transitionCameraTier(tier: 1 | 2 | 3): void {
+    // AIDA: role changes keep the approved opening angle.
+    if (this.aida) { this.keepAidaApprovedView(); return; }
     this.camAnim.startPos.copy(this.camera.position);
     this.camAnim.startTarget.copy(this.controls.target);
 
@@ -1288,6 +1430,8 @@ export class CampusScene {
 
   /** Smoothly pans the 3D OrbitControls camera to center on grid tile (gx, gz). */
   public panCameraToGrid(gx: number, gz: number): void {
+    // AIDA: minimap clicks keep the approved angle and keep the island in frame.
+    if (this.aida) { this.keepAidaApprovedView(); return; }
     const wx = Math.max(-16, Math.min(16, (gx + 0.5) * TILE_SIZE));
     const wz = Math.max(-16, Math.min(16, (gz + 0.5) * TILE_SIZE));
     const offset = this.camera.position.clone().sub(this.controls.target);
@@ -1402,7 +1546,7 @@ export class CampusScene {
     const isRain = weather === "yagmurlu";
     const isCloudy = weather === "bulutlu";
     if (this.rainPoints) this.rainPoints.visible = isRain;
-    if (this.simUmbrellaInst) this.simUmbrellaInst.visible = isRain;
+    if (this.simUmbrellaInst) this.simUmbrellaInst.visible = isRain && !this.aida;
 
     // Wet reflective campus walkways & plazas when raining
     MAT.plazaBrick.roughness = isRain ? 0.18 : isCloudy ? 0.65 : 0.9;
@@ -1494,6 +1638,8 @@ export class CampusScene {
 
   /** Smoothly pans the Orbit camera to the 3D Achievement Garden. */
   public focusAchievementGarden(): void {
+    // AIDA: the old garden is hidden; keep the approved opening view.
+    if (this.aida) { this.keepAidaApprovedView(); return; }
     if (this.cameraMode !== "orbit") this.setCameraMode("orbit");
     this.camAnim.startPos.copy(this.camera.position);
     this.camAnim.startTarget.copy(this.controls.target);
@@ -1518,9 +1664,7 @@ export class CampusScene {
     if (mode === "orbit") {
       this.controls.enabled = true;
       this.followSimIdx = -1;
-      this.camera.position.set(22, 20.5, 23.5);
-      this.controls.target.set(0, 0.6, 0);
-      this.controls.update();
+      this.resetAidaOpeningView();
     } else if (mode === "tour") {
       this.controls.enabled = true;
       this.tourElapsed = 0;
@@ -1753,6 +1897,26 @@ export class CampusScene {
     const dom = this.renderer.domElement;
 
     const updateHover = (clientX: number, clientY: number) => {
+      if (this.aida && this.selectedTool) {
+        // AIDA: the old grid ghost is replaced by a highlight on the lot under the pointer.
+        this.ghostGroup.visible = false;
+        this.hoverCell = null;
+        const lot = this.pickAidaLot(clientX, clientY);
+        if (lot !== this.hoverLot) {
+          this.hoverLot = lot;
+          this.aida.highlightLot(lot ?? this.aidaSelectedLot);
+        }
+        if (!lot) { this.onHoverInfo?.(null); return; }
+        if (this.selectedTool === "erase") {
+          const n = (this.lotAssign.get(lot.id) ?? []).length;
+          this.onHoverInfo?.(n ? `${lot.tr}: son kurulan yapı silinir` : `${lot.tr}: silinecek yapı yok`);
+        } else if (lot.accepts === false || lot.gameType !== this.selectedTool) {
+          this.onHoverInfo?.(`Bu parsel ${lot.tr}; seçili bina buraya kurulamaz`);
+        } else {
+          this.onHoverInfo?.(`${lot.tr}: kurmak için tıklayın`);
+        }
+        return;
+      }
       const rect = dom.getBoundingClientRect();
       this.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
       this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
@@ -1840,6 +2004,34 @@ export class CampusScene {
       if (dist > 7) return;
       if (this.cameraMode === "fp") return;
 
+      if (this.aida && this.selectedTool && (e.button === 0 || e.button === 2)) {
+        const lot = this.pickAidaLot(e.clientX, e.clientY);
+        const erase = e.button === 2 || this.selectedTool === "erase";
+        // Touch preview-first on AIDA lots: 1st tap previews the lot, tapping it again
+        // (or the strip's "Yerleştir" button) places the building.
+        const touchLike = e.pointerType === "touch" || e.pointerType === "pen" || isMobileHudViewport();
+        if (!erase && touchLike && lot && this.isAidaLotBuildable(lot)) {
+          if (this.aidaPreviewLotId !== lot.id) {
+            this.aidaPreviewLotId = lot.id;
+            this.aida?.highlightLot(lot);
+            this.onPreviewLock?.();
+            this.onAidaNotice?.(lot.tr + ": önizleme. Kurmak için tekrar dokunun veya ✅ Yerleştir'e basın.", "info");
+            return;
+          }
+          this.aidaPreviewLotId = null;
+        } else if (!erase) {
+          this.aidaPreviewLotId = null;
+        }
+        this.handleAidaBuildClick(lot, erase);
+        return;
+      }
+      if (e.button === 0 && !this.selectedTool && this.aida) {
+        const lot = this.pickAidaLot(e.clientX, e.clientY);
+        this.aidaSelectedLot = lot;
+        this.aida.highlightLot(lot);
+        this.onLotSelected?.(lot ? this.getAidaLotInfo(lot) : null);
+        return;
+      }
       if (e.button === 0 && !this.selectedTool) {
         const simIdx = this.pickSimAtScreenPoint(e.clientX, e.clientY);
         if (simIdx >= 0) {
@@ -1920,6 +2112,18 @@ export class CampusScene {
 
   /** Mobile context strip confirm: places selected building at locked hoverCell or nearest valid tile to camera target. */
   public confirmPendingPlacement(): boolean {
+    if (this.aida) {
+      if (this.aidaPreviewLotId !== null && this.selectedTool && this.selectedTool !== "erase") {
+        const lot = AIDA_LOTS.find((l) => l.id === this.aidaPreviewLotId) ?? null;
+        this.aidaPreviewLotId = null;
+        if (lot) {
+          this.handleAidaBuildClick(lot, false);
+          return true;
+        }
+      }
+      this.onAidaNotice?.("Önce uygun parsele dokunarak önizleyin.", "info");
+      return true;
+    }
     if (!this.selectedTool || this.selectedTool === "erase") return false;
     this.touchPreviewCell = null;
     if (this.hoverCell) {
@@ -1953,12 +2157,28 @@ export class CampusScene {
     if (this.isDisposed) return;
     const w = this.host.clientWidth || window.innerWidth;
     const h = this.host.clientHeight || window.innerHeight;
-    this.camera.aspect = w / h;
-    this.applyMobileSheetOffset();
     this.renderer.setSize(w, h);
+    const portrait = isPortraitViewport(w, h);
+    if (portrait !== this.aidaPortrait) {
+      // Rotating between portrait and landscape switches to that orientation's approved opening view.
+      this.aidaPortrait = portrait;
+      this.resetAidaOpeningView();
+    } else {
+      this.refreshAidaFrustum(w, h);
+    }
+    this.applyMobileSheetOffset();
   };
 
   private applyDaytimeLighting(): void {
+    if (this.aida) {
+      // AIDA: always daytime, guide page 7 lights.
+      this.scene.background = new THREE.Color(AIDA_SEA);
+      this.hemiLight.intensity = 1.99;
+      this.ambientLight.intensity = 0;
+      this.sunLight.intensity = 2.15;
+      this.sunLight.position.set(-28, 48, 22);
+      return;
+    }
     const sky = 0xcce4f2;
     if (!(this.scene.background instanceof THREE.Color)) this.scene.background = new THREE.Color(sky);
     else this.scene.background.setHex(sky);
@@ -2228,6 +2448,7 @@ export class CampusScene {
     }
 
     this.updateDayNight(dt);
+    this.aida?.update(dt);
     this.updateAgents(dt, elapsed);
     this.updateParticles(dt);
     this.updateRain(dt);
@@ -2279,6 +2500,125 @@ export class CampusScene {
     const hh = String(Math.floor(totalMinutes / 60) % 24).padStart(2, "0");
     const mm = String(Math.floor((totalMinutes % 60) / 10) * 10).padStart(2, "0");
     return `${hh}:${mm}`;
+  }
+
+
+  /** AIDA: hides the old procedural campus and adds Campus.glb with walking students. */
+  private installAidaCampus(): void {
+    const keep = new Set<THREE.Object3D>([
+      this.hemiLight,
+      this.ambientLight,
+      this.sunLight,
+      this.ghostGroup,
+      this.particleInst,
+      this.rainPoints,
+    ]);
+    for (const child of this.scene.children) {
+      if (!keep.has(child) && !(child instanceof THREE.DirectionalLight && child.target && false)) child.visible = false;
+    }
+    // The sun's shadow target is a plain Object3D in the scene; keep it.
+    if (this.sunLight.target) this.sunLight.target.visible = true;
+
+    this.scene.fog = null;
+    this.scene.background = new THREE.Color(AIDA_SEA);
+    this.hemiLight.color.setHex(0xffffff);
+    this.hemiLight.groundColor.setHex(0xb9d8d0);
+    this.hemiLight.intensity = 1.99;
+    this.ambientLight.intensity = 0;
+    this.sunLight.color.setHex(0xfff6e6);
+    this.sunLight.intensity = 2.15;
+    this.sunLight.position.set(-28, 48, 22);
+    const sc = this.sunLight.shadow.camera;
+    sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 1; sc.far = 160;
+    sc.updateProjectionMatrix();
+    this.sunLight.shadow.bias = -0.0004;
+    this.sunLight.shadow.normalBias = 0.02;
+    this.sunLight.shadow.radius = 3;
+
+    this.aida = new AidaCampus();
+    this.scene.add(this.aida.root);
+    void this.aida.load(100).then(() => {
+      (window as unknown as Record<string, unknown>).__AIDA_READY__ = true;
+    }).catch((err) => {
+      console.error("AIDA campus failed to load", err);
+      this.showAidaLoadError();
+    });
+    this.syncAidaLots();
+    this.resetAidaOpeningView();
+  }
+
+  private keepAidaApprovedView(): void {
+    if (this.cameraMode !== "orbit") this.setCameraMode("orbit");
+    this.camAnim.active = false;
+    this.resetAidaOpeningView();
+  }
+
+  /** AIDA: Campus.glb could not be loaded; tell the player in Turkish and offer a retry. */
+  private showAidaLoadError(): void {
+    if (this.isDisposed || document.getElementById("aida-load-error")) return;
+    const box = document.createElement("div");
+    box.id = "aida-load-error";
+    box.className = "aida-load-error hud-interactive";
+    box.setAttribute("role", "alert");
+    box.innerHTML = `
+      <div class="aida-load-error-card">
+        <div class="aida-load-error-title">Kampüs görüntüsü yüklenemedi</div>
+        <p>Kampüs modeli indirilemedi. İnternet bağlantını kontrol edip tekrar dene.</p>
+        <button type="button" id="btn-aida-retry">Tekrar dene</button>
+      </div>`;
+    (this.host.parentElement ?? document.body).appendChild(box);
+    box.querySelector("#btn-aida-retry")?.addEventListener("click", () => window.location.reload());
+  }
+
+  private resetAidaOpeningView(): void {
+    const w = this.host.clientWidth || window.innerWidth;
+    const h = this.host.clientHeight || window.innerHeight;
+    this.aidaPortrait = isPortraitViewport(w, h);
+    this.aidaOrbitAz = null;
+    const res = applyAidaOpeningCamera(this.camera, w, h);
+    this.controls.target.copy(res.target);
+    this.controls.update();
+  }
+
+  /** Keeps the approved framing scale when the window size changes within the same orientation. */
+  private refreshAidaFrustum(w: number, h: number): void {
+    const cam = this.camera;
+    const zoom = cam.zoom;
+    const offset = cam.position.clone().sub(this.controls.target);
+    const portrait = isPortraitViewport(w, h);
+    const base = portrait
+      ? { az: undefined as number | undefined, el: undefined as number | undefined }
+      : { az: undefined as number | undefined, el: undefined as number | undefined };
+    void base;
+    const res = applyAidaOpeningCamera(cam, w, h, this.aidaOrbitAz === null ? undefined : { az: this.aidaOrbitAz, el: portrait ? 28 : 38 });
+    cam.zoom = zoom;
+    cam.updateProjectionMatrix();
+    this.controls.target.copy(res.target);
+    cam.position.copy(res.target).add(offset);
+    cam.lookAt(this.controls.target);
+  }
+
+  public getAidaLotInfo(lot: AidaLot): AidaLotInfo {
+    if (!this.lotAssign.size) this.syncAidaLots();
+    const here = this.lotAssign.get(lot.id) ?? [];
+    const sameTypeLots = lotsForType(lot.gameType).length;
+    const typeTotal = this.sim.buildings.filter((b) => b.type === lot.gameType).length;
+    return { lot, count: here.length, typeTotal, sameTypeLots, mismatch: here.filter((b) => b.type !== lot.gameType).length };
+  }
+
+  private pickAidaLot(clientX: number, clientY: number): AidaLot | null {
+    if (!this.aida || !this.aida.campusRoot) return null;
+    const dom = this.renderer.domElement;
+    const rect = dom.getBoundingClientRect();
+    const ptr = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(ptr, this.camera);
+    const hits = this.raycaster.intersectObject(this.aida.campusRoot, true);
+    for (const h of hits) {
+      if (!h.object.visible) continue;
+      const lot = this.aida.lotFromObject(h.object);
+      if (lot) return lot;
+    }
+    return null;
   }
 
   public dispose(): void {

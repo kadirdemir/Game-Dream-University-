@@ -1,3 +1,4 @@
+
 import type { ReplayAction, ReplayBundle } from "./ReplayVerifier";
 import { VALID_CHARACTER_IDS, characterLevelFromXp, getCharacterById, getDefaultCharacterForRole, type RpgCharacter, type WeatherKind } from "./RpgCharacters";
 import { ENCYCLOPEDIA_QUIZ, GARDEN_MILESTONES, QUIZ_KP_REWARD, type GardenMilestone } from "./Kademe3Content";
@@ -27,6 +28,22 @@ import {
   type SenateAgenda,
   type BigCampusEvent,
 } from "../data/events.types";
+import {
+  EVENT_RULES_V1,
+  EVENT_RULES_V2,
+  FOLLOW_UP_RULES,
+  eventCooldownTerms,
+  pickBigCampusEvents,
+  pickVariedEvent,
+  pickVariedSwipeCard,
+  queueFollowUpsForDecision,
+  rememberShow,
+  visualKindForBigEvent,
+  type EventDecisionRecord,
+  type EventShowRecord,
+  type QueuedFollowUp,
+} from "./EventVariety";
+import type { SwipeCategory } from "./SwipeDeck";
 import eventsData from "../data/events.json";
 import {
   COMBO_DEFS,
@@ -122,6 +139,23 @@ export interface CampusSavePayload {
   chars?: Partial<Record<RoleId, string>>;
   charXp?: Record<string, number>;
   weather?: WeatherKind;
+  eventRules?: 1 | 2;
+  eventCds?: Record<string, number>;
+  eventShows?: EventShowRecord[];
+  eventDecisions?: EventDecisionRecord[];
+  followUps?: QueuedFollowUp[];
+  shownThisTerm?: string[];
+  roleEvTerm?: number;
+  bigShownYear?: string[];
+  lastBig?: string;
+  chanceCache?: Record<string, boolean>;
+  eventRngState?: number;
+  swipeRecent?: string[];
+  swipeCount?: number;
+  swipeLastCats?: string[];
+  swipeCardId?: string;
+  swipeShownTerm?: string[];
+  curEv?: string;
 }
 
 export interface VisualEventTrigger {
@@ -231,6 +265,7 @@ export class SimulationEngine {
   private uidCounter = 1;
   public mode: GameMode = "free";
   public sprintFinished = false;
+  private pendingSprintFinish: { medal: SprintMedal; rank: number } | null = null;
   public activeChallenge: ChallengePayload | null = null;
   public sessionOrigin: "own" | "shared" | "challenge" | "champion" = "own";
   public visitingChampionName: string | null = null;
@@ -267,6 +302,19 @@ export class SimulationEngine {
   public bankrupt = false;
   public delayedQueue: { dueTick: number; effects: Partial<Kpis>; cashDelta?: number; note: string }[] = [];
   private usedEventCooldowns: Record<string, number> = {};
+  public eventRulesVersion: 1 | 2 = EVENT_RULES_V2;
+  private eventShows: EventShowRecord[] = [];
+  private eventDecisions: EventDecisionRecord[] = [];
+  private followUpQueue: QueuedFollowUp[] = [];
+  private shownThisTerm: Set<string> = new Set();
+  private roleEventsThisTerm = 0;
+  private bigShownYear: Set<string> = new Set();
+  public lastBigCampusEvent: BigCampusEvent | null = null;
+  private chanceCache: Record<string, boolean> = {};
+  private eventRng: SeededRng = new SeededRng(this.seed ^ 0x51ed7a11);
+  private pendingSwipeCardId: string | null = null;
+  private swipeShownThisTerm: Set<string> = new Set();
+  private swipeLastCategories: SwipeCategory[] = [];
 
   private undoStack: { buildings: ExtendedBuilding[]; cash: number }[] = [];
   private redoStack: { buildings: ExtendedBuilding[]; cash: number }[] = [];
@@ -344,7 +392,7 @@ export class SimulationEngine {
     }
     this.assignedCharacters[roleId] = char.id;
     this.recordAction({ term: this.state.tick, type: "assignChar", role: roleId, charId: char.id });
-    const msg = `👤 ${char.name} (${char.traitName}) göreve atandı.`;
+    const msg = `👤 ${ROLE_CONFIGS.find((r) => r.id === roleId)?.name ?? "Yeni aday"} adayı göreve atandı.`;
     this.addLog(msg);
     this.onToast?.(msg, "info");
     this.saveToLocalStorage();
@@ -500,6 +548,7 @@ export class SimulationEngine {
     challenge?: ChallengePayload | null;
     sessionOrigin?: "own" | "shared" | "challenge" | "champion";
   }): void {
+    this.persistEnabled = true;
     this.playerName = safeStr(opts.playerName, "Kadir", 40);
     this.scenario = Object.prototype.hasOwnProperty.call(SCENARIO_DEFS, opts.scenario) ? opts.scenario : "tarihi";
     this.mode = opts.mode === "sprint" ? "sprint" : "free";
@@ -509,6 +558,7 @@ export class SimulationEngine {
     this.sprintFinished = false;
     this.activeChallenge = opts.challenge ?? null;
     this.sessionOrigin = opts.sessionOrigin ?? (this.activeChallenge ? "challenge" : "own");
+    if (this.sessionOrigin !== "shared") this.eventRulesVersion = EVENT_RULES_V2;
     this.resetWithProfile(opts.profile, opts.universityName ? safeStr(opts.universityName, "Ege Bilim Üniversitesi", 60) : undefined);
   }
 
@@ -536,6 +586,7 @@ export class SimulationEngine {
     this.emergencyRescueCooldownUntil = 0;
     this.delayedQueue = [];
     this.usedEventCooldowns = {};
+    this.resetVarietyState();
     this.characterProgress = this.createEmptyCharacterProgress();
     this.assignedCharacters = this.createDefaultAssignedCharacters();
     this.characterXp = Object.create(null) as Record<string, number>;
@@ -558,9 +609,115 @@ export class SimulationEngine {
     this.recomputeSynergies(false);
     this.recomputeDerivedMetrics();
     this.evaluateGardenUnlocks(false);
+    this.maybeTriggerBigCampusEvents();
     this.pickNextEvent();
     this.saveToLocalStorage();
     this.onStateChange?.();
+  }
+
+  private resetVarietyState(): void {
+    this.eventShows = [];
+    this.eventDecisions = [];
+    this.followUpQueue = [];
+    this.shownThisTerm = new Set();
+    this.roleEventsThisTerm = 0;
+    this.bigShownYear = new Set();
+    this.lastBigCampusEvent = null;
+    this.chanceCache = {};
+    this.eventRng = new SeededRng((this.seed ^ 0x51ed7a11) >>> 0 || 1);
+    this.pendingSwipeCardId = null;
+    this.swipeShownThisTerm = new Set();
+    this.swipeLastCategories = [];
+    this.swipeRecent = [];
+    this.swipeLastCategory = null;
+    this.swipeCount = 0;
+  }
+
+  private campusVarietyView() {
+    return {
+      tick: this.state.tick,
+      season: this.getSeason(),
+      level: this.state.level,
+      cash: this.state.cash,
+      kpis: this.state.kpis,
+      buildings: this.buildings,
+      activeSynergies: this.state.activeSynergies,
+      activeRole: this.state.activeRole,
+    };
+  }
+
+  private historyIds(): Set<string> {
+    const ids = new Set<string>();
+    for (const d of this.eventDecisions) ids.add(d.id);
+    for (const s of this.eventShows) ids.add(s.id);
+    return ids;
+  }
+
+  private recordDecision(eventId: string, choiceId: string): void {
+    this.eventDecisions.push({ id: eventId, choice: choiceId, tick: this.state.tick });
+    if (this.eventDecisions.length > 60) this.eventDecisions = this.eventDecisions.slice(-60);
+    const resolved = new Set(this.eventDecisions.map((d) => d.id));
+    const queued = new Set(this.followUpQueue.map((q) => q.id));
+    const added = queueFollowUpsForDecision(eventId, choiceId, this.state.tick, this.eventRng, queued, resolved);
+    this.followUpQueue.push(...added);
+    const source = ALL_EVENTS.find((e) => e.id === eventId);
+    if (source && source.type === "karar_karti" && source.chainTo) {
+      this.tryTriggerBigEventById(source.chainTo);
+    }
+    if (eventId === "kk03" && (choiceId === "a" || choiceId === "b")) {
+      this.tryTriggerBigEventById("buyuk_proje_kazanimi");
+    }
+  }
+
+  private applyBigCampusEvent(ev: BigCampusEvent): void {
+    this.state.kpis = applyEffects(this.state.kpis, ev.effects);
+    if (ev.cashDelta) this.state.cash = Math.round((this.state.cash + ev.cashDelta) * 10) / 10;
+    this.shownThisTerm.add(ev.id);
+    this.bigShownYear.add(ev.id);
+    this.eventShows = rememberShow(this.eventShows, ev, this.state.tick);
+    this.lastBigCampusEvent = ev;
+    this.addLog(`${ev.title}: ${ev.description}`);
+    this.onToast?.(`📣 ${ev.title}`, ev.kind === "kriz" || ev.kind === "hava" ? "warn" : "info");
+    this.onVisualEvent?.({ kind: visualKindForBigEvent(ev), label: ev.title });
+    this.recomputeDerivedMetrics();
+  }
+
+  private tryTriggerBigEventById(id: string): void {
+    if (this.eventRulesVersion !== EVENT_RULES_V2) return;
+    const ev = ALL_EVENTS.find((e): e is BigCampusEvent => e.type === "buyuk_olay" && e.id === id);
+    if (!ev || this.shownThisTerm.has(ev.id)) return;
+    const picked = pickBigCampusEvents(
+      [ev],
+      this.campusVarietyView(),
+      this.historyIds(),
+      this.shownThisTerm,
+      this.bigShownYear,
+      this.followUpQueue,
+      this.chanceCache,
+      this.eventRng,
+      1,
+    );
+    if (picked[0]) this.applyBigCampusEvent(picked[0]);
+  }
+
+  private maybeTriggerBigCampusEvents(): void {
+    if (this.eventRulesVersion !== EVENT_RULES_V2) return;
+    if (this.getSeason() === "guz" && ((this.state.tick - 1) % 3 === 0) && this.state.tick > 1) {
+      this.bigShownYear = new Set();
+    }
+    const history = this.historyIds();
+    const picked = pickBigCampusEvents(
+      ALL_EVENTS,
+      this.campusVarietyView(),
+      history,
+      this.shownThisTerm,
+      this.bigShownYear,
+      this.followUpQueue,
+      this.chanceCache,
+      this.eventRng,
+      2,
+    );
+    for (const ev of picked) this.applyBigCampusEvent(ev);
   }
 
   /** Budget guard floors (MB): buildings never push cash below 0; paid role actions may use a small -10 MB overdraft. */
@@ -947,7 +1104,33 @@ export class SimulationEngine {
 
   /** Picks the next swipe card: rescue when cash is critical, a building proposal in the first two cards, no immediate repeats. */
   public drawSwipeCard(): SwipeCard {
-    const recent = new Set(this.swipeRecent);
+    if (this.pendingSwipeCardId) {
+      const pending = SWIPE_DECK.find((c) => c.id === this.pendingSwipeCardId);
+      if (pending) return pending;
+    }
+    const card = this.eventRulesVersion === EVENT_RULES_V1
+      ? this.drawSwipeCardLegacy()
+      : pickVariedSwipeCard({
+          deck: SWIPE_DECK,
+          cash: this.state.cash,
+          swipeCount: this.swipeCount,
+          recent: this.swipeRecent,
+          lastCategories: this.swipeLastCategories,
+          shownThisTerm: this.swipeShownThisTerm,
+          rng: this.eventRng,
+        });
+    this.swipeRecent.push(card.id);
+    if (this.swipeRecent.length > 24) this.swipeRecent.shift();
+    this.swipeLastCategory = card.category;
+    this.swipeLastCategories.push(card.category);
+    if (this.swipeLastCategories.length > 4) this.swipeLastCategories.shift();
+    this.swipeShownThisTerm.add(card.id);
+    this.pendingSwipeCardId = card.id;
+    return card;
+  }
+
+  private drawSwipeCardLegacy(): SwipeCard {
+    const recent = new Set(this.swipeRecent.slice(-6));
     let pool: SwipeCard[];
     if (this.state.cash < 12) {
       pool = SWIPE_DECK.filter((c) => c.rescue);
@@ -959,11 +1142,7 @@ export class SimulationEngine {
       if (varied.length > 0) pool = varied;
     }
     if (pool.length === 0) pool = SWIPE_DECK.filter((c) => !c.rescue);
-    const card = pool[Math.floor(Math.random() * pool.length)];
-    this.swipeRecent.push(card.id);
-    if (this.swipeRecent.length > 6) this.swipeRecent.shift();
-    this.swipeLastCategory = card.category;
-    return card;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   /** Applies a swipe choice: KPI/cash deltas, optional auto-build, counters, and advances the term every 3 cards. */
@@ -989,7 +1168,7 @@ export class SimulationEngine {
         const res = this.placeBuilding(choice.buildId, tile.x, tile.z, tile.rotation);
         if (res.ok) {
           built = choice.buildId;
-          parts.push("🏗️ " + BUILDING_DEFS[built].name + " kuruldu");
+          parts.push("🏗️ " + (built === "kule" ? "Rektörlük (İdari Bina)" : BUILDING_DEFS[built].name) + " kuruldu");
           parts.push("-" + BUILDING_DEFS[built].cost + " MB");
         } else {
           buildFailed = res.reason;
@@ -1016,6 +1195,7 @@ export class SimulationEngine {
     applyKpi("AC", e.research, "Araştırma");
 
     this.swipeCount++;
+    this.pendingSwipeCardId = null;
     let termAdvanced = false;
     this.recomputeDerivedMetrics();
     this.evaluateGardenUnlocks(true);
@@ -1373,7 +1553,9 @@ export class SimulationEngine {
       const medal = computeSprintMedal(this.scoreBreakdown.totalScore);
       const finalRank = playerEntry?.rank ?? 1;
       this.addLog(`🏁 10 Dönemlik Sprint tamamlandı! Final: ${this.scoreBreakdown.totalScore} TP (${medal.emoji} ${medal.label}, #${finalRank}/${board.length}).`);
-      this.onSprintFinish?.(this.scoreBreakdown.totalScore, medal.tier, finalRank);
+      // Notify after the term is fully processed (big campus events of the new term can still
+      // change the score), so the auto-submitted sprint score matches the replayed score.
+      this.pendingSprintFinish = { medal: medal.tier, rank: finalRank };
     }
 
     this.addLog(`${this.state.year}. Yıl ${this.getSeasonLabel(newSeason)} dönemi başladı (Net: ${fin.net >= 0 ? "+" : ""}${fin.net} MB).`);
@@ -1394,7 +1576,18 @@ export class SimulationEngine {
       this.onWeatherChange?.(nextWeather);
     }
     this.evaluateGardenUnlocks(true);
+    this.shownThisTerm = new Set();
+    this.roleEventsThisTerm = 0;
+    this.chanceCache = {};
+    this.swipeShownThisTerm = new Set();
+    this.maybeTriggerBigCampusEvents();
     this.pickNextEvent();
+    if (this.pendingSprintFinish) {
+      const fin = this.pendingSprintFinish;
+      this.pendingSprintFinish = null;
+      this.recomputeDerivedMetrics();
+      this.onSprintFinish?.(this.scoreBreakdown.totalScore, fin.medal, fin.rank);
+    }
     this.saveToLocalStorage();
     this.onStateChange?.();
   }
@@ -1683,6 +1876,37 @@ export class SimulationEngine {
   }
 
   public pickNextEvent(preferRole?: RoleId): void {
+    if (this.eventRulesVersion === EVENT_RULES_V1) {
+      this.pickNextEventLegacy(preferRole);
+      return;
+    }
+    // One main-RNG draw keeps term weather aligned with the old picker's nextInt call.
+    this.rng.next();
+    const chosen = pickVariedEvent({
+      events: ALL_EVENTS,
+      campus: this.campusVarietyView(),
+      preferRole,
+      cooldowns: this.usedEventCooldowns,
+      shows: this.eventShows,
+      shownThisTerm: this.shownThisTerm,
+      decisions: this.eventDecisions,
+      historyIds: this.historyIds(),
+      followUps: this.followUpQueue,
+      roleEventsThisTerm: this.roleEventsThisTerm,
+      chanceCache: this.chanceCache,
+      rng: this.eventRng,
+    });
+    this.currentEvent = chosen;
+    this.roleDialogueNodeId = chosen?.type === "rol_olayi" ? chosen.startNode : null;
+    if (chosen) {
+      this.shownThisTerm.add(chosen.id);
+      this.eventShows = rememberShow(this.eventShows, chosen, this.state.tick);
+      if (chosen.type === "rol_olayi") this.roleEventsThisTerm += 1;
+      this.followUpQueue = this.followUpQueue.filter((q) => q.id !== chosen.id);
+    }
+  }
+
+  private pickNextEventLegacy(preferRole?: RoleId): void {
     const season = this.getSeason();
     const role = preferRole ?? this.state.activeRole;
 
@@ -1701,7 +1925,6 @@ export class SimulationEngine {
       return false;
     });
 
-    // Prioritize role-specific event or role-tagged decision/senate card
     const roleMatched = eligible.filter((ev) => {
       if (ev.type === "rol_olayi") return ev.role === role;
       if (ev.type === "karar_karti" || ev.type === "senato_gundemi") {
@@ -1746,7 +1969,8 @@ export class SimulationEngine {
       }
     }
     this.lastInvestmentTick = this.state.tick;
-    this.usedEventCooldowns[card.id] = this.state.tick + Math.max(2, card.cooldownTerms);
+    this.usedEventCooldowns[card.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(card) : Math.max(2, card.cooldownTerms));
+    this.recordDecision(card.id, choiceId);
     this.addLog(`${card.title}: ${choice.outcome}`);
     this.recomputeDerivedMetrics();
     this.pickNextEvent();
@@ -1774,7 +1998,8 @@ export class SimulationEngine {
     }
     this.state.kpis = applyEffects(this.state.kpis, scaled);
     this.lastInvestmentTick = this.state.tick;
-    this.usedEventCooldowns[agenda.id] = this.state.tick + Math.max(3, agenda.cooldownTerms);
+    this.usedEventCooldowns[agenda.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(agenda) : Math.max(3, agenda.cooldownTerms));
+    this.recordDecision(agenda.id, lobbyId);
     const text = agenda.outcomes[result];
     this.addLog(`Senato (${result.toUpperCase()}): ${agenda.title} — ${text}`);
     this.recomputeDerivedMetrics();
@@ -1806,7 +2031,8 @@ export class SimulationEngine {
       return { finished: false };
     }
     const outcome = choice.outcome ?? "Kararınız kayda geçti.";
-    this.usedEventCooldowns[ev.id] = this.state.tick + 3;
+    this.usedEventCooldowns[ev.id] = this.state.tick + (this.eventRulesVersion === EVENT_RULES_V2 ? eventCooldownTerms(ev) : 3);
+    this.recordDecision(ev.id, choiceId);
     this.addLog(`${ev.title}: ${outcome}`);
     this.recomputeDerivedMetrics();
     this.pickNextEvent();
@@ -2015,6 +2241,7 @@ export class SimulationEngine {
       universityName: this.universityName,
       claimedTp: this.scoreBreakdown.totalScore,
       actions: this.actionLog.slice(0, 500),
+      eventRules: this.eventRulesVersion,
     };
   }
 
@@ -2117,10 +2344,29 @@ export class SimulationEngine {
       chars: { ...this.assignedCharacters },
       charXp: { ...this.characterXp },
       weather: this.weather,
+      eventRules: this.eventRulesVersion,
+      eventCds: { ...this.usedEventCooldowns },
+      eventShows: this.eventShows.slice(-48),
+      eventDecisions: this.eventDecisions.slice(-60),
+      followUps: this.followUpQueue.slice(-16),
+      shownThisTerm: [...this.shownThisTerm],
+      roleEvTerm: this.roleEventsThisTerm,
+      bigShownYear: [...this.bigShownYear],
+      lastBig: this.lastBigCampusEvent?.id,
+      chanceCache: { ...this.chanceCache },
+      eventRngState: this.eventRng.state,
+      swipeRecent: [...this.swipeRecent],
+      swipeCount: this.swipeCount,
+      ...(this.playStyleTag ? { play: this.playStyleTag } : {}),
+      swipeLastCats: [...this.swipeLastCategories],
+      swipeCardId: this.pendingSwipeCardId ?? undefined,
+      swipeShownTerm: [...this.swipeShownThisTerm],
+      curEv: this.currentEvent?.id,
     };
   }
 
   public applySavePayload(data: CampusSavePayload): boolean {
+    this.persistEnabled = true;
     if (!data || typeof data !== "object" || Array.isArray(data)) return false;
     if (data.v !== 1 || !Array.isArray(data.buildings)) return false;
     if (data.buildings.length > MAX_BUILDINGS) return false;
@@ -2304,6 +2550,8 @@ export class SimulationEngine {
       }
     }
     this.weather = data.weather === "yagmurlu" || data.weather === "bulutlu" ? data.weather : "acik";
+    this.loadedPlayStyle = (data as { play?: unknown }).play === "classic" ? "classic" : (data as { play?: unknown }).play === "cards" ? "cards" : null;
+    this.restoreVarietyFromSave(data);
 
     this.buildings = cleanBuildings;
     this.uidCounter = cleanBuildings.length + 1;
@@ -2311,12 +2559,100 @@ export class SimulationEngine {
     this.recomputeSynergies(false);
     this.recomputeDerivedMetrics();
     this.evaluateGardenUnlocks(false);
-    this.pickNextEvent();
+    this.restoreCurrentEventFromSave(data);
     this.onStateChange?.();
     return true;
   }
 
+  /** False until the player starts, continues or loads a campus; prevents saving the untouched default campus. */
+  public persistEnabled = false;
+  /** UI play style ("cards" | "classic") saved with the campus and carried in #s= links. */
+  public playStyleTag: "cards" | "classic" | null = null;
+  /** Play style read from the last applied save/#s= payload (null when the save has none). */
+  public loadedPlayStyle: "cards" | "classic" | null = null;
+  private restoreVarietyFromSave(data: CampusSavePayload): void {
+    this.eventRulesVersion = data.eventRules === 1 ? 1 : EVENT_RULES_V2;
+    this.usedEventCooldowns = Object.create(null) as Record<string, number>;
+    if (data.eventCds && typeof data.eventCds === "object") {
+      for (const [k, v] of Object.entries(data.eventCds)) {
+        if (!isSafeKey(k)) continue;
+        this.usedEventCooldowns[k] = Math.round(safeNum(v, 0, 0, 9999));
+      }
+    }
+    this.eventShows = [];
+    if (Array.isArray(data.eventShows)) {
+      for (const row of data.eventShows.slice(-48)) {
+        if (!row || typeof row !== "object") continue;
+        const id = typeof row.id === "string" && isSafeKey(row.id) ? row.id : "";
+        if (!id) continue;
+        this.eventShows.push({
+          id,
+          tick: Math.round(safeNum(row.tick, 1, 1, 9999)),
+          category: typeof row.category === "string" ? row.category.slice(0, 32) : "yonetim",
+          tone: typeof row.tone === "string" ? row.tone.slice(0, 32) : "yonetim",
+        });
+      }
+    }
+    this.eventDecisions = [];
+    if (Array.isArray(data.eventDecisions)) {
+      for (const row of data.eventDecisions.slice(-60)) {
+        if (!row || typeof row !== "object") continue;
+        const id = typeof row.id === "string" && isSafeKey(row.id) ? row.id : "";
+        const choice = typeof row.choice === "string" ? row.choice.slice(0, 32) : "";
+        if (!id || !choice) continue;
+        this.eventDecisions.push({ id, choice, tick: Math.round(safeNum(row.tick, 1, 1, 9999)) });
+      }
+    }
+    this.followUpQueue = [];
+    if (Array.isArray(data.followUps)) {
+      for (const row of data.followUps.slice(-16)) {
+        if (!row || typeof row !== "object") continue;
+        const id = typeof row.id === "string" && isSafeKey(row.id) ? row.id : "";
+        const fromId = typeof row.fromId === "string" && isSafeKey(row.fromId) ? row.fromId : "";
+        if (!id || !fromId || !FOLLOW_UP_RULES[id]) continue;
+        this.followUpQueue.push({ id, fromId, dueTick: Math.round(safeNum(row.dueTick, 1, 1, 9999)) });
+      }
+    }
+    this.shownThisTerm = new Set(Array.isArray(data.shownThisTerm) ? data.shownThisTerm.filter((id): id is string => typeof id === "string" && isSafeKey(id)).slice(0, 24) : []);
+    this.roleEventsThisTerm = Math.round(safeNum(data.roleEvTerm, 0, 0, 8));
+    this.bigShownYear = new Set(Array.isArray(data.bigShownYear) ? data.bigShownYear.filter((id): id is string => typeof id === "string" && isSafeKey(id)).slice(0, 16) : []);
+    this.lastBigCampusEvent = typeof data.lastBig === "string"
+      ? ALL_EVENTS.find((e): e is BigCampusEvent => e.type === "buyuk_olay" && e.id === data.lastBig) ?? null
+      : null;
+    this.chanceCache = Object.create(null) as Record<string, boolean>;
+    if (data.chanceCache && typeof data.chanceCache === "object") {
+      for (const [k, v] of Object.entries(data.chanceCache)) {
+        if (!isSafeKey(k)) continue;
+        this.chanceCache[k] = Boolean(v);
+      }
+    }
+    const eventSeed = (this.seed ^ 0x51ed7a11) >>> 0 || 1;
+    const eventRngState = typeof data.eventRngState === "number" && Number.isFinite(data.eventRngState) ? (data.eventRngState >>> 0) : eventSeed;
+    this.eventRng = new SeededRng(eventSeed, eventRngState);
+    this.swipeRecent = Array.isArray(data.swipeRecent) ? data.swipeRecent.filter((id): id is string => typeof id === "string" && isSafeKey(id)).slice(-24) : [];
+    this.swipeCount = Math.round(safeNum(data.swipeCount, 0, 0, 100000));
+    this.swipeLastCategories = Array.isArray(data.swipeLastCats)
+      ? data.swipeLastCats.filter((c): c is SwipeCategory => c === "insa" || c === "akademik" || c === "ogrenci" || c === "butce").slice(-4)
+      : [];
+    this.swipeLastCategory = this.swipeLastCategories[this.swipeLastCategories.length - 1] ?? null;
+    this.pendingSwipeCardId = typeof data.swipeCardId === "string" && isSafeKey(data.swipeCardId) ? data.swipeCardId : null;
+    this.swipeShownThisTerm = new Set(Array.isArray(data.swipeShownTerm) ? data.swipeShownTerm.filter((id): id is string => typeof id === "string" && isSafeKey(id)).slice(0, 24) : []);
+  }
+
+  private restoreCurrentEventFromSave(data: CampusSavePayload): void {
+    if (typeof data.curEv === "string" && isSafeKey(data.curEv)) {
+      const found = ALL_EVENTS.find((e) => e.id === data.curEv) ?? null;
+      if (found && found.type !== "buyuk_olay") {
+        this.currentEvent = found;
+        this.roleDialogueNodeId = found.type === "rol_olayi" ? found.startNode : null;
+        return;
+      }
+    }
+    this.pickNextEvent();
+  }
+
   public saveToLocalStorage(): void {
+    if (!this.persistEnabled) return;
     if (this.sessionOrigin === "shared" || this.sessionOrigin === "champion") return;
     const key = this.sessionOrigin === "challenge" ? CHALLENGE_STORAGE_KEY : STORAGE_KEY;
     try {
@@ -2377,6 +2713,46 @@ export class SimulationEngine {
       }
     } catch {
       // ignore corrupted localStorage and start fresh cleanly
+    }
+    return false;
+  }
+
+  /** True when a readable local save exists (does not change the current session). */
+  public hasSavedCampus(): boolean {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw || raw.length > MAX_DECOMPRESSED_BYTES) return false;
+      const parsed = JSON.parse(raw) as CampusSavePayload;
+      return !!parsed && typeof parsed === "object";
+    } catch {
+      return false;
+    }
+  }
+
+  public savedCampusSummary(): { playerName: string; universityName: string; buildings: number } | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw) as Record<string, unknown>;
+      const st = (p.state ?? p) as Record<string, unknown>;
+      const b = Array.isArray(p.buildings) ? p.buildings.length : Array.isArray(st.buildings) ? (st.buildings as unknown[]).length : 0;
+      return { playerName: String(p.playerName ?? ""), universityName: String(p.name ?? ""), buildings: b };
+    } catch {
+      return null;
+    }
+  }
+
+  /** Loads the local save only (ignores #s= / #c= in the address). */
+  public loadSavedCampusFromStorage(): boolean {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw && raw.length <= MAX_DECOMPRESSED_BYTES) {
+        const parsed = JSON.parse(raw) as CampusSavePayload;
+        this.sessionOrigin = "own";
+        if (this.applySavePayload(parsed)) return true;
+      }
+    } catch {
+      // ignore corrupted localStorage
     }
     return false;
   }

@@ -1936,7 +1936,7 @@ html, body, #app, #canvas-host {
   }
 
   /* Reused Senate / Encyclopedia inside sheet */
-  .m-sheet-drawer-wrap .drawer-head { display: none; }
+  .m-sheet-drawer-wrap .drawer-head, .m-sheet-drawer-wrap .drawer-header { display: none; }
   .m-sheet-drawer-wrap .drawer-body { padding: 0; max-height: none; overflow: visible; }
 
   /* Overflow Menu Sheet */
@@ -2197,7 +2197,7 @@ body.play-cards .control-hints { display: none !important; }
   .card-kpi { padding: 0 7px; font-size: 13px; min-height: 38px; }
   .card-term { display: none; }
   .cs-full { display: none; } .cs-short { display: inline; }
-  .card-icon-btn { min-width: 40px; padding: 0 6px; }
+  .card-icon-btn { min-width: 44px; padding: 0 6px; }
   .swipe-title { font-size: 18px; }
 }
 
@@ -2235,10 +2235,16 @@ body.play-cards .control-hints { display: none !important; }
   width: 100%;
   min-height: 48px;
   height: 48px;
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
 }
+.start-launch-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(24, 43, 64, 0.1);
+}
+.start-launch-bar .continue-saved-btn { margin-bottom: 0; }
 .start-modal-card .scenario-card { padding: 8px 10px; }
 .start-error {
   margin: 0;
@@ -2299,3 +2305,172 @@ body.play-cards .control-hints { display: none !important; }
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
 
+
+/* AIDA lot info card */
+.aida-lot-card { left: 14px; bottom: 120px; }
+body.cards-mode .aida-lot-card { bottom: 120px; }
+@media (max-width: 768px) {
+  .aida-lot-card { left: 8px; bottom: auto; top: 96px; width: calc(100vw - 16px); }
+}
+
+
+/* Desktop role dock: all 10 roles in two rows of five (replaces "Diğer") */
+.role-bar-all {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  border-radius: 18px;
+  width: max-content;
+}
+.role-bar-all .role-bar-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.role-bar-all .role-btn { text-align: center; padding: 6px 9px; }
+@media (min-width: 769px) and (min-height: 501px) {
+  .role-dock > .role-bar:not(.role-bar-all) { display: none; }
+  .role-dock > .role-bar-all { display: flex; }
+}
+
+
+/* Small AIDA lot labels (main lots only) */
+.aida-label-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.aida-lot-label {
+  position: absolute; left: 0; top: 0;
+  font: 700 11px system-ui, -apple-system, sans-serif;
+  color: #182b40; background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(24, 43, 64, 0.18); border-radius: 999px;
+  padding: 2px 7px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+@media (max-width: 768px) { .aida-lot-label { font-size: 9.5px; padding: 1px 5px; } }
+
+.continue-saved-btn { background: #1c4752; color: #fff; margin-bottom: 8px; }
+.primary-launch-btn.secondary-launch { background: #eef2f5; color: #182b40; }
+
+/* Portrait: lot labels as a strip on the sea above the island */
+.aida-label-layer.portrait {
+  top: 96px; bottom: auto; height: auto;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px;
+  padding: 0 10px;
+}
+.aida-label-layer.portrait .aida-lot-label { position: static; }
+
+/* UI review: mobile portrait top bar shows the university name (second row) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .m-top-bar {
+    flex-wrap: wrap;
+    height: auto;
+    border-radius: 22px;
+    padding: 4px 6px 4px 8px;
+    row-gap: 2px;
+  }
+  .m-top-bar .m-top-uni {
+    flex: 1 0 100%;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .m-top-bar .m-top-uni-txt { max-width: 100%; }
+  .m-top-bar .m-top-pill, .m-top-bar .m-top-more { flex: 1 1 auto; justify-content: center; }
+}
+
+/* UI review: desktop right drawers start below the HUD and camera mode bar */
+@media (min-width: 769px) and (min-height: 501px), (min-width: 769px) and (orientation: portrait) {
+  .right-drawer {
+    top: 158px;
+    max-height: calc(100vh - 250px);
+  }
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-head h3 { font-size: 14px; font-weight: 700; margin: 0; }
+@media (max-width: 768px) and (orientation: portrait) {
+  .aida-label-layer.portrait { top: 112px; }
+}
+
+.aida-load-error {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; pointer-events: none;
+}
+.aida-load-error-card {
+  pointer-events: auto;
+  max-width: 340px; width: 100%;
+  background: #faf6ef; color: #182b40;
+  border: 1.5px solid #cbd5e1; border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+  padding: 18px 18px 16px; text-align: center;
+}
+.aida-load-error-title { font-weight: 800; font-size: 16px; margin-bottom: 6px; }
+.aida-load-error-card p { font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
+.aida-load-error-card button {
+  min-height: 44px; min-width: 140px; padding: 0 18px;
+  border: none; border-radius: 999px; cursor: pointer;
+  background: #1f4e79; color: #fff; font-weight: 700; font-size: 14px;
+}
+
+/* UI review: mobile build sheet labels fit at 375 px */
+@media (max-width: 380px) and (orientation: portrait) {
+  .m-bt-lbl { font-size: 9.5px; letter-spacing: -0.1px; }
+}
+
+/* UI review: mobile role strip shows a right-edge fade as a scroll hint */
+.m-role-strip {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+#btn-close-lot-card { min-width: 44px; min-height: 44px; }
+/* UI review: desktop keyboard hints sit under the panels instead of overlapping them */
+@media (min-width: 769px) {
+  .control-hints { bottom: 82px; }
+}
+
+/* RC: portrait welcome toast sits below the parcel label strip instead of covering it */
+@media (max-width: 768px) and (orientation: portrait) {
+  .toast-banner { top: max(var(--hud-toast-top, 60px), 136px) !important; }
+}
+
+.start-modal-scroll { display: contents; }
+/* QA P2: on phones the start/continue buttons stay pinned at the bottom of the start modal,
+   outside the scrolling content, so they never cover the scenario cards. */
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .start-modal-card { overflow: hidden; padding-bottom: 10px; max-height: calc(100dvh - 16px); }
+  .start-modal-card .start-modal-scroll {
+    display: flex; flex-direction: column; gap: 12px;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: 4px;
+  }
+  .start-modal-card .start-launch-bar { flex: 0 0 auto; margin-top: 8px; }
+}
+
+/* QA P2: desktop lot info card sits above the role dock instead of overlapping it */
+@media (min-width: 769px) {
+  .aida-lot-card, body.cards-mode .aida-lot-card { bottom: 262px; }
+}
+
+/* QA P2: on phones the #s= / #c= banners sit below the top bar and the parcel label strip */
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .session-banner { top: 164px !important; z-index: 27; }
+  .session-banner > span { white-space: normal; overflow: visible; text-overflow: clip; }
+}
+@media (max-width: 768px) and (orientation: portrait) {
+  .session-banner { top: 136px !important; }
+  body:has(.session-banner) .toast-banner { top: 196px !important; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .session-banner { top: 56px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; max-width: 94vw !important; }
+}
+
+/* Start modal on every screen: scrolling content above a pinned start/continue bar */
+.start-modal-card { display: flex; flex-direction: column; overflow: hidden; }
+.start-modal-card .start-modal-scroll {
+  display: flex; flex-direction: column; gap: 12px;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+.start-modal-card .start-launch-bar { flex: 0 0 auto; }
+@media (min-width: 769px) { .start-modal-card { padding-bottom: 18px; } }
